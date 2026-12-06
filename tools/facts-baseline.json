@@ -1,0 +1,270 @@
+{
+  "dollars": {
+    "3": [
+      "schools.html"
+    ],
+    "6": [
+      "schools.html"
+    ],
+    "10": [
+      "package-cushioned-comfort.html",
+      "package-detail.html",
+      "package-luxury-picnic.html",
+      "packages.html"
+    ],
+    "20": [
+      "schools.html"
+    ],
+    "40": [
+      "package-platinum.html"
+    ],
+    "50": [
+      "booking-confirmed.html",
+      "guide.html",
+      "package-cushioned-comfort.html",
+      "package-detail.html",
+      "package-luxury-picnic.html",
+      "package-platinum.html",
+      "packages.html"
+    ],
+    "60": [
+      "booking-confirmed.html",
+      "faq.html",
+      "guide.html",
+      "home-a.html",
+      "package-cushioned-comfort.html",
+      "package-dive-in.html",
+      "package-luxury-picnic.html",
+      "packages.html"
+    ],
+    "70": [
+      "booking-confirmed.html",
+      "faq.html",
+      "guide.html",
+      "home-a.html",
+      "package-cushioned-comfort.html",
+      "package-detail.html",
+      "package-dive-in.html",
+      "package-luxury-picnic.html",
+      "packages.html"
+    ],
+    "80": [
+      "booking-confirmed.html",
+      "faq.html",
+      "guide.html",
+      "home-a.html",
+      "package-platinum.html",
+      "packages.html"
+    ],
+    "100": [
+      "404.html",
+      "about.html",
+      "areas.html",
+      "book-now.html",
+      "booking-confirmed.html",
+      "contact.html",
+      "corporate.html",
+      "faq.html",
+      "guide.html",
+      "home-a.html",
+      "large-events.html",
+      "package-cushioned-comfort.html",
+      "package-detail.html",
+      "package-dive-in.html",
+      "package-luxury-picnic.html",
+      "package-platinum.html",
+      "packages.html",
+      "quote-received.html",
+      "schools.html",
+      "terms.html",
+      "testimonials.html"
+    ],
+    "250": [
+      "home-a.html",
+      "package-cushioned-comfort.html",
+      "package-detail.html",
+      "package-dive-in.html",
+      "package-luxury-picnic.html",
+      "package-platinum.html",
+      "schools.html"
+    ],
+    "350": [
+      "404.html",
+      "about.html",
+      "areas.html",
+      "book-now.html",
+      "booking-confirmed.html",
+      "contact.html",
+      "corporate.html",
+      "faq.html",
+      "guide.html",
+      "home-a.html",
+      "large-events.html",
+      "package-cushioned-comfort.html",
+      "package-detail.html",
+      "package-dive-in.html",
+      "package-luxury-picnic.html",
+      "package-platinum.html",
+      "packages.html",
+      "quote-received.html",
+      "schools.html",
+      "terms.html",
+      "testimonials.html"
+    ],
+    "450": [
+      "404.html",
+      "about.html",
+      "areas.html",
+      "book-now.html",
+      "booking-confirmed.html",
+      "contact.html",
+      "corporate.html",
+      "faq.html",
+      "guide.html",
+      "home-a.html",
+      "large-events.html",
+      "package-cushioned-comfort.html",
+      "package-detail.html",
+      "package-dive-in.html",
+      "package-luxury-picnic.html",
+      "package-platinum.html",
+      "packages.html",
+      "quote-received.html",
+      "schools.html",
+      "terms.html",
+      "testimonials.html"
+    ],
+    "500": [
+      "schools.html"
+    ],
+    "550": [
+      "404.html",
+      "about.html",
+      "areas.html",
+      "book-now.html",
+      "booking-confirmed.html",
+      "contact.html",
+      "corporate.html",
+      "faq.html",
+      "guide.html",
+      "home-a.html",
+      "large-events.html",
+      "package-cushioned-comfort.html",
+      "package-detail.html",
+      "package-dive-in.html",
+      "package-luxury-picnic.html",
+      "package-platinum.html",
+      "packages.html",
+      "quote-received.html",
+      "schools.html",
+      "terms.html",
+      "testimonials.html"
+    ],
+    "650": [
+      "404.html",
+      "about.html",
+      "areas.html",
+      "book-now.html",
+      "booking-confirmed.html",
+      "contact.html",
+      "corporate.html",
+      "faq.html",
+      "guide.html",
+      "home-a.html",
+      "large-events.html",
+      "package-cushioned-comfort.html",
+      "package-detail.html",
+      "package-dive-in.html",
+      "package-luxury-picnic.html",
+      "package-platinum.html",
+      "packages.html",
+      "quote-received.html",
+      "schools.html",
+      "terms.html",
+      "testimonials.html"
+    ],
+    "700": [
+      "schools.html"
+    ],
+    "900": [
+      "schools.html"
+    ],
+    "1800": [
+      "schools.html"
+    ],
+    "2400": [
+      "schools.html"
+    ],
+    "2700": [
+      "schools.html"
+    ],
+    "4900": [
+      "schools.html"
+    ],
+    "5600": [
+      "schools.html"
+    ]
+  },
+  "markers": {
+    "OWNER TO CONFIRM": {
+      "404.html": 1,
+      "about.html": 4,
+      "areas.html": 1,
+      "book-now.html": 1,
+      "booking-confirmed.html": 1,
+      "contact.html": 4,
+      "corporate.html": 5,
+      "faq.html": 2,
+      "guide.html": 1,
+      "home-a.html": 9,
+      "large-events.html": 2,
+      "package-cushioned-comfort.html": 1,
+      "package-detail.html": 1,
+      "package-dive-in.html": 1,
+      "package-luxury-picnic.html": 1,
+      "package-platinum.html": 1,
+      "packages.html": 2,
+      "quote-received.html": 1,
+      "schools.html": 10,
+      "terms.html": 3,
+      "testimonials.html": 1
+    },
+    "bmn-sophiie-js": {
+      "404.html": 1,
+      "about.html": 1,
+      "areas.html": 1,
+      "book-now.html": 1,
+      "booking-confirmed.html": 1,
+      "contact.html": 1,
+      "corporate.html": 1,
+      "faq.html": 1,
+      "guide.html": 1,
+      "home-a.html": 1,
+      "large-events.html": 1,
+      "package-cushioned-comfort.html": 1,
+      "package-detail.html": 1,
+      "package-dive-in.html": 1,
+      "package-luxury-picnic.html": 1,
+      "package-platinum.html": 1,
+      "packages.html": 1,
+      "quote-received.html": 1,
+      "schools.html": 1,
+      "terms.html": 1,
+      "testimonials.html": 1
+    },
+    "[AMELIA BOOKING WIDGET]": {
+      "book-now.html": 1,
+      "home-a.html": 1,
+      "package-cushioned-comfort.html": 1,
+      "package-detail.html": 1,
+      "package-dive-in.html": 1,
+      "package-luxury-picnic.html": 1,
+      "package-platinum.html": 1,
+      "packages.html": 1
+    },
+    "id=\"sophiie-call\"": {
+      "contact.html": 1,
+      "home-a.html": 1
+    }
+  }
+}

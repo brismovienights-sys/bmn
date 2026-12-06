@@ -1,0 +1,120 @@
+// Shared helpers for the check loop: a static server for site/, a browser
+// launcher that works behind the sandbox proxy, and the page list.
+import http from 'node:http';
+import zlib from 'node:zlib';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const SITE = path.join(ROOT, 'site');
+export const OUT = path.join(ROOT, '.loop');
+
+export const CHROME = process.env.CHROME_PATH || [
+  '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',
+  '/opt/pw-browsers/chromium/chrome-linux64/chrome',
+  '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+].find(p => fs.existsSync(p));
+
+// Every page in site/, home first.
+export function allPages() {
+  const pages = fs.readdirSync(SITE).filter(f => f.endsWith('.html') && f !== 'index.html').sort();
+  return ['home-a.html', ...pages.filter(p => p !== 'home-a.html')];
+}
+
+// "home-a.html,faq.html" | "all" | undefined -> list of pages
+export function pickPages(arg) {
+  if (!arg || arg === 'all') return allPages();
+  return arg.split(',').map(s => s.trim()).filter(Boolean).map(s => s.endsWith('.html') ? s : `${s}.html`);
+}
+
+export function parseArgs(argv = process.argv.slice(2)) {
+  const out = { _: [] };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a.startsWith('--')) {
+      const [k, v] = a.slice(2).split('=');
+      out[k] = v ?? (argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : true);
+    } else out._.push(a);
+  }
+  return out;
+}
+
+const TYPES = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript',
+  '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp',
+  '.avif': 'image/avif', '.mp4': 'video/mp4', '.webm': 'video/webm', '.json': 'application/json', '.woff2': 'font/woff2',
+  '.ico': 'image/x-icon', '.txt': 'text/plain', '.xml': 'application/xml',
+};
+
+// Static server for site/ with long-lived caching and gzip for text, like a
+// real host, so speed numbers are not skewed by the test server.
+const gzCache = new Map();
+export function serve(port = 0) {
+  return new Promise(resolve => {
+    const srv = http.createServer((req, res) => {
+      let p = decodeURIComponent(req.url.split('?')[0].split('#')[0]);
+      if (p === '/') p = '/home-a.html';
+      const f = path.join(SITE, p);
+      if (!f.startsWith(SITE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) {
+        res.statusCode = 404; return res.end('not found');
+      }
+      const type = TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream';
+      res.setHeader('content-type', type);
+      res.setHeader('cache-control', /\.html$/.test(f) ? 'no-cache' : 'public, max-age=31536000');
+      if (/^(text\/|application\/(json|xml)|image\/svg)/.test(type) && /gzip/.test(req.headers['accept-encoding'] || '')) {
+        const st = fs.statSync(f);
+        const key = `${f}:${st.mtimeMs}`;
+        if (!gzCache.has(key)) gzCache.set(key, zlib.gzipSync(fs.readFileSync(f), { level: 6 }));
+        res.setHeader('content-encoding', 'gzip');
+        res.setHeader('vary', 'accept-encoding');
+        return res.end(gzCache.get(key));
+      }
+      fs.createReadStream(f).pipe(res);
+    });
+    srv.listen(port, '127.0.0.1', () => resolve({ srv, url: `http://127.0.0.1:${srv.address().port}` }));
+  });
+}
+
+// Chromium behind the sandbox's TLS-inspecting proxy: route through it so
+// Google Fonts load (the real fonts matter for layout), and accept its CA.
+export async function launch() {
+  const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
+  return chromium.launch({
+    executablePath: CHROME,
+    args: ['--disable-dev-shm-usage', '--font-render-hinting=none'],
+    proxy: proxy ? { server: proxy, bypass: '127.0.0.1,localhost' } : undefined,
+  });
+}
+
+export const VIEWPORTS = {
+  360: { width: 360, height: 780 },   // small Android
+  390: { width: 390, height: 844 },   // iPhone 12-15
+  430: { width: 430, height: 932 },   // iPhone Pro Max
+  768: { width: 768, height: 1024 },  // tablet portrait
+  1440: { width: 1440, height: 900 }, // laptop
+};
+
+export async function newMobileContext(browser, width = 390, extra = {}) {
+  const vp = VIEWPORTS[width] || { width: Number(width), height: 844 };
+  const mobile = vp.width < 768;
+  return browser.newContext({
+    viewport: vp, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile,
+    ignoreHTTPSErrors: true, locale: 'en-AU', ...extra,
+  });
+}
+
+// Scroll the whole page in steps so lazy backgrounds and images load, then return to top.
+export async function settle(page, step = 500, pause = 120) {
+  await page.evaluate(async ({ step, pause }) => {
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    for (let y = 0; y < document.documentElement.scrollHeight; y += step) { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); await sleep(pause); }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); await sleep(300);
+  }, { step, pause });
+  await page.evaluate(() => document.fonts && document.fonts.ready);
+}
+
+export function ensureDir(d) { fs.mkdirSync(d, { recursive: true }); return d; }

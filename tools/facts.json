@@ -1,0 +1,29 @@
+{
+  "_about": "Business facts the site must keep. Only the owner changes these. tools/facts.mjs checks every page against them; edit here first if the owner confirms a change.",
+  "packages": {
+    "Cushioned Comfort": 350,
+    "Dive-In": 450,
+    "Luxury Big Bed": 550,
+    "Platinum": 650,
+    "Luxury Picnic": 650
+  },
+  "deposit": 100,
+  "balanceHours": 48,
+  "phone": { "display": "1800 560 823", "tel": "1800560823" },
+  "addons": {
+    "popcorn machine": 60,
+    "fairy floss machine": 70,
+    "hot dog machine": 70,
+    "cushions": 10,
+    "airbeds": 50,
+    "chesterfields": 50
+  },
+  "addonPriceWithPlatinum": 80,
+  "keepMarkers": {
+    "OWNER TO CONFIRM": "owner decisions still open; never delete these comments",
+    "[AMELIA BOOKING WIDGET]": "where the Amelia booking widget mounts in WordPress",
+    "id=\"sophiie-call\"": "where the Sophiie AI form/call widget mounts",
+    "bmn-sophiie-js": "the Sophiie loader script"
+  },
+  "ctaLabels": ["Book a date", "Pick a date", "Check a date", "Check dates", "Book now", "Get a quote", "Book this one"]
+}

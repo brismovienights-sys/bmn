@@ -1,0 +1,73 @@
+# Brisbane Movie Nights website: notes for AI agents
+
+Claude (Claude Code), ChatGPT (Codex) and anyone else editing this repo read this file first.
+
+## What this is
+
+A static HTML/CSS prototype of the Brisbane Movie Nights (BMN) website redesign. It is
+the design reference for the production build in WordPress/Elementor. Two parts of
+the live site are placeholders here:
+
+- **Amelia booking widget**: marked `[AMELIA BOOKING WIDGET]`
+- **Sophiie AI form/call widget**: mounts on `#sophiie-call`, loaded by the
+  `bmn-sophiie-js` script
+
+```
+site/                 the website (open site/home-a.html)
+  *.html              one file per page; home-a.html is the home page
+  design-system.css   shared tokens and components (pages also carry small inline <style> blocks)
+  assets/             photos, posters, video, brand art
+tools/                the check loop (see below)
+  facts.json          prices and terms the site must keep (owner-only)
+  facts-baseline.json dollar amounts and owner markers as last approved
+```
+
+## Commands
+
+```
+npm install           once (needs Node 20+ and Chrome or Chromium)
+npm run check         fast gate, about 15 s: facts, links, sideways scroll, console errors. Must pass before you commit.
+npm run audit         mobile audit at 360/390 px (tap targets, text size, overflow, axe WCAG 2.2 AA, layout shift, fixed bars)
+npm run lighthouse    Lighthouse mobile scores per page
+npm run shots         phone screenshots and contact sheets in .loop/shots/
+npm run loop          all of the above, plus .loop/report.md compared with the saved baseline
+```
+
+All of them take `--pages home-a,faq` to narrow the run. `audit` and `shots` take
+`--widths 360,390,1440`. Set `CHROME_PATH` if Chrome is not found.
+
+## Rules
+
+1. **Business facts are the owner's.** Do not change prices, the $100 deposit,
+   the balance (due 48 hours before), the phone number (1800 560 823), package
+   names or what each package includes. `tools/facts.json` is the source;
+   `npm run check` fails if a page disagrees or a new dollar amount appears.
+2. **Keep the markers.** Never delete `OWNER TO CONFIRM` comments,
+   `[AMELIA BOOKING WIDGET]`, `#sophiie-call` or the Sophiie loader. They are
+   open owner decisions and WordPress mount points. If you resolve one, the
+   owner has to have said so.
+3. **No invented claims.** No new reviews, ratings, numbers of events,
+   awards or guarantees. Reword what is there; do not add facts.
+4. **Voice.** Plain Australian English, short sentences, friendly and
+   specific, no hype. "Pick a date" is the main call to action.
+5. **Design system.** Navy `#111C5C`, red `#DD0000`, page `#F5F5F5`, body text
+   `#4B4F58`; Fraunces (display) and Source Sans 3 (text); the ticket device
+   (the stub is the $100 deposit). Use the tokens in `design-system.css` and
+   extend them rather than adding one-off values.
+6. **Mobile first, desktop intact.** Check 360, 390 and 430 px phones and a
+   1440 px laptop. No sideways scroll, tap targets at least 44 px, form fields
+   at least 16 px, reading text at least 15 px, works with reduced motion.
+7. **Say why.** Mark non-obvious changes with a short comment:
+   `/* pass 67: why */` in CSS or `<!-- pass 67: why -->` in HTML. Bump the
+   number for each new round of work.
+8. **home-a.html is the home page.** The claude.ai artifact's index page is a
+   copy of it. Link to `home-a.html`, not `index.html`.
+
+## Working together
+
+- One branch per agent or task (`claude/...`, `codex/...`), small commits, a
+  pull request into `main`. CI runs `npm run check` on every pull request.
+- Before you hand back: `npm run check` passes, and for visual changes you have
+  looked at the screenshots at 390 px and 1440 px.
+- Open owner questions go in an `OWNER TO CONFIRM` comment at the spot they
+  affect, not in the commit message only.
