@@ -31,6 +31,7 @@ npm run audit         mobile audit at 360/390 px (tap targets, text size, overfl
 npm run lighthouse    Lighthouse mobile scores per page
 npm run shots         phone screenshots and contact sheets in .loop/shots/
 npm run loop          all of the above, plus .loop/report.md compared with the saved baseline
+npm run vdiff         before/after screenshot diff: -- --a before --b after --width 1440
 ```
 
 All of them take `--pages home-a,faq` to narrow the run. `audit` and `shots` take

@@ -8,7 +8,9 @@
     "audit": "node tools/audit.mjs",
     "shots": "node tools/shoot.mjs",
     "lighthouse": "node tools/lighthouse.mjs",
-    "loop": "node tools/loop.mjs"
+    "loop": "node tools/loop.mjs",
+    "vdiff": "node tools/vdiff.mjs",
+    "facts": "node tools/facts.mjs"
   },
   "devDependencies": {
     "axe-core": "4.14.1",
