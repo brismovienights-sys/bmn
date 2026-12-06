@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms and Conditions | Brisbane Movie Nights</title>
+  <link rel="canonical" href="https://brisbanemovienights.com.au/tcs/">
+  <meta name="robots" content="noindex">
+  <!-- noindex while the clauses marked TO BE COMPLETED are unwritten. Remove this line
+       once Andrew has supplied them; the page is otherwise ready. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brisbane Movie Nights">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:image" content="https://brisbanemovienights.com.au/assets/social/bmn-share-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Brisbane Movie Nights: Outdoor and indoor cinema hire. Children on round floor cushions and ground covers on a lawn at dusk, facing the screen, with the projector and speakers in front">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://brisbanemovienights.com.au/assets/social/bmn-share-card.jpg">
+  <meta name="twitter:image:alt" content="Brisbane Movie Nights: Outdoor and indoor cinema hire. Children on round floor cushions and ground covers on a lawn at dusk, facing the screen, with the projector and speakers in front">
+  <meta property="og:url" content="https://brisbanemovienights.com.au/tcs/">
+  <meta property="og:title" content="Terms and Conditions | Brisbane Movie Nights">
+  <meta property="og:description" content="What the $100 deposit holds, when the balance is due, what every hire includes, cancellations and what you provide on the day.">
+  <meta name="theme-color" content="#111C5C">
+<meta name="description" content="What the $100 deposit holds, when the balance is due, what every hire includes, cancellations and what you provide on the day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="design-system.css">
+<style>
+/* ---------- Page-specific styles (terms.html) ---------- */
+
+.tc-draft {
+  background: var(--cta-soft); border: 1px solid var(--red-100); border-left: 4px solid var(--cta);
+  border-radius: var(--r-md); padding: var(--sp-4) var(--sp-5); margin-bottom: var(--sp-6);
+}
+.tc-draft h2 { font-size: 1.0625rem; margin: 0 0 var(--sp-2); }
+.tc-draft p { margin: 0; font-size: var(--fs-sm); }
+
+.tc-wrap { display: grid; gap: var(--sp-6); }
+@media (min-width: 62.5em) { .tc-wrap { grid-template-columns: 240px 1fr; gap: var(--sp-8); align-items: start; } }
+.tc-wrap > * { min-width: 0; }
+
+/* Contents list: sticky beside the terms on a desktop, a plain list on a phone */
+.tc-toc { font-size: var(--fs-sm); }
+@media (min-width: 62.5em) { .tc-toc { position: sticky; top: calc(68px + var(--sp-5)); } }
+.tc-toc h2 { font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: var(--sp-3); }
+.tc-toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; display: grid; gap: var(--sp-1); }
+.tc-toc li { counter-increment: toc; }
+.tc-toc a { display: flex; gap: var(--sp-2); align-items: baseline; min-height: 36px; padding: var(--sp-1) 0; color: var(--ink-body); text-decoration: none; }
+.tc-toc a::before { content: counter(toc); font-variant-numeric: tabular-nums; color: var(--ink-muted); font-weight: var(--fw-bold); font-size: var(--fs-xs); }
+.tc-toc a:hover { color: var(--ink); }
+
+.tc-clause { counter-increment: clause; padding-block: var(--sp-5); border-top: 1px solid var(--border); scroll-margin-top: 88px; }
+.tc-clause:first-of-type { border-top: 0; padding-top: 0; }
+.tc-clause h2 { font-size: var(--fs-h4); display: flex; gap: var(--sp-3); align-items: baseline; }
+.tc-clause h2::before { content: counter(clause); font-family: var(--font-display); color: var(--ink-muted); font-size: 1rem; font-variant-numeric: tabular-nums; }
+.tc-clause p:last-child, .tc-clause ul:last-child { margin-bottom: 0; }
+.tc-body { counter-reset: clause; }
+.tc-clause ul { padding-left: 1.2em; }
+.tc-clause li { margin-bottom: var(--sp-2); }
+
+/* A clause Andrew still has to write. Visible on purpose: an unfinished term
+   should look unfinished, not quietly read as settled policy. */
+.tc-todo {
+  background: var(--surface-sunken); border: 1px dashed var(--border-strong);
+  border-radius: var(--r-md); padding: var(--sp-4); margin-top: var(--sp-3);
+}
+.tc-todo b { display: block; font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .1em; text-transform: uppercase; color: var(--cta-ink); margin-bottom: var(--sp-2); }
+.tc-todo p { margin: 0; font-size: var(--fs-sm); color: var(--ink-body); }
+.tc-todo ul { margin: var(--sp-2) 0 0; font-size: var(--fs-sm); }
+
+.tc-meta { margin-top: var(--sp-7); padding-top: var(--sp-5); border-top: 1px solid var(--border); font-size: var(--fs-sm); color: var(--ink-muted); }
+
+body { padding-bottom: 84px; }
+@media (min-width: 62.5em) { body { padding-bottom: 0; } }
+  .tc-src { display: inline-block; margin-left: .35em; padding: 1px 8px; border-radius: 999px; font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .04em; color: var(--ink-accent); background: color-mix(in srgb, var(--ink-accent) 10%, transparent); vertical-align: 1px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<a class="bmn-skip" href="#main">Skip to content</a>
+
+<!-- ======================================================================
+     NAV — the live site's menu, rebuilt: Home, School Packages, Corporate
+     Events, Parties at Home (with the five packages on a submenu), Book Now,
+     Contact. Identical markup on every page; only aria-current and the CTA
+     change. The submenu opens on hover for pointers and on the caret button
+     for keyboard and touch, and the parent link still goes to the parent page.
+     ====================================================================== -->
+<header class="bmn-nav">
+  <div class="bmn-container bmn-nav__inner">
+    <a class="bmn-nav__brand has-mark" href="home-a.html"><span class="bmn-logo-mark" aria-hidden="true"></span><span class="bmn-nav__words">Brisbane Movie Nights<span>Brisbane’s Popup Cinema Experts</span></span></a>
+    <nav class="bmn-nav__links" aria-label="Main">
+      <a href="home-a.html">Home</a>
+      <a href="schools.html">School Packages</a>
+      <a href="corporate.html">Corporate Events</a>
+      <span class="bmn-nav__item" data-nav-item>
+        <a href="packages.html">Parties at Home</a>
+        <button class="bmn-nav__caret" type="button" aria-expanded="false" aria-controls="pkg-menu" aria-label="Show the five party packages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="bmn-nav__sub" id="pkg-menu">
+        <li><a href="package-detail.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 18v-6a1.5 1.5 0 0 1 1.5-1.5h15A1.5 1.5 0 0 1 21 12v6M3 15h18M3 18v1.5M21 18v1.5"/><rect x="5" y="7" width="5" height="3.5" rx="1.2"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Luxury Big Bed <i class="bmn-nav__tag">Most popular</i></span><span class="bmn-nav__pk-d">Five queen airbeds, made up</span></span><b>$550</b></a></li>
+        <li><a href="package-cushioned-comfort.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 15.5c0-2.8 3.6-5 8-5s8 2.2 8 5-3.6 3.5-8 3.5-8-.7-8-3.5Z"/><path d="M8.5 11.2c.6-1.6 1.9-2.7 3.5-2.7s2.9 1.1 3.5 2.7"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Cushioned Comfort</span><span class="bmn-nav__pk-d">Ten big cushions; kids, tweens &amp; teens</span></span><b>$350</b></a></li>
+        <li><a href="package-platinum.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5.5 11V8.5A2.5 2.5 0 0 1 8 6h8a2.5 2.5 0 0 1 2.5 2.5V11"/><path d="M3 13.5a2 2 0 0 1 4 0V15h10v-1.5a2 2 0 0 1 4 0V18H3Z"/><path d="M5 18v1.5M19 18v1.5"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Platinum</span><span class="bmn-nav__pk-d">Chesterfield air-lounges for ten</span></span><b>$650</b></a></li>
+        <li><a href="package-dive-in.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 13V6a1.8 1.8 0 0 1 3.6 0M8.5 9.5h6M14.5 13V6a1.8 1.8 0 0 1 3.6 0"/><path d="M3 16c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/><path d="M3 19.5c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Dive-In</span><span class="bmn-nav__pk-d">Watch from your pool</span></span><b>$450</b></a></li>
+        <li><a href="package-luxury-picnic.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 12h18M5 12v5M19 12v5"/><path d="M7.5 12V9.5M16.5 12V9.5M12 12V8.5"/><path d="M6 19.5h3M15 19.5h3"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Luxury Picnic</span><span class="bmn-nav__pk-d">A long, low styled picnic table</span></span><b>$650</b></a></li>
+        <li class="bmn-nav__sub-all"><a href="packages.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5" width="7" height="14" rx="1.5"/><rect x="13.5" y="5" width="7" height="14" rx="1.5"/><path d="M5.8 9h2.4M15.8 9h2.4M5.8 12h2.4M15.8 12h2.4"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Compare all five</span><span class="bmn-nav__pk-d">Side by side, with what each includes</span></span><b>from $350</b></a></li>
+        </ul>
+      </span>
+      <a href="book-now.html">Book Now</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="bmn-nav__phone" href="tel:1800560823">1800 560 823</a>
+    <a class="bmn-btn bmn-btn--primary bmn-nav__cta" href="book-now.html">Pick a date</a>
+    <button class="bmn-nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <svg class="ico-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="bmn-nav__menu" id="mobile-menu" data-open="false">
+    <a href="home-a.html">Home</a>
+    <a href="schools.html">School Packages</a>
+    <a href="corporate.html">Corporate Events</a>
+    <div class="bmn-nav__item" data-nav-item>
+      <div class="bmn-nav__group">
+        <a href="packages.html">Parties at Home</a>
+        <button class="bmn-nav__caret" type="button" aria-expanded="false" aria-controls="pkg-menu-m" aria-label="Show the five party packages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <ul class="bmn-nav__sub bmn-clean" id="pkg-menu-m">
+        <li><a href="package-detail.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 18v-6a1.5 1.5 0 0 1 1.5-1.5h15A1.5 1.5 0 0 1 21 12v6M3 15h18M3 18v1.5M21 18v1.5"/><rect x="5" y="7" width="5" height="3.5" rx="1.2"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Luxury Big Bed <i class="bmn-nav__tag">Most popular</i></span><span class="bmn-nav__pk-d">Five queen airbeds, made up</span></span><b>$550</b></a></li>
+        <li><a href="package-cushioned-comfort.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 15.5c0-2.8 3.6-5 8-5s8 2.2 8 5-3.6 3.5-8 3.5-8-.7-8-3.5Z"/><path d="M8.5 11.2c.6-1.6 1.9-2.7 3.5-2.7s2.9 1.1 3.5 2.7"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Cushioned Comfort</span><span class="bmn-nav__pk-d">Ten big cushions; kids, tweens &amp; teens</span></span><b>$350</b></a></li>
+        <li><a href="package-platinum.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5.5 11V8.5A2.5 2.5 0 0 1 8 6h8a2.5 2.5 0 0 1 2.5 2.5V11"/><path d="M3 13.5a2 2 0 0 1 4 0V15h10v-1.5a2 2 0 0 1 4 0V18H3Z"/><path d="M5 18v1.5M19 18v1.5"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Platinum</span><span class="bmn-nav__pk-d">Chesterfield air-lounges for ten</span></span><b>$650</b></a></li>
+        <li><a href="package-dive-in.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 13V6a1.8 1.8 0 0 1 3.6 0M8.5 9.5h6M14.5 13V6a1.8 1.8 0 0 1 3.6 0"/><path d="M3 16c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/><path d="M3 19.5c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Dive-In</span><span class="bmn-nav__pk-d">Watch from your pool</span></span><b>$450</b></a></li>
+        <li><a href="package-luxury-picnic.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 12h18M5 12v5M19 12v5"/><path d="M7.5 12V9.5M16.5 12V9.5M12 12V8.5"/><path d="M6 19.5h3M15 19.5h3"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Luxury Picnic</span><span class="bmn-nav__pk-d">A long, low styled picnic table</span></span><b>$650</b></a></li>
+        <li class="bmn-nav__sub-all"><a href="packages.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5" width="7" height="14" rx="1.5"/><rect x="13.5" y="5" width="7" height="14" rx="1.5"/><path d="M5.8 9h2.4M15.8 9h2.4M5.8 12h2.4M15.8 12h2.4"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Compare all five</span><span class="bmn-nav__pk-d">Side by side, with what each includes</span></span><b>from $350</b></a></li>
+      </ul>
+    </div>
+    <a href="book-now.html">Book Now</a>
+    <a href="contact.html">Contact</a>
+    <a href="tel:1800560823">Call 1800 560 823</a>
+    <a class="bmn-btn bmn-btn--primary" href="book-now.html">Pick a date</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="bmn-section bmn-section--dark">
+  <div class="bmn-container bmn-container--narrow">
+    <span class="bmn-eyebrow">Terms and conditions</span>
+    <h1>The terms, in the order you will meet them</h1>
+    <p class="bmn-lead">Plain English, and short. These terms cover party packages booked at a fixed price; school, OSHC, corporate and community events are quoted, and the quote carries its own terms.</p>
+  </div>
+</section>
+
+<section class="bmn-section">
+  <div class="bmn-container tc-wrap">
+
+    <nav class="tc-toc" aria-label="Contents">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#booking">Booking and deposit</a></li>
+        <li><a href="#balance">The balance</a></li>
+        <li><a href="#included">What every hire includes</a></li>
+        <li><a href="#you-provide">What you provide</a></li>
+        <li><a href="#site">Site suitability</a></li>
+        <li><a href="#film">The film and its licence</a></li>
+        <li><a href="#travel">Travel</a></li>
+        <li><a href="#late">If we are running late</a></li>
+        <li><a href="#addons">Add-ons</a></li>
+        <li><a href="#changes">Changing the date or package</a></li>
+        <li><a href="#cancellation">Cancellation</a></li>
+        <li><a href="#care">Care of the equipment</a></li>
+        <li><a href="#crew">Our crew</a></li>
+        <li><a href="#quoted">Quoted events</a></li>
+        <li><a href="#privacy">Your details</a></li>
+        <li><a href="#disputes">Disputes</a></li>
+        <li><a href="#who">Who you are contracting with</a></li>
+      </ol>
+    </nav>
+
+    <div class="tc-body">
+
+      <div class="tc-draft" role="note">
+        <h2>Draft — four points still need Andrew’s wording</h2>
+        <p>Anything marked <strong>to be completed</strong> needs Andrew’s own wording before this page goes live. Clauses tagged <em>from the current T&amp;Cs</em> restate, in plain English, terms already published on the live site. The rest states terms already in use across the redesign. The page carries <code>noindex</code> until the gaps are filled; remove the tags and this box at go-live.</p>
+        <!-- terms-v2: clauses restated from the live T&Cs, Oct 2026 -->
+      </div>
+
+      <section class="tc-clause" id="booking">
+        <h2>Booking and deposit</h2>
+        <p>A party package is booked online. Choosing a package and a date and paying the <strong>$100 deposit</strong> holds that date for you. The deposit forms part of the package price; it is not an additional charge.</p>
+        <p>A date is not held until the deposit is paid, and dates are taken in the order they are paid for.</p>
+      </section>
+
+      <section class="tc-clause" id="balance">
+        <h2>The balance</h2>
+        <p>The balance of the package price, plus any add-ons, is due <strong>48 hours before the event</strong>. We send a reminder with a payment link before then.</p>
+        <div class="tc-todo">
+          <b>To be completed</b>
+          <p>What happens if the balance is not paid by the due date — a grace period, a follow-up, or the booking being released. State it plainly here, because it is the one term a customer is most likely to test.</p>
+        </div>
+      </section>
+
+      <section class="tc-clause" id="included">
+        <h2>What every hire includes</h2>
+        <p>Every party package includes the cinema screen, projector and speakers, the seating described on that package’s page, and <strong>delivery, set-up and pack-down</strong>. There is nothing for you to collect, assemble or return.</p>
+      </section>
+
+      <section class="tc-clause" id="you-provide">
+        <h2>What you provide</h2>
+        <ul>
+          <li>A reasonably flat area of the size stated on the package page.</li>
+          <li>A standard power point within reach of where the screen will go.</li>
+          <li>Access for our vehicle to unload near that position.</li>
+          <li>Someone over 18 present for the set-up and for the screening.</li>
+          <li>The film you want to watch.</li>
+        </ul>
+      </section>
+
+      <section class="tc-clause" id="site">
+        <h2>Site suitability</h2>
+        <p>We set up on lawn, deck, paving or indoors. If the space turns out to be unsuitable on the day — no safe access, no power within reach, or ground that will not take the equipment — we will work with you to find an alternative position at the same address wherever one exists.</p>
+        <div class="tc-todo">
+          <b>To be completed</b>
+          <p>What happens if no workable position exists at all on the day: whether the booking is treated as cancelled, and what happens to the money already paid. This is the clause that protects a wasted truck run, so it is worth being specific.</p>
+        </div>
+      </section>
+
+      <section class="tc-clause" id="film">
+        <h2>The film and its licence</h2>
+        <p>You choose the film. For a private party at home, that is your choice to make and your responsibility.</p>
+        <p>We cannot offer a refund or a discount because a film did not go down well. <span class="tc-src">From the current T&amp;Cs</span></p>
+        <p>A screening that is open to people outside your household — a school fundraiser, a workplace event, a public or community screening — generally needs a public screening licence. Arranging that licence is the organiser’s responsibility. Tell us what you have in mind when you ask for a quote and we will point you in the right direction.</p>
+      </section>
+
+      <section class="tc-clause" id="travel">
+        <h2>Travel</h2>
+        <p>There is <strong>no travel fee within a 20-minute drive of the Brisbane CBD</strong>. Beyond that a travel fee may apply. For a party package you will see it before you pay your deposit; for a quoted event it is an itemised line on the quote. Nothing is added afterwards.</p>
+      </section>
+
+      <section class="tc-clause" id="late">
+        <h2>If we are running late</h2>
+        <p>If we arrive <strong>more than 2 hours late</strong>, you can choose not to go ahead and we will refund the package price in full. If you go ahead, the booking stands as normal. <span class="tc-src">From the current T&amp;Cs</span></p>
+      </section>
+
+      <section class="tc-clause" id="addons">
+        <h2>Add-ons</h2>
+        <p>Popcorn and fairy floss machines and any extra seating are added at booking and charged with the balance. They are set up beside the seating and packed down with everything else.</p>
+        <p>Popcorn and fairy floss are made from standard supplies, and we cannot promise they are free of anything you or your guests are allergic to. If your booking includes a drinks bar with alcohol, the person booking must be 18 or over and is responsible for making sure no one under 18 drinks it. <span class="tc-src">From the current T&amp;Cs</span></p>
+      </section>
+
+      <section class="tc-clause" id="changes">
+        <h2>Changing the date or package</h2>
+        <p>Tell us as early as you can and we will move your deposit to a new available date. You can also change package, as long as you let us know before the balance falls due 48 hours before the event; the deposit carries across.</p>
+        <div class="tc-todo">
+          <b>To be completed</b>
+          <p>Whether a date change is unlimited or once-only, and whether a change made inside the 7-day window is treated as a cancellation.</p>
+        </div>
+      </section>
+
+      <section class="tc-clause" id="cancellation">
+        <h2>Cancellation</h2>
+        <p>If you cancel <strong>7 days or more before the event</strong>, we refund everything you have paid except the $100 deposit.</p>
+        <p>If you cancel <strong>less than 7 days before the event</strong>, we refund 75% of the booking amount and keep 25%. <span class="tc-src">From the current T&amp;Cs</span></p>
+        <div class="tc-todo">
+          <b>To be completed</b>
+          <p>What happens if we have to cancel, and what you receive.</p>
+        </div>
+        <!-- The live T&Cs also carry a postponement-credit clause tied to conditions on the night.
+             It is not restated here because the site does not discuss conditions on the night;
+             owner to decide whether and how to include it. -->
+      </section>
+
+      <section class="tc-clause" id="care">
+        <h2>Care of the equipment</h2>
+        <p>The screen, projector, sound, seating and linen remain our property throughout the hire. We ask that they are used as intended and that food, drink and anything sharp are kept sensible distance from the screen and the bedding.</p>
+        <p>You are responsible for any damage to the equipment during the hire. When we finish setting up, please check that everything is there and working, and tell us straight away if it is not. Otherwise we take it that it was in good order when we handed it over. <span class="tc-src">From the current T&amp;Cs</span></p>
+        <!-- OWNER TO CONFIRM: whether a cleaning charge applies to linen or seating beyond normal use. Not in the live T&Cs. -->
+      </section>
+
+      <section class="tc-clause" id="crew">
+        <h2>Our crew</h2>
+        <p>All crew hold current <strong>Blue Cards</strong> (the Queensland Working with Children Check). Card numbers are supplied with school, OSHC and other quotes where children will be present.</p>
+        <!-- Insurance is not mentioned on the site (owner, 4 Oct 2026). Blue Cards confirmed by the owner. -->
+      </section>
+
+      <section class="tc-clause" id="quoted">
+        <h2>Quoted events</h2>
+        <p>School, OSHC, corporate, council and community events are quoted to the venue, the numbers and the add-ons rather than sold at a package price. The itemised quote states what is included, any travel fee, and the terms that apply to that booking. Where a quote and this page differ, the quote governs.</p>
+      </section>
+
+      <section class="tc-clause" id="privacy">
+        <h2>Your details</h2>
+        <p>We collect the name, contact details and event details you give us to quote, book and run your event, and we use them for nothing else. We do not sell them.</p>
+      </section>
+
+      <section class="tc-clause" id="disputes">
+        <h2>Disputes</h2>
+        <p>If something goes wrong, tell us and we will work it out with you in good faith. If we cannot agree within 30 days, the dispute goes to an arbitrator appointed by the President of the Queensland Law Society, and the cost is shared equally. These terms are governed by the law of Queensland. <span class="tc-src">From the current T&amp;Cs</span></p>
+      </section>
+
+      <section class="tc-clause" id="who">
+        <h2>Who you are contracting with</h2>
+        <p><strong>Australian Movie Nights Pty Ltd</strong>, trading as Brisbane Movie Nights, of Brisbane, Queensland. Phone <a href="tel:1800560823">1800 560 823</a>, email <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a>. All prices are in Australian dollars.</p>
+        <!-- OWNER TO CONFIRM: ABN, and a registered or postal address, if they should appear here.
+             Trading name CONFIRMED by the owner (4 Oct 2026): Australian Movie Nights Pty Ltd t/a
+             Brisbane Movie Nights. The live T&Cs still say "Sofi & Andrew Douglas"; update them at go-live. -->
+      </section>
+
+      <p class="tc-meta">These terms apply to bookings made from the date this page is published. Questions about any of it: <a href="tel:1800560823">1800 560 823</a>.</p>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================================================================
+     FOOTER — shared across the site
+     ====================================================================== -->
+<footer class="bmn-footer">
+  <div class="bmn-container">
+    <div class="bmn-footer__grid">
+      <div>
+        <span class="bmn-logo-full" aria-hidden="true"></span>
+        <h2 class="bmn-footer__h">Brisbane Movie Nights</h2>
+        <p>Brisbane’s Popup Cinema Experts. Outdoor and indoor pop-up cinema hire for parties at home, schools and OSHC, and corporate events. We do all the work, including delivery, set-up and pack-down.</p>
+        <p><a href="tel:1800560823">1800 560 823</a><br><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a></p>
+        <ul class="bmn-social" aria-label="Brisbane Movie Nights on social media"><li><a href="https://www.instagram.com/brisbane_movie_nights/" target="_blank" rel="noopener">Instagram<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.facebook.com/brisbanemovienights/" target="_blank" rel="noopener">Facebook<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.youtube.com/channel/UC9vPgnKaU8J4iyx1QvZbd3A/videos" target="_blank" rel="noopener">YouTube<span class="bmn-sr"> (opens in a new tab)</span></a></li></ul>
+      </div>
+      <div>
+        <h2 class="bmn-footer__h">Explore</h2>
+        <ul class="bmn-clean bmn-stack" style="--sp-4: .5rem;">
+          <li><a href="home-a.html">Home</a></li>
+          <li><a href="packages.html">Parties at Home</a></li>
+          <li><a href="schools.html">School Packages</a></li>
+          <li><a href="corporate.html">Corporate Events</a></li>
+          <li><a href="large-events.html">Large Events</a></li>
+          <li><a href="book-now.html">Book Now</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="guide.html">Planning guide</a></li>
+          <li><a href="areas.html">Areas we cover</a></li>
+          <li><a href="terms.html" aria-current="page">T&amp;Cs</a></li>
+          <li><a href="testimonials.html">Testimonials</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="bmn-footer__h">Good to know</h2>
+        <ul class="bmn-clean bmn-stack" style="--sp-4: .5rem;">
+          <li>$100 deposit holds a party date</li>
+          <li>Balance due 48 hours before the event</li>
+          <li>No travel fee within a 20-minute drive of the Brisbane CBD</li>
+          <li>Schools, OSHC and corporate quoted on request</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bmn-footer__bottom">
+      <span>&copy; <span id="year">2026</span> Australian Movie Nights Pty Ltd, trading as Brisbane Movie Nights. Brisbane, Queensland.</span>
+      <!-- OWNER TO CONFIRM: add ABN here if it should be displayed. -->
+      <span><a href="contact.html">Contact</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="bmn-stickybar" aria-label="Quick actions" role="region">
+  <div class="bmn-stickybar__price">Questions about the terms?<br><span class="bmn-muted">We would rather you asked</span></div>
+  <a class="bmn-btn bmn-btn--primary" href="tel:1800560823">Call us</a>
+</div>
+
+<script>
+(function () {
+  var y = document.getElementById('year');
+  if (y) y.textContent = String(new Date().getFullYear());
+})();
+</script>
+<script>
+/* ---------------------------------------------------------------------------
+   Conversion measurement — platform neutral.
+
+   Pushes named events to window.dataLayer. Works as-is with Google Tag Manager;
+   for GA4 without GTM, the shim at the bottom forwards to gtag() if it exists.
+   Nothing here loads a third-party script, sets a cookie, or records anything
+   a person typed — only which controls were used. Add your GTM/GA4 snippet in
+   Elementor once and every event below starts reporting.
+
+   Events, and the question each one answers:
+     lane_select          which audience the homepage selector is used for
+     package_view         which package pages get read
+     package_select       which package a visitor picks before booking
+     booking_view         did they actually reach the deposit calendar
+     quote_view           did a school/corporate visitor reach the Sophiie form
+     contact_click        phone and email taps (the fallback conversion)
+     cta_click            which call to action moved them, and from where
+   ------------------------------------------------------------------------- */
+(function () {
+  window.dataLayer = window.dataLayer || [];
+  var seen = {};
+  function push(name, data) {
+    try {
+      var payload = Object.assign({ event: name, page: document.title }, data || {});
+      window.dataLayer.push(payload);
+      if (typeof window.gtag === 'function') window.gtag('event', name, payload);
+    } catch (e) {}
+  }
+  function once(key, name, data) { if (!seen[key]) { seen[key] = 1; push(name, data); } }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    // which package page is this
+    var prod = document.querySelector('script[type="application/ld+json"]');
+    if (prod && /"@type":\s*"Product"/.test(prod.textContent)) {
+      try {
+        var g = JSON.parse(prod.textContent)['@graph'] || [];
+        var p = g.filter(function (x) { return x['@type'] === 'Product'; })[0];
+        if (p) push('package_view', { package: p.name, price: p.offers && p.offers.price });
+      } catch (e) {}
+    }
+
+    // the homepage headline selector
+    var lane = document.getElementById('lane-pick');
+    if (lane) lane.addEventListener('change', function () {
+      push('lane_select', { lane: lane.value });
+    });
+
+    // phone and email
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+      if (a) push('contact_click', { method: a.getAttribute('href').split(':')[0] });
+      var c = ev.target.closest && ev.target.closest('.bmn-btn, .bmn-pkg__foot a');
+      if (c) {
+        var sec = c.closest('section, header, footer');
+        push('cta_click', {
+          label: (c.textContent || '').trim().slice(0, 60),
+          location: (sec && (sec.id || sec.className.split(' ')[0])) || 'page'
+        });
+      }
+    }, { passive: true });
+
+    // did they reach the booking calendar / the quote form
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var k = e.target.getAttribute('data-integration') || '', t = e.target.textContent || '';
+          if (k === 'amelia' || /AMELIA/i.test(t)) once('book', 'booking_view', {});
+          if (k === 'sophiie' || /SOPHIIE/i.test(t)) once('quote', 'quote_view', {});
+        });
+      }, { threshold: 0.4 });
+      document.querySelectorAll('.bmn-slot, [data-integration]').forEach(function (s) { io.observe(s); });
+    }
+  });
+})();
+</script>
+
+<script>
+/* Nav submenu: hover is CSS; this covers the caret button, keyboard and touch.
+   The parent link is never hijacked, so Parties at Home still opens in one tap. */
+(function () {
+  var items = document.querySelectorAll('[data-nav-item]');
+  function close(item) {
+    item.setAttribute('data-open', 'false');
+    var b = item.querySelector('.bmn-nav__caret');
+    if (b) b.setAttribute('aria-expanded', 'false');
+  }
+  Array.prototype.forEach.call(items, function (item) {
+    var btn = item.querySelector('.bmn-nav__caret');
+    if (!btn) return;
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var open = item.getAttribute('data-open') === 'true';
+      Array.prototype.forEach.call(items, close);
+      if (!open) { item.setAttribute('data-open', 'true'); btn.setAttribute('aria-expanded', 'true'); }
+    });
+    item.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { close(item); btn.focus(); }
+    });
+    item.addEventListener('focusout', function (e) {
+      if (!item.contains(e.relatedTarget)) close(item);
+    });
+  });
+  document.addEventListener('click', function (e) {
+    Array.prototype.forEach.call(items, function (item) {
+      if (!item.contains(e.target)) close(item);
+    });
+  });
+})();
+</script>
+
+<script>
+/* Mobile menu: the hamburger opens and closes the slide-down panel.
+   Added Oct 2026 — this page had the button but no script, so the menu
+   never opened on phones. Same code as corporate.html. */
+(function () {
+  var toggle = document.querySelector('.bmn-nav__toggle');
+  var menu = document.getElementById('mobile-menu');
+  if (!toggle || !menu) return;
+  toggle.addEventListener('click', function () {
+    var open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+    menu.setAttribute('data-open', String(!open));
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
+      menu.setAttribute('data-open', 'false');
+    }
+  });
+})();
+</script>
+
+<script id="bmn-navkeys-js">
+(function () {
+  // Phone menu, keyboard: Escape closes it and puts focus back on the menu button; tabbing past the last link
+  // closes it too, so the next control on the page is never hidden under the open menu.
+  var toggle = document.querySelector('.bmn-nav__toggle'), nav = toggle && toggle.closest('.bmn-nav');
+  if (!toggle || !nav) return;
+  function isOpen() { return toggle.getAttribute('aria-expanded') === 'true'; }
+  nav.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen()) { toggle.click(); toggle.focus(); }
+  });
+  nav.addEventListener('focusout', function (e) {
+    if (isOpen() && e.relatedTarget && !nav.contains(e.relatedTarget)) toggle.click();
+  });
+})();
+</script>
+</body>
+</html>
+
+<script id="bmn-sophiie-js">
+/* Sophiie AI, as on the live site (checked 18 Oct 2026): the chat bubble on every page, and the "Call Us" button
+   wherever the page has #sophiie-call (the homepage and Contact). Same organisation and settings as the live code.
+   Runs only on brisbanemovienights.com.au: preview and review pages block outside scripts. */
+(function () {
+  if (!/(^|\.)brisbanemovienights\.com\.au$/.test(location.hostname)) return;
+  var ORG = 'org_4NDj7xx7nveXnZhe8GewkpquNkm9';
+  function load(src, ready) {
+    var s = document.createElement('script');
+    s.type = 'module'; s.async = true; s.src = src; s.setAttribute('data-cfasync', 'false');
+    s.addEventListener('load', function poll(n) {
+      n = typeof n === 'number' ? n : 0;
+      if (!ready() && n < 10) setTimeout(function () { poll(n + 1); }, 500);
+    });
+    (document.head || document.documentElement).appendChild(s);
+  }
+  load('https://cdn.sophiie.ai/chatbot/bundle.mjs', function () {
+    if (!(window.sophiie && window.sophiie.chat && window.sophiie.chat.load)) return false;
+    window.sophiie.chat.load({ orgId: ORG, render: { mode: 'overlay' } });
+    return true;
+  });
+  var target = document.getElementById('sophiie-call');
+  if (target) load('https://cdn.sophiie.ai/call/bundle.mjs', function () {
+    if (!(window.sophiie && window.sophiie.call && window.sophiie.call.load)) return false;
+    window.sophiie.call.load({
+      orgId: ORG,
+      render: { mode: 'dialog', target: target },
+      customization: { buttonVariant: 'success', buttonText: 'Call Us', dialogButtonStyle: 'padding: 20px; font-size: 16px;' }
+    });
+    return true;
+  });
+})();
+</script>
+
+<script id="bmn-navout-js">
+/* pass 46: the menu panel closes when you click or tap outside it */
+(function () {
+  var t = document.querySelector('.bmn-nav__toggle'), m = document.getElementById('mobile-menu');
+  if (!t || !m) return;
+  document.addEventListener('click', function (e) {
+    if (m.getAttribute('data-open') !== 'true') return;
+    if (m.contains(e.target) || t.contains(e.target)) return;
+    t.click();
+  });
+})();
+</script>

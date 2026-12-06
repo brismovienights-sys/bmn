@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Reviews | Brisbane Movie Nights</title>
+  <link rel="canonical" href="https://brisbanemovienights.com.au/testimonials/">
+  <!-- noindex removed Oct 2026: the page now carries four real reviews. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brisbane Movie Nights">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:image" content="https://brisbanemovienights.com.au/assets/social/bmn-share-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Brisbane Movie Nights: Outdoor and indoor cinema hire. Children on round floor cushions and ground covers on a lawn at dusk, facing the screen, with the projector and speakers in front">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://brisbanemovienights.com.au/assets/social/bmn-share-card.jpg">
+  <meta name="twitter:image:alt" content="Brisbane Movie Nights: Outdoor and indoor cinema hire. Children on round floor cushions and ground covers on a lawn at dusk, facing the screen, with the projector and speakers in front">
+  <meta property="og:url" content="https://brisbanemovienights.com.au/testimonials/">
+  <meta property="og:title" content="Customer Reviews | Brisbane Movie Nights">
+  <meta property="og:description" content="What families say about their cinema party at home with Brisbane Movie Nights, quoted word for word with a first name and suburb.">
+  <meta name="theme-color" content="#111C5C">
+<meta name="description" content="What families say about their cinema party at home with Brisbane Movie Nights, quoted word for word with a first name and suburb.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="design-system.css">
+<style>
+/* ---------- Page-specific styles (testimonials.html) ----------
+
+   THE RULE THIS PAGE IS BUILT AROUND: no invented quotes, no star widget, no
+   "join 500 happy families". Every card below is rendered from the QUOTES array
+   in the script at the foot of the page, which is currently empty on purpose.
+   Add real wording, with permission, and the page fills itself in.
+   -------------------------------------------------------------------------- */
+
+/* The page shows and hides parts with the hidden attribute; make sure no display rule beats it. */
+[hidden] { display: none !important; }
+
+.tm-filter { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-6); }
+.tm-filter button {
+  min-height: 44px; padding: var(--sp-2) var(--sp-4); border-radius: var(--r-pill);
+  border: 1.5px solid var(--border-strong); background: transparent; color: var(--ink);
+  font: inherit; font-weight: var(--fw-med); cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.tm-filter button:hover { border-color: var(--navy-700); }
+.tm-filter button[aria-pressed="true"] { background: var(--navy-700); border-color: var(--navy-700); color: #fff; }
+
+.tm-grid { columns: 1; column-gap: var(--sp-4); }   /* pass 25: balanced columns, each card as tall as its quote */
+@media (min-width: 43.75em) { .tm-grid { columns: 2; } }
+.tm-grid > * { min-width: 0; break-inside: avoid; margin: 0 0 var(--sp-4); }
+
+.tm-card {
+  display: flex; flex-direction: column; gap: var(--sp-4);
+  background: var(--surface-raised); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: var(--sp-5); box-shadow: var(--shadow-sm);
+}
+.tm-card blockquote { margin: 0; font-size: 1.0625rem; color: var(--ink-body); }
+.tm-card blockquote::before { content: "\201C"; font-family: var(--font-display); font-size: 2.5rem; line-height: .6; color: var(--navy-300); display: block; margin-bottom: var(--sp-2); }
+.tm-card figcaption { margin-top: auto; font-size: var(--fs-sm); }
+.tm-card cite { font-style: normal; font-weight: var(--fw-bold); color: var(--ink); display: block; }
+.tm-card span { color: var(--ink-muted); }
+.tm-card__lane { align-self: flex-start; font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+
+/* The honest empty state. It is the page's real content until a quote exists. */
+.tm-empty {
+  border: 2px dashed var(--border-strong); border-radius: var(--r-xl);
+  padding: var(--sp-7) var(--sp-5); text-align: center; background: var(--surface);
+}
+.tm-empty h2 { font-size: var(--fs-h4); }
+.tm-empty p { max-width: 54ch; margin-inline: auto; }
+.tm-empty .bmn-btn-row { justify-content: center; margin-top: var(--sp-5); }
+
+.tm-ask { display: grid; gap: var(--sp-4); }
+@media (min-width: 56.25em) { .tm-ask { grid-template-columns: 1fr 1fr; gap: var(--sp-6); } }
+.tm-ask .bmn-card h3 { font-size: 1.0625rem; }
+.tm-ask .bmn-card p { font-size: var(--fs-sm); margin: 0; }
+
+body { padding-bottom: 84px; }
+@media (min-width: 62.5em) { body { padding-bottom: 0; } }
+/* pass 48: a next step after the reviews (hidden while the empty-state box, which has its own buttons, shows) */
+.tm-next { margin-top: var(--sp-7); padding: var(--sp-6); border-radius: var(--r-lg); background: var(--surface-sunken); border: 1px solid var(--border); text-align: center; }
+.tm-next h2 { margin: 0 0 var(--sp-2); }
+.tm-next p { margin: 0 auto var(--sp-4); max-width: 46ch; }
+.tm-next .bmn-btn-row { justify-content: center; }
+.tm-grid:empty ~ .tm-next { display: none; }
+@media (max-width: 34em) { .tm-next .bmn-btn { flex: 1 1 100%; } }
+@media (max-width: 22em) { .tm-next { padding: var(--sp-4) var(--sp-3); } }
+/* pass 57: the empty state only without reviews (reviews are now in the page, so this holds without scripts too) */
+.tm-grid:not(:empty) ~ .tm-empty { display: none; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://brisbanemovienights.com.au/#business",
+      "name": "Brisbane Movie Nights",
+      "legalName": "Australian Movie Nights Pty Ltd",
+      "description": "Pop-up outdoor and indoor cinema hire across Brisbane for parties at home, schools, OSHC programs and corporate events.",
+      "url": "https://brisbanemovienights.com.au/",
+      "telephone": "+611800560823",
+      "email": "hello@brisbanemovienights.com.au",
+      "image": "https://brisbanemovienights.com.au/assets/social/bmn-share-card.jpg",
+      "priceRange": "$350-$650",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Brisbane",
+          "address": {
+            "@type": "PostalAddress",
+            "addressRegion": "QLD",
+            "addressCountry": "AU"
+          }
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Greater Brisbane"
+        },
+        {
+          "@type": "City",
+          "name": "Ipswich",
+          "address": {
+            "@type": "PostalAddress",
+            "addressRegion": "QLD",
+            "addressCountry": "AU"
+          }
+        },
+        {
+          "@type": "Place",
+          "name": "Gold Coast",
+          "address": {
+            "@type": "PostalAddress",
+            "addressRegion": "QLD",
+            "addressCountry": "AU"
+          }
+        },
+        {
+          "@type": "Place",
+          "name": "Sunshine Coast",
+          "address": {
+            "@type": "PostalAddress",
+            "addressRegion": "QLD",
+            "addressCountry": "AU"
+          }
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Brisbane",
+        "addressRegion": "QLD",
+        "addressCountry": "AU"
+      },
+      "sameAs": [
+        "https://www.instagram.com/brisbane_movie_nights/",
+        "https://www.facebook.com/brisbanemovienights/",
+        "https://www.youtube.com/channel/UC9vPgnKaU8J4iyx1QvZbd3A/videos"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "name": "What people say after the credits roll",
+      "url": "https://brisbanemovienights.com.au/testimonials/",
+      "about": {
+        "@id": "https://brisbanemovienights.com.au/#business"
+      },
+      "inLanguage": "en-AU"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="bmn-skip" href="#main">Skip to content</a>
+
+<!-- ======================================================================
+     NAV — the live site's menu, rebuilt: Home, School Packages, Corporate
+     Events, Parties at Home (with the five packages on a submenu), Book Now,
+     Contact. Identical markup on every page; only aria-current and the CTA
+     change. The submenu opens on hover for pointers and on the caret button
+     for keyboard and touch, and the parent link still goes to the parent page.
+     ====================================================================== -->
+<header class="bmn-nav">
+  <div class="bmn-container bmn-nav__inner">
+    <a class="bmn-nav__brand has-mark" href="home-a.html"><span class="bmn-logo-mark" aria-hidden="true"></span><span class="bmn-nav__words">Brisbane Movie Nights<span>Brisbane’s Popup Cinema Experts</span></span></a>
+    <nav class="bmn-nav__links" aria-label="Main">
+      <a href="home-a.html">Home</a>
+      <a href="schools.html">School Packages</a>
+      <a href="corporate.html">Corporate Events</a>
+      <span class="bmn-nav__item" data-nav-item>
+        <a href="packages.html">Parties at Home</a>
+        <button class="bmn-nav__caret" type="button" aria-expanded="false" aria-controls="pkg-menu" aria-label="Show the five party packages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="bmn-nav__sub" id="pkg-menu">
+        <li><a href="package-detail.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 18v-6a1.5 1.5 0 0 1 1.5-1.5h15A1.5 1.5 0 0 1 21 12v6M3 15h18M3 18v1.5M21 18v1.5"/><rect x="5" y="7" width="5" height="3.5" rx="1.2"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Luxury Big Bed <i class="bmn-nav__tag">Most popular</i></span><span class="bmn-nav__pk-d">Five queen airbeds, made up</span></span><b>$550</b></a></li>
+        <li><a href="package-cushioned-comfort.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 15.5c0-2.8 3.6-5 8-5s8 2.2 8 5-3.6 3.5-8 3.5-8-.7-8-3.5Z"/><path d="M8.5 11.2c.6-1.6 1.9-2.7 3.5-2.7s2.9 1.1 3.5 2.7"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Cushioned Comfort</span><span class="bmn-nav__pk-d">Ten big cushions; kids, tweens &amp; teens</span></span><b>$350</b></a></li>
+        <li><a href="package-platinum.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5.5 11V8.5A2.5 2.5 0 0 1 8 6h8a2.5 2.5 0 0 1 2.5 2.5V11"/><path d="M3 13.5a2 2 0 0 1 4 0V15h10v-1.5a2 2 0 0 1 4 0V18H3Z"/><path d="M5 18v1.5M19 18v1.5"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Platinum</span><span class="bmn-nav__pk-d">Chesterfield air-lounges for ten</span></span><b>$650</b></a></li>
+        <li><a href="package-dive-in.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 13V6a1.8 1.8 0 0 1 3.6 0M8.5 9.5h6M14.5 13V6a1.8 1.8 0 0 1 3.6 0"/><path d="M3 16c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/><path d="M3 19.5c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Dive-In</span><span class="bmn-nav__pk-d">Watch from your pool</span></span><b>$450</b></a></li>
+        <li><a href="package-luxury-picnic.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 12h18M5 12v5M19 12v5"/><path d="M7.5 12V9.5M16.5 12V9.5M12 12V8.5"/><path d="M6 19.5h3M15 19.5h3"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Luxury Picnic</span><span class="bmn-nav__pk-d">A long, low styled picnic table</span></span><b>$650</b></a></li>
+        <li class="bmn-nav__sub-all"><a href="packages.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5" width="7" height="14" rx="1.5"/><rect x="13.5" y="5" width="7" height="14" rx="1.5"/><path d="M5.8 9h2.4M15.8 9h2.4M5.8 12h2.4M15.8 12h2.4"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Compare all five</span><span class="bmn-nav__pk-d">Side by side, with what each includes</span></span><b>from $350</b></a></li>
+        </ul>
+      </span>
+      <a href="book-now.html">Book Now</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="bmn-nav__phone" href="tel:1800560823">1800 560 823</a>
+    <a class="bmn-btn bmn-btn--primary bmn-nav__cta" href="book-now.html">Pick a date</a>
+    <button class="bmn-nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <svg class="ico-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="bmn-nav__menu" id="mobile-menu" data-open="false">
+    <a href="home-a.html">Home</a>
+    <a href="schools.html">School Packages</a>
+    <a href="corporate.html">Corporate Events</a>
+    <div class="bmn-nav__item" data-nav-item>
+      <div class="bmn-nav__group">
+        <a href="packages.html">Parties at Home</a>
+        <button class="bmn-nav__caret" type="button" aria-expanded="false" aria-controls="pkg-menu-m" aria-label="Show the five party packages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <ul class="bmn-nav__sub bmn-clean" id="pkg-menu-m">
+        <li><a href="package-detail.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 18v-6a1.5 1.5 0 0 1 1.5-1.5h15A1.5 1.5 0 0 1 21 12v6M3 15h18M3 18v1.5M21 18v1.5"/><rect x="5" y="7" width="5" height="3.5" rx="1.2"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Luxury Big Bed <i class="bmn-nav__tag">Most popular</i></span><span class="bmn-nav__pk-d">Five queen airbeds, made up</span></span><b>$550</b></a></li>
+        <li><a href="package-cushioned-comfort.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 15.5c0-2.8 3.6-5 8-5s8 2.2 8 5-3.6 3.5-8 3.5-8-.7-8-3.5Z"/><path d="M8.5 11.2c.6-1.6 1.9-2.7 3.5-2.7s2.9 1.1 3.5 2.7"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Cushioned Comfort</span><span class="bmn-nav__pk-d">Ten big cushions; kids, tweens &amp; teens</span></span><b>$350</b></a></li>
+        <li><a href="package-platinum.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5.5 11V8.5A2.5 2.5 0 0 1 8 6h8a2.5 2.5 0 0 1 2.5 2.5V11"/><path d="M3 13.5a2 2 0 0 1 4 0V15h10v-1.5a2 2 0 0 1 4 0V18H3Z"/><path d="M5 18v1.5M19 18v1.5"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Platinum</span><span class="bmn-nav__pk-d">Chesterfield air-lounges for ten</span></span><b>$650</b></a></li>
+        <li><a href="package-dive-in.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 13V6a1.8 1.8 0 0 1 3.6 0M8.5 9.5h6M14.5 13V6a1.8 1.8 0 0 1 3.6 0"/><path d="M3 16c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/><path d="M3 19.5c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Dive-In</span><span class="bmn-nav__pk-d">Watch from your pool</span></span><b>$450</b></a></li>
+        <li><a href="package-luxury-picnic.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 12h18M5 12v5M19 12v5"/><path d="M7.5 12V9.5M16.5 12V9.5M12 12V8.5"/><path d="M6 19.5h3M15 19.5h3"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Luxury Picnic</span><span class="bmn-nav__pk-d">A long, low styled picnic table</span></span><b>$650</b></a></li>
+        <li class="bmn-nav__sub-all"><a href="packages.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5" width="7" height="14" rx="1.5"/><rect x="13.5" y="5" width="7" height="14" rx="1.5"/><path d="M5.8 9h2.4M15.8 9h2.4M5.8 12h2.4M15.8 12h2.4"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Compare all five</span><span class="bmn-nav__pk-d">Side by side, with what each includes</span></span><b>from $350</b></a></li>
+      </ul>
+    </div>
+    <a href="book-now.html">Book Now</a>
+    <a href="contact.html">Contact</a>
+    <a href="tel:1800560823">Call 1800 560 823</a>
+    <a class="bmn-btn bmn-btn--primary" href="book-now.html">Pick a date</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="bmn-section bmn-section--dark">
+  <div class="bmn-container bmn-container--narrow">
+    <span class="bmn-eyebrow">Testimonials</span>
+    <h1>What people say after the credits roll</h1>
+    <p class="bmn-lead">What customers wrote about their nights, word for word: a first name, a suburb and the sort of night it was.</p>
+    <div class="bmn-grating-row"><a class="bmn-grating" href="https://business.google.com/v/brisbane-movie-nights/017679257400279958155/2c30/_/rev" target="_blank" rel="noopener"><span class="bmn-grating__stars" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><span class="bmn-grating__score"><strong>5.0</strong> on Google</span><span class="bmn-grating__go">Read the reviews</span><span class="bmn-sr"> (opens our Google profile in a new tab)</span></a> <!-- pass 52: Google showed 5.0 on 18 Oct 2026; check before go-live. No review count (owner). --></div>
+  </div>
+</section>
+
+<section class="bmn-section">
+  <div class="bmn-container">
+    <div class="tm-filter" role="group" aria-label="Filter testimonials" id="tm-filter" hidden>
+      <button type="button" data-lane="all" aria-pressed="true">All</button>
+      <button type="button" data-lane="party" aria-pressed="false">Parties at home</button>
+      <button type="button" data-lane="school" aria-pressed="false">Schools &amp; OSHC</button>
+      <button type="button" data-lane="corporate" aria-pressed="false">Corporate</button>
+    </div>
+
+    <div class="tm-grid" id="tm-grid" aria-live="polite"><figure class="tm-card"><span class="tm-card__lane">Party at home</span><blockquote>I had a movie event for my Son's 10th birthday party last Saturday and it was just fabulous. Andrew and Sophie were very organized in the setting up of the screen and equipment and provided scatter cushions for the kids to lay on. The screen was bigger and better than I imagined and the sound was crystal clear. … A fabulous night was had by all including the adults. The perfect party for kids and parents alike.</blockquote><figcaption><cite>Natalie</cite><span>Riverhills · 10th birthday party</span></figcaption></figure><figure class="tm-card"><span class="tm-card__lane">Party at home</span><blockquote>Thank you. Our daughter couldn't have been more wrapped and it was an excellent way to keep 20 sixteen year old girls entertained for a couple of hours.</blockquote><figcaption><cite>Mila and John</cite><span>Forest Lake · 16th birthday party</span></figcaption></figure><figure class="tm-card"><span class="tm-card__lane">Party at home</span><blockquote>WOW! That was just amazing! We couldn't be happier and our daughter couldn't stop thanking us for such a great and unique party. All her friends were very impressed and so were we.</blockquote><figcaption><cite>Jillian</cite><span>Camp Hill · Birthday party</span></figcaption></figure><figure class="tm-card"><span class="tm-card__lane">Party at home</span><blockquote>We had a late request for a movie night and Sophie and Andrew were so accomodating, friendly and helpful. They turned up on time and worked incredibly hard to make the space look amazing, with lots of beautiful touches like fairy lights, flowers and the movie name written on a chalkboard. They stayed on site in case there were any issues (there weren't any). The kids had an absolute ball, and pack up was quick and perfectly done at the end of the night- you would never even know they had been there. I can't recommend them highly enough, and am already trying to think of an excuse to use them again.</blockquote><figcaption><cite>Paula</cite><span>Holland Park · Movie night at home</span></figcaption></figure></div>
+
+    <div class="tm-next">
+      <h2>Your night next</h2>
+      <p>Pick a package and a date, and $100 holds it. Schools and workplaces get a written quote.</p>
+      <div class="bmn-btn-row">
+        <a class="bmn-btn bmn-btn--primary" href="book-now.html">Pick a date</a>
+        <a class="bmn-btn bmn-btn--ghost" href="packages.html">Compare the packages</a>
+      </div>
+    </div>
+    <div class="tm-empty" id="tm-empty">
+      <h2>Nothing published here yet</h2>
+      <p>We would rather show you an empty page than words we wrote ourselves. When customers let us publish what they said, their words appear here with a first name, a suburb and the sort of night it was. Nothing else.</p>
+      <p class="bmn-muted">In the meantime: ten years of Brisbane cinema nights, and crew who all hold Blue Cards. The pages below say exactly what you get for what you pay.</p>
+      <div class="bmn-btn-row">
+        <a class="bmn-btn bmn-btn--primary" href="packages.html">Compare the packages</a>
+        <a class="bmn-btn bmn-btn--ghost" href="schools.html">School packages</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bmn-section bmn-section--sunken">
+  <div class="bmn-container bmn-container--narrow">
+    <span class="bmn-eyebrow">Had a night with us?</span>
+    <h2>We would like to quote you</h2>
+    <div class="tm-ask" style="margin-top: var(--sp-5);">
+      <div class="bmn-card">
+        <h3>Send it in your own words</h3>
+        <p>Email <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a> or call <a href="tel:1800560823">1800 560 823</a>. A sentence is plenty.</p>
+      </div>
+      <div class="bmn-card">
+        <h3>What we publish</h3>
+        <p>Your first name, your suburb, and what sort of night it was. Never a surname, an address, a photo of your family or anything about your children, unless you ask us to.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================================================================
+     FOOTER — shared across the site
+     ====================================================================== -->
+<footer class="bmn-footer">
+  <div class="bmn-container">
+    <div class="bmn-footer__grid">
+      <div>
+        <span class="bmn-logo-full" aria-hidden="true"></span>
+        <h2 class="bmn-footer__h">Brisbane Movie Nights</h2>
+        <p>Brisbane’s Popup Cinema Experts. Outdoor and indoor pop-up cinema hire for parties at home, schools and OSHC, and corporate events. We do all the work, including delivery, set-up and pack-down.</p>
+        <p><a href="tel:1800560823">1800 560 823</a><br><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a></p>
+        <ul class="bmn-social" aria-label="Brisbane Movie Nights on social media"><li><a href="https://www.instagram.com/brisbane_movie_nights/" target="_blank" rel="noopener">Instagram<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.facebook.com/brisbanemovienights/" target="_blank" rel="noopener">Facebook<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.youtube.com/channel/UC9vPgnKaU8J4iyx1QvZbd3A/videos" target="_blank" rel="noopener">YouTube<span class="bmn-sr"> (opens in a new tab)</span></a></li></ul>
+      </div>
+      <div>
+        <h2 class="bmn-footer__h">Explore</h2>
+        <ul class="bmn-clean bmn-stack" style="--sp-4: .5rem;">
+          <li><a href="home-a.html">Home</a></li>
+          <li><a href="packages.html">Parties at Home</a></li>
+          <li><a href="schools.html">School Packages</a></li>
+          <li><a href="corporate.html">Corporate Events</a></li>
+          <li><a href="large-events.html">Large Events</a></li>
+          <li><a href="book-now.html">Book Now</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="guide.html">Planning guide</a></li>
+          <li><a href="areas.html">Areas we cover</a></li>
+          <li><a href="terms.html">T&amp;Cs</a></li>
+          <li><a href="testimonials.html" aria-current="page">Testimonials</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="bmn-footer__h">Good to know</h2>
+        <ul class="bmn-clean bmn-stack" style="--sp-4: .5rem;">
+          <li>$100 deposit holds a party date</li>
+          <li>Balance due 48 hours before the event</li>
+          <li>No travel fee within a 20-minute drive of the Brisbane CBD</li>
+          <li>Schools, OSHC and corporate quoted on request</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bmn-footer__bottom">
+      <span>&copy; <span id="year">2026</span> Australian Movie Nights Pty Ltd, trading as Brisbane Movie Nights. Brisbane, Queensland.</span>
+      <!-- OWNER TO CONFIRM: add ABN here if it should be displayed. -->
+      <span><a href="contact.html">Contact</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="bmn-stickybar" aria-label="Quick actions" role="region">
+  <div class="bmn-stickybar__price">Packages from $350<br><span class="bmn-muted">$100 holds the date</span></div>
+  <a class="bmn-btn bmn-btn--primary" href="book-now.html">Pick a date</a>
+</div>
+
+<script>
+/* ---------------------------------------------------------------------------
+   THE TESTIMONIALS THEMSELVES.
+
+   Add one object per quote. The page renders them, shows the lane filter once
+   there is more than one, and hides the empty state automatically. Delete
+   nothing else.
+
+     { lane: 'party' | 'school' | 'corporate',
+       quote: 'What they actually said, in their words.',
+       name:  'First name only',
+       detail:'Suburb, or role and school' }
+
+   Example of the shape (keep it commented out — it is not a real customer):
+
+     // { lane: 'party', quote: '...', name: 'Sam', detail: 'Ashgrove' }
+
+   Rules that are not negotiable: real wording only, permission first, no
+   surnames, no star ratings, no counts.
+   ------------------------------------------------------------------------- */
+var QUOTES = [
+  /* Copied word for word from the old Wix testimonials page (Oct 2026), where these
+     customers' reviews were already published. First names only, per the rule above.
+     Natalie's review is trimmed with an ellipsis to drop one sentence about conditions
+     on the day (a topic the site leaves out). The 16th-birthday detail comes from
+     Mila and John's own wording ("20 sixteen year old girls"). */
+  {"lane": "party", "quote": "I had a movie event for my Son's 10th birthday party last Saturday and it was just fabulous. Andrew and Sophie were very organized in the setting up of the screen and equipment and provided scatter cushions for the kids to lay on. The screen was bigger and better than I imagined and the sound was crystal clear. … A fabulous night was had by all including the adults. The perfect party for kids and parents alike.", "name": "Natalie", "detail": "Riverhills · 10th birthday party"},
+  {"lane": "party", "quote": "Thank you. Our daughter couldn't have been more wrapped and it was an excellent way to keep 20 sixteen year old girls entertained for a couple of hours.", "name": "Mila and John", "detail": "Forest Lake · 16th birthday party"},
+  {"lane": "party", "quote": "WOW! That was just amazing! We couldn't be happier and our daughter couldn't stop thanking us for such a great and unique party. All her friends were very impressed and so were we.", "name": "Jillian", "detail": "Camp Hill · Birthday party"},
+  {"lane": "party", "quote": "We had a late request for a movie night and Sophie and Andrew were so accomodating, friendly and helpful. They turned up on time and worked incredibly hard to make the space look amazing, with lots of beautiful touches like fairy lights, flowers and the movie name written on a chalkboard. They stayed on site in case there were any issues (there weren't any). The kids had an absolute ball, and pack up was quick and perfectly done at the end of the night- you would never even know they had been there. I can't recommend them highly enough, and am already trying to think of an excuse to use them again.", "name": "Paula", "detail": "Holland Park · Movie night at home"}
+  // ← add more real, permitted quotes here
+];
+
+(function () {
+  var y = document.getElementById('year');
+  if (y) y.textContent = String(new Date().getFullYear());   // before any early return
+
+  var grid = document.getElementById('tm-grid');
+  var empty = document.getElementById('tm-empty');
+  var filter = document.getElementById('tm-filter');
+  var LANES = { party: 'Party at home', school: 'School &amp; OSHC', corporate: 'Corporate' };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function render(lane) {
+    var list = QUOTES.filter(function (q) { return lane === 'all' || q.lane === lane; });
+    grid.innerHTML = list.map(function (q) {
+      return '<figure class="tm-card">' +
+        '<span class="tm-card__lane">' + (LANES[q.lane] || '') + '</span>' +
+        '<blockquote>' + esc(q.quote) + '</blockquote>' +
+        '<figcaption><cite>' + esc(q.name) + '</cite><span>' + esc(q.detail || '') + '</span></figcaption>' +
+        '</figure>';
+    }).join('');
+    grid.hidden = list.length === 0;
+  }
+
+  if (QUOTES.length === 0) {
+    grid.hidden = true;
+    return;                       // the empty state is the page
+  }
+  empty.hidden = true;
+  var lanes = {}; QUOTES.forEach(function (q) { lanes[q.lane] = 1; });
+  if (Object.keys(lanes).length > 1) filter.hidden = false;   // a filter with empty lanes helps nobody
+  render('all');
+
+  filter.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-lane]');
+    if (!b) return;
+    var btns = filter.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', String(btns[i] === b));
+    }
+    render(b.getAttribute('data-lane'));
+  });
+})();
+</script>
+<script>
+/* ---------------------------------------------------------------------------
+   Conversion measurement — platform neutral.
+
+   Pushes named events to window.dataLayer. Works as-is with Google Tag Manager;
+   for GA4 without GTM, the shim at the bottom forwards to gtag() if it exists.
+   Nothing here loads a third-party script, sets a cookie, or records anything
+   a person typed — only which controls were used. Add your GTM/GA4 snippet in
+   Elementor once and every event below starts reporting.
+
+   Events, and the question each one answers:
+     lane_select          which audience the homepage selector is used for
+     package_view         which package pages get read
+     package_select       which package a visitor picks before booking
+     booking_view         did they actually reach the deposit calendar
+     quote_view           did a school/corporate visitor reach the Sophiie form
+     contact_click        phone and email taps (the fallback conversion)
+     cta_click            which call to action moved them, and from where
+   ------------------------------------------------------------------------- */
+(function () {
+  window.dataLayer = window.dataLayer || [];
+  var seen = {};
+  function push(name, data) {
+    try {
+      var payload = Object.assign({ event: name, page: document.title }, data || {});
+      window.dataLayer.push(payload);
+      if (typeof window.gtag === 'function') window.gtag('event', name, payload);
+    } catch (e) {}
+  }
+  function once(key, name, data) { if (!seen[key]) { seen[key] = 1; push(name, data); } }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    // which package page is this
+    var prod = document.querySelector('script[type="application/ld+json"]');
+    if (prod && /"@type":\s*"Product"/.test(prod.textContent)) {
+      try {
+        var g = JSON.parse(prod.textContent)['@graph'] || [];
+        var p = g.filter(function (x) { return x['@type'] === 'Product'; })[0];
+        if (p) push('package_view', { package: p.name, price: p.offers && p.offers.price });
+      } catch (e) {}
+    }
+
+    // the homepage headline selector
+    var lane = document.getElementById('lane-pick');
+    if (lane) lane.addEventListener('change', function () {
+      push('lane_select', { lane: lane.value });
+    });
+
+    // phone and email
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+      if (a) push('contact_click', { method: a.getAttribute('href').split(':')[0] });
+      var c = ev.target.closest && ev.target.closest('.bmn-btn, .bmn-pkg__foot a');
+      if (c) {
+        var sec = c.closest('section, header, footer');
+        push('cta_click', {
+          label: (c.textContent || '').trim().slice(0, 60),
+          location: (sec && (sec.id || sec.className.split(' ')[0])) || 'page'
+        });
+      }
+    }, { passive: true });
+
+    // did they reach the booking calendar / the quote form
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var k = e.target.getAttribute('data-integration') || '', t = e.target.textContent || '';
+          if (k === 'amelia' || /AMELIA/i.test(t)) once('book', 'booking_view', {});
+          if (k === 'sophiie' || /SOPHIIE/i.test(t)) once('quote', 'quote_view', {});
+        });
+      }, { threshold: 0.4 });
+      document.querySelectorAll('.bmn-slot, [data-integration]').forEach(function (s) { io.observe(s); });
+    }
+  });
+})();
+</script>
+
+<script>
+/* Nav submenu: hover is CSS; this covers the caret button, keyboard and touch.
+   The parent link is never hijacked, so Parties at Home still opens in one tap. */
+(function () {
+  var items = document.querySelectorAll('[data-nav-item]');
+  function close(item) {
+    item.setAttribute('data-open', 'false');
+    var b = item.querySelector('.bmn-nav__caret');
+    if (b) b.setAttribute('aria-expanded', 'false');
+  }
+  Array.prototype.forEach.call(items, function (item) {
+    var btn = item.querySelector('.bmn-nav__caret');
+    if (!btn) return;
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var open = item.getAttribute('data-open') === 'true';
+      Array.prototype.forEach.call(items, close);
+      if (!open) { item.setAttribute('data-open', 'true'); btn.setAttribute('aria-expanded', 'true'); }
+    });
+    item.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { close(item); btn.focus(); }
+    });
+    item.addEventListener('focusout', function (e) {
+      if (!item.contains(e.relatedTarget)) close(item);
+    });
+  });
+  document.addEventListener('click', function (e) {
+    Array.prototype.forEach.call(items, function (item) {
+      if (!item.contains(e.target)) close(item);
+    });
+  });
+})();
+</script>
+
+<script>
+/* Mobile menu: the hamburger opens and closes the slide-down panel.
+   Added Oct 2026 — this page had the button but no script, so the menu
+   never opened on phones. Same code as corporate.html. */
+(function () {
+  var toggle = document.querySelector('.bmn-nav__toggle');
+  var menu = document.getElementById('mobile-menu');
+  if (!toggle || !menu) return;
+  toggle.addEventListener('click', function () {
+    var open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+    menu.setAttribute('data-open', String(!open));
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
+      menu.setAttribute('data-open', 'false');
+    }
+  });
+})();
+</script>
+
+<script id="bmn-navkeys-js">
+(function () {
+  // Phone menu, keyboard: Escape closes it and puts focus back on the menu button; tabbing past the last link
+  // closes it too, so the next control on the page is never hidden under the open menu.
+  var toggle = document.querySelector('.bmn-nav__toggle'), nav = toggle && toggle.closest('.bmn-nav');
+  if (!toggle || !nav) return;
+  function isOpen() { return toggle.getAttribute('aria-expanded') === 'true'; }
+  nav.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen()) { toggle.click(); toggle.focus(); }
+  });
+  nav.addEventListener('focusout', function (e) {
+    if (isOpen() && e.relatedTarget && !nav.contains(e.relatedTarget)) toggle.click();
+  });
+})();
+</script>
+</body>
+</html>
+
+<script id="bmn-sophiie-js">
+/* Sophiie AI, as on the live site (checked 18 Oct 2026): the chat bubble on every page, and the "Call Us" button
+   wherever the page has #sophiie-call (the homepage and Contact). Same organisation and settings as the live code.
+   Runs only on brisbanemovienights.com.au: preview and review pages block outside scripts. */
+(function () {
+  if (!/(^|\.)brisbanemovienights\.com\.au$/.test(location.hostname)) return;
+  var ORG = 'org_4NDj7xx7nveXnZhe8GewkpquNkm9';
+  function load(src, ready) {
+    var s = document.createElement('script');
+    s.type = 'module'; s.async = true; s.src = src; s.setAttribute('data-cfasync', 'false');
+    s.addEventListener('load', function poll(n) {
+      n = typeof n === 'number' ? n : 0;
+      if (!ready() && n < 10) setTimeout(function () { poll(n + 1); }, 500);
+    });
+    (document.head || document.documentElement).appendChild(s);
+  }
+  load('https://cdn.sophiie.ai/chatbot/bundle.mjs', function () {
+    if (!(window.sophiie && window.sophiie.chat && window.sophiie.chat.load)) return false;
+    window.sophiie.chat.load({ orgId: ORG, render: { mode: 'overlay' } });
+    return true;
+  });
+  var target = document.getElementById('sophiie-call');
+  if (target) load('https://cdn.sophiie.ai/call/bundle.mjs', function () {
+    if (!(window.sophiie && window.sophiie.call && window.sophiie.call.load)) return false;
+    window.sophiie.call.load({
+      orgId: ORG,
+      render: { mode: 'dialog', target: target },
+      customization: { buttonVariant: 'success', buttonText: 'Call Us', dialogButtonStyle: 'padding: 20px; font-size: 16px;' }
+    });
+    return true;
+  });
+})();
+</script>
+
+<script id="bmn-navout-js">
+/* pass 46: the menu panel closes when you click or tap outside it */
+(function () {
+  var t = document.querySelector('.bmn-nav__toggle'), m = document.getElementById('mobile-menu');
+  if (!t || !m) return;
+  document.addEventListener('click', function (e) {
+    if (m.getAttribute('data-open') !== 'true') return;
+    if (m.contains(e.target) || t.contains(e.target)) return;
+    t.click();
+  });
+})();
+</script>
