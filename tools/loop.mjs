@@ -52,6 +52,7 @@ for (const p of pages) {
     cls: Math.max(0, ...a.map(r => r.cls?.total || 0)),
     screens390: a.find(r => r.width === 390)?.screens ?? null,
     weightKB: Math.max(0, ...a.map(r => (r.weight ? Math.round(r.weight.total / 1024) : 0))),
+    noindex: !!l?.noindex,
     lh: l ? { ...l.scores, lcp: l.metrics['largest-contentful-paint'].v, cls: l.metrics['cumulative-layout-shift'].v, tbt: l.metrics['total-blocking-time'].v, fcp: l.metrics['first-contentful-paint'].v } : null,
     issues: a.flatMap(r => [...r.errors.map(e => `✗ ${r.width}: ${e}`), ...r.warns.map(w => `· ${r.width}: ${w}`)]),
   };
@@ -81,9 +82,10 @@ const tot = { errors: 0, warns: 0 };
 for (const p of pages) {
   const m = metrics[p], b = base?.metrics?.[p];
   tot.errors += m.errors; tot.warns += m.warns;
-  lines.push(`| ${p} | ${delta(m.errors, b?.errors)} | ${delta(m.warns, b?.warns)} | ${delta(m.lh?.performance, b?.lh?.performance, 0, false)} | ${delta(m.lh?.accessibility, b?.lh?.accessibility, 0, false)} | ${delta(m.lh?.['best-practices'], b?.lh?.['best-practices'], 0, false)} | ${delta(m.lh?.seo, b?.lh?.seo, 0, false)} | ${delta(m.lh ? m.lh.lcp / 1000 : null, b?.lh ? b.lh.lcp / 1000 : null, 1)} | ${delta(m.cls, b?.cls, 3)} | ${delta(m.tapsUnder44, b?.tapsUnder44)} | ${delta(m.smallText, b?.smallText)} | ${delta(m.smallReadingPct, b?.smallReadingPct)} | ${delta(m.screens390, b?.screens390, 1)} | ${delta(m.weightKB, b?.weightKB)} |`);
+  lines.push(`| ${p} | ${delta(m.errors, b?.errors)} | ${delta(m.warns, b?.warns)} | ${delta(m.lh?.performance, b?.lh?.performance, 0, false)} | ${delta(m.lh?.accessibility, b?.lh?.accessibility, 0, false)} | ${delta(m.lh?.['best-practices'], b?.lh?.['best-practices'], 0, false)} | ${delta(m.lh?.seo, b?.lh?.seo, 0, false)}${m.noindex ? ' ⁿ' : ''} | ${delta(m.lh ? m.lh.lcp / 1000 : null, b?.lh ? b.lh.lcp / 1000 : null, 1)} | ${delta(m.cls, b?.cls, 3)} | ${delta(m.tapsUnder44, b?.tapsUnder44)} | ${delta(m.smallText, b?.smallText)} | ${delta(m.smallReadingPct, b?.smallReadingPct)} | ${delta(m.screens390, b?.screens390, 1)} | ${delta(m.weightKB, b?.weightKB)} |`);
 }
 lines.push('', `Totals: ${tot.errors} error(s), ${tot.warns} warning(s)`, '');
+if (pages.some(p => metrics[p].noindex)) lines.push('ⁿ noindex page: Lighthouse lowers SEO for it on purpose.', '');
 lines.push('## Issues by page', '');
 for (const p of pages) if (metrics[p].issues.length) lines.push(`### ${p}`, ...metrics[p].issues.map(i => `- ${i}`), '');
 fs.writeFileSync(path.join(OUT, 'report.md'), lines.join('\n'));

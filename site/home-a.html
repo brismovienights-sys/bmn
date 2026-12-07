@@ -172,9 +172,12 @@
 <style id="bmn-phone-sm-css">@media (max-width: 47.5em){.bmn-phone-sm:not(.bmn-lazybg),.bmn-phone-sm.bmn-lazybg.is-in{background-image:var(--bg-sm)!important}}</style>
 <!-- Google Fonts: the only external asset. Elementor > Site Settings > Typography can
      load these natively instead; if so, remove this link and keep the --font-* overrides. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<!-- pass 67: brand fonts are self-hosted (design-system.css v3.26), so no Google Fonts stylesheet holds up first paint; preload the two upright files -->
+<link rel="preload" href="assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-sans-3-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <style>
 /* ==========================================================================
    Brisbane Movie Nights — Homepage, Direction A "The Dark Room"
@@ -222,8 +225,8 @@
    plain, well-hinted workhorse with tabular figures for prices and phone
    numbers. Fallbacks are real serifs/sans, not a system grotesk. */
 :root {
-  --font-display: "Fraunces", "Fraunces Fallback", "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
-  --font-body: "Source Sans 3", "Source Sans 3 Fallback", "Source Sans Pro", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Fraunces", "Fraunces Fallback", "Fraunces Fallback Android", "Fraunces Fallback Linux", Georgia, serif; /* pass 67: same stack as design-system.css v3.24 */
+  --font-body: "Source Sans 3", "Source Sans 3 Fallback", "Source Sans 3 Fallback Android", "Segoe UI", Arial, sans-serif;
   --tracking-display: -.015em;
   --tracking-h1: -.012em;
   --tracking-h2: -.008em;

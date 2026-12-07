@@ -1,7 +1,8 @@
 /* ==========================================================================
    Brisbane Movie Nights — Design System  (v3.7 — see the v3.1–v3.7 notes at the end)
-   Portable to Elementor: no @import, no JS dependencies. From v3.4 the two
-   brand fonts load from Google Fonts (see the v3.4 note at the end).
+   Portable to Elementor: no @import, no JS dependencies. The two brand fonts
+   are self-hosted in assets/fonts/ from v3.26 (pass 67); their @font-face
+   rules follow this header (the v3.4 note at the end has the history).
    Every value is a custom property so it can be mirrored into Elementor's
    Global Kit and changed in one place later.
 
@@ -116,6 +117,25 @@
        Emphasis inside beam-lit heroes uses --accent-on-dark (#FF7A7A)
        instead, which is what .bmn-section--dark does for eyebrows and ticks.
    ========================================================================== */
+
+/* ==========================================================================
+   v3.26 — brand fonts self-hosted (pass 67). The Google Fonts stylesheet held up first paint on every page
+   (767-834 ms in Lighthouse mobile). These are Google's own latin files and @font-face rules, copied as served,
+   with only the url() changed: one variable file per family serves every weight below (do not widen the weights
+   to ranges; 600 and 800 text would render at a different weight). Each page preloads the two upright files:
+     <link rel="preload" href="assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+     <link rel="preload" href="assets/fonts/source-sans-3-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+   The italic is not preloaded (only about and terms use it). Licence: SIL Open Font License 1.1, see the
+   *-OFL.txt files next to the fonts. WordPress: the theme's 'load Google Fonts locally' setting or the OMGF
+   plugin does the same; add the two preloads through wp_head.
+   ========================================================================== */
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/fraunces-latin-var.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/fraunces-latin-var.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 900; font-display: swap; src: url(assets/fonts/fraunces-latin-var.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Source Sans 3'; font-style: italic; font-weight: 400; font-display: swap; src: url(assets/fonts/source-sans-3-italic-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/source-sans-3-latin-var.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 600; font-display: swap; src: url(assets/fonts/source-sans-3-latin-var.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/source-sans-3-latin-var.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
   /* ---- Brand primitives — the four values from the live Elementor kit ---- */
@@ -1528,8 +1548,9 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
 /* ==========================================================================
    v3.4 (Oct 2026) — ONE TYPE PAIRING, SITE-WIDE; CLIENT NAMES
    Type: Fraunces (display) + Source Sans 3 (body), the pairing the homepage
-   and the five package pages already used, now on every page. Each page
-   loads the fonts once, before this stylesheet:
+   and the five package pages already used, now on every page. Until v3.26
+   (pass 67: now self-hosted, see the rules after the header) each page
+   loaded the fonts once, before this stylesheet:
      <link rel="preconnect" href="https://fonts.googleapis.com">
      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
@@ -2098,17 +2119,42 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
    the same places before and after the swap. Widths measured at the sizes used: headings 24-40 px, quotes 20 px,
    labels 14-16 px, body 17 px.
    ========================================================================== */
+/* pass 67: Android and Linux phones have neither Georgia nor Arial (nor Gelasio or Liberation Sans), so they fell
+   through to an unadjusted serif and sans and text jumped when the fonts arrived (mean layout shift 0.055 with an
+   Android font set, 7 page-widths over 0.1). Each platform now gets its own resized local font: Georgia (Apple,
+   Windows), Noto Serif and Roboto (Android), Liberation Serif (Linux). Values are size-adjust / ascent / descent,
+   measured in Chrome against Fraunces and Source Sans 3; the Georgia and Arial values were re-measured too and the
+   Georgia bold face is split into 700 and 900. Result with the Android set: mean 0.023. Check the local() names once
+   on a real Android 12+ phone, where Roboto ships as a variable font. */
 @font-face { font-family: "Fraunces Fallback"; font-weight: 400; src: local("Georgia"), local("Gelasio"), local("Gelasio Regular");
-  size-adjust: 105%; ascent-override: 93.1%; descent-override: 24.3%; line-gap-override: 0%; }
-@font-face { font-family: "Fraunces Fallback"; font-weight: 700 900; src: local("Georgia Bold"), local("Georgia-Bold"), local("Gelasio Bold"), local("Gelasio-Bold");
-  size-adjust: 95%; ascent-override: 102.9%; descent-override: 26.8%; line-gap-override: 0%; }
+  size-adjust: 105.6%; ascent-override: 92.6%; descent-override: 24.1%; line-gap-override: 0%; }
+@font-face { font-family: "Fraunces Fallback"; font-weight: 700; src: local("Georgia Bold"), local("Georgia-Bold"), local("Gelasio Bold"), local("Gelasio-Bold");
+  size-adjust: 96.4%; ascent-override: 101.5%; descent-override: 26.5%; line-gap-override: 0%; }
+@font-face { font-family: "Fraunces Fallback"; font-weight: 900; src: local("Georgia Bold"), local("Georgia-Bold"), local("Gelasio Bold"), local("Gelasio-Bold");
+  size-adjust: 98.2%; ascent-override: 99.6%; descent-override: 26%; line-gap-override: 0%; }
+@font-face { font-family: "Fraunces Fallback Android"; font-weight: 100 599; src: local("Noto Serif"), local("NotoSerif-Regular");
+  size-adjust: 96.5%; ascent-override: 101.3%; descent-override: 26.4%; line-gap-override: 0%; }
+@font-face { font-family: "Fraunces Fallback Android"; font-weight: 600 799; src: local("Noto Serif Bold"), local("NotoSerif-Bold");
+  size-adjust: 98.3%; ascent-override: 99.5%; descent-override: 25.9%; line-gap-override: 0%; }
+@font-face { font-family: "Fraunces Fallback Android"; font-weight: 800 1000; src: local("Noto Serif Bold"), local("NotoSerif-Bold");
+  size-adjust: 100.7%; ascent-override: 97.1%; descent-override: 25.3%; line-gap-override: 0%; }
+@font-face { font-family: "Fraunces Fallback Linux"; font-weight: 100 599; src: local("Liberation Serif"), local("LiberationSerif"), local("Times New Roman");
+  size-adjust: 114.9%; ascent-override: 85.1%; descent-override: 22.2%; line-gap-override: 0%; }
+@font-face { font-family: "Fraunces Fallback Linux"; font-weight: 600 799; src: local("Liberation Serif Bold"), local("LiberationSerif-Bold"), local("Times New Roman Bold");
+  size-adjust: 114.3%; ascent-override: 85.6%; descent-override: 22.3%; line-gap-override: 0%; }
+@font-face { font-family: "Fraunces Fallback Linux"; font-weight: 800 1000; src: local("Liberation Serif Bold"), local("LiberationSerif-Bold"), local("Times New Roman Bold");
+  size-adjust: 119%; ascent-override: 82.2%; descent-override: 21.4%; line-gap-override: 0%; }
 @font-face { font-family: "Source Sans 3 Fallback"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
-  size-adjust: 93.7%; ascent-override: 109.3%; descent-override: 42.7%; line-gap-override: 0%; }
+  size-adjust: 93.1%; ascent-override: 110%; descent-override: 43%; line-gap-override: 0%; }
 @font-face { font-family: "Source Sans 3 Fallback"; font-weight: 600 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
-  size-adjust: 90.5%; ascent-override: 113.1%; descent-override: 44.2%; line-gap-override: 0%; }
+  size-adjust: 89.3%; ascent-override: 114.7%; descent-override: 44.8%; line-gap-override: 0%; }
+@font-face { font-family: "Source Sans 3 Fallback Android"; font-weight: 100 599; src: local("Roboto"), local("Roboto-Regular");
+  size-adjust: 94%; ascent-override: 108.9%; descent-override: 42.6%; line-gap-override: 0%; }
+@font-face { font-family: "Source Sans 3 Fallback Android"; font-weight: 600 1000; src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 94.4%; ascent-override: 108.5%; descent-override: 42.4%; line-gap-override: 0%; }
 :root {
-  --font-display: "Fraunces", "Fraunces Fallback", "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
-  --font-body: "Source Sans 3", "Source Sans 3 Fallback", "Source Sans Pro", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Fraunces", "Fraunces Fallback", "Fraunces Fallback Android", "Fraunces Fallback Linux", Georgia, serif;
+  --font-body: "Source Sans 3", "Source Sans 3 Fallback", "Source Sans 3 Fallback Android", "Segoe UI", Arial, sans-serif;
 }
 
 /* ==========================================================================

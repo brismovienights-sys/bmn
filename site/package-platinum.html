@@ -203,9 +203,12 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<!-- pass 67: brand fonts are self-hosted (design-system.css v3.26), so no Google Fonts stylesheet holds up first paint; preload the two upright files -->
+<link rel="preload" href="assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-sans-3-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="design-system.css">
 <style id="bmn-phone-sm-css">@media (max-width: 47.5em){.bmn-phone-sm:not(.bmn-lazybg),.bmn-phone-sm.bmn-lazybg.is-in{background-image:var(--bg-sm)!important}}</style>
 <style>

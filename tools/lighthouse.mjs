@@ -9,7 +9,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import lighthouse from 'lighthouse';
 import * as chromeLauncher from 'chrome-launcher';
-import { serve, pickPages, parseArgs, OUT, ensureDir, CHROME } from './lib.mjs';
+import { serve, pickPages, parseArgs, OUT, SITE, ensureDir, CHROME } from './lib.mjs';
+
+// Pages that ask search engines not to index them (404, thank-you pages, terms):
+// Lighthouse marks them down for it, which is intended, so the report says so.
+const isNoindex = p => { try { return /<meta[^>]+name=["']robots["'][^>]+noindex/i.test(fs.readFileSync(path.join(SITE, p), 'utf8')); } catch { return false; } };
 
 const args = parseArgs();
 const pages = pickPages(args.pages || args._[0]);
@@ -45,11 +49,11 @@ export async function runLighthouse({ pages: ps = pages, quiet = false } = {}) {
         }
         const lcpEl = lhr.audits['largest-contentful-paint-element']?.details?.items?.[0]?.items?.[0]?.node?.snippet
           || lhr.audits['lcp-breakdown-insight']?.details?.items?.find?.(i => i.type === 'node')?.snippet || null;
-        const r = { page: p, scores, metrics, failing, lcpElement: lcpEl, warnings: lhr.runWarnings || [] };
+        const r = { page: p, scores, metrics, failing, lcpElement: lcpEl, noindex: isNoindex(p), warnings: lhr.runWarnings || [] };
         fs.writeFileSync(path.join(OUT, 'lighthouse', p.replace(/\.html$/, '.json')), JSON.stringify(r, null, 2));
         if (args.full) fs.writeFileSync(path.join(OUT, 'lighthouse', p.replace(/\.html$/, '.lhr.json')), JSON.stringify(lhr));
         out.push(r);
-        if (!quiet) console.log(`${p.padEnd(32)} perf ${String(scores.performance).padStart(3)}  a11y ${String(scores.accessibility).padStart(3)}  bp ${String(scores['best-practices']).padStart(3)}  seo ${String(scores.seo).padStart(3)}  LCP ${metrics['largest-contentful-paint'].d}  CLS ${metrics['cumulative-layout-shift'].d}  TBT ${metrics['total-blocking-time'].d}`);
+        if (!quiet) console.log(`${p.padEnd(32)} perf ${String(scores.performance).padStart(3)}  a11y ${String(scores.accessibility).padStart(3)}  bp ${String(scores['best-practices']).padStart(3)}  seo ${String(scores.seo).padStart(3)}${r.noindex ? ' (noindex, expected)' : ''}  LCP ${metrics['largest-contentful-paint'].d}  CLS ${metrics['cumulative-layout-shift'].d}  TBT ${metrics['total-blocking-time'].d}`);
       } catch (e) {
         console.error(`${p}: lighthouse failed: ${e.message}`);
         out.push({ page: p, error: e.message });

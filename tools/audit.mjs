@@ -302,7 +302,8 @@ async function auditOne(browser, url, file, width) {
   // Web fonts arrive late on a phone connection; delay them so font-swap
   // layout shifts show up here the way they do for real visitors.
   const fontDelay = Number(args['font-delay'] ?? 900);
-  if (fontDelay > 0) await page.route(/fonts\.(gstatic|googleapis)\.com/, async route => { await new Promise(r => setTimeout(r, fontDelay)); await route.continue().catch(() => {}); });
+  // pass 67: the fonts are self-hosted in site/assets/fonts/ now; still match Google's hosts for old copies.
+  if (fontDelay > 0) await page.route(/\/assets\/fonts\/|fonts\.(gstatic|googleapis)\.com/, async route => { await new Promise(r => setTimeout(r, fontDelay)); await route.continue().catch(() => {}); });
   const origin = url;
   const consoleErr = [], thirdConsole = [], failed = [], thirdFailed = [], pageErrors = [];
   page.on('console', m => {
