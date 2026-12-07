@@ -3,6 +3,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <html lang="en-AU">
 <title>Movies in the Park &amp; Big Screen Hire | Brisbane Movie Nights</title>
+<!-- pass 67: no video poster attribute (it ignores media queries, so phones fetched the 1,280 px photo first); preload the photo each width paints -->
+<link rel="preload" as="image" href="assets/photos/school-oval-poster-sm.jpg" media="(max-width: 47.5em)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/photos/school-oval-poster.jpg" media="(min-width: 47.5625em)" fetchpriority="high">
 <link rel="canonical" href="https://brisbanemovienights.com.au/large-events/">
 <meta name="description" content="Movies in the park, council screenings, school ovals, clubs and festivals across Brisbane. Screens up to 10 m by 8 m, crew on site, quoted to your crowd.">
 <meta property="og:type" content="website">
@@ -232,7 +235,7 @@
 @media (min-width: 47.5em) { .fits { grid-template-columns: repeat(3, 1fr); } }
 .fits li { display: grid; gap: var(--sp-1); min-width: 0; }
 .fits b { color: var(--ink); font-weight: var(--fw-bold); }
-.fits span { font-size: var(--fs-sm); color: var(--ink-body); }
+.fits li > span { font-size: var(--fs-sm); color: var(--ink-body); }   /* pass 67: child only, so the nowrap span inside <b> keeps the bold label's look */
 
 /* Steps */
 .steps { display: grid; gap: var(--sp-5); }
@@ -281,6 +284,24 @@
 /* pass 43: the plain-words line is the first line of the page's h1; the big line keeps its look */
 .hero h1 .hero__kick { display: block; font-family: var(--font-body); line-height: 1.5; text-wrap: balance; }
 .hero h1 .hero__big { display: block; }
+/* pass 67: phones see the crew larger and less blurred screen. The 16:9 poster already shows its full height in the 4:3 box,
+   so zoom past cover and sit on the crew; all four stay in frame from 320 to 639px. !important beats the inline
+   background-size/position. Same rule as schools.html, which shows the same poster. */
+@media (max-width: 39.99em) {
+  .hero-film.bmn-phone-sm { background-size: auto 120% !important; background-position: 73% 90% !important; }
+}
+/* pass 67: "How a school night works" was a 30 px tall tap target. 7 px more above and below, taken back with negative
+   margins so nothing moves (phones only: the cards stack there, so margin-top: auto has nothing to absorb) */
+@media (max-width: 39.99em) {
+  .event__body > a { padding-block: calc(var(--sp-2) + 7px) 7px; margin-block: -7px; }
+}
+/* pass 67: the drawing is never narrower than 720px (viewBox 992), so the 15px muted labels ("1.7 m", "5 m") showed
+   at 10.9px on phones and tablets; 17px shows at 12.3px or more */
+@media (max-width: 59.99em) {
+  .sc-label--muted { font-size: 17px; }
+}
+/* pass 67: a long lead is split. The lead keeps its first sentence; the rest, word for word, is this paragraph under it */
+.lead-more { max-width: var(--measure-narrow); }
 </style>
 
 <a class="bmn-skip" href="#main">Skip to content</a>
@@ -354,7 +375,7 @@
   <div class="bmn-container">
     <div class="hero__grid">
       <div>
-        <h1><span class="bmn-eyebrow hero__kick">Movies in the park &amp; big-screen hire in Brisbane</span> <span class="hero__big">A big screen for the whole community</span></h1>
+        <h1><span class="bmn-eyebrow hero__kick">Movies in the park &amp; <span class="bmn-nowrap">big-screen</span> hire in Brisbane</span> <span class="hero__big">A big screen for the whole community</span></h1>
         <p class="bmn-lead">Movies in the park, school ovals, club nights and campus events. We bring a screen sized for the crowd, run the screening with our own crew, and pack it all away when the credits roll.</p>
         <div class="bmn-btn-row">
           <a class="bmn-btn bmn-btn--primary bmn-btn--lg" href="#quote">Get a quote</a>
@@ -363,7 +384,7 @@
         <p class="hero__note">Large events are quoted, not packaged. You get an itemised quote in AUD to take to your committee, council or finance team.</p>
       </div>
       <div class="bmn-ph bmn-ph--4x3 has-photo hero-film bmn-phone-sm" role="img" aria-label="Our crew in front of the big inflatable screen, then the crowd filling the oval at a community movie night (screen blurred)" style="background-image:url('assets/photos/school-oval-poster.jpg');background-size:cover;background-position:center;--bg-sm:url('assets/photos/school-oval-poster-sm.jpg')"><span class="bmn-blurnote" aria-hidden="true">Screen blurred</span>
-        <video class="bmn-bgvideo" poster="assets/photos/school-oval-poster.jpg" autoplay muted loop playsinline preload="none" aria-hidden="true"><source data-src="assets/video/school-oval.webm" type="video/webm"><source data-src="assets/video/school-oval.mp4" type="video/mp4"></video>
+        <video class="bmn-bgvideo" autoplay muted loop playsinline preload="none" aria-hidden="true"><source data-src="assets/video/school-oval.webm" type="video/webm"><source data-src="assets/video/school-oval.mp4" type="video/mp4"></video>
         <span class="hero-film__cap">A school community movie night in Brisbane, filmed by our crew</span>
       </div>
       <!-- Real footage: Kelvin Grove school movie night (Dec 2022), from the owner's Drive. -->
@@ -430,7 +451,9 @@
     <div class="sec-head">
       <span class="bmn-eyebrow">Sized for your crowd</span>
       <h2>Three screens, drawn to scale</h2>
-      <p class="bmn-lead">For a big crowd on an oval or in a park we bring the 10&nbsp;m &times; 8&nbsp;m screen. For a smaller community night or an indoor hall, one of the smaller screens suits the space better. We recommend one when we quote.</p>
+      <!-- pass 67: the lead was 217 characters (six lines on a phone); the rest is now the paragraph under it, word for word -->
+      <p class="bmn-lead">For a big crowd on an oval or in a park we bring the 10&nbsp;m &times; 8&nbsp;m screen.</p>
+      <p class="lead-more">For a smaller community night or an indoor hall, one of the smaller screens suits the space better. We recommend one when we quote.</p>
     </div>
     <figure class="bmn-card scale-card" style="margin: 0;">
       <div class="scale-wrap" tabindex="0" role="region" aria-label="Scale drawing of the three screens; scrolls sideways on small screens" data-scroll-region="Scale drawing of the three screens">
@@ -439,8 +462,8 @@
       <figcaption class="scale-cap"><span>Drawn to scale beside a 1.7&nbsp;m person. Overall sizes; the 135-inch screen is measured on the diagonal.</span><span class="swipe">Swipe sideways to see all three.</span></figcaption>
       <ul class="fits">
         <li><b>135-inch screen</b><span>Smaller indoor groups.</span></li>
-        <li><b>6&nbsp;m &times; 4&nbsp;m inflatable</b><span>Community nights and school events.</span></li>
-        <li><b>10&nbsp;m &times; 8&nbsp;m screen</b><span>Ovals, parks and big crowds.</span></li>
+        <li><b><span class="bmn-nowrap">6&nbsp;m &times; 4&nbsp;m</span> inflatable</b><span>Community nights and school events.</span></li>
+        <li><b><span class="bmn-nowrap">10&nbsp;m &times; 8&nbsp;m</span> screen</b><span>Ovals, parks and big crowds.</span></li>
       </ul>
       <p class="bmn-muted" style="margin: var(--sp-4) 0 0;">School events use the 200-inch Yard Master, the 6&nbsp;m &times; 4&nbsp;m or the 10&nbsp;m &times; 8&nbsp;m: see <a href="schools.html#screens">screens for schools</a>.</p>
     </figure>
@@ -530,7 +553,8 @@
 <!-- ======================================================================
      QUOTE — Sophiie AI form shell (same component as corporate.html)
      ====================================================================== -->
-<section class="bmn-section bmn-section--dark" id="quote" data-stickybar-hide>
+<!-- pass 67: id="quote" is on the quote box, not on the section, so every "Get a quote" lands on the form button (on a phone the copy column stacks above the box, and the button used to land on its heading, 394 px short). The section keeps data-stickybar-hide. -->
+<section class="bmn-section bmn-section--dark" data-stickybar-hide>
   <div class="bmn-container">
     <div class="quote-wrap">
       <div>
@@ -544,18 +568,18 @@
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Prefer to talk?</strong> Call <a href="tel:1800560823">1800 560 823</a> or email <span class="bmn-email">hello@brisbanemovienights.com.au</span>.</div></li>
         </ul>
       </div>
-      <div class="bmn-booking">
+      <div class="bmn-booking" id="quote">
         <div class="bmn-booking__head">
           <h3>Large event quote request</h3>
           <p>Handy to have ready: preferred dates, the venue or address, indoors or outdoors, the crowd you expect, and whether it is free or ticketed.</p>
         </div>
         <div class="bmn-booking__body">
           <div class="bmn-slot bmn-sophiie" data-integration="sophiie">
-            <!-- SOPHIIE AI ENQUIRY FORM: the live site's own form ("Book or Request a Quote", https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5), checked 18 Oct 2026. It opens in a new tab, as on the live Contact page. On WordPress keep this link, or show the form in the page with <iframe src="https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5" title="Book or request a quote" loading="lazy" style="width:100%;min-height:960px;border:0"></iframe> (the form allows framing). Success page for the form's redirect setting: /quote-received/. -->
+            <!-- SOPHIIE AI ENQUIRY FORM: the live site's own form ("Book or Request a Quote", https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5), checked 18 Oct 2026. pass 67: it opens in the same tab (no target=_blank), so the form's redirect to /quote-received/ replaces this page and Back works normally; the live Contact page opened a new tab. On WordPress keep this link, or, only if the owner wants it and staging shows the success redirect leaves the frame, show the form in the page with <iframe src="https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5" title="Book or request a quote" loading="lazy" style="width:100%;min-height:960px;border:0"></iframe> (the form allows framing). Success page for the form's redirect setting: /quote-received/. -->
             <span class="bmn-sophiie__k">Large event quote</span>
-            <p class="bmn-sophiie__p">Our quote form opens in a new tab. It asks for:</p>
+            <p class="bmn-sophiie__p">Our quote form asks for:</p>
             <ul class="bmn-sophiie__fields"><li>Your name, email and phone</li><li>The address</li><li>The service and a preferred date</li><li>How we can help, plus any photos or documents</li></ul>
-            <a class="bmn-btn bmn-btn--primary bmn-sophiie__btn" href="https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5" target="_blank" rel="noopener" data-sophiie-form>Open the quote form<span class="bmn-sr"> (opens in a new tab)</span></a>
+            <a class="bmn-btn bmn-btn--primary bmn-sophiie__btn" href="https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5" data-sophiie-form>Open the quote form</a>
             <p class="bmn-sophiie__alt">Prefer to talk? Call <a href="tel:1800560823">1800 560 823</a>.</p>
           </div>
         </div>
@@ -759,7 +783,7 @@
       if (a) push('contact_click', { method: a.getAttribute('href').split(':')[0] });
       var c = ev.target.closest && ev.target.closest('.bmn-btn, .bmn-pkg__foot a');
       if (c) {
-        var sec = c.closest('section, header, footer');
+        var sec = c.closest('#quote, section, header, footer');   // pass 67: #quote is the quote box now, not its section; keeps location 'quote'
         push('cta_click', {
           label: (c.textContent || '').trim().slice(0, 60),
           location: (sec && (sec.id || sec.className.split(' ')[0])) || 'page'

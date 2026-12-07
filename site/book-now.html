@@ -158,35 +158,97 @@
     radial-gradient(50% 60% at 4% 95%, rgba(42,58,155,.5), transparent 70%);
 }
 .bk-hero .bmn-container { position: relative; }
-.bk-terms { list-style: none; margin: var(--sp-5) 0 0; padding: 0; display: grid; gap: var(--sp-3); }
-.bk-terms li { display: flex; gap: var(--sp-3); align-items: flex-start; color: var(--ink-on-dark); }
-.bk-terms svg { flex: none; width: 22px; height: 22px; color: #fff; margin-top: 2px; }
-.bk-terms strong { color: #fff; }
+/* pass 67: the three terms left the hero for the light section (the design system's icon list), word for word, so
+   "1. Choose a package" and the first card are on the first screen at every width (the hero was 700px of reassurance
+   at 390px, and the picker started below the fold even at 1440px). */
+.bk-terms strong { color: var(--ink); }
 
+/* pass 67: three blocks, in phone order: the package picker, then the calendar with the review under it, then the
+   terms and the steps. A phone reaches the calendar straight after choosing (it sat below the four steps and the call
+   line). On a desktop the picker and the terms stack on the left and the calendar column stays beside them, as before. */
 .bk-grid { display: grid; gap: var(--sp-6); }
-@media (min-width: 62.5em) { .bk-grid { grid-template-columns: .95fr 1.05fr; align-items: start; gap: var(--sp-8); } }
+@media (min-width: 62.5em) {
+  .bk-grid { grid-template-columns: .95fr 1.05fr; grid-template-rows: auto 1fr; grid-template-areas: "pick side" "more side"; align-items: start; column-gap: var(--sp-8); row-gap: var(--sp-6); }
+  .bk-pickcol { grid-area: pick; }
+  .bk-side { grid-area: side; }
+  .bk-more { grid-area: more; }
+}
 .bk-grid > * { min-width: 0; }
 
 /* Package picker: real radios, so it works without JavaScript and reads
-   correctly to a screen reader. JS only echoes the choice into the shell. */
-.bk-picks { display: grid; gap: var(--sp-3); margin: 0; padding: 0; border: 0; }
+   correctly to a screen reader. JS only echoes the choice into the shell.
+   pass 67: a card is <div class="bk-pick"><label>radio, name, price, tag</label><a class="bk-pick__more"></div>.
+   "What's included" is its own 44px row under a hairline, outside the label (it was a 32px link inside it), so a
+   thumb picks the package or opens its page, never one for the other. The radio covers its label, so a tap anywhere
+   on the card lands on it and a screen reader's touch outline is the card. A chosen card gets a filled tick and a
+   "Selected" tab as well as its border, so the choice no longer rests on a border colour; both are aria-hidden
+   (the radio already says "checked"). The radio's name is the package and price (aria-labelledby), its description
+   the flag and the line under it (aria-describedby): 20 to 40 characters instead of 121 to 174. */
+.bk-picks { display: grid; gap: var(--sp-3); margin: 0; padding: 0; border: 0; min-width: 0; }
 .bk-picks legend { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.0625rem; color: var(--ink); margin-bottom: var(--sp-3); padding: 0; }
-.bk-pick { position: relative; display: block; cursor: pointer; }
-.bk-pick input { position: absolute; opacity: 0; width: 0; height: 0; }
-.bk-pick__body {
-  display: grid; grid-template-columns: 1fr auto; gap: 2px var(--sp-4);
-  padding: var(--sp-4); border: 1.5px solid var(--border-strong); border-radius: var(--r-lg);
-  background: var(--surface-raised); transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+.bk-pick {
+  position: relative; border: 1.5px solid var(--border-strong); border-radius: var(--r-lg); background: var(--surface-raised);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
 }
-.bk-pick:hover .bk-pick__body { border-color: var(--navy-700); }
-.bk-pick input:focus-visible + .bk-pick__body { outline: 3px solid var(--focus); outline-offset: 2px; }
-.bk-pick input:checked + .bk-pick__body { border-color: var(--navy-700); border-width: 2px; box-shadow: 0 0 0 4px rgba(17,28,92,.14); }
-.bk-pick__name { font-family: var(--font-display); font-weight: var(--fw-bold); color: var(--ink); }
-.bk-pick__price { font-family: var(--font-display); font-weight: var(--fw-max); color: var(--ink); font-variant-numeric: tabular-nums; }
-.bk-pick__tag { grid-column: 1 / -1; font-size: var(--fs-sm); color: var(--ink-muted); }
-.bk-pick__more { grid-column: 1 / -1; font-size: var(--fs-sm); margin-top: var(--sp-1); }
+.bk-pick:hover { border-color: var(--navy-700); }
+.bk-pick__label { position: relative; display: block; cursor: pointer; }
+.bk-pick__label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.bk-pick__body { display: grid; gap: 2px; padding: var(--sp-4); }
+.bk-pick__head { display: flex; align-items: center; gap: var(--sp-3); }
+.bk-pick__name { flex: 1 1 auto; min-width: 0; font-family: var(--font-display); font-weight: var(--fw-bold); color: var(--ink); }
+.bk-pick__price { flex: none; font-family: var(--font-display); font-weight: var(--fw-max); color: var(--ink); font-variant-numeric: tabular-nums; }
+.bk-pick__flag, .bk-pick__tag { margin-left: calc(24px + var(--sp-3)); }
+.bk-pick__tag { font-size: var(--fs-sm); color: var(--ink-muted); }
+.bk-pick__tick {
+  flex: none; display: grid; place-content: center; width: 24px; height: 24px; border-radius: 50%;
+  border: 2px solid var(--border-strong); background: var(--surface-raised);
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.bk-pick__tick::after {
+  content: ""; width: 11px; height: 6px; margin-top: -3px; border-left: 2.5px solid #fff; border-bottom: 2.5px solid #fff;
+  transform: rotate(-45deg) scale(0); transition: transform var(--dur-med) var(--ease);
+}
+.bk-pick__sel {
+  display: none; position: absolute; top: 0; right: var(--sp-4); transform: translateY(-50%);
+  padding: 2px var(--sp-3); border-radius: var(--r-pill); background: var(--navy-700); color: #fff;
+  font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .06em; text-transform: uppercase; line-height: 1.5;
+}
+.bk-pick input:checked + .bk-pick__body .bk-pick__tick { background: var(--navy-700); border-color: var(--navy-700); }
+.bk-pick input:checked + .bk-pick__body .bk-pick__tick::after { transform: rotate(-45deg) scale(1); }
+.bk-pick input:checked + .bk-pick__body .bk-pick__sel { display: block; }
+.bk-pick:has(input:checked) { border-color: var(--navy-500); background: var(--surface-sunken); box-shadow: 0 0 0 3px color-mix(in srgb, var(--navy-500) 14%, transparent); }
+.bk-pick:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+@supports not selector(:has(*)) {
+  .bk-pick input:checked + .bk-pick__body { border-radius: var(--r-lg); box-shadow: inset 0 0 0 2px var(--navy-500); }
+  .bk-pick input:focus-visible + .bk-pick__body { border-radius: var(--r-lg); outline: 3px solid var(--focus); outline-offset: 2px; }
+}
+.bk-pick__more {
+  display: flex; align-items: center; min-height: var(--tap); margin: 0 var(--sp-4); padding-left: calc(24px + var(--sp-3));
+  border-top: 1px solid var(--border); font-size: var(--fs-sm); font-weight: var(--fw-bold);
+}
+/* dark mode: a navy-700 fill vanished on the navy card, so the chosen tick and tab go pale, as the add-on boxes do */
+:root[data-theme="dark"] .bk-pick input:checked + .bk-pick__body .bk-pick__tick { background: var(--navy-100); border-color: var(--navy-100); }
+:root[data-theme="dark"] .bk-pick input:checked + .bk-pick__body .bk-pick__tick::after { border-color: var(--navy-950); }
+:root[data-theme="dark"] .bk-pick__sel { background: var(--navy-100); color: var(--navy-950); }
+:root[data-theme="dark"] .bk-pick:has(input:checked) { border-color: var(--navy-100); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .bk-pick input:checked + .bk-pick__body .bk-pick__tick { background: var(--navy-100); border-color: var(--navy-100); }
+  :root:not([data-theme="light"]) .bk-pick input:checked + .bk-pick__body .bk-pick__tick::after { border-color: var(--navy-950); }
+  :root:not([data-theme="light"]) .bk-pick__sel { background: var(--navy-100); color: var(--navy-950); }
+  :root:not([data-theme="light"]) .bk-pick:has(input:checked) { border-color: var(--navy-100); }
+}
+/* pass 67: forced colours. The shared rule (design-system.css) draws Highlight round .bk-pick__body, which is now the
+   inside of the card, so its box sat inside the card's own border. Put the Highlight on the whole card instead. */
+@media (forced-colors: active) {
+  @supports selector(:has(*)) {
+    :root .bk-picks .bk-pick input:checked + .bk-pick__body { border: 0 !important; }
+    .bk-pick:has(input:checked) { border: 3px solid Highlight; }
+  }
+}
 
-.bk-steps { list-style: none; margin: var(--sp-5) 0 0; padding: 0; counter-reset: step; }
+/* pass 67: the legend is step 1, so the list goes on at 2 (it restarted at 1 under "1. Which package?") */
+.bk-steps { list-style: none; margin: 0; padding: 0; counter-reset: step 1; }
+.bk-more .bk-terms { margin-top: var(--sp-5); }   /* pass 67: the steps continue "1. Choose a package", the terms follow */
 .bk-steps li { position: relative; padding-left: 3rem; margin-bottom: var(--sp-4); counter-increment: step; }
 .bk-steps li::before {
   content: counter(step); position: absolute; left: 0; top: 0;
@@ -211,21 +273,34 @@
 .bk-lane h3 { margin: 0; font-size: 1.0625rem; }
 .bk-lane p { margin: 0; font-size: var(--fs-sm); }
 
-/* pass 35: 200% text on a phone */
+/* pass 35: 200% text on a phone (pass 67: the price may drop under the name) */
 @media (max-width: 22em) {
-  .bk-pick__body { grid-template-columns: 1fr; }
+  .bk-pick__head { flex-wrap: wrap; }
 }
 /* pass 48: popularity flag, and the next step once a package is chosen */
-.bk-pick__flag { grid-column: 1 / -1; justify-self: start; margin-bottom: var(--sp-1); }
+.bk-pick__flag { justify-self: start; margin-bottom: var(--sp-1); }
 .bk-next { margin-top: var(--sp-4); padding: var(--sp-4); border-radius: var(--r-md); background: var(--surface-sunken); border: 1px solid var(--border); display: grid; gap: var(--sp-3); }
 .bk-next__line { margin: 0; }
 .bk-next:not([hidden]) { animation: bk-in .25s ease-out; }
 @keyframes bk-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .bk-next:not([hidden]) { animation: none; } }
 @media (min-width: 62.5em) { .bk-next .bmn-btn { display: none; } }
-#reserve:focus { outline: none; }
-#reserve { scroll-margin-top: 5rem; }
+/* pass 67: the booking box is #book now (it was #reserve), as the ticket is on the package pages, so every "Pick a
+   date" on this page lands on the calendar. html's scroll-padding already clears the header (88px); 5rem on top of
+   it put the box 168px down a phone screen. */
+#book:focus { outline: none; }
+#book { scroll-margin-top: var(--sp-3); }
+#book .bmn-booking__head h2 { font-size: var(--fs-h4); margin: 0; }   /* was an inline style */
 @media print { .bk-next { display: none !important; } }
+
+/* pass 67 (conv-booknow-proof): one customer's words under the calendar, in the package pages' quote figure, with the
+   Google rating that left the hero. Reused word for word; nothing new is claimed. */
+.bk-proof { margin-top: var(--sp-6); }
+.bk-review { margin: 0; }
+.bk-review blockquote { margin: 0; font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 1; font-size: clamp(1.125rem, 1rem + .6vw, 1.375rem); line-height: 1.5; color: var(--ink); }
+.bk-review blockquote::before { content: "\201C"; display: block; font-size: 3rem; line-height: .6; color: var(--cta-ink); margin-bottom: var(--sp-3); }
+.bk-review figcaption { margin-top: var(--sp-3); font-size: var(--fs-sm); color: var(--ink-muted); }
+.bk-review figcaption b { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -304,110 +379,143 @@
     <span class="bmn-eyebrow">Book now</span>
     <h1>Pick a date. Pay $100. That date is yours.</h1>
     <p class="bmn-lead">Choose a package and a date below and pay the $100 deposit online. No quote to wait for. This page is for parties at home; schools and workplaces get a quote (links at the foot of the page).</p>
-    <ul class="bk-terms">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><strong>$100 holds the date.</strong> It comes off the package price.</div></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Balance due 48 hours before the event.</strong> We email a reminder with a link.</div></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Delivery, set-up and pack-down included</strong>, with no travel fee within a 20-minute drive of the Brisbane CBD.</div></li>
-    </ul>
-    <div class="bmn-grating-row"><a class="bmn-grating" href="https://business.google.com/v/brisbane-movie-nights/017679257400279958155/2c30/_/rev" target="_blank" rel="noopener"><span class="bmn-grating__stars" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><span class="bmn-grating__score"><strong>5.0</strong> on Google</span><span class="bmn-grating__go">Read the reviews</span><span class="bmn-sr"> (opens our Google profile in a new tab)</span></a> <!-- pass 52: Google showed 5.0 on 18 Oct 2026; check before go-live. No review count (owner). --></div>
+    <!-- pass 67 (conv-booknow-first-screen): the three terms and the Google rating moved below, so the package picker
+         is on the first screen; same words. The terms sit under the picker, the rating under the calendar. -->
   </div>
 </section>
 
 <!-- ======================================================================
      THE BOOKING ITSELF — package picker on the left, Amelia on the right
      ====================================================================== -->
-<section class="bmn-section" id="book" data-stickybar-hide>
+<!-- pass 67: the section has no id now. id="book" is on the booking box below (it was #reserve), as the ticket is on
+     the package pages, so the header's and the menu's "Pick a date" and the bar all land on the calendar. The bar
+     makes way for the booking box only (data-stickybar-hide): over the package list it shows the choice and the next
+     step. -->
+<section class="bmn-section">
   <div class="bmn-container">
     <div class="bk-grid">
-      <div>
+      <div class="bk-pickcol">
         <form id="pick-form">
           <fieldset class="bk-picks">
-            <legend>1. Which package?</legend>
-      <label class="bk-pick">
-        <input type="radio" name="pkg" value="Luxury Big Bed" data-price="$550">
-        <span class="bk-pick__body">
-          <span class="bmn-badge bmn-badge--solid bk-pick__flag">Most popular</span>
-          <span class="bk-pick__name">Luxury Big Bed</span>
-          <span class="bk-pick__price">$550</span>
-          <span class="bk-pick__tag">Five queen airbeds made up with sheets and quilts, plus a free popcorn machine.</span>
-          <span class="bk-pick__more"><a href="package-detail.html">See what is included<span class="bmn-sr">: Luxury Big Bed</span></a></span>
-        </span>
-      </label>
-      <label class="bk-pick">
-        <input type="radio" name="pkg" value="Cushioned Comfort" data-price="$350">
-        <span class="bk-pick__body">
-          <span class="bk-pick__name">Cushioned Comfort</span>
-          <span class="bk-pick__price">$350</span>
-          <span class="bk-pick__tag">Ten large soft cushions on ground covers, with fairy lights and lanterns. Popular with kids, tweens and teens.</span>
-          <span class="bk-pick__more"><a href="package-cushioned-comfort.html">See what is included<span class="bmn-sr">: Cushioned Comfort</span></a></span>
-        </span>
-      </label>
-      <label class="bk-pick">
-        <input type="radio" name="pkg" value="Platinum" data-price="$650">
-        <span class="bk-pick__body">
-          <span class="bk-pick__name">Platinum</span>
-          <span class="bk-pick__price">$650</span>
-          <span class="bk-pick__tag">Chesterfield air-lounges for 10, a popcorn machine and a technician on site.</span>
-          <span class="bk-pick__more"><a href="package-platinum.html">See what is included<span class="bmn-sr">: Platinum</span></a></span>
-        </span>
-      </label>
-      <label class="bk-pick">
-        <input type="radio" name="pkg" value="Dive-In" data-price="$450">
-        <span class="bk-pick__body">
-          <span class="bk-pick__name">Dive-In</span>
-          <span class="bk-pick__price">$450</span>
-          <span class="bk-pick__tag">The screen goes up at the end of your pool.</span>
-          <span class="bk-pick__more"><a href="package-dive-in.html">See what is included<span class="bmn-sr">: Dive-In</span></a></span>
-        </span>
-      </label>
-      <label class="bk-pick">
-        <input type="radio" name="pkg" value="Luxury Picnic" data-price="$650">
-        <span class="bk-pick__body">
-          <span class="bk-pick__name">Luxury Picnic</span>
-          <span class="bk-pick__price">$650</span>
-          <span class="bk-pick__tag">A long, low styled picnic table with ten soft cushions to sit on.</span>
-          <span class="bk-pick__more"><a href="package-luxury-picnic.html">See what is included<span class="bmn-sr">: Luxury Picnic</span></a></span>
-        </span>
-      </label>
+            <legend>1. Choose a package</legend>
+      <div class="bk-pick">
+        <label class="bk-pick__label">
+          <input type="radio" name="pkg" value="Luxury Big Bed" data-price="$550" aria-labelledby="bk-n1 bk-p1" aria-describedby="bk-f1 bk-t1">
+          <span class="bk-pick__body">
+            <span class="bmn-badge bmn-badge--solid bk-pick__flag" id="bk-f1">Most popular</span>
+            <span class="bk-pick__head"><span class="bk-pick__tick" aria-hidden="true"></span><span class="bk-pick__name" id="bk-n1">Luxury Big Bed</span><span class="bk-pick__price" id="bk-p1">$550</span></span>
+            <span class="bk-pick__tag" id="bk-t1">Five queen airbeds made up with sheets and quilts, plus a free popcorn machine.</span>
+            <span class="bk-pick__sel" aria-hidden="true">Selected</span>
+          </span>
+        </label>
+        <a class="bk-pick__more" href="package-detail.html">What&rsquo;s included<span class="bmn-sr"> in Luxury Big Bed</span></a>
+      </div>
+      <div class="bk-pick">
+        <label class="bk-pick__label">
+          <input type="radio" name="pkg" value="Cushioned Comfort" data-price="$350" aria-labelledby="bk-n2 bk-p2" aria-describedby="bk-t2">
+          <span class="bk-pick__body">
+            <span class="bk-pick__head"><span class="bk-pick__tick" aria-hidden="true"></span><span class="bk-pick__name" id="bk-n2">Cushioned Comfort</span><span class="bk-pick__price" id="bk-p2">$350</span></span>
+            <span class="bk-pick__tag" id="bk-t2">Ten large soft cushions on ground covers, with fairy lights and lanterns. Popular with kids, tweens and teens.</span>
+            <span class="bk-pick__sel" aria-hidden="true">Selected</span>
+          </span>
+        </label>
+        <a class="bk-pick__more" href="package-cushioned-comfort.html">What&rsquo;s included<span class="bmn-sr"> in Cushioned Comfort</span></a>
+      </div>
+      <div class="bk-pick">
+        <label class="bk-pick__label">
+          <input type="radio" name="pkg" value="Platinum" data-price="$650" aria-labelledby="bk-n3 bk-p3" aria-describedby="bk-t3">
+          <span class="bk-pick__body">
+            <span class="bk-pick__head"><span class="bk-pick__tick" aria-hidden="true"></span><span class="bk-pick__name" id="bk-n3">Platinum</span><span class="bk-pick__price" id="bk-p3">$650</span></span>
+            <span class="bk-pick__tag" id="bk-t3">Chesterfield air-lounges for 10, a popcorn machine and a technician on site.</span>
+            <span class="bk-pick__sel" aria-hidden="true">Selected</span>
+          </span>
+        </label>
+        <a class="bk-pick__more" href="package-platinum.html">What&rsquo;s included<span class="bmn-sr"> in Platinum</span></a>
+      </div>
+      <div class="bk-pick">
+        <label class="bk-pick__label">
+          <input type="radio" name="pkg" value="Dive-In" data-price="$450" aria-labelledby="bk-n4 bk-p4" aria-describedby="bk-t4">
+          <span class="bk-pick__body">
+            <span class="bk-pick__head"><span class="bk-pick__tick" aria-hidden="true"></span><span class="bk-pick__name" id="bk-n4">Dive-In</span><span class="bk-pick__price" id="bk-p4">$450</span></span>
+            <span class="bk-pick__tag" id="bk-t4">The screen goes up at the end of your pool.</span>
+            <span class="bk-pick__sel" aria-hidden="true">Selected</span>
+          </span>
+        </label>
+        <a class="bk-pick__more" href="package-dive-in.html">What&rsquo;s included<span class="bmn-sr"> in Dive-In</span></a>
+      </div>
+      <div class="bk-pick">
+        <label class="bk-pick__label">
+          <input type="radio" name="pkg" value="Luxury Picnic" data-price="$650" aria-labelledby="bk-n5 bk-p5" aria-describedby="bk-t5">
+          <span class="bk-pick__body">
+            <span class="bk-pick__head"><span class="bk-pick__tick" aria-hidden="true"></span><span class="bk-pick__name" id="bk-n5">Luxury Picnic</span><span class="bk-pick__price" id="bk-p5">$650</span></span>
+            <span class="bk-pick__tag" id="bk-t5">A long, low styled picnic table with ten soft cushions to sit on.</span>
+            <span class="bk-pick__sel" aria-hidden="true">Selected</span>
+          </span>
+        </label>
+        <a class="bk-pick__more" href="package-luxury-picnic.html">What&rsquo;s included<span class="bmn-sr"> in Luxury Picnic</span></a>
+      </div>
           </fieldset>
           <div class="bk-next" id="bk-next" hidden>
             <p class="bk-next__line" aria-live="polite"><strong id="bk-next-pkg"></strong> <span id="bk-next-split"></span></p>
-            <a class="bmn-btn bmn-btn--primary bmn-btn--block" href="#reserve">Next: pick your date</a>
+            <a class="bmn-btn bmn-btn--primary bmn-btn--block" href="#book">Next: pick your date</a>
           </div>
         </form>
-        <ol class="bk-steps">
+      </div>
+
+      <div class="bk-side">
+        <div class="bmn-booking" id="book" tabindex="-1" data-stickybar-hide>
+          <div class="bmn-booking__head">
+            <h2>Reserve your date</h2>
+            <p id="booking-for">Choose a package from the list, or pick one straight from the calendar below.</p>
+          </div>
+          <div class="bmn-booking__body">
+            <!-- Amelia renders here. Configure its service list as the five party
+                 packages, deposit $100, balance due 48 hours before the event. -->
+            <div class="bmn-slot" id="amelia-slot" data-integration="amelia">
+              [AMELIA BOOKING WIDGET]
+              <small>Amelia date picker and checkout. Party packages as services, $100 deposit, balance 48 hours prior.</small>
+            </div>
+            <dl class="bk-sum" id="bk-sum" hidden>
+              <div><dt>Package</dt><dd id="sum-pkg">&mdash;</dd></div>
+              <div><dt>Total</dt><dd id="sum-total">&mdash;</dd></div>
+              <div><dt>Pay now</dt><dd id="sum-now">$100</dd></div>
+              <div><dt>Balance, 48 hours before</dt><dd id="sum-bal">&mdash;</dd></div>
+            </dl>
+          </div>
+          <div class="bmn-booking__reassure">
+            <span>$100 deposit holds your date</span>
+            <span>Balance due 48 hours before</span>
+            <span>Delivery, set-up and pack-down included</span>
+          </div>
+        </div>
+
+        <!-- pass 67 (conv-booknow-proof): word for word from the old Wix testimonials page, as on package-detail.html;
+             first name and suburb only. Not claimed to be a particular package. No new quote, rating or count. -->
+        <div class="bk-proof">
+          <figure class="bk-review">
+            <blockquote>WOW! That was just amazing! We couldn't be happier and our daughter couldn't stop thanking us for such a great and unique party. All her friends were very impressed and so were we.</blockquote>
+            <figcaption><b>Jillian</b>, Camp Hill &middot; <a class="bmn-tap" href="testimonials.html">More reviews</a></figcaption>
+          </figure>
+          <div class="bmn-grating-row"><a class="bmn-grating" href="https://business.google.com/v/brisbane-movie-nights/017679257400279958155/2c30/_/rev" target="_blank" rel="noopener"><span class="bmn-grating__stars" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><span class="bmn-grating__score"><strong>5.0</strong> on Google</span><span class="bmn-grating__go">Read the reviews</span><span class="bmn-sr"> (opens our Google profile in a new tab)</span></a> <!-- pass 52: Google showed 5.0 on 18 Oct 2026; check before go-live. No review count (owner). --></div>
+        </div>
+      </div>
+
+      <div class="bk-more">
+        <!-- pass 67: start="2" (and counter-reset: step 1) because the package legend is step 1.
+             OWNER TO CONFIRM (developer): the order Amelia really runs (date, extras, details, pay $100?). Home's ticket
+             says date > package > pay, this page asks for the package first; make both match the live widget. -->
+        <ol class="bk-steps" start="2">
           <li><strong>Pick your date in the calendar</strong>If the date is still showing, it is available.</li>
           <li><strong>Pay the $100 deposit</strong>Card payment through our booking system. That locks the date.</li>
           <li><strong>Pay the balance 48 hours before</strong>We send a reminder with a payment link.</li>
           <li><strong>We turn up and do the lot</strong>Delivery, set-up, the screening and pack-down. You host.</li>
         </ol>
+        <ul class="bmn-iconlist bk-terms">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg><div><strong>$100 holds the date.</strong> It comes off the package price.</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Balance due 48 hours before the event.</strong> We email a reminder with a link.</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Delivery, set-up and pack-down included</strong>, with no travel fee within a 20-minute drive of the Brisbane CBD.</div></li>
+        </ul>
         <p class="bmn-muted">Rather talk it through first? Call <a href="tel:1800560823">1800 560 823</a> or <a href="contact.html">send us a message</a>.</p>
-      </div>
-
-      <div class="bmn-booking" id="reserve" tabindex="-1">
-        <div class="bmn-booking__head">
-          <h2 style="font-size:var(--fs-h4);margin:0;">Reserve your date</h2>
-          <p id="booking-for">Choose a package from the list, or pick one straight from the calendar below.</p>
-        </div>
-        <div class="bmn-booking__body">
-          <!-- Amelia renders here. Configure its service list as the five party
-               packages, deposit $100, balance due 48 hours before the event. -->
-          <div class="bmn-slot" id="amelia-slot" data-integration="amelia">
-            [AMELIA BOOKING WIDGET]
-            <small>Amelia date picker and checkout. Party packages as services, $100 deposit, balance 48 hours prior.</small>
-          </div>
-          <dl class="bk-sum" id="bk-sum" hidden>
-            <div><dt>Package</dt><dd id="sum-pkg">&mdash;</dd></div>
-            <div><dt>Total</dt><dd id="sum-total">&mdash;</dd></div>
-            <div><dt>Pay now</dt><dd id="sum-now">$100</dd></div>
-            <div><dt>Balance, 48 hours before</dt><dd id="sum-bal">&mdash;</dd></div>
-          </dl>
-        </div>
-        <div class="bmn-booking__reassure">
-          <span>$100 deposit holds your date</span>
-          <span>Balance due 48 hours before</span>
-          <span>Delivery, set-up and pack-down included</span>
-        </div>
       </div>
     </div>
   </div>
@@ -531,29 +639,48 @@
   var slot = document.getElementById('amelia-slot');
   var head = document.getElementById('booking-for');
   var sum = document.getElementById('bk-sum');
+  // pass 67: once a package is chosen the phone bar names it, so its "Pick a date" button reads as the next step.
+  // assets/js/bmn.js still decides when the bar shows (it makes way for the booking box, #book); this only changes
+  // its words. The button keeps the short label so the price line still fits beside it at 360px.
+  var bar = document.querySelector('.bmn-stickybar');
+  var barPrice = bar && bar.querySelector('.bmn-stickybar__price');
+  function show(el) {
+    var price = el.getAttribute('data-price');
+    var total = parseInt(price.replace(/[^0-9]/g, ''), 10);
+    var split = '$100 today, $' + (total - 100) + ' 48 hours before';
+    head.textContent = 'Booking ' + el.value + ' \u2014 ' + price + ', all inclusive. Pick your date below.';
+    if (slot) slot.setAttribute('data-package', el.value);
+    document.getElementById('sum-pkg').textContent = el.value;
+    document.getElementById('sum-total').textContent = price;
+    document.getElementById('sum-bal').textContent = '$' + (total - 100);
+    sum.hidden = false;
+    var nx = document.getElementById('bk-next');   /* pass 48 */
+    if (nx) {
+      document.getElementById('bk-next-pkg').textContent = el.value + ', ' + price + '.';
+      document.getElementById('bk-next-split').textContent = split + '.';
+      nx.hidden = false;
+    }
+    // "Cushioned Comfort \u00b7 $350" over "$100 today, $250 48 hours before" | "Pick a date" (to #book)
+    if (barPrice) {
+      var small = document.createElement('small');
+      small.textContent = split;
+      barPrice.textContent = el.value + ' \u00b7 ' + price;
+      barPrice.appendChild(small);
+    }
+    return total;
+  }
   if (form) {
     form.addEventListener('change', function (e) {
       var el = e.target;
       if (!el || el.name !== 'pkg') return;
-      var price = el.getAttribute('data-price');
-      var total = parseInt(price.replace(/[^0-9]/g, ''), 10);
-      head.textContent = 'Booking ' + el.value + ' \u2014 ' + price + ', all inclusive. Pick your date below.';
-      if (slot) slot.setAttribute('data-package', el.value);
-      document.getElementById('sum-pkg').textContent = el.value;
-      document.getElementById('sum-total').textContent = price;
-      document.getElementById('sum-bal').textContent = '$' + (total - 100);
-      sum.hidden = false;
-      var nx = document.getElementById('bk-next');   /* pass 48 */
-      if (nx) {
-        document.getElementById('bk-next-pkg').textContent = el.value + ', ' + price + '.';
-        document.getElementById('bk-next-split').textContent = '$100 today, $' + (total - 100) + ' 48 hours before.';
-        nx.hidden = false;
-      }
+      var total = show(el);
       if (window.dataLayer) window.dataLayer.push({ event: 'package_select', package: el.value, price: total });
     });
+    // pass 67: Back from a package page brings the radio back checked without a change event; show its summary again
+    var restore = function () { var el = form.querySelector('input[name="pkg"]:checked'); if (el) show(el); };
+    restore();
+    window.addEventListener('pageshow', restore);
   }
-
-  // pass 67: the sticky bar is shown and hidden by assets/js/bmn.js, from the page's [data-stickybar-hide] blocks
 })();
 </script>
 <script>

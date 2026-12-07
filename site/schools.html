@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>School &amp; OSHC Movie Night Hire | Brisbane Movie Nights</title>
+<!-- pass 67: no video poster attribute (it ignores media queries, so phones fetched the 1,280 px photo first); preload the photo each width paints -->
+<link rel="preload" as="image" href="assets/photos/school-oval-poster-sm.jpg" media="(max-width: 47.5em)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/photos/school-oval-poster.jpg" media="(min-width: 47.5625em)" fetchpriority="high">
   <link rel="canonical" href="https://brisbanemovienights.com.au/school-packages/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Brisbane Movie Nights">
@@ -527,14 +530,33 @@
 .screens-note { margin-top: var(--sp-4); }
 /* pass 47: on phones three reference blocks open on a tap. pass 67: the .mfold component is in design-system.css. */
 .calc > .mfold > summary, .committee > .mfold > summary { margin: var(--sp-4); }
-/* pass 47: on phones these card sets are a row you swipe, one and a bit cards wide */
+/* pass 47: on phones these card sets are a row you swipe, one and a bit cards wide.
+   pass 67: the six attendance tips (div.drivers) join them; stacked they were 1,038 px of cards on a 390 px phone */
 @media (max-width: 39.99em) {
-  div.events, div.addons { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; gap: var(--sp-3);
+  div.events, div.addons, div.drivers { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; gap: var(--sp-3);
     overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: var(--sp-3); }
-  div.events > *, div.addons > * { scroll-snap-align: start; }
+  div.events > *, div.addons > *, div.drivers > * { scroll-snap-align: start; }
 }
-@media print { div.events, div.addons { overflow: visible; grid-auto-flow: row; } }
-@media (max-width: 22em) { div.events, div.addons { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); overflow: visible; } }
+@media print { div.events, div.addons, div.drivers { overflow: visible; grid-auto-flow: row; } }
+@media (max-width: 22em) { div.events, div.addons, div.drivers { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); overflow: visible; } }
+/* pass 67: phones see the crew larger and less blurred screen. The 16:9 poster already shows its full height in the 4:3 box,
+   so zoom past cover and sit on the crew; all four stay in frame from 320 to 639px. !important beats the inline background-size/position. */
+@media (max-width: 39.99em) {
+  .hero-film.bmn-phone-sm { background-size: auto 120% !important; background-position: 73% 90% !important; }
+}
+/* pass 67: a long lead is split. The lead keeps its first sentence or two; the rest, word for word, is this paragraph under it */
+.lead-more { max-width: var(--measure-narrow); }
+.bmn-section--dark .lead-more { color: var(--ink-on-dark-muted); }
+/* pass 67: fine print as a short list with bold lead-ins, at reading size, instead of one long grey paragraph */
+.note-list { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; gap: var(--sp-2); font-size: var(--fs-sm); color: var(--ink-body); }
+.note-list strong, .scope-travel strong { color: var(--ink); }
+.scope-travel { margin: var(--sp-4) 0 0; font-size: var(--fs-sm); }
+/* pass 67: a figure below zero says so in words next to its field (the red border alone was colour only) */
+.calc__neg { font-size: var(--fs-sm); font-weight: var(--fw-bold); color: var(--cta-ink); }
+@media (max-width: 47.9375em) {
+  /* pass 67: the hints and the result note were 12 px; phones read them at 15 px, as the design system does for other small notes */
+  .calc__row small, .calc__out p { font-size: var(--fs-sm); }
+}
 </style>
 </head>
 <body>
@@ -633,7 +655,7 @@
         <p class="hero__note">School and OSHC events are quoted, not packaged, so the screen and seating are sized to your numbers. No obligation. Expecting a whole-community crowd? See <a href="large-events.html">large events</a>.</p>
       </div>
       <div class="bmn-ph bmn-ph--4x3 has-photo hero-film bmn-phone-sm" role="img" aria-label="Our crew in front of the big inflatable screen at a school movie night, then the crowd on the oval at dusk (screen blurred)" style="background-image:url('assets/photos/school-oval-poster.jpg');background-size:cover;background-position:center;--bg-sm:url('assets/photos/school-oval-poster-sm.jpg')"><span class="bmn-blurnote" aria-hidden="true">Screen blurred</span>
-        <video class="bmn-bgvideo" poster="assets/photos/school-oval-poster.jpg" autoplay muted loop playsinline preload="none" aria-hidden="true"><source data-src="assets/video/school-oval.webm" type="video/webm"><source data-src="assets/video/school-oval.mp4" type="video/mp4"></video>
+        <video class="bmn-bgvideo" autoplay muted loop playsinline preload="none" aria-hidden="true"><source data-src="assets/video/school-oval.webm" type="video/webm"><source data-src="assets/video/school-oval.mp4" type="video/mp4"></video>
         <span class="hero-film__cap">A school movie night in Brisbane, filmed by our crew</span>
       </div>
       <!-- 8-second muted loop from the owner's Drive (Kelvin Grove school movie night, Dec 2022). No audio, no faces up close. -->
@@ -703,7 +725,9 @@
       <div>
         <span class="bmn-eyebrow">For P&amp;C committees</span>
         <h2>How a fundraiser movie night runs</h2>
-        <p class="bmn-lead">A movie night is a revenue event. Families come for the film and stay for the stalls, and the P&amp;C keeps everything it sells. Our hire fee is the one fixed cost; everything above it is yours. Here is the shape of the night from our side, so you can plan yours around it.</p>
+        <!-- pass 67: the lead was 269 characters (seven lines on a phone); its last two sentences are now the paragraph under it, word for word -->
+        <p class="bmn-lead">A movie night is a revenue event. Families come for the film and stay for the stalls, and the P&amp;C keeps everything it sells.</p>
+        <p class="lead-more">Our hire fee is the one fixed cost; everything above it is yours. Here is the shape of the night from our side, so you can plan yours around it.</p>
         <!-- OWNER TO CONFIRM: arrival / setup lead time and typical start time before publishing.
              No specific clock times are stated below on purpose. -->
         <ol class="timeline">
@@ -747,6 +771,104 @@
 </section>
 
 <!-- ======================================================================
+     WHAT WE BRING / WHAT THE SCHOOL PROVIDES — the question that stalls the deal
+     pass 67: moved up from after the term calendar to straight after the fundraiser, so a committee sees
+     the scope before the worked figures. The bands swap (this one white, the screens sunken) so they still alternate.
+     ====================================================================== -->
+<section class="bmn-section" id="included">
+  <div class="bmn-container">
+    <div class="bmn-center" style="margin-bottom: var(--sp-6);">
+      <span class="bmn-eyebrow">Clear scope for your committee</span>
+      <h2>What we bring, and what the school provides</h2>
+      <p class="bmn-lead">Who does what, with nothing left implied, so the committee can see it at a glance.</p>
+    </div>
+    <div class="scope">
+      <div class="bmn-card scope-card">
+        <h3><span class="bmn-badge bmn-badge--hot">We bring</span> In every school package</h3>
+        <ul class="incl-list">
+          <li>Available indoor and outdoor</li>
+          <li>One of three cinema screens: the 200-inch Yard Master, the 6&nbsp;m &times; 4&nbsp;m or the 10&nbsp;m &times; 8&nbsp;m (<a href="#screens">see them</a>)</li>
+          <li>High quality movie projector</li>
+          <li>Powerful speakers</li>
+          <li>Seating options available</li>
+          <li>Delivery and set-up</li>
+          <li>A crew member to run the screening from start to finish</li>
+          <li>Pack down and removal</li>
+        </ul>
+        <h3 style="margin-top: var(--sp-5);"><span class="bmn-badge">Optional</span> Add to your quote</h3>
+        <ul class="incl-list">
+          <li>Popcorn machine</li>
+          <li>Fairy floss machine</li>
+          <li>Extra seating for the front rows</li>
+          <li>Pre-show sponsor and welcome slides</li>
+        </ul>
+        <!-- pass 67: the travel line gets a bold lead-in and body colour; committees ask about it first -->
+        <p class="scope-travel"><strong>No travel fee</strong> within a 20-minute drive of the Brisbane CBD. Outside that, a travel fee may apply and it will be on your quote up front.</p>
+      </div>
+      <div class="bmn-card scope-card">
+        <h3><span class="bmn-badge bmn-badge--solid">You provide</span> What the school organises</h3>
+        <ul class="incl-list incl-list--you">
+          <li>Access to the oval or hall, with somewhere for our vehicle to unload close to the screen position</li>
+          <li>A standard power point within reach of the screen position</li>
+          <li>One contact person on the grounds for the whole event, from our arrival to our departure</li>
+          <li>Your chosen film, and a public screening licence for it</li>
+          <li>For a fundraiser: tickets, promotion, stall stock and stall volunteers</li>
+          <li>For an OSHC day: your educators with the children throughout, as usual</li>
+        </ul>
+        <!-- OWNER TO CONFIRM: who arranges the public screening licence. Many Queensland schools
+             already hold an annual co-curricular screening licence; confirm the wording above
+             matches how BMN actually handles this, and whether BMN can source it on request. -->
+        <h3 style="margin-top: var(--sp-5);"><span class="bmn-badge">Not needed</span> Things you do not have to worry about</h3>
+        <ul class="incl-list incl-list--x">
+          <li>Lifting, rigging or plugging in any cinema equipment</li>
+          <li>Someone to operate the film or the sound</li>
+          <li>Returning hire gear the next day</li>
+          <li>Cleaning up the screen area after pack-down</li>
+        </ul>
+      </div>
+    </div>
+    <div class="scope-note">
+      <p><strong>Not sure about the screening licence?</strong> Ask us when you request a quote and we will point you in the right direction. Many schools already hold one.</p>
+      <p><strong>Anything else your committee wants nailed down?</strong> Put it in the quote request. The answer will be on the quote in writing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     SCREENS FOR SCHOOLS (pass 45b, owner 18 Oct 2026): only these three are offered to schools;
+     the party-at-home packages are not. Yard Master 200-inch drawn at its maker's picture size
+     (4.42 m x 2.49 m, 16:9); the other two at their overall sizes (owner, Sep 2026).
+     pass 67: now straight after "What we bring", whose screen line links here ("see them").
+     ====================================================================== -->
+<section class="bmn-section bmn-section--sunken" id="screens" aria-labelledby="screens-title">
+  <div class="bmn-container">
+    <div class="screens-head">
+      <span class="bmn-eyebrow">Screens for schools</span>
+      <h2 id="screens-title">Three screens for school nights</h2>
+      <p class="bmn-lead">School and OSHC events use one of these three screens, not the party-at-home packages. Which one depends on your hall or oval and your numbers, and your quote names it.</p>
+    </div>
+    <div class="screens">
+      <article class="bmn-card screen-card">
+        <div class="screen-card__fig"><svg class="glyph" viewBox="0 0 114 88" role="img" aria-label="The Yard Master 200-inch screen beside a 1.7 metre person, to scale"><line class="glyph__ground" x1="0" y1="84" x2="114" y2="84"/><rect class="glyph__screen" x="11" y="59.1" width="44.2" height="24.9" rx="0.6"/><g class="glyph__person"><circle cx="4.5" cy="68.2" r="1.3"/><rect x="3" y="70" width="3" height="14" rx="1.2"/></g></svg></div>
+        <h3>Yard Master 200-inch screen</h3>
+        <p>200 inches on the diagonal: a picture about 4.4&nbsp;m wide and 2.5&nbsp;m high.</p>
+      </article>
+      <article class="bmn-card screen-card">
+        <div class="screen-card__fig"><svg class="glyph" viewBox="0 0 114 88" role="img" aria-label="The 6 by 4 metre inflatable screen beside a 1.7 metre person, to scale"><line class="glyph__ground" x1="0" y1="84" x2="114" y2="84"/><rect class="glyph__screen" x="11" y="44.0" width="60.0" height="40.0" rx="0.6"/><g class="glyph__person"><circle cx="4.5" cy="68.2" r="1.3"/><rect x="3" y="70" width="3" height="14" rx="1.2"/></g></svg></div>
+        <h3><span class="bmn-nowrap">6&nbsp;m &times; 4&nbsp;m</span> inflatable screen</h3>
+        <p>6 metres wide and 4 metres high overall.</p>
+      </article>
+      <article class="bmn-card screen-card screen-card--big">
+        <div class="screen-card__fig"><svg class="glyph" viewBox="0 0 114 88" role="img" aria-label="The 10 by 8 metre screen beside a 1.7 metre person, to scale"><line class="glyph__ground" x1="0" y1="84" x2="114" y2="84"/><rect class="glyph__screen" x="11" y="4.0" width="100.0" height="80.0" rx="0.6"/><g class="glyph__person"><circle cx="4.5" cy="68.2" r="1.3"/><rect x="3" y="70" width="3" height="14" rx="1.2"/></g></svg></div>
+        <h3><span class="bmn-nowrap">10&nbsp;m &times; 8&nbsp;m</span> screen</h3>
+        <p>Our largest screen: 10 metres wide and 8 metres high overall.</p>
+      </article>
+    </div>
+    <p class="bmn-muted screens-note">Drawn to one scale beside a 1.7&nbsp;m person. The 200-inch screen is shown at its picture size; the other two at their overall size.</p>
+  </div>
+</section>
+
+<!-- ======================================================================
      THE MONEY — worked illustrative structure + calculator
      Every figure here is an illustrative input the visitor is invited to change.
      None of it is a claim about a past event, a typical result, or a BMN price.
@@ -757,7 +879,9 @@
 <div>
 <span class="bmn-eyebrow">Show the committee the numbers</span>
 <h2>What a fundraiser night can look like on paper</h2>
-<p class="bmn-lead">Committees say yes to a structure, not a vibe. Here is how the revenue lines stack up against the costs, using round illustrative figures so you can see the shape. Your school’s numbers will be different, and that is the point: swap in your own in the calculator.</p>
+<!-- pass 67: the lead was 263 characters (seven lines on a phone); the rest is now the paragraph under it, word for word -->
+<p class="bmn-lead">Committees say yes to a structure, not a vibe.</p>
+<p class="lead-more">Here is how the revenue lines stack up against the costs, using round illustrative figures so you can see the shape. Your school’s numbers will be different, and that is the point: swap in your own in the calculator.</p>
 <details class="mfold" open=""><summary>Show the example figures</summary><span class="illus">Illustrative structure, not a result</span><div class="ledger-wrap"><table aria-describedby="ledger-note" class="ledger">
 <thead>
 <tr><th scope="col">Line</th><th scope="col">Working</th><th scope="col">Illustrative</th></tr>
@@ -772,7 +896,12 @@
 <tr class="neg"><td>Less: Brisbane Movie Nights hire<span class="sub">Screen, sound, seating, crew, delivery, pack-down, add-ons</span></td><td>Your itemised quote</td><td>− [your quote]</td></tr>
 <tr class="tot"><td colspan="2">What the P&amp;C keeps</td><td>$4,900 − [your quote]</td></tr>
 </tbody>
-</table></div><p class="bmn-muted" id="ledger-note" style="margin-top: var(--sp-3); font-size: var(--fs-sm);">Every figure above is a placeholder chosen to make the arithmetic easy to follow. None of it describes a past event or a typical outcome. The hire line is deliberately blank because we quote each school on its own numbers. Ticket prices, average spend and sponsor rates are yours to set.</p></details>
+</table></div><!-- pass 67: the 290-character grey note is now three short lines with bold lead-ins, word for word -->
+<ul class="note-list" id="ledger-note">
+<li><strong>Every figure above is a placeholder</strong> chosen to make the arithmetic easy to follow. None of it describes a past event or a typical outcome.</li>
+<li><strong>The hire line is deliberately blank</strong> because we quote each school on its own numbers.</li>
+<li><strong>Ticket prices, average spend and sponsor rates</strong> are yours to set.</li>
+</ul></details>
 
 
 </div>
@@ -781,44 +910,52 @@
 <h3>Run your own numbers</h3>
 <p>Starting values are the illustrative ones from the table. Replace every field with your school’s own estimates. Nothing is sent anywhere; the sums happen on this page.</p>
 </div>
+<!-- pass 67: each hint is tied to its field (aria-describedby), and a figure below zero gets a hint in words next to it (empty and hidden until then) -->
 <details class="mfold" open=""><summary>Work out your own figures</summary><form class="calc__body" id="calc-form" novalidate="">
 <div class="calc__two">
 <div class="calc__row">
 <label for="c-fam">Family tickets sold</label>
-<div class="calc__field"><input id="c-fam" inputmode="numeric" min="0" name="fam" step="1" type="number" value="120"/></div>
-<small>Advance sales through the school</small>
+<div class="calc__field"><input aria-describedby="c-fam-hint c-fam-neg" id="c-fam" inputmode="numeric" min="0" name="fam" step="1" type="number" value="120"/></div>
+<small id="c-fam-hint">Advance sales through the school</small>
+<small class="calc__neg" id="c-fam-neg" hidden=""></small>
 </div>
 <div class="calc__row">
 <label for="c-tix">Ticket price per family</label>
-<div class="calc__field" data-prefix="$"><input id="c-tix" inputmode="decimal" min="0" name="tix" step="1" type="number" value="20"/></div>
+<div class="calc__field" data-prefix="$"><input aria-describedby="c-tix-neg" id="c-tix" inputmode="decimal" min="0" name="tix" step="1" type="number" value="20"/></div>
+<small class="calc__neg" id="c-tix-neg" hidden=""></small>
 </div>
 </div>
 <div class="calc__two">
 <div class="calc__row">
 <label for="c-ppl">People attending</label>
-<div class="calc__field"><input id="c-ppl" inputmode="numeric" min="0" name="ppl" step="1" type="number" value="300"/></div>
-<small>Adults and children through the gate</small>
+<div class="calc__field"><input aria-describedby="c-ppl-hint c-ppl-neg" id="c-ppl" inputmode="numeric" min="0" name="ppl" step="1" type="number" value="300"/></div>
+<small id="c-ppl-hint">Adults and children through the gate</small>
+<small class="calc__neg" id="c-ppl-neg" hidden=""></small>
 </div>
 <div class="calc__row">
 <label for="c-spend">Average stall spend per person</label>
-<div class="calc__field" data-prefix="$"><input id="c-spend" inputmode="decimal" min="0" name="spend" step="0.5" type="number" value="9"/></div>
-<small>Food, drinks, popcorn and fairy floss combined</small>
+<div class="calc__field" data-prefix="$"><input aria-describedby="c-spend-hint c-spend-neg" id="c-spend" inputmode="decimal" min="0" name="spend" step="0.5" type="number" value="9"/></div>
+<small id="c-spend-hint">Food, drinks, popcorn and fairy floss combined</small>
+<small class="calc__neg" id="c-spend-neg" hidden=""></small>
 </div>
 </div>
 <div class="calc__two">
 <div class="calc__row">
 <label for="c-spon">Sponsorship total</label>
-<div class="calc__field" data-prefix="$"><input id="c-spon" inputmode="decimal" min="0" name="spon" step="50" type="number" value="500"/></div>
+<div class="calc__field" data-prefix="$"><input aria-describedby="c-spon-neg" id="c-spon" inputmode="decimal" min="0" name="spon" step="50" type="number" value="500"/></div>
+<small class="calc__neg" id="c-spon-neg" hidden=""></small>
 </div>
 <div class="calc__row">
 <label for="c-stock">Stall stock costs</label>
-<div class="calc__field" data-prefix="$"><input id="c-stock" inputmode="decimal" min="0" name="stock" step="50" type="number" value="700"/></div>
+<div class="calc__field" data-prefix="$"><input aria-describedby="c-stock-neg" id="c-stock" inputmode="decimal" min="0" name="stock" step="50" type="number" value="700"/></div>
+<small class="calc__neg" id="c-stock-neg" hidden=""></small>
 </div>
 </div>
 <div class="calc__row">
 <label for="c-hire">Brisbane Movie Nights quote</label>
-<div class="calc__field" data-prefix="$"><input id="c-hire" inputmode="decimal" min="0" name="hire" placeholder="Enter your quote" step="50" type="number"/></div>
-<small>Leave blank until you have your itemised quote. <a href="#quote">Request one</a> and drop it in.</small>
+<div class="calc__field" data-prefix="$"><input aria-describedby="c-hire-hint c-hire-neg" id="c-hire" inputmode="decimal" min="0" name="hire" placeholder="Enter your quote" step="50" type="number"/></div>
+<small id="c-hire-hint">Leave blank until you have your itemised quote. <a href="#quote">Request one</a> and drop it in.</small>
+<small class="calc__neg" id="c-hire-neg" hidden=""></small>
 </div>
 </form><div class="calc__out">
 <dl>
@@ -848,7 +985,8 @@
       <h2>What gets families through the gate</h2>
       <p class="bmn-lead">The hire cost is fixed. Attendance is the lever. These are the things that move it, in the order we would tackle them.</p>
     </div>
-    <div class="drivers">
+    <!-- pass 67: a swipe row on phones (as the add-ons are); a Tab stop only while it really scrolls (bmn.js part 10) -->
+    <div class="drivers" role="group" aria-label="Six ways to bring families in" tabindex="0" data-scroll-region="Six ways to bring families in">
       <article class="bmn-card driver">
         <h3><b>1</b> Pick the film first, then the date</h3>
         <p>A recent family title that the students already want to see does the promotion for you. Choose it before you print anything, and check the rating suits the youngest students you expect.</p>
@@ -885,7 +1023,9 @@
 <div class="bmn-center" style="margin-bottom: var(--sp-6);">
 <span class="bmn-eyebrow">Plan it on the term calendar</span>
 <h2>Working back from the night</h2>
-<p class="bmn-lead">School events are planned around the term calendar. Here is a working timeline that fits inside one term, with the committee meeting where it usually falls. The earlier you start, the more dates you have to choose from. <a href="#planner">See it all as a one-page planner</a>.</p>
+<!-- pass 67: the lead was 253 characters (seven lines on a phone); the rest is now the paragraph under it, word for word -->
+<p class="bmn-lead">School events are planned around the term calendar. Here is a working timeline that fits inside one term, with the committee meeting where it usually falls.</p>
+<p class="lead-more">The earlier you start, the more dates you have to choose from. <a href="#planner">See it all as a one-page planner</a>.</p>
 </div>
 <details class="mfold" open=""><summary>Show the timeline</summary><ol class="term">
 <li class="now">
@@ -931,100 +1071,6 @@
          planning advice for the school, not a statement of BMN's own booking rules. -->
 
 </div>
-</section>
-
-<!-- ======================================================================
-     WHAT WE BRING / WHAT THE SCHOOL PROVIDES — the question that stalls the deal
-     ====================================================================== -->
-<!-- ======================================================================
-     SCREENS FOR SCHOOLS (pass 45b, owner 18 Oct 2026): only these three are offered to schools;
-     the party-at-home packages are not. Yard Master 200-inch drawn at its maker's picture size
-     (4.42 m x 2.49 m, 16:9); the other two at their overall sizes (owner, Sep 2026).
-     ====================================================================== -->
-<section class="bmn-section" id="screens" aria-labelledby="screens-title">
-  <div class="bmn-container">
-    <div class="screens-head">
-      <span class="bmn-eyebrow">Screens for schools</span>
-      <h2 id="screens-title">Three screens for school nights</h2>
-      <p class="bmn-lead">School and OSHC events use one of these three screens, not the party-at-home packages. Which one depends on your hall or oval and your numbers, and your quote names it.</p>
-    </div>
-    <div class="screens">
-      <article class="bmn-card screen-card">
-        <div class="screen-card__fig"><svg class="glyph" viewBox="0 0 114 88" role="img" aria-label="The Yard Master 200-inch screen beside a 1.7 metre person, to scale"><line class="glyph__ground" x1="0" y1="84" x2="114" y2="84"/><rect class="glyph__screen" x="11" y="59.1" width="44.2" height="24.9" rx="0.6"/><g class="glyph__person"><circle cx="4.5" cy="68.2" r="1.3"/><rect x="3" y="70" width="3" height="14" rx="1.2"/></g></svg></div>
-        <h3>Yard Master 200-inch screen</h3>
-        <p>200 inches on the diagonal: a picture about 4.4&nbsp;m wide and 2.5&nbsp;m high.</p>
-      </article>
-      <article class="bmn-card screen-card">
-        <div class="screen-card__fig"><svg class="glyph" viewBox="0 0 114 88" role="img" aria-label="The 6 by 4 metre inflatable screen beside a 1.7 metre person, to scale"><line class="glyph__ground" x1="0" y1="84" x2="114" y2="84"/><rect class="glyph__screen" x="11" y="44.0" width="60.0" height="40.0" rx="0.6"/><g class="glyph__person"><circle cx="4.5" cy="68.2" r="1.3"/><rect x="3" y="70" width="3" height="14" rx="1.2"/></g></svg></div>
-        <h3>6&nbsp;m &times; 4&nbsp;m inflatable screen</h3>
-        <p>6 metres wide and 4 metres high overall.</p>
-      </article>
-      <article class="bmn-card screen-card screen-card--big">
-        <div class="screen-card__fig"><svg class="glyph" viewBox="0 0 114 88" role="img" aria-label="The 10 by 8 metre screen beside a 1.7 metre person, to scale"><line class="glyph__ground" x1="0" y1="84" x2="114" y2="84"/><rect class="glyph__screen" x="11" y="4.0" width="100.0" height="80.0" rx="0.6"/><g class="glyph__person"><circle cx="4.5" cy="68.2" r="1.3"/><rect x="3" y="70" width="3" height="14" rx="1.2"/></g></svg></div>
-        <h3>10&nbsp;m &times; 8&nbsp;m screen</h3>
-        <p>Our largest screen: 10 metres wide and 8 metres high overall.</p>
-      </article>
-    </div>
-    <p class="bmn-muted screens-note">Drawn to one scale beside a 1.7&nbsp;m person. The 200-inch screen is shown at its picture size; the other two at their overall size.</p>
-  </div>
-</section>
-
-<section class="bmn-section bmn-section--sunken" id="included">
-  <div class="bmn-container">
-    <div class="bmn-center" style="margin-bottom: var(--sp-6);">
-      <span class="bmn-eyebrow">Clear scope for your committee</span>
-      <h2>What we bring, and what the school provides</h2>
-      <p class="bmn-lead">Who does what, with nothing left implied, so the committee can see it at a glance.</p>
-    </div>
-    <div class="scope">
-      <div class="bmn-card scope-card">
-        <h3><span class="bmn-badge bmn-badge--hot">We bring</span> In every school package</h3>
-        <ul class="incl-list">
-          <li>Available indoor and outdoor</li>
-          <li>One of three cinema screens: the 200-inch Yard Master, the 6&nbsp;m &times; 4&nbsp;m or the 10&nbsp;m &times; 8&nbsp;m (<a href="#screens">see them</a>)</li>
-          <li>High quality movie projector</li>
-          <li>Powerful speakers</li>
-          <li>Seating options available</li>
-          <li>Delivery and set-up</li>
-          <li>A crew member to run the screening from start to finish</li>
-          <li>Pack down and removal</li>
-        </ul>
-        <h3 style="margin-top: var(--sp-5);"><span class="bmn-badge">Optional</span> Add to your quote</h3>
-        <ul class="incl-list">
-          <li>Popcorn machine</li>
-          <li>Fairy floss machine</li>
-          <li>Extra seating for the front rows</li>
-          <li>Pre-show sponsor and welcome slides</li>
-        </ul>
-        <p class="bmn-muted" style="margin-bottom:0;">No travel fee within a 20-minute drive of the Brisbane CBD. Outside that, a travel fee may apply and it will be on your quote up front.</p>
-      </div>
-      <div class="bmn-card scope-card">
-        <h3><span class="bmn-badge bmn-badge--solid">You provide</span> What the school organises</h3>
-        <ul class="incl-list incl-list--you">
-          <li>Access to the oval or hall, with somewhere for our vehicle to unload close to the screen position</li>
-          <li>A standard power point within reach of the screen position</li>
-          <li>One contact person on the grounds for the whole event, from our arrival to our departure</li>
-          <li>Your chosen film, and a public screening licence for it</li>
-          <li>For a fundraiser: tickets, promotion, stall stock and stall volunteers</li>
-          <li>For an OSHC day: your educators with the children throughout, as usual</li>
-        </ul>
-        <!-- OWNER TO CONFIRM: who arranges the public screening licence. Many Queensland schools
-             already hold an annual co-curricular screening licence; confirm the wording above
-             matches how BMN actually handles this, and whether BMN can source it on request. -->
-        <h3 style="margin-top: var(--sp-5);"><span class="bmn-badge">Not needed</span> Things you do not have to worry about</h3>
-        <ul class="incl-list incl-list--x">
-          <li>Lifting, rigging or plugging in any cinema equipment</li>
-          <li>Someone to operate the film or the sound</li>
-          <li>Returning hire gear the next day</li>
-          <li>Cleaning up the screen area after pack-down</li>
-        </ul>
-      </div>
-    </div>
-    <div class="scope-note">
-      <p><strong>Not sure about the screening licence?</strong> Ask us when you request a quote and we will point you in the right direction. Many schools already hold one.</p>
-      <p><strong>Anything else your committee wants nailed down?</strong> Put it in the quote request. The answer will be on the quote in writing.</p>
-    </div>
-  </div>
 </section>
 
 <!-- ======================================================================
@@ -1087,7 +1133,7 @@
 <h2 id="planner-title">Your movie-night planner, on one page</h2>
 <p>The timeline and the to-do list from this page as a checklist to take to the meeting. Fill in the blanks, tick as you go, or print it.</p>
 </div>
-<button class="bmn-btn bmn-btn--primary planner__print" data-print-planner="" hidden="" type="button">Print the planner</button>
+<button class="bmn-btn bmn-btn--secondary planner__print" data-print-planner="" hidden="" type="button">Print the planner</button><!-- pass 67: secondary, not red; red is kept for the quote and booking actions -->
 </div>
 <details class="mfold" open=""><summary>Show the planner</summary><div class="planner__fill">
 <label class="planner__blank"><span>Date, or dates to ask about</span><input autocomplete="off" type="text"/></label>
@@ -1146,7 +1192,9 @@
       <div>
         <span class="bmn-eyebrow">For OSHC directors and vacation care coordinators</span>
         <h2>All-day indoor cinema for the school holidays</h2>
-        <p class="bmn-lead">Indoor cinema packages for OSHC are available for all day long school holiday movie and gaming fun. We set up in your hall or multi-purpose room, run the program for the day and pack it all away before pick-up.</p>
+        <!-- pass 67: the lead was 210 characters (six lines on a phone); its second sentence is now the paragraph under it, word for word -->
+        <p class="bmn-lead">Indoor cinema packages for OSHC are available for all day long school holiday movie and gaming fun.</p>
+        <p>We set up in your hall or multi-purpose room, run the program for the day and pack it all away before pick-up.</p>
         <p>You are not running a fundraiser. You are filling a roster of holiday days. This one runs indoors, with your educators in the room and nothing for your team to operate. That is a different job from a P&amp;C night, and we quote it differently.</p>
         <h3>What an OSHC day can look like</h3>
         <p style="font-size: var(--fs-sm);">An example shape only. We build the day around your session times and age groups.</p>
@@ -1203,7 +1251,8 @@
       <h2>Popcorn, fairy floss and other add-ons</h2>
       <p class="bmn-lead">Popcorn and fairy floss machines, front-row seating and sponsor slides can all go on your quote.</p>
     </div>
-    <div class="addons" tabindex="0" role="region" aria-label="Add-ons; scrolls sideways on small screens">
+    <!-- pass 67: a Tab stop only while the row really scrolls (bmn.js part 10); a group, not one more named region in the landmarks list -->
+    <div class="addons" role="group" aria-label="Add-ons" tabindex="0" data-scroll-region="Add-ons">
       <article class="bmn-card addon">
         <div class="bmn-ph has-photo bmn-lazybg bmn-phone-sm" role="img" aria-label="Our popcorn machine, lit up beside the seating (screen blurred)" style="--bg:url('assets/photos/popcorn-machine.jpg');background-size:cover;background-position:center 40%;--bg-sm:url('assets/photos/popcorn-machine-sm.jpg')"><span class="bmn-blurnote" aria-hidden="true">Screen blurred</span><span>Our popcorn machine, lit up beside the seating</span></div>
         <div class="addon__body"><h3>Popcorn machine</h3><p>The smell alone sells tickets. Run it from your stall and keep the takings.</p></div>
@@ -1305,13 +1354,16 @@
   </div>
 </section>
 
-<section class="bmn-section bmn-section--dark" id="quote" data-stickybar-hide>
+<!-- pass 67: id="quote" is on the quote box, not on the section, so every "Get a school quote" lands on the form button (on a phone the copy column stacks above the box, and the button used to land on its heading, 534 px short). The section keeps data-stickybar-hide. -->
+<section class="bmn-section bmn-section--dark" data-stickybar-hide>
   <div class="bmn-container">
     <div class="quote-wrap">
       <div>
         <span class="bmn-eyebrow">Request a quote</span>
         <h2>Tell us about your school event</h2>
-        <p class="bmn-lead">Schools and OSHC events are quoted, not packaged. A year-level reward in the hall, a whole-community fundraiser on the oval and a five-day vacation care program are different jobs. Give us the basics and we will come back with an itemised figure you can put in front of the committee or the service manager.</p>
+        <!-- pass 67: the lead was 307 characters (eight lines on a phone); the rest is now the paragraph under it, word for word -->
+        <p class="bmn-lead">Schools and OSHC events are quoted, not packaged.</p>
+        <p class="lead-more">A year-level reward in the hall, a whole-community fundraiser on the oval and a five-day vacation care program are different jobs. Give us the basics and we will come back with an itemised figure you can put in front of the committee or the service manager.</p>
         <ul class="quote-points">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><strong>No obligation.</strong> A quote is a quote. Take it to the committee and come back when you are ready.</div></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Everything itemised.</strong> Screen, seating, crew, add-ons and any travel fee, listed line by line so it drops straight into the calculator above.</div></li>
@@ -1319,18 +1371,18 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Prefer to talk?</strong> Call <a href="tel:1800560823">1800 560 823</a> or email <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a>.</div></li>
         </ul>
       </div>
-      <div class="bmn-booking">
+      <div class="bmn-booking" id="quote">
         <div class="bmn-booking__head">
           <h3>School and OSHC quote request</h3>
           <p>Handy to have ready: preferred dates, indoor or outdoor, and a rough head count. Also tell us what it is: a P&amp;C fundraiser, an OSHC holiday day, an end-of-term reward or an incursion.</p>
         </div>
         <div class="bmn-booking__body">
           <div class="bmn-slot bmn-sophiie" data-integration="sophiie">
-            <!-- SOPHIIE AI ENQUIRY FORM: the live site's own form ("Book or Request a Quote", https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5), checked 18 Oct 2026. It opens in a new tab, as on the live Contact page. On WordPress keep this link, or show the form in the page with <iframe src="https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5" title="Book or request a quote" loading="lazy" style="width:100%;min-height:960px;border:0"></iframe> (the form allows framing). Success page for the form's redirect setting: /quote-received/. -->
+            <!-- SOPHIIE AI ENQUIRY FORM: the live site's own form ("Book or Request a Quote", https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5), checked 18 Oct 2026. pass 67: it opens in the same tab (no target=_blank), so the form's redirect to /quote-received/ replaces this page and Back works normally; the live Contact page opened a new tab. On WordPress keep this link, or, only if the owner wants it and staging shows the success redirect leaves the frame, show the form in the page with <iframe src="https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5" title="Book or request a quote" loading="lazy" style="width:100%;min-height:960px;border:0"></iframe> (the form allows framing). Success page for the form's redirect setting: /quote-received/. -->
             <span class="bmn-sophiie__k">School &amp; OSHC quote</span>
-            <p class="bmn-sophiie__p">Our quote form opens in a new tab. It asks for:</p>
+            <p class="bmn-sophiie__p">Our quote form asks for:</p>
             <ul class="bmn-sophiie__fields"><li>Your name, email and phone</li><li>The address</li><li>The service and a preferred date</li><li>How we can help, plus any photos or documents</li></ul>
-            <a class="bmn-btn bmn-btn--primary bmn-sophiie__btn" href="https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5" target="_blank" rel="noopener" data-sophiie-form>Open the quote form<span class="bmn-sr"> (opens in a new tab)</span></a>
+            <a class="bmn-btn bmn-btn--primary bmn-sophiie__btn" href="https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5" data-sophiie-form>Open the quote form</a>
             <p class="bmn-sophiie__alt">Prefer to talk? Call <a href="tel:1800560823">1800 560 823</a>.</p>
           </div>
         </div>
@@ -1566,6 +1618,9 @@
         var v = parseFloat(i.value), bad = !isNaN(v) && v < 0;
         if (bad) below = true;
         if (bad) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid');
+        // pass 67: say it next to the field too, not only with the red border
+        var hint = document.getElementById(i.id + '-neg');
+        if (hint) { hint.textContent = bad ? 'Below zero, counted as 0' : ''; hint.hidden = !bad; }
       });
       set('o-note', (below ? 'Figures below zero are counted as 0. ' : '') + (net < 0 ? 'With these figures the costs are more than the takings. ' : '') + (hasHire()
         ? 'Estimate only, from the figures you entered. Not a quote and not a prediction of your result.'
@@ -1666,7 +1721,7 @@
       if (a) push('contact_click', { method: a.getAttribute('href').split(':')[0] });
       var c = ev.target.closest && ev.target.closest('.bmn-btn, .bmn-pkg__foot a');
       if (c) {
-        var sec = c.closest('section, header, footer');
+        var sec = c.closest('#quote, section, header, footer');   // pass 67: #quote is the quote box now, not its section; keeps location 'quote'
         push('cta_click', {
           label: (c.textContent || '').trim().slice(0, 60),
           location: (sec && (sec.id || sec.className.split(' ')[0])) || 'page'

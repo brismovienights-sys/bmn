@@ -4,7 +4,8 @@
 <html lang="en-AU">
 <title>About Us | Brisbane Movie Nights</title>
 <!-- pass 53: the hero photo is this page's largest element on phones; fetch it early -->
-<link rel="preload" as="image" href="assets/photos/picnic-night-sm.jpg" media="(max-width: 47.5em)" fetchpriority="high">
+<!-- pass 67: a 4:3 phone crop cut at this hero's 55% focal point (52 KB; it was the 75 KB portrait file). The shared picnic-night-sm.jpg is cut at 50% for the package cards. -->
+<link rel="preload" as="image" href="assets/photos/picnic-night-about-sm.jpg" media="(max-width: 47.5em)" fetchpriority="high">
 <link rel="canonical" href="https://brisbanemovienights.com.au/about/">
 <meta name="description" content="A family-owned Brisbane pop-up cinema business with ten years of parties at home, school ovals, OSHC days, workplaces and community screenings.">
 <meta property="og:type" content="website">
@@ -216,6 +217,15 @@
 [hidden] { display: none !important; }
 /* Keep the phone number and the nav button on one line each */
 .bmn-nav__phone, .bmn-nav__cta { white-space: nowrap; }
+/* pass 67: a long lead is split. The lead keeps its first sentence; the rest, word for word, is this paragraph under it */
+.lead-more { max-width: var(--measure-narrow); }
+.hero .lead-more { max-width: 54ch; color: var(--ink-on-dark-muted); }
+/* pass 67: the map is 480 units wide and shrinks with the phone (288px wide at 320px), so its 14-17px labels showed
+   at 8.4-10.2px. 20 units shows at 12px or more from 320px up; at 32em the map reaches its full 480px and the
+   desktop sizes show as they are. */
+@media (max-width: 31.99em) {
+  .rm-label, .rm-label--sm, .rm-label--cbd { font-size: 20px; }
+}
 </style>
 
 <a class="bmn-skip" href="#main">Skip to content</a>
@@ -291,13 +301,15 @@
       <div>
         <span class="bmn-eyebrow">About us</span>
         <h1>A family business that brings the cinema to you</h1>
-        <p class="bmn-lead">For ten years we have been putting big screens up on Brisbane lawns, ovals, decks, halls and car parks. We deliver everything, run the film and pack it all away, so the person who booked us gets to enjoy the night too.</p>
+        <!-- pass 67: the lead was 218 characters (six lines on a phone); its second sentence is now the paragraph under it, word for word -->
+        <p class="bmn-lead">For ten years we have been putting big screens up on Brisbane lawns, ovals, decks, halls and car parks.</p>
+        <p class="lead-more">We deliver everything, run the film and pack it all away, so the person who booked us gets to enjoy the night too.</p>
         <div class="bmn-btn-row">
           <a class="bmn-btn bmn-btn--primary bmn-btn--lg" href="packages.html">Compare the packages</a>
           <a class="bmn-btn bmn-btn--ghost bmn-btn--lg" href="#lanes">Schools and workplaces</a>
         </div>
       </div>
-      <div class="bmn-ph bmn-ph--4x3 has-photo bmn-phone-sm" style="background-image:url('assets/photos/picnic-night.jpg');background-size:cover;background-position:center 55%;--bg-sm:url('assets/photos/picnic-night-sm.jpg')" role="img" aria-label="One of our set-ups: a fairy-lit screen above a long, low picnic table with cushions and lanterns">
+      <div class="bmn-ph bmn-ph--4x3 has-photo bmn-phone-sm" style="background-image:url('assets/photos/picnic-night.jpg');background-size:cover;background-position:center 55%;--bg-sm:url('assets/photos/picnic-night-about-sm.jpg')" role="img" aria-label="One of our set-ups: a fairy-lit screen above a long, low picnic table with cushions and lanterns">
         <span>One of our set-ups: a fairy-lit screen above a long, low picnic table</span>
       </div>
     </div>
@@ -322,7 +334,7 @@
       <figure class="bmn-gal__item"><a href="assets/photos/cushioned-deck.jpg" data-lightbox aria-label="Enlarge: Floor cushions on a covered deck (screen blurred)"><img src="assets/photos/cushioned-deck-sm.jpg" alt="Round floor cushions on patterned ground covers facing the screen on a covered deck (the screen is blurred)" width="1400" height="1050" loading="lazy" decoding="async"></a><figcaption>Floor cushions on a covered deck (screen blurred)</figcaption></figure>
       <figure class="bmn-gal__item"><a href="assets/photos/cushioned-lawn.jpg" data-lightbox aria-label="Enlarge: Floor cushions on a lawn at dusk, facing the screen"><img src="assets/photos/cushioned-lawn-sm.jpg" alt="Children on round floor cushions and ground covers on a lawn at dusk, facing the screen, with the projector and speakers in front" width="1400" height="1120" loading="lazy" decoding="async"></a><figcaption>Floor cushions on a lawn at dusk, facing the screen</figcaption></figure>
       <figure class="bmn-gal__item"><a href="assets/photos/bigbed-sunset.jpg" data-lightbox aria-label="Enlarge: Air-beds on the lawn at sunset"><img src="assets/photos/bigbed-sunset-sm.jpg" alt="Guests on made-up air-beds on the lawn at sunset, seen from behind, with the popcorn machine to one side" width="1400" height="1058" loading="lazy" decoding="async"></a><figcaption>Air-beds on the lawn at sunset</figcaption></figure>
-      <figure class="bmn-gal__item"><a href="assets/photos/divein-night.jpg" data-lightbox aria-label="Enlarge: Dive-In after dark, watched from the pool (film blurred)"><img src="assets/photos/divein-night-sm.jpg" alt="Children on floats in a lit pool at night, watching the big screen at the end of the pool (the film on screen is blurred)" width="1050" height="1400" loading="lazy" decoding="async"></a><figcaption>Dive-In after dark, watched from the pool (film blurred)</figcaption></figure>
+      <figure class="bmn-gal__item"><a href="assets/photos/divein-night.jpg" data-lightbox aria-label="Enlarge: Dive-In after dark, watched from the pool (film blurred)"><img src="assets/photos/divein-night-sm.jpg" alt="Children on floats in a lit pool at night, watching the big screen at the end of the pool (the film on screen is blurred)" width="720" height="544" loading="lazy" decoding="async"></a><figcaption>Dive-In after dark, watched from the pool (film blurred)</figcaption></figure>
       <figure class="bmn-gal__item"><a href="assets/photos/picnic-balloons.jpg" data-lightbox aria-label="Enlarge: A Luxury Picnic table under the screen"><img src="assets/photos/picnic-balloons-sm.jpg" alt="A low picnic table with woven placemats and gold cutlery, pink balloons under the screen" width="1400" height="1045" loading="lazy" decoding="async"></a><figcaption>A Luxury Picnic table under the screen</figcaption></figure>
     </div>
   </div>
@@ -339,7 +351,7 @@
       <li><b>5</b><span>party packages from $350, each delivered, set up and packed down</span></li>
       <!-- The insurance figure was taken off the site at the owner's request (4 Oct 2026). -->
       <li><b>Blue Card</b><span>held by every crew member: the Queensland Working with Children Check</span></li>
-      <li><b>3</b><span>screen sizes, from a 135-inch screen to a 10&nbsp;m &times; 8&nbsp;m screen</span></li>
+      <li><b>3</b><span>screen sizes, from a 135-inch screen to a <span class="bmn-nowrap">10&nbsp;m &times; 8&nbsp;m</span> screen</span></li>
     </ul>
   </div>
 </section>
@@ -398,7 +410,7 @@
   <rect class="glyph__screen" x="11" y="44.0" width="60.0" height="40.0" rx="0.6"/>
   <g class="glyph__person"><circle cx="4.5" cy="68.2" r="1.3"/><rect x="3" y="70" width="3" height="14" rx="1.2"/></g>
 </svg></div>
-        <h3>6&nbsp;m &times; 4&nbsp;m inflatable</h3>
+        <h3><span class="bmn-nowrap">6&nbsp;m &times; 4&nbsp;m</span> inflatable</h3>
         <p>A big outdoor screen for parties at home and school nights.</p>
       </article>
       <article class="bmn-card screen-card screen-card--big">
@@ -407,7 +419,7 @@
   <rect class="glyph__screen" x="11" y="4.0" width="100.0" height="80.0" rx="0.6"/>
   <g class="glyph__person"><circle cx="4.5" cy="68.2" r="1.3"/><rect x="3" y="70" width="3" height="14" rx="1.2"/></g>
 </svg></div>
-        <h3>10&nbsp;m &times; 8&nbsp;m screen</h3>
+        <h3><span class="bmn-nowrap">10&nbsp;m &times; 8&nbsp;m</span> screen</h3>
         <p>Our largest screen, for school ovals, parks and community crowds.</p>
         <a href="large-events.html">Large events</a>
       </article>
@@ -470,7 +482,7 @@
         <p>We are based in Brisbane and cover the whole metro area. There is <strong>no travel fee within a 20-minute drive of the CBD</strong>.</p>
         <p>Further out, a travel fee may apply. For a party you see it before you pay your deposit; for a school, corporate or community event it is a line on the quote. Nothing is added afterwards.</p>
         <p>Ipswich, the Gold Coast and the Sunshine Coast are on request. Ask when you get in touch.</p>
-        <p><a href="areas.html">Suburbs we cover, north to south</a></p>
+        <p><a class="bmn-tap" href="areas.html">Suburbs we cover, north to south</a></p><!-- pass 67: .bmn-tap makes this 24 px link a 44 px target without moving anything -->
         <!-- OWNER TO CONFIRM: Ipswich, Gold Coast and Sunshine Coast "on request" comes from the old
              Wix site's About and School/Corporate pages. Delete that line if it no longer applies. -->
         <ul class="legend">

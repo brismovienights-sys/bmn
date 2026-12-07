@@ -207,10 +207,12 @@
 
    DEFAULT STATE = "home" arrangement, with nothing demoted. The calendar sits
    in the hero because parties are the only lane that can transact on the
-   page; schools are the very next thing after the packages; corporate is
-   present, compact, low. Choosing SCHOOL or OFFICE swaps the hero panel,
-   re-orders the sections, re-orders the FAQ, rewrites the lead, the sticky
-   bar and the closing call. Nothing is removed from the page in any state.
+   page; the packages come next, then how a party night runs and the review
+   (pass 67: a parent no longer scrolls past the school content to reach
+   them); schools follow, corporate is present, compact, low. Choosing SCHOOL
+   or OFFICE swaps the hero panel, re-orders the sections, re-orders the FAQ
+   (in the DOM, pass 67), rewrites the lead, the sticky bar and the closing
+   call. Nothing is removed from the page in any state.
 
    THE ONE CINEMA DEVICE: the ticket. The booking shell is a ticket with a
    tear-off stub, and the stub IS the deposit: $100 on the stub, the balance
@@ -287,6 +289,16 @@ main > #trust-strip { order: 1; }   /* pass 29: straight under the hero */
   background:
     linear-gradient(90deg, rgba(7,11,34,.82) 0%, rgba(7,11,34,.62) 55%, rgba(7,11,34,.35) 100%),
     linear-gradient(180deg, rgba(7,11,34,.15) 0%, rgba(7,11,34,.35) 60%, var(--navy-950) 100%);
+}
+/* pass 67: phones and tablets: the page's h1 (the 12px kicker) ran onto the lit screen in the photo at 3.1:1. A darker
+   band at the very top keeps it at about 6:1 (measured on this still) and the screen below stays bright. Re-check
+   against the real drone footage. The desktop veil is unchanged. */
+@media (max-width: 62.4375em) {
+  .hero__veil {
+    background:
+      linear-gradient(180deg, rgba(7,11,34,.55) 0%, rgba(7,11,34,.15) 22%, rgba(7,11,34,.35) 60%, var(--navy-950) 100%),
+      linear-gradient(90deg, rgba(7,11,34,.82) 0%, rgba(7,11,34,.62) 55%, rgba(7,11,34,.35) 100%);
+  }
 }
 .hero__inner {
   display: grid; gap: var(--sp-7);
@@ -412,6 +424,28 @@ main > #trust-strip { order: 1; }   /* pass 29: straight under the hero */
   .lane__d { display: none; }
   .lane { min-height: 3.5rem; padding: .7rem .8rem; }
 }
+/* pass 67: wherever the long line under an option (.lane__d) is hidden (phones, and the two-column hero on a
+   1,000-1,240px laptop) its price went with it, so a phone showed three bare words and the first price sat at the
+   bottom edge of the screen. .lane__s is the short line that shows instead ("From $350" / "Quoted"): it never shows
+   together with .lane__d, and display:none keeps the hidden one out of the radio's name. */
+.lane__s { display: none; font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 600; line-height: 1.25; color: var(--ink-on-dark-muted); }
+.lane:has(input:checked) .lane__s, .lane.is-on .lane__s { color: var(--navy-600); }
+@container lanes (max-width: 33rem) { .lane__s { display: block; } }
+@media (max-width: 34em) {
+  .lane__s { display: block; }
+  /* the hint stays the fieldset's description for screen readers, but is not drawn: the cards and the page's own
+     change say it, and its 36px goes to the price and the button */
+  .lanes__hint { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+}
+/* phones: the icon beside the name and the short line under both, so a card is 66px tall instead of 73px and still
+   carries the price. A name that cannot fit beside its icon (a 320px phone, larger text) wraps under it. Under 22em
+   (very large text) the cards keep their one-per-row layout from the 22em block above. */
+@media (min-width: 22.0625em) and (max-width: 34em) {
+  .lane { display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; column-gap: .375rem; row-gap: .125rem; min-height: var(--tap); padding: .625rem .3rem; }
+  .lane__i { width: 1.25rem; height: 1.25rem; }
+  .lane__s { flex: 0 0 100%; }
+  .lane:has(input:checked)::after, .lane.is-on::after { top: .4rem; right: .4rem; width: .45rem; height: .45rem; }
+}
 
 /* pass 48: the hero's own buttons, matched to the option chosen */
 .hero__cta { margin: 0 0 var(--sp-6); }
@@ -424,6 +458,16 @@ main > #trust-strip { order: 1; }   /* pass 29: straight under the hero */
 .hero__cta .bmn-btn--ghost:hover { border-color: #fff; background: rgba(255,255,255,.08); }
 @media (max-width: 34em) { .hero__cta .bmn-btn { flex: 1 1 100%; } }
 @media print { .hero__cta { display: none !important; } }
+/* pass 67: phones: the buttons come straight after the options, so the promise, a price (on the Home card) and
+   "Pick a date" share the first screen down to a 360 x 640 phone; the lead paragraph and the terms follow. Visual
+   order only: the lead has no links, so the Tab order is unchanged, and wider screens keep lead-then-buttons.
+   Elementor: the hero container's per-device Order setting. */
+@media (max-width: 34em) {
+  .hero__copy { display: flex; flex-direction: column; }
+  .hero__cta { order: 1; }
+  .hero__lead { order: 2; }
+  .hero__facts { order: 3; }
+}
 
 /* ---- Lead copy: one paragraph per audience, plus the neutral one ---------- */
 .hero__lead { max-width: 46ch; color: var(--ink-on-dark-muted); font-size: var(--fs-lead); line-height: 1.5; margin: 0 0 var(--sp-6); }
@@ -504,11 +548,16 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 
 /* ==========================================================================
    SECTION ORDER PER LANE (JS also moves the nodes; CSS covers no-JS)
-   default/home: parties · schools · how · proof · corporate · faq · encore
-   school:       schools · parties · how · proof · corporate · faq · encore
-   office:       corporate · parties · schools · how · proof · faq · encore
+   default/home: parties · how · proof · schools · corporate · faq · encore
+   school:       schools · proof · corporate · faq · parties · how · encore
+   office:       corporate · parties · how · proof · schools · faq · encore
+   Keep these in step with ORDER in the lane script, so the Tab order is the
+   order on screen in every lane.
+   pass 67: by default (and for parties) how a night runs and the review come
+   straight after the packages; schools moved from 20 to 45, after the review,
+   and the source order is now the default order, so it holds without JS too.
    ========================================================================== */
-#parties { order: 10; } #schools { order: 20; } #how { order: 30; } #proof { order: 40; } #corporate { order: 50; } #faq { order: 60; } #encore { order: 70; }
+#parties { order: 10; } #schools { order: 45; } #how { order: 30; } #proof { order: 40; } #corporate { order: 50; } #faq { order: 60; } #encore { order: 70; }
 :is(html[data-lane="school"], html:has(#lane-pick input[value="school"]:checked)) #schools { order: 5; }
 :is(html[data-lane="office"], html:has(#lane-pick input[value="office"]:checked)) #corporate { order: 5; }
 
@@ -531,31 +580,29 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 }
 @media (min-width: 56.25em) { .feature { grid-template-columns: minmax(0, 1.25fr) minmax(360px, .75fr); } }
 .feature__media { position: relative; background: var(--navy-900); min-height: 260px; }
-/* height:100% with aspect-ratio:16/9 still sizes the width from the height, so
-   the video box grew wider than its column and painted straight over the copy
-   beside it. Pinning it to the frame fixes the overlap at every width. */
-.feature__media .video { position: absolute; inset: 0; height: 100%; width: 100%; aspect-ratio: auto; border-radius: 0; }
-@media (max-width: 56.1875em) { .feature__media { min-height: 0; aspect-ratio: 16 / 9; } }
+/* pass 67: the Platinum film is the design system's featured video (.bmn-vid--feature): the same red play disc as the
+   other video on this page, "Play video" under it, and the caption under the frame instead of over the photo. From
+   900px the frame fills the photo column with the caption along its foot; it is pinned to the column, because
+   height:100% with aspect-ratio:16/9 sized the width from the height and painted the frame over the copy beside it.
+   Below 900px it is a 16:9 frame with the caption under it. */
+.feature__media .bmn-vid { display: flex; flex-direction: column; height: 100%; }
+.feature__media .bmn-vid__link { flex: 1 1 auto; border-radius: 0; box-shadow: none; }
+.feature__media .bmn-vid figcaption { margin: 0; padding: var(--sp-3) var(--sp-5); color: var(--ink-on-dark-muted); }
+@media (min-width: 56.25em) {
+  .feature__media .bmn-vid { position: absolute; inset: 0; }
+  .feature__media .bmn-vid__link { aspect-ratio: auto; }
+}
+@media (max-width: 56.1875em) { .feature__media { min-height: 0; } }
 .feature__body { padding: var(--sp-5); display: flex; flex-direction: column; }
 @media (min-width: 56.25em) { .feature__body { padding: var(--sp-6); } }
-.feature__flag { display: inline-flex; align-self: flex-start; margin-bottom: var(--sp-3); background: var(--cta); color: #fff; }
+/* pass 67: navy (bmn-badge--solid in the markup), like every flag on a light surface; it was red, the colour of the buttons */
+.feature__flag { display: inline-flex; align-self: flex-start; margin-bottom: var(--sp-3); }
 .feature__body h3 { font-size: var(--fs-h2); margin-bottom: var(--sp-1); }
 .feature__tag { color: var(--ink-muted); margin: 0 0 var(--sp-4); }
 .feature__body .bmn-pkg__incl { margin-bottom: var(--sp-5); }
 .feature__body .bmn-pkg__foot { margin-top: auto; padding-top: 0; }
 
-/* Video placeholder blocks (16:9). The real embed lives in the comment next to each. */
-.video {
-  position: relative; aspect-ratio: 16 / 9; display: grid; place-content: center; text-align: center;
-  background: linear-gradient(135deg, var(--navy-900), var(--navy-700) 60%, var(--navy-600));
-  color: rgba(255,255,255,.85); border-radius: var(--r-md); overflow: hidden; padding: var(--sp-4);
-}
-.video::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, rgba(174,184,224,.2), transparent 55%); }
-.video > * { position: relative; }
-.video__play { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto var(--sp-3); background: #fff; display: grid; place-content: center; box-shadow: var(--shadow-md); }
-.video__play::after { content: ""; width: 0; height: 0; border-style: solid; border-width: 11px 0 11px 19px; border-color: transparent transparent transparent var(--navy-700); margin-left: 4px; }
-.video__id { font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: #fff; }
-.video__role { font-size: var(--fs-sm); color: rgba(255,255,255,.75); max-width: 36ch; margin: var(--sp-1) auto 0; }
+/* pass 67: the page's own video tile (.video, .video__play, .video__role) is gone: the Platinum film uses .bmn-vid--feature */
 
 /* Price + the ticket stub in figures: .stubline, in design-system.css (pass 67) */
 
@@ -564,8 +611,35 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 @media (min-width: 37.5em) { .pkg-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 68.75em) { .pkg-grid { grid-template-columns: repeat(4, 1fr); gap: var(--sp-4); } .pkg-grid .bmn-pkg__foot .bmn-btn { padding-inline: var(--sp-3); } }   /* pass 30: all four buttons on one line */
 @media (min-width: 68.75em) and (max-width: 74.9375em) { .pkg-grid .bmn-pkg__foot .bmn-btn { font-size: .9375rem; padding-inline: var(--sp-2); } }   /* pass 32: and from 1,100 px */
+/* pass 67: phones: the four cards are a row you swipe, one card and the edge of the next in view, instead of four
+   stacked cards of about 800px (5.6 screens before the next section). It is the v3.20 swipe row of the galleries and
+   the cross-sell (snap to each card, 84% wide, the row's own 6px of room for the focus ring as in v3.28 §4); a card
+   that gets keyboard focus scrolls into view (assets/js/bmn.js part 7) and the row is a Tab stop only while it
+   scrolls (part 10, data-scroll-region; without JavaScript it keeps its tabindex). The inclusion lists are left out of the row so a whole card fits between the
+   header and the booking bar; every list is on packages.html and its package page, behind "What's included".
+   From 600px the two- and four-column grids are unchanged. */
+@media (max-width: 37.4375em) {
+  .pkg-grid {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    gap: var(--sp-3); padding: 6px 6px var(--sp-3); margin: -6px -6px 0; scroll-padding-inline: 6px;
+  }
+  .pkg-grid > .bmn-pkg { scroll-snap-align: start; }
+  .pkg-grid .bmn-pkg__incl { display: none; }
+}
+/* very large text (under 22em across): a list again, so no word has to break inside a card (as the v3.20 rows) */
+@media (max-width: 22em) {
+  .pkg-grid { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); overflow: visible; scroll-snap-type: none; padding: 0; margin: 0; }
+}
+@media print { .pkg-grid { overflow: visible; grid-auto-flow: row; } }
 .pkg-note { margin-top: var(--sp-6); max-width: 70ch; }
 .pkg-note p { margin: 0; }
+/* pass 67: the fine print under the cards is three short lines at reading size with a bold lead-in each (it was one
+   343-character paragraph at 14px in grey, about ten lines on a phone) */
+.pkg-note__list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-3); color: var(--ink-body); line-height: 1.5; }
+.pkg-note__list li { margin: 0; }
+.pkg-note__list b { color: var(--ink); font-weight: 700; }
+.pkg-note .pkg-note__more { margin-top: var(--sp-4); }
 
 /* ==========================================================================
    SCHOOLS & OSHC — off-axis: copy left, the oval photo breaking the right edge
@@ -577,6 +651,8 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
   .schools__grid { grid-template-columns: minmax(0, 1fr) minmax(380px, .85fr); gap: var(--sp-8); align-items: start; }
 }
 .schools__photo { aspect-ratio: 4 / 3; border-radius: var(--r-md) 0 0 var(--r-md); }
+/* pass 67: same photo as the Schools hero; on phones zoom past cover onto the crew (all four stay in frame), less blurred screen. Desktop (5:4, full poster) unchanged. */
+@media (max-width: 39.99em) { .schools__photo.bmn-phone-sm { background-size: auto 120% !important; background-position: 73% 90% !important; } }
 @media (min-width: 90em), (min-width: 56.25em) and (min-resolution: 1.5dppx) { .hero__video--photo { background-image: var(--bg-xl) !important; } }   /* pass 30: 2,200 px copy on big screens; pass 31: and on 2x laptops */
 @media (min-width: 60em) {
   .schools__photo { margin-right: calc((min(100vw, var(--container)) - 100vw) / 2 - var(--gutter)); aspect-ratio: 5 / 4; }   /* pass 30: to the edge at any width */
@@ -616,6 +692,9 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 .run b { display: block; color: #fff; font-weight: 600; }
 .run span { font-size: var(--fs-sm); color: var(--ink-on-dark-muted); }
 .run + p { margin-top: var(--sp-5); font-size: var(--fs-sm); color: var(--ink-on-dark-muted); }
+/* pass 67: phones: the time sits above its step, as the package pages and booking-confirmed's steps do; beside a 6em
+   time column the descriptions had 210-240px a line */
+@media (max-width: 32.5em) { .run li { grid-template-columns: 1fr; gap: var(--sp-1); } }
 
 /* ==========================================================================
    PROOF — one qualitative slot per lane
@@ -644,20 +723,24 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 
 /* ==========================================================================
    FAQ — native details; the current lane's questions float to the top
+   pass 67: in the DOM, not with CSS order. The source is in the home order
+   (the deposit and space questions, then the general three, then school and
+   office), and the lane script re-sorts the items from that order on every
+   lane change, so keyboard and screen-reader order is the order on screen.
+   (CSS order showed the general questions first but Tab reached them last.)
    ========================================================================== */
 #faq .bmn-faq { display: grid; }
-#faq .bmn-faq__item { order: 10; }
-#faq .bmn-faq__item[data-for="all"] { order: 5; }
-:is(html[data-lane="school"], html:has(#lane-pick input[value="school"]:checked)) #faq .bmn-faq__item[data-for="school"] { order: 1; }
-:is(html[data-lane="office"], html:has(#lane-pick input[value="office"]:checked)) #faq .bmn-faq__item[data-for="office"] { order: 1; }
-html[data-lane="home"][data-chosen] #faq .bmn-faq__item[data-for="home"] { order: 1; }
 #faq .bmn-faq__q { font-size: var(--fs-h4); }
 
 /* ==========================================================================
    ENCORE — the closing call, one line per lane
    ========================================================================== */
-.encore { position: relative; background: var(--navy-950); color: var(--ink-on-dark); overflow: hidden; }
-.encore::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50% 60% at 50% 100%, rgba(214,219,240,.12), transparent 70%); }
+/* pass 67: the closing band has its own navy (brand navy-700, not the footer's navy-950) and its glow at the top, so it
+   reads as the page's last moment instead of the top of the footer; the glow sat on the seam. Text stays at 7.8:1
+   (muted) and 15.6:1 (white) on navy-700. The footer gets a hairline as a backstop. */
+.encore { position: relative; background: var(--navy-700); color: var(--ink-on-dark); overflow: hidden; }
+.encore::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 70% at 50% 0%, rgba(214,219,240,.14), transparent 70%); }
+.bmn-footer { border-top: 1px solid var(--border-on-dark); }
 .encore .bmn-container { position: relative; }
 .encore .bmn-eyebrow { color: var(--navy-100); }
 .encore h2 { color: #fff; font-size: var(--fs-h1); max-width: 12.4em; }   /* pass 67: em, not 18ch */
@@ -704,9 +787,8 @@ html[data-lane="home"][data-chosen] #faq .bmn-faq__item[data-for="home"] { order
 #proof .bmn-container { text-align: center; }   /* pass 28: a centred pull quote now the fact list has moved */
 #proof .home-review, #proof .proof-note { margin-inline: auto; }
 #proof .home-review blockquote::before { content: "\201C"; display: block; font-size: 3rem; line-height: .5; margin-bottom: var(--sp-3); color: var(--red-400); }
-a.video { text-decoration: none; }
-a.video:hover .video__play { transform: scale(1.06); }
-.video__play { transition: transform var(--dur-fast) var(--ease); }
+/* pass 67: phones read the quote from the left (design-system.css v3.28 §3); the eyebrow above it goes left with it */
+@media (max-width: 39.99em) { #proof .bmn-container { text-align: left; } }
 [hidden] { display: none !important; }
 
 /* Nav */
@@ -725,8 +807,6 @@ a.video:hover .video__play { transform: scale(1.06); }
   }
 }
 .hero__h1 { display: block; font-family: var(--font-body); line-height: 1.5; }   /* pass 38: the kicker line is now the page's h1 */
-/* pass 37: video caption panel */
-.video__role { display: table; margin-inline: auto; padding: 4px 12px; border-radius: var(--r-md); background: rgba(7,11,34,.78); color: #fff; }
 /* pass 45: the live homepage's video, under the run of the night */
 .how-vid { margin: var(--sp-6) 0; }
 /* pass 45b: when the visitor picks School, the party packages and the party-at-home run of the night sit below the FAQ */
@@ -819,19 +899,33 @@ a.video:hover .video__play { transform: scale(1.06); }
   </div>
   <!--
     REAL MARKUP — ELEMENTOR. This is a Section/Container background, not an HTML widget.
+    pass 67: phones get the still, never the YouTube player. The prototype preloads bigbed-sunset-sm.jpg for phones and
+    it is the page's largest paint (LCP); a YouTube background with "Play On Mobile" on would load the player and stream
+    video into that same spot on every phone, cost the prototype never shows, with no pause control (WCAG 2.2.2).
     Edit the hero Section → Style → Background → Background Type: Video
       Video Link ............ https://www.youtube.com/watch?v=ctLmdA2bSyM
       Start Time / End Time . (leave as currently set on the live site)
       Play Once ............. Off   (loops)
-      Play On Mobile ........ On
+      Play On Mobile ........ Off   (phones show the Background Fallback below)
       Privacy Mode .......... On    (Elementor then serves it from youtube-nocookie.com)
-      Background Fallback ... upload a still from the drone footage — shown while the video
-                              loads and wherever autoplay is refused
-    Then Background Overlay → Color: #070B22 at ~55% opacity (this page's .hero__veil does the
-    same job in CSS; use one or the other, not both).
+      Background Fallback ... the phone still, bigbed-sunset-sm.jpg (the crop this page preloads for phones);
+                              also shown while the video loads and wherever autoplay is refused
+    Preload that still for phones only, from wp_head (as this page's <head> does):
+      <link rel="preload" as="image" href=".../bigbed-sunset-sm.jpg" media="(max-width: 47.5em)" fetchpriority="high">
+    Desktop keeps the film, started only after the page has loaded and the browser is idle, and not at all with
+    Save-Data, a 2G connection or prefers-reduced-motion (the rules of assets/js/bmn.js part 6), with a visible
+    pause button over it (an HTML widget). If the owner wants motion on phones, use a short self-hosted clip under the
+    same rules, not YouTube. On staging, check that no youtube.com or googlevideo.com request fires at 390px.
+    Then Background Overlay → a gradient, not a flat colour: #070B22 at about 55% at the top edge, fading to about 15%
+    by a fifth of the way down, as this page's .hero__veil does on phones and tablets (pass 67: under the old veil the
+    page's h1 measured 3:1 where it crosses the lit screen, and a flat 55% would not lift that corner either; the new
+    veil measures about 6:1 there on the still). Use the overlay or .hero__veil, not both, and re-check the kicker's
+    contrast against the real footage.
 
-    REAL MARKUP — RAW EMBED, if the hero is ever built as an HTML widget instead
-    (same settings: privacy domain, muted, looped, inline on mobile, autoplay, no controls):
+    REAL MARKUP — RAW EMBED, if the hero is ever built as an HTML widget instead. Never as static markup: a script
+    inserts the player only from 47.5625em wide (min-width media query), after load and idle, and not with Save-Data,
+    2G or reduced motion, so phones never request it. The element it inserts (privacy domain, muted, looped, inline,
+    autoplay, no controls):
     <div style="position:absolute;inset:0;overflow:hidden;z-index:-3;pointer-events:none">
       <iframe
         src="https://www.youtube-nocookie.com/embed/ctLmdA2bSyM?autoplay=1&mute=1&loop=1&playlist=ctLmdA2bSyM&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1"
@@ -853,9 +947,11 @@ a.video:hover .video__play { transform: scale(1.06); }
       <fieldset class="lanes" id="lane-pick" aria-describedby="lane-hint">
         <legend class="lanes__q">Where&rsquo;s the cinema going?</legend>
         <div class="lanes__row">
-          <label class="lane"><input type="radio" name="for" value="home" checked autocomplete="off"><svg class="lane__i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8v9.7h13V9.8"/><path d="M10 19.5v-5h4v5"/></svg><span class="lane__t">Home</span><span class="lane__d">Parties from $350</span></label>
-          <label class="lane"><input type="radio" name="for" value="school" autocomplete="off"><svg class="lane__i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 9.5 12 5l9.5 4.5L12 14 2.5 9.5Z"/><path d="M6.5 11.6v4.6c1.6 1.4 3.5 2.1 5.5 2.1s3.9-.7 5.5-2.1v-4.6"/><path d="M21.5 9.5v5.5"/></svg><span class="lane__t">School</span><span class="lane__d">Movie nights &amp; OSHC</span></label>
-          <label class="lane"><input type="radio" name="for" value="office" autocomplete="off"><svg class="lane__i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M9 7.5h2m2 0h2M9 11h2m2 0h2M9 14.5h2m2 0h2"/><path d="M10.5 20.5v-3h3v3"/></svg><span class="lane__t">Office</span><span class="lane__d">Staff &amp; client nights</span></label>
+          <!-- pass 67: .lane__s is the short line shown wherever .lane__d is hidden (phones, the two-column laptop hero), so the price stays on the first screen -->
+          <label class="lane"><input type="radio" name="for" value="home" checked autocomplete="off"><svg class="lane__i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8v9.7h13V9.8"/><path d="M10 19.5v-5h4v5"/></svg><span class="lane__t">Home</span><span class="lane__d">Parties from $350</span><span class="lane__s">From $350</span></label>
+          <label class="lane"><input type="radio" name="for" value="school" autocomplete="off"><svg class="lane__i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 9.5 12 5l9.5 4.5L12 14 2.5 9.5Z"/><path d="M6.5 11.6v4.6c1.6 1.4 3.5 2.1 5.5 2.1s3.9-.7 5.5-2.1v-4.6"/><path d="M21.5 9.5v5.5"/></svg><span class="lane__t">School</span><span class="lane__d">Movie nights &amp; OSHC</span><span class="lane__s">Quoted</span></label>
+          <label class="lane"><input type="radio" name="for" value="office" autocomplete="off"><svg class="lane__i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M9 7.5h2m2 0h2M9 11h2m2 0h2M9 14.5h2m2 0h2"/><path d="M10.5 20.5v-3h3v3"/></svg><span class="lane__t">Office</span><span class="lane__d">Staff &amp; client nights</span><span class="lane__s">Quoted</span></label>
+          <!-- OWNER TO CONFIRM: the third option says "Office", which matches the headline's word ("your office becomes the cinema"); the menu says "Corporate Events" and Contact says "A workplace or event". Should it read "Workplace" (the headline word would change with it)? And do large or community events belong in this option, with its short line saying so? -->
         </div>
         <span class="lanes__hint" id="lane-hint">Choose one and the page rearranges itself to suit.</span>
       </fieldset>
@@ -874,15 +970,18 @@ a.video:hover .video__play { transform: scale(1.06); }
         <a class="bmn-btn bmn-btn--primary bmn-btn--lg" href="#panel-school" data-lane-to="school" data-cta-lane="school">Get a school quote</a>
         <a class="bmn-btn bmn-btn--primary bmn-btn--lg" href="#panel-office" data-lane-to="office" data-cta-lane="office">Get a corporate quote</a>
       </div>
+      <!-- pass 67: the deposit terms are on the ticket right beside (or under) this list, so the first line is the price alone -->
       <ul class="hero__facts" aria-label="The terms">
-        <li><b>Parties at home from $350.</b> $100 holds the date; the balance is due 48 hours before the event.</li>
+        <li><b>Parties at home from $350.</b></li>
         <li><b>Delivery, set-up and pack-down included</b>, no travel fee within a 20-minute drive of the Brisbane CBD.</li>
         <li><b>Schools, OSHC and workplaces are quoted</b> — in writing, sized to your numbers.</li>
       </ul>
     </div>
 
     <!-- ---- THE STAGE: one panel per lane; the headline decides which is up ---- -->
-    <div class="stage" id="stage" aria-live="polite" aria-atomic="false">
+    <!-- pass 67: not a live region. #lane-announce already says what changed; as a live region the stage would read the
+         whole new panel on top of it, and on WordPress every Amelia re-render (a month change, a time picked). -->
+    <div class="stage" id="stage">
 
       <!-- HOME · the ticket. Stub = $100 deposit. Body = the Amelia widget. -->
       <div class="panel ticket ticket--light" id="panel-home" data-panel="home">
@@ -908,6 +1007,7 @@ a.video:hover .video__play { transform: scale(1.06); }
             <li>Choose a package</li>
             <li>Pay $100</li>
           </ol>
+          <!-- OWNER TO CONFIRM: the real order of the Amelia booking steps. This strip (and the line under the calendar) says date, then package, then pay $100; Book Now asks for the package first. Ask the developer to confirm Amelia's order and make both pages say it. -->
           <!-- AMELIA: paste the shortcode here, e.g. [ameliastepbooking] or [ameliabooking].
                Each of the five party packages is an Amelia service with a $100 deposit
                configured. Schools and corporate are never Amelia services — they go to
@@ -944,11 +1044,11 @@ a.video:hover .video__play { transform: scale(1.06); }
                contact role (P&C / OSHC / staff), preferred term or date, expected
                headcount, indoor or outdoor, fundraiser or program. -->
           <div class="bmn-slot bmn-sophiie" role="region" aria-label="School quote request" data-integration="sophiie">
-            <!-- SOPHIIE AI ENQUIRY FORM: the live site's own form ("Book or Request a Quote", https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5), checked 18 Oct 2026. It opens in a new tab, as on the live Contact page. On WordPress keep this link, or show the form in the page with <iframe src="https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5" title="Book or request a quote" loading="lazy" style="width:100%;min-height:960px;border:0"></iframe> (the form allows framing). Success page for the form's redirect setting: /quote-received/. -->
+            <!-- SOPHIIE AI ENQUIRY FORM: the live site's own form ("Book or Request a Quote", https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5), checked 18 Oct 2026. pass 67: it opens in the same tab (no target=_blank), so the form's redirect to /quote-received/ replaces this page and Back works normally; the live Contact page opened a new tab. On WordPress keep this link, or, only if the owner wants it and staging shows the success redirect leaves the frame, show the form in the page with <iframe src="https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5" title="Book or request a quote" loading="lazy" style="width:100%;min-height:960px;border:0"></iframe> (the form allows framing). Success page for the form's redirect setting: /quote-received/. -->
             <span class="bmn-sophiie__k">School &amp; OSHC quote</span>
-            <p class="bmn-sophiie__p">Our quote form opens in a new tab. It asks for:</p>
+            <p class="bmn-sophiie__p">Our quote form asks for:</p>
             <ul class="bmn-sophiie__fields"><li>Your name, email and phone</li><li>The address</li><li>The service and a preferred date</li><li>How we can help, plus any photos or documents</li></ul>
-            <a class="bmn-btn bmn-btn--primary bmn-sophiie__btn" href="https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5" target="_blank" rel="noopener" data-sophiie-form>Open the quote form<span class="bmn-sr"> (opens in a new tab)</span></a>
+            <a class="bmn-btn bmn-btn--primary bmn-sophiie__btn" href="https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5" data-sophiie-form>Open the quote form</a>
             <p class="bmn-sophiie__alt">Prefer to talk? Call <a href="tel:1800560823">1800 560 823</a>.</p>
           </div>
           <ul class="quote-panel__list">
@@ -972,11 +1072,11 @@ a.video:hover .video__play { transform: scale(1.06); }
           <!-- SOPHIIE AI: paste the corporate enquiry form embed here (a second Sophiie
                form, or the same form with an "event type" field — whichever is set up). -->
           <div class="bmn-slot bmn-sophiie" role="region" aria-label="Corporate quote request" data-integration="sophiie">
-            <!-- SOPHIIE AI ENQUIRY FORM: the live site's own form ("Book or Request a Quote", https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5), checked 18 Oct 2026. It opens in a new tab, as on the live Contact page. On WordPress keep this link, or show the form in the page with <iframe src="https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5" title="Book or request a quote" loading="lazy" style="width:100%;min-height:960px;border:0"></iframe> (the form allows framing). Success page for the form's redirect setting: /quote-received/. -->
+            <!-- SOPHIIE AI ENQUIRY FORM: the live site's own form ("Book or Request a Quote", https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5), checked 18 Oct 2026. pass 67: it opens in the same tab (no target=_blank), so the form's redirect to /quote-received/ replaces this page and Back works normally; the live Contact page opened a new tab. On WordPress keep this link, or, only if the owner wants it and staging shows the success redirect leaves the frame, show the form in the page with <iframe src="https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5" title="Book or request a quote" loading="lazy" style="width:100%;min-height:960px;border:0"></iframe> (the form allows framing). Success page for the form's redirect setting: /quote-received/. -->
             <span class="bmn-sophiie__k">Corporate quote</span>
-            <p class="bmn-sophiie__p">Our quote form opens in a new tab. It asks for:</p>
+            <p class="bmn-sophiie__p">Our quote form asks for:</p>
             <ul class="bmn-sophiie__fields"><li>Your name, email and phone</li><li>The address</li><li>The service and a preferred date</li><li>How we can help, plus any photos or documents</li></ul>
-            <a class="bmn-btn bmn-btn--primary bmn-sophiie__btn" href="https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5" target="_blank" rel="noopener" data-sophiie-form>Open the quote form<span class="bmn-sr"> (opens in a new tab)</span></a>
+            <a class="bmn-btn bmn-btn--primary bmn-sophiie__btn" href="https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5" data-sophiie-form>Open the quote form</a>
             <p class="bmn-sophiie__alt">Prefer to talk? Call <a href="tel:1800560823">1800 560 823</a>.</p>
           </div>
           <ul class="quote-panel__list">
@@ -1000,7 +1100,8 @@ a.video:hover .video__play { transform: scale(1.06); }
   </div>
 </section>
 
-<div class="bmn-factstrip" id="trust-strip" role="region" aria-label="Why people book us">
+<!-- pass 67: not a named region (home had 11 landmarks); the three facts read as a plain list -->
+<div class="bmn-factstrip" id="trust-strip">
   <div class="bmn-container"><ul class="bmn-clean bmn-factstrip__list">
     <li><b>10 years</b> <span>of Brisbane cinema nights</span></li>
     <li><b>Blue Cards</b> <span>held by every crew member</span></li>
@@ -1026,10 +1127,14 @@ a.video:hover .video__play { transform: scale(1.06); }
       <div class="feature__media">
         <!-- VIDEO PLACEHOLDER · YouTube _vHR05c56C0 · role: "Brisbane Movie Nights Platinum Package" walkthrough.
              It earns its place here: the featured package, shown running, next to its price. -->
-        <a class="video bmn-phone-sm" href="https://www.youtube.com/watch?v=_vHR05c56C0" data-yt="_vHR05c56C0" style="background:url('assets/photos/platinum-deck.jpg') center/cover, url('assets/art/pkg-chesterfield.svg') center/cover, var(--navy-900);--bg-sm:url('assets/photos/platinum-deck-sm.jpg'), url('assets/art/pkg-chesterfield.svg')" aria-label="Screen blurred. Watch a Platinum set-up, filmed by us at a Brisbane home. Play the video." target="_blank" rel="noopener"><span class="bmn-blurnote" aria-hidden="true">Screen blurred</span>
-          <div class="video__play" aria-hidden="true"></div>
-          <div class="video__role">Watch a Platinum set-up, filmed by us at a Brisbane home</div>
-        </a>
+        <!-- pass 67: the design system's featured video (.bmn-vid--feature): the red play disc used by every video, the caption under the frame.
+             The link's name holds the words shown on it in the order they come ("Screen blurred", "Play video"), so voice control finds it. -->
+        <figure class="bmn-vid bmn-vid--feature">
+          <a class="bmn-vid__link bmn-phone-sm" href="https://www.youtube.com/watch?v=_vHR05c56C0" data-yt="_vHR05c56C0" style="background:url('assets/photos/platinum-deck.jpg') center/cover, url('assets/art/pkg-chesterfield.svg') center/cover, var(--navy-900);--bg-sm:url('assets/photos/platinum-deck-sm.jpg'), url('assets/art/pkg-chesterfield.svg')" aria-label="Screen blurred. Play video: a Platinum set-up, filmed by us at a Brisbane home" target="_blank" rel="noopener"><span class="bmn-blurnote" aria-hidden="true">Screen blurred</span>
+            <span class="bmn-vid__tag" aria-hidden="true"><span class="bmn-vid__play"></span><span class="bmn-vid__t">Play video</span></span>
+          </a>
+          <figcaption>Watch a Platinum set-up, filmed by us at a Brisbane home</figcaption>
+        </figure>
         <!--
           REAL MARKUP — paste into an Elementor HTML widget (or use the Video widget with
           Privacy Mode on and "Suggested videos: current channel"):
@@ -1045,13 +1150,14 @@ a.video:hover .video__play { transform: scale(1.06); }
         -->
       </div>
       <div class="feature__body">
-        <span class="bmn-badge feature__flag">Featured</span>
+        <span class="bmn-badge bmn-badge--solid feature__flag">Featured</span>
         <!-- OWNER TO CONFIRM: Platinum as the featured package. Move the flag if another sells better. -->
         <h3 id="pkg-platinum">Platinum</h3>
         <p class="feature__tag">Chesterfield air-lounges for ten, fairy lights and a popcorn machine, with a technician on site for the night.</p>
         <div class="bmn-pkg__price"><span class="bmn-price"><span class="bmn-price__cur">$</span>650</span> <small>delivered &amp; set up</small></div>
+        <!-- pass 67: "Deposit", the word a parent uses ("Stub" was the design system's name for it; the class stays) -->
         <div class="stubline" aria-label="How the price is paid">
-          <span>Stub</span><span><b>$100</b> today, holds the date</span>
+          <span>Deposit</span><span><b>$100</b> today, holds the date</span>
           <span>Balance</span><span><b>$550</b> due 48 hours before the event</span>
         </div>
         <ul class="bmn-pkg__incl">
@@ -1062,23 +1168,28 @@ a.video:hover .video__play { transform: scale(1.06); }
           <li>A technician on site for the night</li>
         </ul>
         <!-- From the live Platinum page, Oct 2026. Add-ons there: extra chesterfields $50, drinks bar $100. -->
+        <!-- pass 67: one booking label site-wide, "Pick a date" (the package name for screen readers); the deposit line above already gives the split, so the note keeps only what it adds -->
         <div class="bmn-pkg__foot">
-          <a class="bmn-btn bmn-btn--primary bmn-btn--block" href="#book" data-pkg="Platinum — $650">Book Platinum</a>
-          <p class="bmn-pkg__note">$100 now, $550 due 48 hours before. Nothing to collect or return.</p>
+          <a class="bmn-btn bmn-btn--primary bmn-btn--block" href="#book" data-pkg="Platinum — $650">Pick a date<span class="bmn-sr"> for Platinum</span></a>
+          <p class="bmn-pkg__note">Nothing to collect or return.</p>
         </div>
       </div>
     </article>
 
     <!-- Card lines from the live package pages, Oct 2026; photos match each package page (live photo over an illustration). -->
-    <div class="pkg-grid">
+    <!-- pass 67: the design system's one package card (design-system.css, "Package price card"): "Pick a date" with the
+         package name for screen readers, "What's included", the deposit line. On phones this is a row you swipe; with
+         JavaScript it is a Tab stop only while it scrolls (assets/js/bmn.js part 10), without it it keeps the Tab stop, as the
+         other scroll boxes do. A group, not a region, so it adds no landmark. -->
+    <div class="pkg-grid" role="group" aria-label="Party packages" tabindex="0" data-scroll-region="Party packages">
 
       <article class="bmn-pkg">
         <div class="bmn-ph bmn-ph--4x3 bmn-pkg__media has-photo bmn-lazybg" role="img" aria-label="Cushioned Comfort set-up (screen blurred)" style="--bg:url('assets/photos/cushioned-deck-sm.jpg'), url('assets/art/pkg-cushioned.svg');background-size:cover;background-position:center"><span class="bmn-blurnote" aria-hidden="true">Screen blurred</span><span>Cushioned Comfort set-up</span></div>
         <div class="bmn-pkg__body">
-          <h3 class="bmn-pkg__name"><a href="package-cushioned-comfort.html" style="color:inherit;text-decoration:none">Cushioned Comfort</a></h3>
+          <h3 class="bmn-pkg__name"><a href="package-cushioned-comfort.html">Cushioned Comfort</a></h3>
           <p class="bmn-pkg__tag">The classic birthday at home.</p>
           <div class="bmn-pkg__price"><span class="bmn-price"><span class="bmn-price__cur">$</span>350</span></div>
-          <div class="stubline"><span>Stub</span><span><b>$100</b> now</span><span>Balance</span><span><b>$250</b> due 48 hours before</span></div>
+          <div class="stubline"><span>Deposit</span><span><b>$100</b> now</span><span>Balance</span><span><b>$250</b> due 48 hours before</span></div>
           <ul class="bmn-pkg__incl">
             <li>10 large soft cushions on 3 m &times; 6 m ground covers</li>
             <li>Fairy lights and child-safe lanterns</li>
@@ -1087,8 +1198,8 @@ a.video:hover .video__play { transform: scale(1.06); }
             <li>Play from your streaming account, Blu-ray or USB</li>
           </ul>
           <div class="bmn-pkg__foot">
-            <a class="bmn-btn bmn-btn--secondary bmn-btn--block" href="#book" data-pkg="Cushioned Comfort — $350">Book Cushioned Comfort</a>
-            <a class="pkg-more" href="package-cushioned-comfort.html">What’s included<span class="bmn-sr">: Cushioned Comfort</span> &rarr;</a>
+            <a class="bmn-btn bmn-btn--secondary bmn-btn--block" href="#book" data-pkg="Cushioned Comfort — $350">Pick a date<span class="bmn-sr"> for Cushioned Comfort</span></a>
+            <a class="bmn-pkg__more" href="package-cushioned-comfort.html">What&rsquo;s included<span class="bmn-sr"> in Cushioned Comfort</span></a>
           </div>
         </div>
       </article>
@@ -1096,10 +1207,10 @@ a.video:hover .video__play { transform: scale(1.06); }
       <article class="bmn-pkg">
         <div class="bmn-ph bmn-ph--4x3 bmn-pkg__media has-photo bmn-lazybg bmn-phone-sm" role="img" aria-label="Dive-In set-up" style="--bg:url('assets/photos/dive-in-4x3.jpg');background-size:cover;background-position:center;--bg-sm:url('assets/photos/dive-in-4x3-sm.jpg')"><span>Dive-In set-up</span></div>
         <div class="bmn-pkg__body">
-          <h3 class="bmn-pkg__name"><a href="package-dive-in.html" style="color:inherit;text-decoration:none">Dive-In</a></h3>
+          <h3 class="bmn-pkg__name"><a href="package-dive-in.html">Dive-In</a></h3>
           <p class="bmn-pkg__tag">Movie night, in the pool.</p>
           <div class="bmn-pkg__price"><span class="bmn-price"><span class="bmn-price__cur">$</span>450</span></div>
-          <div class="stubline"><span>Stub</span><span><b>$100</b> now</span><span>Balance</span><span><b>$350</b> due 48 hours before</span></div>
+          <div class="stubline"><span>Deposit</span><span><b>$100</b> now</span><span>Balance</span><span><b>$350</b> due 48 hours before</span></div>
           <ul class="bmn-pkg__incl">
             <li>The screen goes up at the end of your pool</li>
             <li>Projector and 2 speakers, set back from the water</li>
@@ -1107,20 +1218,20 @@ a.video:hover .video__play { transform: scale(1.06); }
             <li>Outdoors, at your own pool</li>
           </ul>
           <div class="bmn-pkg__foot">
-            <a class="bmn-btn bmn-btn--secondary bmn-btn--block" href="#book" data-pkg="Dive-In — $450">Book Dive-In</a>
-            <a class="pkg-more" href="package-dive-in.html">What’s included<span class="bmn-sr">: Dive-In</span> &rarr;</a>
+            <a class="bmn-btn bmn-btn--secondary bmn-btn--block" href="#book" data-pkg="Dive-In — $450">Pick a date<span class="bmn-sr"> for Dive-In</span></a>
+            <a class="bmn-pkg__more" href="package-dive-in.html">What&rsquo;s included<span class="bmn-sr"> in Dive-In</span></a>
           </div>
         </div>
       </article>
 
       <article class="bmn-pkg">
-        <span class="bmn-badge bmn-badge--solid bmn-pkg__flag">Most popular</span> <!-- From the live Big Bed page: "Our most popular Party Package!" -->
+        <span class="bmn-badge bmn-badge--featured bmn-pkg__flag">Most popular</span> <!-- From the live Big Bed page: "Our most popular Party Package!" -->
         <div class="bmn-ph bmn-ph--4x3 bmn-pkg__media has-photo bmn-lazybg" role="img" aria-label="Luxury Big Bed set-up" style="--bg:url('assets/photos/bigbed-sunset-sm.jpg'), url('assets/art/pkg-bigbed.svg');background-size:cover;background-position:center"><span>Luxury Big Bed set-up</span></div>
         <div class="bmn-pkg__body">
-          <h3 class="bmn-pkg__name"><a href="package-detail.html" style="color:inherit;text-decoration:none">Luxury Big Bed</a></h3>
+          <h3 class="bmn-pkg__name"><a href="package-detail.html">Luxury Big Bed</a></h3>
           <p class="bmn-pkg__tag">Sleepover energy, cinema scale.</p>
           <div class="bmn-pkg__price"><span class="bmn-price"><span class="bmn-price__cur">$</span>550</span></div>
-          <div class="stubline"><span>Stub</span><span><b>$100</b> now</span><span>Balance</span><span><b>$450</b> due 48 hours before</span></div>
+          <div class="stubline"><span>Deposit</span><span><b>$100</b> now</span><span>Balance</span><span><b>$450</b> due 48 hours before</span></div>
           <ul class="bmn-pkg__incl">
             <li>5 queen electric airbeds</li>
             <li>Matching sheets and quilts on every bed</li>
@@ -1129,8 +1240,8 @@ a.video:hover .video__play { transform: scale(1.06); }
             <li>Child-safe lanterns</li>
           </ul>
           <div class="bmn-pkg__foot">
-            <a class="bmn-btn bmn-btn--secondary bmn-btn--block" href="#book" data-pkg="Luxury Big Bed — $550">Book Luxury Big Bed</a>
-            <a class="pkg-more" href="package-detail.html">What’s included<span class="bmn-sr">: Luxury Big Bed</span> &rarr;</a>
+            <a class="bmn-btn bmn-btn--secondary bmn-btn--block" href="#book" data-pkg="Luxury Big Bed — $550">Pick a date<span class="bmn-sr"> for Luxury Big Bed</span></a>
+            <a class="bmn-pkg__more" href="package-detail.html">What&rsquo;s included<span class="bmn-sr"> in Luxury Big Bed</span></a>
           </div>
         </div>
       </article>
@@ -1138,10 +1249,10 @@ a.video:hover .video__play { transform: scale(1.06); }
       <article class="bmn-pkg">
         <div class="bmn-ph bmn-ph--4x3 bmn-pkg__media has-photo bmn-lazybg" role="img" aria-label="Luxury Picnic set-up" style="--bg:url('assets/photos/picnic-night-sm.jpg'), url('assets/art/pkg-picnic.svg');background-size:cover;background-position:center"><span>Luxury Picnic set-up</span></div>
         <div class="bmn-pkg__body">
-          <h3 class="bmn-pkg__name"><a href="package-luxury-picnic.html" style="color:inherit;text-decoration:none">Luxury Picnic</a></h3>
+          <h3 class="bmn-pkg__name"><a href="package-luxury-picnic.html">Luxury Picnic</a></h3>
           <p class="bmn-pkg__tag">Eat together, then the film.</p>
           <div class="bmn-pkg__price"><span class="bmn-price"><span class="bmn-price__cur">$</span>650</span></div>
-          <div class="stubline"><span>Stub</span><span><b>$100</b> now</span><span>Balance</span><span><b>$550</b> due 48 hours before</span></div>
+          <div class="stubline"><span>Deposit</span><span><b>$100</b> now</span><span>Balance</span><span><b>$550</b> due 48 hours before</span></div>
           <ul class="bmn-pkg__incl">
             <li>A long, low styled picnic table</li>
             <li>10 large soft cushions on ground covers</li>
@@ -1150,8 +1261,8 @@ a.video:hover .video__play { transform: scale(1.06); }
             <li>You bring the food and drinks; we bring the setting</li>
           </ul>
           <div class="bmn-pkg__foot">
-            <a class="bmn-btn bmn-btn--secondary bmn-btn--block" href="#book" data-pkg="Luxury Picnic — $650">Book Luxury Picnic</a>
-            <a class="pkg-more" href="package-luxury-picnic.html">What’s included<span class="bmn-sr">: Luxury Picnic</span> &rarr;</a>
+            <a class="bmn-btn bmn-btn--secondary bmn-btn--block" href="#book" data-pkg="Luxury Picnic — $650">Pick a date<span class="bmn-sr"> for Luxury Picnic</span></a>
+            <a class="bmn-pkg__more" href="package-luxury-picnic.html">What&rsquo;s included<span class="bmn-sr"> in Luxury Picnic</span></a>
           </div>
         </div>
       </article>
@@ -1159,9 +1270,69 @@ a.video:hover .video__play { transform: scale(1.06); }
     </div>
 
     <div class="pkg-note">
-      <p class="bmn-muted">All prices in AUD and include delivery, set-up and pack-down, with no travel fee within a 20-minute drive of the Brisbane CBD. Further out, you see the travel cost before you pay your deposit. A popcorn machine ($60), fairy floss ($70) or hot dog machine ($70; both $80 with Platinum) can be added when you book. <a href="packages.html">Compare all five side by side</a>.</p>
+      <!-- pass 67: three short lines at reading size instead of one grey 14px paragraph, and the Platinum add-on price
+           reads one way, as on every other page ("both $80" could read as both machines together). Same facts. -->
+      <ul class="pkg-note__list">
+        <li><b>Prices:</b> in AUD, with delivery, set-up and pack-down included.</li>
+        <li><b>Travel:</b> no fee within a 20-minute drive of the Brisbane CBD. Further out, you see the travel cost before you pay your deposit.</li>
+        <li><b>Add-ons:</b> a popcorn machine ($60), fairy floss ($70) or hot dog machine ($70) can be added when you book. Fairy floss and hot dogs are $80 each with Platinum.</li>
+      </ul>
       <!-- OWNER TO CONFIRM: whether add-ons are Amelia extras. (pass 41: the unchecked suburb examples were removed; add real ones back if you want them.) -->
+      <!-- OWNER TO CONFIRM: why fairy floss and hot dogs are $80 each with Platinum but $70 with the other packages. A short reason here, if there is one, would stop it reading like a surcharge. -->
+      <p class="pkg-note__more"><a class="bmn-tap" href="packages.html">Compare all five side by side</a></p>
     </div>
+  </div>
+</section>
+
+<!-- pass 67: the minor sections keep their <section> and heading but no accessible name, so they are not landmarks (home listed 11); the hero, the packages, the booking calendar and the FAQ stay named -->
+<!-- =====================================================================
+     HOW A NIGHT RUNS — parties. Clock times, because that is what a parent
+     wants to know. (Times are typical; sundown moves with the season.)
+     ===================================================================== -->
+<section class="bmn-section bmn-section--dark" id="how">
+  <div class="bmn-container bmn-container--narrow">
+    <span class="bmn-eyebrow">A party at home, start to finish</span>
+    <h2 id="how-title">We arrive before dark. You press play.</h2>
+    <p class="bmn-lead">Outdoors, the film starts once it’s dark: around 5:30 pm in winter and 6:45 pm in summer. Indoors, any time. A typical day:</p>
+    <ol class="run">
+      <li><time>12–6 pm</time><div><b>We arrive and set up</b><span>The screen goes up, the seating goes out, and your film is cued from your streaming account, Blu-ray or USB and tested. We let you know your set-up time beforehand.</span></div></li>
+      <li><time>Dark</time><div><b>Lights down</b><span>Popcorn, if you’ve added it, is already going.</span></div></li>
+      <li><time>Credits</time><div><b>Pack-down</b><span>We pack it all down and take it away. Nothing to return. Want a second film? A late pick-up or extra movie can be added when you book.</span></div></li>
+    </ol>
+    <div class="how-vid">
+      <figure class="bmn-vid">
+        <a class="bmn-vid__link" href="https://www.youtube.com/watch?v=ctLmdA2bSyM" data-yt="ctLmdA2bSyM" target="_blank" rel="noopener" aria-label="Play video: Platinum couch package">
+          <img src="assets/posters/yt-ctLmdA2bSyM.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+          <span class="bmn-vid__tag" aria-hidden="true"><span class="bmn-vid__play"></span><span class="bmn-vid__t">Play video</span></span>
+        </a>
+        <figcaption>Brisbane Movie Nights Platinum Couch Package &middot; on our YouTube channel</figcaption>
+      </figure>
+    </div>
+    <!-- Set-up window and start times match the live package pages (Oct 2026). -->
+    <p>The date is held with a $100 deposit; the balance is due 48 hours before the event. <a href="#book">Pick a date</a> and we’ll confirm the start time with you.</p>
+  </div>
+</section>
+
+<!-- =====================================================================
+     PROOF — qualitative only. One real quote per lane, or nothing.
+     ===================================================================== -->
+<section class="bmn-section bmn-section--sunken" id="proof">
+  <div class="bmn-container">
+    <span class="bmn-eyebrow">Before you hand over a date</span>
+    <figure class="home-review">
+      <blockquote>They turned up on time and worked incredibly hard to make the space look amazing, with lots of beautiful touches like fairy lights, flowers and the movie name written on a chalkboard. &hellip; The kids had an absolute ball, and pack up was quick and perfectly done at the end of the night- you would never even know they had been there.</blockquote>
+      <figcaption><b>Paula</b>, Holland Park &middot; <a href="testimonials.html">More reviews</a></figcaption>
+    </figure>
+    <div class="bmn-grating-row"><a class="bmn-grating" href="https://business.google.com/v/brisbane-movie-nights/017679257400279958155/2c30/_/rev" target="_blank" rel="noopener"><span class="bmn-grating__stars" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><span class="bmn-grating__score"><strong>5.0</strong> on Google</span><span class="bmn-grating__go">Read the reviews</span><span class="bmn-sr"> (opens our Google profile in a new tab)</span></a> <!-- pass 52: Google showed 5.0 on 18 Oct 2026; check before go-live. No review count (owner). --></div>
+    <!-- Word for word from the old Wix testimonials page (Oct 2026), first name and suburb only.
+         This band replaced two dashed [TESTIMONIAL SLOT] boxes. Empty slots read as
+         an unfinished page, and there are no real quotes yet. Every line here is a
+         fact already verified: ten years trading, client names the owner OK'd
+         (4 Oct 2026), and the owner's confirmation on Blue Cards. When a real testimonial arrives with
+         permission, it belongs above this band — not instead of it. -->
+    <!-- pass 28: the three facts that were listed here now sit in the strip under the hero (#trust-strip) -->
+    <!-- pass 36: policy note removed; the review's own More reviews link goes to the testimonials -->
+    <!-- Insurance is not mentioned on the site (owner, 4 Oct 2026). Blue Cards confirmed by the owner. -->
   </div>
 </section>
 
@@ -1170,7 +1341,9 @@ a.video:hover .video__play { transform: scale(1.06); }
      Credibility, the four ways schools use us, the committee's checklist,
      and one route to the quote panel in the hero.
      ===================================================================== -->
-<section class="bmn-section" id="schools" aria-labelledby="schools-title">
+<!-- pass 67: schools now come after the review in the source as well, so the default order on screen is also the
+     Tab and reading order with or without JavaScript (the lane script still moves it for the school lane) -->
+<section class="bmn-section" id="schools">
   <div class="bmn-container">
     <div class="schools__grid">
       <div>
@@ -1215,61 +1388,10 @@ a.video:hover .video__play { transform: scale(1.06); }
 </section>
 
 <!-- =====================================================================
-     HOW A NIGHT RUNS — parties. Clock times, because that is what a parent
-     wants to know. (Times are typical; sundown moves with the season.)
-     ===================================================================== -->
-<section class="bmn-section bmn-section--dark" id="how" aria-labelledby="how-title">
-  <div class="bmn-container bmn-container--narrow">
-    <span class="bmn-eyebrow">A party at home, start to finish</span>
-    <h2 id="how-title">We arrive before dark. You press play.</h2>
-    <p class="bmn-lead">Outdoors, the film starts once it’s dark: around 5:30 pm in winter and 6:45 pm in summer. Indoors, any time. A typical day:</p>
-    <ol class="run">
-      <li><time>12–6 pm</time><div><b>We arrive and set up</b><span>The screen goes up, the seating goes out, and your film is cued from your streaming account, Blu-ray or USB and tested. We let you know your set-up time beforehand.</span></div></li>
-      <li><time>Dark</time><div><b>Lights down</b><span>Popcorn, if you’ve added it, is already going.</span></div></li>
-      <li><time>Credits</time><div><b>Pack-down</b><span>We pack it all down and take it away. Nothing to return. Want a second film? A late pick-up or extra movie can be added when you book.</span></div></li>
-    </ol>
-    <div class="how-vid">
-      <figure class="bmn-vid">
-        <a class="bmn-vid__link" href="https://www.youtube.com/watch?v=ctLmdA2bSyM" data-yt="ctLmdA2bSyM" target="_blank" rel="noopener" aria-label="Play video: Platinum couch package">
-          <img src="assets/posters/yt-ctLmdA2bSyM.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
-          <span class="bmn-vid__tag" aria-hidden="true"><span class="bmn-vid__play"></span><span class="bmn-vid__t">Play video</span></span>
-        </a>
-        <figcaption>Brisbane Movie Nights Platinum Couch Package &middot; on our YouTube channel</figcaption>
-      </figure>
-    </div>
-    <!-- Set-up window and start times match the live package pages (Oct 2026). -->
-    <p>The date is held with a $100 deposit; the balance is due 48 hours before the event. <a href="#book">Pick a date</a> and we’ll confirm the start time with you.</p>
-  </div>
-</section>
-
-<!-- =====================================================================
-     PROOF — qualitative only. One real quote per lane, or nothing.
-     ===================================================================== -->
-<section class="bmn-section bmn-section--sunken" id="proof" aria-label="What we can prove">
-  <div class="bmn-container">
-    <span class="bmn-eyebrow">Before you hand over a date</span>
-    <figure class="home-review">
-      <blockquote>They turned up on time and worked incredibly hard to make the space look amazing, with lots of beautiful touches like fairy lights, flowers and the movie name written on a chalkboard. &hellip; The kids had an absolute ball, and pack up was quick and perfectly done at the end of the night- you would never even know they had been there.</blockquote>
-      <figcaption><b>Paula</b>, Holland Park &middot; <a href="testimonials.html">More reviews</a></figcaption>
-    </figure>
-    <div class="bmn-grating-row"><a class="bmn-grating" href="https://business.google.com/v/brisbane-movie-nights/017679257400279958155/2c30/_/rev" target="_blank" rel="noopener"><span class="bmn-grating__stars" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><span class="bmn-grating__score"><strong>5.0</strong> on Google</span><span class="bmn-grating__go">Read the reviews</span><span class="bmn-sr"> (opens our Google profile in a new tab)</span></a> <!-- pass 52: Google showed 5.0 on 18 Oct 2026; check before go-live. No review count (owner). --></div>
-    <!-- Word for word from the old Wix testimonials page (Oct 2026), first name and suburb only.
-         This band replaced two dashed [TESTIMONIAL SLOT] boxes. Empty slots read as
-         an unfinished page, and there are no real quotes yet. Every line here is a
-         fact already verified: ten years trading, client names the owner OK'd
-         (4 Oct 2026), and the owner's confirmation on Blue Cards. When a real testimonial arrives with
-         permission, it belongs above this band — not instead of it. -->
-    <!-- pass 28: the three facts that were listed here now sit in the strip under the hero (#trust-strip) -->
-    <!-- pass 36: policy note removed; the review's own More reviews link goes to the testimonials -->
-    <!-- Insurance is not mentioned on the site (owner, 4 Oct 2026). Blue Cards confirmed by the owner. -->
-  </div>
-</section>
-
-<!-- =====================================================================
      LANE 3 · CORPORATE — the quiet third. Compact by default; opens out
      when "office" is chosen in the headline.
      ===================================================================== -->
-<section class="bmn-section" id="corporate" aria-labelledby="corp-title">
+<section class="bmn-section" id="corporate">
   <div class="bmn-container">
     <div class="corp">
       <div>
@@ -1308,22 +1430,12 @@ a.video:hover .video__play { transform: scale(1.06); }
       <h2 id="faq-title">Questions people ask before they book</h2>
     </div>
     <div class="bmn-faq">
+      <!-- pass 67: in the home order (the deposit and space questions, the three general ones, then school and office). The lane
+           script re-sorts these items in the DOM for the school and office lanes; no CSS order, so Tab follows the screen. -->
       <details class="bmn-faq__item" data-for="home">
         <summary class="bmn-faq__q">How does the $100 deposit work?</summary>
         <div class="bmn-faq__a"><p>Pick your date and package, pay $100 online, and the date is yours. The balance is due 48 hours before the event; we’ll send a reminder with a payment link before then.</p></div>
         <!-- OWNER TO CONFIRM: reminder email and payment link (Amelia can send these); what happens if a date changes. -->
-      </details>
-      <details class="bmn-faq__item" data-for="school">
-        <summary class="bmn-faq__q">We’re a school or OSHC service. Can we book online?</summary>
-        <div class="bmn-faq__a"><p>Not through the calendar — that’s for parties at home at fixed prices. School and OSHC nights are sized to your numbers and venue, so we quote each one. <a href="#panel-school" data-lane-to="school">Get a school quote</a> and we’ll reply with a written price and inclusions list for your committee.</p></div>
-      </details>
-      <details class="bmn-faq__item" data-for="school">
-        <summary class="bmn-faq__q">How does a P&amp;C fundraiser night work?</summary>
-        <div class="bmn-faq__a"><p>You choose the film and set the ticket price; we bring the screen, sound and seating and run the night. You might sell tickets through the P&amp;C and run a popcorn or sausage stall on the side. Ask for the popcorn and fairy floss machines in your quote.</p></div>
-      </details>
-      <details class="bmn-faq__item" data-for="office">
-        <summary class="bmn-faq__q">Can you do a work event or a client night?</summary>
-        <div class="bmn-faq__a"><p>Yes. Corporate nights are quoted to your venue and headcount and invoiced to the company. <a href="#panel-office" data-lane-to="office">Get a corporate quote</a> with the where, when and how many.</p></div>
       </details>
       <details class="bmn-faq__item" data-for="home">
         <summary class="bmn-faq__q">How much space do I need at home?</summary>
@@ -1344,6 +1456,18 @@ a.video:hover .video__play { transform: scale(1.06); }
         <div class="bmn-faq__a"><p>It’s your night. Log in to your streaming account on our player, bring a Blu-ray or load a USB. We’ll have it cued up and tested before we hand over the remote.</p></div>
         <!-- OWNER TO CONFIRM: streaming via the customer's account (needs Wi-Fi or a hotspot) vs a BMN media player. -->
       </details>
+      <details class="bmn-faq__item" data-for="school">
+        <summary class="bmn-faq__q">We’re a school or OSHC service. Can we book online?</summary>
+        <div class="bmn-faq__a"><p>Not through the calendar — that’s for parties at home at fixed prices. School and OSHC nights are sized to your numbers and venue, so we quote each one. <a href="#panel-school" data-lane-to="school">Get a school quote</a> and we’ll reply with a written price and inclusions list for your committee.</p></div>
+      </details>
+      <details class="bmn-faq__item" data-for="school">
+        <summary class="bmn-faq__q">How does a P&amp;C fundraiser night work?</summary>
+        <div class="bmn-faq__a"><p>You choose the film and set the ticket price; we bring the screen, sound and seating and run the night. You might sell tickets through the P&amp;C and run a popcorn or sausage stall on the side. Ask for the popcorn and fairy floss machines in your quote.</p></div>
+      </details>
+      <details class="bmn-faq__item" data-for="office">
+        <summary class="bmn-faq__q">Can you do a work event or a client night?</summary>
+        <div class="bmn-faq__a"><p>Yes. Corporate nights are quoted to your venue and headcount and invoiced to the company. <a href="#panel-office" data-lane-to="office">Get a corporate quote</a> with the where, when and how many.</p></div>
+      </details>
     </div>
     <p class="bmn-muted" style="margin-top: var(--sp-5)">More answers in the <a href="faq.html">full FAQ</a>, and the <a href="guide.html">planning guide for a movie night at home</a> walks through space, power and start times.</p>
   </div>
@@ -1352,7 +1476,7 @@ a.video:hover .video__play { transform: scale(1.06); }
 <!-- =====================================================================
      ENCORE — the closing call, in the current lane's words
      ===================================================================== -->
-<section class="bmn-section encore" id="encore" aria-labelledby="encore-title" data-stickybar-hide>
+<section class="bmn-section encore" id="encore" data-stickybar-hide>
   <div class="bmn-container">
     <div data-lane-only="home">
       <span class="bmn-eyebrow">Now showing: your night</span>
@@ -1434,9 +1558,10 @@ a.video:hover .video__play { transform: scale(1.06); }
   <div class="bmn-stickybar__price" data-lane-only="home">Parties from $350<small>$100 holds the date</small></div>
   <a class="bmn-btn bmn-btn--primary" href="#book" data-lane-only="home">Pick a date</a>
   <div class="bmn-stickybar__price" data-lane-only="school">Schools &amp; OSHC<small>Quoted, not packaged</small></div>
-  <a class="bmn-btn bmn-btn--primary" href="#panel-school" data-lane-only="school" data-lane-to="school">Get a quote</a>
+  <!-- pass 67: this page has school and corporate quote buttons, so each bar button names its audience for screen readers (the visible words stay short for the bar) -->
+  <a class="bmn-btn bmn-btn--primary" href="#panel-school" data-lane-only="school" data-lane-to="school">Get a quote<span class="bmn-sr"> for your school</span></a>
   <div class="bmn-stickybar__price" data-lane-only="office">Corporate<small>Quoted, not packaged</small></div>
-  <a class="bmn-btn bmn-btn--primary" href="#panel-office" data-lane-only="office" data-lane-to="office">Get a quote</a>
+  <a class="bmn-btn bmn-btn--primary" href="#panel-office" data-lane-only="office" data-lane-to="office">Get a quote<span class="bmn-sr"> for your workplace</span></a>
 </div>
 
 <div class="sr-only" aria-live="polite" id="lane-announce"></div>
@@ -1457,10 +1582,11 @@ a.video:hover .video__play { transform: scale(1.06); }
   function motion() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
   var LANES = { home: 1, school: 1, office: 1 };
   var NAMES = { home: 'parties at home', school: 'schools and OSHC', office: 'workplaces' };
+  // Keep in step with SECTION ORDER PER LANE in the stylesheet (the no-JS order), so the DOM order is the order on screen.
   var ORDER = {
-    home:   ['parties', 'schools', 'how', 'proof', 'corporate', 'faq', 'encore'],
+    home:   ['parties', 'how', 'proof', 'schools', 'corporate', 'faq', 'encore'],   // pass 67: how a night runs and the review before schools
     school: ['schools', 'proof', 'corporate', 'faq', 'parties', 'how', 'encore'],   // pass 45b: party packages aren't for schools
-    office: ['corporate', 'parties', 'schools', 'how', 'proof', 'faq', 'encore']
+    office: ['corporate', 'parties', 'how', 'proof', 'schools', 'faq', 'encore']    // pass 67: as the CSS order, now schools are 45
   };
 
   // 1. Mark the chosen card (for engines without :has) and replay the headline word's rise-in.
@@ -1481,6 +1607,21 @@ a.video:hover .video__play { transform: scale(1.06); }
       var el = document.getElementById(list[i]);
       if (el) main.appendChild(el);
     }
+    faqOrder(lane);
+  }
+
+  // 2b. pass 67: the FAQ follows the lane in the DOM too (it used CSS order, so Tab and screen readers met the
+  //     questions in a different order from the screen). Sorted from the source order every time, so a lane switch
+  //     never leaves an earlier lane's questions on top: this lane's questions, then the general ones (data-for="all"),
+  //     then the rest. The source is already in the home order, which is also the default view.
+  var faqList = document.querySelector('#faq .bmn-faq');
+  var faqItems = faqList ? Array.prototype.slice.call(faqList.querySelectorAll('.bmn-faq__item')) : [];
+  function faqOrder(lane) {
+    if (!faqList) return;
+    function rank(el) { var f = el.getAttribute('data-for'); return f === lane ? 1 : (f === 'all' ? 5 : 10); }
+    faqItems.map(function (el, i) { return { el: el, r: rank(el), i: i }; })
+      .sort(function (a, b) { return (a.r - b.r) || (a.i - b.i); })
+      .forEach(function (x) { faqList.appendChild(x.el); });
   }
 
   // 3. Set the lane everywhere it is read.
@@ -1696,9 +1837,12 @@ a.video:hover .video__play { transform: scale(1.06); }
     toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
     menu.setAttribute('data-open', String(!open));
   });
+  // pass 67: a tap anywhere on a link closes the panel (a tap on a link's inner span or icon did not), and the button
+  // says "Open menu" again, matching aria-expanded
   menu.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A') {
+    if (e.target.closest && e.target.closest('a')) {
       toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
       menu.setAttribute('data-open', 'false');
     }
   });
@@ -1713,7 +1857,8 @@ a.video:hover .video__play { transform: scale(1.06); }
     el.classList.add('is-in');
     // pass 47: in a row you swipe on a phone, the cards off to the side load with the first one, so a swipe never
     // lands on an empty card
-    var row = el.closest && el.closest('.events, .addons, .pd-xsell, .bmn-gal--2, .bmn-gal--3, .bmn-gal--4, .bmn-vidgrid');
+    // pass 67: and home's package row (.pkg-grid), so cards 3 and 4 have their photos before they are swiped in
+    var row = el.closest && el.closest('.events, .addons, .pd-xsell, .bmn-gal--2, .bmn-gal--3, .bmn-gal--4, .bmn-vidgrid, .pkg-grid');
     if (row) Array.prototype.forEach.call(row.querySelectorAll('.bmn-lazybg:not(.is-in)'), function (x) { x.classList.add('is-in'); });
   }
   if (!('IntersectionObserver' in window)) { els.forEach(show); return; }

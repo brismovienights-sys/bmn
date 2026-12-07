@@ -145,6 +145,9 @@
 .extras li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--border); font-size: var(--fs-sm); color: var(--ink-body); }
 .extras li:last-child { border-bottom: 0; }
 .extras li b { color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.extras__acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+.extras__note { font-size: var(--fs-sm); margin: 0; }
+.flow-hero .bk-junk { color: var(--ink-on-dark-muted); }
 
 .help { display: grid; gap: var(--sp-4); }
 @media (min-width: 47.5em) { .help { grid-template-columns: repeat(3, 1fr); } }
@@ -242,7 +245,8 @@
       <span class="bmn-eyebrow">Booking confirmed</span>
       <h1>Your date is held.</h1>
       <p class="bmn-lead">Thank you. Your $100 deposit is paid and the date is yours. Your booking confirmation is on its way to your inbox.</p>
-      <p class="bmn-muted" style="color:var(--ink-on-dark-muted)">Can’t see it? Check your junk folder, or call <a href="tel:1800560823">1800 560 823</a>.</p>
+      <!-- pass 67: class="bk-junk" keeps room for a second line at 360px (design-system.css), so the font swap does not move the stub -->
+      <p class="bmn-muted bk-junk">Can’t see it? Check your junk folder, or call <a href="tel:1800560823">1800 560 823</a>.</p>
     </div>
     <div class="stub" role="img" aria-label="Ticket stub: date held, $100 deposit paid, balance due 48 hours before the event">
       <div class="stub__top">
@@ -286,7 +290,12 @@
           <li><span>Hot dog machine ($80 with Platinum)</span> <b>$70</b></li>
           <li><span>Late pick-up or an extra movie ($100 with Dive-In)</span> <b>$50</b></li>
         </ul>
-        <p class="bmn-muted" style="font-size:var(--fs-sm);margin:0">Call or email before the balance is due and we will add it to the balance.</p>
+        <!-- pass 67: the add-ons said "call or email" with nothing to tap; the number and address were a section further down -->
+        <div class="extras__acts">
+          <a class="bmn-btn bmn-btn--secondary bmn-btn--sm" href="tel:1800560823">Call to add it<span class="bmn-sr"> on 1800 560 823</span></a>
+          <a class="bmn-btn bmn-btn--ghost bmn-btn--sm" href="mailto:hello@brisbanemovienights.com.au">Email us</a>
+        </div>
+        <p class="bmn-muted extras__note">Call or email before the balance is due and we will add it to the balance.</p>
       </div>
     </aside>
   </div>

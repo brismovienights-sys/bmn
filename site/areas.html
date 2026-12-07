@@ -175,6 +175,11 @@
 .ar-map text { fill: #fff; font-family: var(--font-body); font-size: 15px; font-weight: 700; }
 .ar-map .rm-sm { font-size: 13px; font-weight: 600; fill: rgba(255,255,255,.8); }
 .ar-map figcaption { text-align: center; font-size: var(--fs-xs); color: var(--ink-on-dark-muted); margin-top: var(--sp-2); }
+/* pass 67: the map is 480 units wide and shrinks with the phone (288px wide at 320px), so its 13-15px labels showed at
+   7.8-10.2px. 20 units shows at 12px or more from 320px up; at 32em the map reaches its full 480px. */
+@media (max-width: 31.99em) {
+  .ar-map text, .ar-map .rm-sm { font-size: 20px; }
+}
 .ar-regions { display: grid; gap: var(--sp-5); margin-top: var(--sp-6); }
 @media (min-width: 43.75em) { .ar-regions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 62.5em) { .ar-regions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -300,29 +305,30 @@
   </div>
 </section>
 
+<!-- pass 67: the five region sections and the "same" band below have no aria-labelledby, so they are not named regions: the landmarks list keeps the hero, suburbs and FAQ (it listed 10). Their headings still show in the headings list. -->
 <section class="bmn-section" id="suburbs" aria-labelledby="suburbs-h">
   <div class="bmn-container">
     <span class="bmn-eyebrow">North, south, east and west</span>
     <h2 id="suburbs-h">Suburbs we cover include</h2>
     <p class="bmn-lead" style="max-width: 60ch">A few names from each part of greater Brisbane, so you can get your bearings. If your suburb is in greater Brisbane and not on a list, we cover it too.</p>
     <div class="ar-regions">
-      <section class="ar-region" id="north" aria-labelledby="north-h">
+      <section class="ar-region" id="north">
         <h3 id="north-h">North and Moreton Bay</h3>
         <ul class="ar-subs"><li>Chermside</li><li>Aspley</li><li>Nundah</li><li>Kedron</li><li>Stafford</li><li>Everton Park</li><li>Albany Creek</li><li>Strathpine</li><li>North Lakes</li><li>Redcliffe</li></ul>
       </section>
-      <section class="ar-region" id="south" aria-labelledby="south-h">
+      <section class="ar-region" id="south">
         <h3 id="south-h">South and Logan</h3>
         <ul class="ar-subs"><li>Annerley</li><li>Holland Park</li><li>Mount Gravatt</li><li>Coopers Plains</li><li>Sunnybank</li><li>Calamvale</li><li>Rochedale</li><li>Springwood</li><li>Shailer Park</li><li>Browns Plains</li></ul>
       </section>
-      <section class="ar-region" id="east" aria-labelledby="east-h">
+      <section class="ar-region" id="east">
         <h3 id="east-h">East and the bayside</h3>
         <ul class="ar-subs"><li>Bulimba</li><li>Cannon Hill</li><li>Carindale</li><li>Wynnum</li><li>Manly</li><li>Capalaba</li><li>Wellington Point</li><li>Cleveland</li><li>Victoria Point</li></ul>
       </section>
-      <section class="ar-region" id="west" aria-labelledby="west-h">
+      <section class="ar-region" id="west">
         <h3 id="west-h">West</h3>
         <ul class="ar-subs"><li>Toowong</li><li>Ashgrove</li><li>Bardon</li><li>The Gap</li><li>Indooroopilly</li><li>Kenmore</li><li>Chapel Hill</li><li>Jindalee</li><li>Bellbowrie</li><li>Forest Lake</li></ul>
       </section>
-      <section class="ar-region" id="inner" aria-labelledby="inner-h">
+      <section class="ar-region" id="inner">
         <h3 id="inner-h">Inner city</h3>
         <ul class="ar-subs"><li>Spring Hill</li><li>New Farm</li><li>Newstead</li><li>Paddington</li><li>Red Hill</li><li>West End</li><li>Kangaroo Point</li><li>Woolloongabba</li></ul>
       </section>
@@ -331,7 +337,7 @@
   </div>
 </section>
 
-<section class="bmn-section bmn-section--sunken" aria-labelledby="same-h">
+<section class="bmn-section bmn-section--sunken">
   <div class="bmn-container">
     <span class="bmn-eyebrow">Wherever you are</span>
     <h2 id="same-h">The same night, every suburb</h2>

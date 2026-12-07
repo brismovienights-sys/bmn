@@ -162,7 +162,7 @@
 .g-table caption { text-align: left; font-weight: var(--fw-bold); color: var(--ink); margin-bottom: var(--sp-2); }
 .g-table th, .g-table td { text-align: left; vertical-align: top; padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--border); }
 .g-table thead th { background: var(--navy-700); color: #fff; font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; }
-.g-table tbody th small { display: block; color: var(--ink-muted); font-weight: 600; }
+.g-table tbody th small { display: block; color: var(--ink-muted); font-weight: 600; font-size: var(--fs-xs); }   /* pass 67: was "smaller" (11.7px at 1440) */
 .g-table tbody tr:last-child th, .g-table tbody tr:last-child td { border-bottom: 0; }
 @media (max-width: 43.6875em) {
   .g-table, .g-table tbody, .g-table tr, .g-table th, .g-table td { display: block; }
@@ -173,6 +173,7 @@
   .g-table tbody th { padding-top: var(--sp-4); }
   .g-table td:last-child { padding-bottom: var(--sp-4); }
   .g-table td::before { content: attr(data-label) ": "; font-weight: var(--fw-bold); color: var(--ink-muted); }
+  .g-table tbody th small { font-size: var(--fs-sm); }   /* pass 67: the price under each stacked package name reads at 15px on phones */
 }
 .g-addons { list-style: none; margin: 0 0 var(--sp-4); padding: 0; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface-raised); }
 .g-addons li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-1) var(--sp-4); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--border); }

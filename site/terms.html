@@ -78,7 +78,11 @@
 
 .tc-meta { margin-top: var(--sp-7); padding-top: var(--sp-5); border-top: 1px solid var(--border); font-size: var(--fs-sm); color: var(--ink-muted); }
 
+/* pass 67: every prototype note on this page (the draft box, the "to be completed" boxes and the "from the current
+   T&Cs" tags) also carries .bmn-review-note, so the live build can drop them all with one rule once Andrew's wording
+   is in: .bmn-review-note { display: none; }. Until then they stay visible on purpose. */
   .tc-src { display: inline-block; margin-left: .35em; padding: 1px 8px; border-radius: 999px; font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .04em; color: var(--ink-accent); background: color-mix(in srgb, var(--ink-accent) 10%, transparent); vertical-align: 1px; white-space: nowrap; }
+@media (max-width: 47.9375em) { .tc-src { font-size: .8125rem; } }   /* pass 67: the tags were 12px on phones */
 </style>
 </head>
 <body>
@@ -162,6 +166,9 @@
 
     <nav class="tc-toc" aria-label="Contents">
       <h2>On this page</h2>
+      <!-- pass 67: on a phone the 17 links (about 800px) sit behind one row, so the first clause is on the first screen;
+           open from 44em and in print as before (assets/js/bmn.js, part 9) -->
+      <details class="mfold" open><summary>Jump to a section (17)</summary>
       <ol>
         <li><a href="#booking">Booking and deposit</a></li>
         <li><a href="#balance">The balance</a></li>
@@ -181,11 +188,12 @@
         <li><a href="#disputes">Disputes</a></li>
         <li><a href="#who">Who you are contracting with</a></li>
       </ol>
+      </details>
     </nav>
 
     <div class="tc-body">
 
-      <div class="tc-draft" role="note">
+      <div class="tc-draft bmn-review-note" role="note">
         <h2>Draft — four points still need Andrew’s wording</h2>
         <p>Anything marked <strong>to be completed</strong> needs Andrew’s own wording before this page goes live. Clauses tagged <em>from the current T&amp;Cs</em> restate, in plain English, terms already published on the live site. The rest states terms already in use across the redesign. The page carries <code>noindex</code> until the gaps are filled; remove the tags and this box at go-live.</p>
         <!-- terms-v2: clauses restated from the live T&Cs, Oct 2026 -->
@@ -200,7 +208,7 @@
       <section class="tc-clause" id="balance">
         <h2>The balance</h2>
         <p>The balance of the package price, plus any add-ons, is due <strong>48 hours before the event</strong>. We send a reminder with a payment link before then.</p>
-        <div class="tc-todo">
+        <div class="tc-todo bmn-review-note">
           <b>To be completed</b>
           <p>What happens if the balance is not paid by the due date — a grace period, a follow-up, or the booking being released. State it plainly here, because it is the one term a customer is most likely to test.</p>
         </div>
@@ -225,7 +233,7 @@
       <section class="tc-clause" id="site">
         <h2>Site suitability</h2>
         <p>We set up on lawn, deck, paving or indoors. If the space turns out to be unsuitable on the day — no safe access, no power within reach, or ground that will not take the equipment — we will work with you to find an alternative position at the same address wherever one exists.</p>
-        <div class="tc-todo">
+        <div class="tc-todo bmn-review-note">
           <b>To be completed</b>
           <p>What happens if no workable position exists at all on the day: whether the booking is treated as cancelled, and what happens to the money already paid. This is the clause that protects a wasted truck run, so it is worth being specific.</p>
         </div>
@@ -234,7 +242,7 @@
       <section class="tc-clause" id="film">
         <h2>The film and its licence</h2>
         <p>You choose the film. For a private party at home, that is your choice to make and your responsibility.</p>
-        <p>We cannot offer a refund or a discount because a film did not go down well. <span class="tc-src">From the current T&amp;Cs</span></p>
+        <p>We cannot offer a refund or a discount because a film did not go down well. <span class="tc-src bmn-review-note">From the current T&amp;Cs</span></p>
         <p>A screening that is open to people outside your household — a school fundraiser, a workplace event, a public or community screening — generally needs a public screening licence. Arranging that licence is the organiser’s responsibility. Tell us what you have in mind when you ask for a quote and we will point you in the right direction.</p>
       </section>
 
@@ -245,19 +253,19 @@
 
       <section class="tc-clause" id="late">
         <h2>If we are running late</h2>
-        <p>If we arrive <strong>more than 2 hours late</strong>, you can choose not to go ahead and we will refund the package price in full. If you go ahead, the booking stands as normal. <span class="tc-src">From the current T&amp;Cs</span></p>
+        <p>If we arrive <strong>more than 2 hours late</strong>, you can choose not to go ahead and we will refund the package price in full. If you go ahead, the booking stands as normal. <span class="tc-src bmn-review-note">From the current T&amp;Cs</span></p>
       </section>
 
       <section class="tc-clause" id="addons">
         <h2>Add-ons</h2>
         <p>Popcorn and fairy floss machines and any extra seating are added at booking and charged with the balance. They are set up beside the seating and packed down with everything else.</p>
-        <p>Popcorn and fairy floss are made from standard supplies, and we cannot promise they are free of anything you or your guests are allergic to. If your booking includes a drinks bar with alcohol, the person booking must be 18 or over and is responsible for making sure no one under 18 drinks it. <span class="tc-src">From the current T&amp;Cs</span></p>
+        <p>Popcorn and fairy floss are made from standard supplies, and we cannot promise they are free of anything you or your guests are allergic to. If your booking includes a drinks bar with alcohol, the person booking must be 18 or over and is responsible for making sure no one under 18 drinks it. <span class="tc-src bmn-review-note">From the current T&amp;Cs</span></p>
       </section>
 
       <section class="tc-clause" id="changes">
         <h2>Changing the date or package</h2>
         <p>Tell us as early as you can and we will move your deposit to a new available date. You can also change package, as long as you let us know before the balance falls due 48 hours before the event; the deposit carries across.</p>
-        <div class="tc-todo">
+        <div class="tc-todo bmn-review-note">
           <b>To be completed</b>
           <p>Whether a date change is unlimited or once-only, and whether a change made inside the 7-day window is treated as a cancellation.</p>
         </div>
@@ -266,8 +274,8 @@
       <section class="tc-clause" id="cancellation">
         <h2>Cancellation</h2>
         <p>If you cancel <strong>7 days or more before the event</strong>, we refund everything you have paid except the $100 deposit.</p>
-        <p>If you cancel <strong>less than 7 days before the event</strong>, we refund 75% of the booking amount and keep 25%. <span class="tc-src">From the current T&amp;Cs</span></p>
-        <div class="tc-todo">
+        <p>If you cancel <strong>less than 7 days before the event</strong>, we refund 75% of the booking amount and keep 25%. <span class="tc-src bmn-review-note">From the current T&amp;Cs</span></p>
+        <div class="tc-todo bmn-review-note">
           <b>To be completed</b>
           <p>What happens if we have to cancel, and what you receive.</p>
         </div>
@@ -279,7 +287,7 @@
       <section class="tc-clause" id="care">
         <h2>Care of the equipment</h2>
         <p>The screen, projector, sound, seating and linen remain our property throughout the hire. We ask that they are used as intended and that food, drink and anything sharp are kept sensible distance from the screen and the bedding.</p>
-        <p>You are responsible for any damage to the equipment during the hire. When we finish setting up, please check that everything is there and working, and tell us straight away if it is not. Otherwise we take it that it was in good order when we handed it over. <span class="tc-src">From the current T&amp;Cs</span></p>
+        <p>You are responsible for any damage to the equipment during the hire. When we finish setting up, please check that everything is there and working, and tell us straight away if it is not. Otherwise we take it that it was in good order when we handed it over. <span class="tc-src bmn-review-note">From the current T&amp;Cs</span></p>
         <!-- OWNER TO CONFIRM: whether a cleaning charge applies to linen or seating beyond normal use. Not in the live T&Cs. -->
       </section>
 
@@ -301,7 +309,7 @@
 
       <section class="tc-clause" id="disputes">
         <h2>Disputes</h2>
-        <p>If something goes wrong, tell us and we will work it out with you in good faith. If we cannot agree within 30 days, the dispute goes to an arbitrator appointed by the President of the Queensland Law Society, and the cost is shared equally. These terms are governed by the law of Queensland. <span class="tc-src">From the current T&amp;Cs</span></p>
+        <p>If something goes wrong, tell us and we will work it out with you in good faith. If we cannot agree within 30 days, the dispute goes to an arbitrator appointed by the President of the Queensland Law Society, and the cost is shared equally. These terms are governed by the law of Queensland. <span class="tc-src bmn-review-note">From the current T&amp;Cs</span></p>
       </section>
 
       <section class="tc-clause" id="who">

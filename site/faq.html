@@ -452,7 +452,21 @@
 .faq-next { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); margin: var(--sp-4) 0 0; padding: var(--sp-4); border-radius: var(--r-md); background: var(--surface-sunken); border: 1px solid var(--border); }
 .faq-next p { margin: 0; font-weight: var(--fw-bold); color: var(--ink); }
 .faq-next .bmn-btn-row { margin: 0; gap: var(--sp-2); }
+/* pass 67: the nudges under each group are navy (secondary), not red; red stays for the bar and the closing band */
 @media print { .faq-next { display: none !important; } }
+/* pass 67 (conv-call-one-tap): a 44px call button beside "Pick a date" in the phone bar. It fits on this page at 360px
+   (the bar stays one row); on pages with a longer offer line it did not, so it is this page's own. */
+.bmn-stickybar .faq-call { flex: none; width: var(--tap); min-width: var(--tap); height: var(--tap); min-height: var(--tap); padding: 0; margin-left: auto; }
+.bmn-stickybar .faq-call + .bmn-btn { margin-left: 0; }
+.bmn-stickybar .faq-call svg { width: 20px; height: 20px; }
+.faq-mail { padding-block: 12px; margin-block: -12px; }   /* pass 67: the address on its own line, 44px tall to tap (was 21px) */
+.bmn-stickybar:has(.bmn-stickybar__price) .bmn-btn.faq-call { flex: none; }   /* large text: the shared rule stretches bar buttons */
+/* under 360px (or with larger text) there is no room for it: "Pick a date" broke onto two lines and the bar grew 12px.
+   The number is still one tap in the menu and in the answers. */
+@media (max-width: 22.4375em) {
+  .bmn-stickybar .faq-call { display: none; }
+  .bmn-stickybar .faq-call + .bmn-btn { margin-left: auto; }
+}
 </style>
 
 <a class="bmn-skip" href="#main">Skip to content</a>
@@ -523,7 +537,10 @@
   <div class="bmn-container bmn-container--narrow">
     <span class="bmn-eyebrow">FAQ</span>
     <h1>Questions, answered</h1>
-    <p class="bmn-lead">What families, schools and workplaces ask us most, all in one place. If yours is not here, call 1800 560 823 or email <span class="bmn-email">hello@brisbanemovienights.com.au</span>. Planning a party at home? The <a href="guide.html">planning guide</a> puts it in order.</p>
+    <!-- pass 67: the lead was 214 characters (six lines on a phone). Its other two sentences follow word for word, and the
+         number and address are now one tap -->
+    <p class="bmn-lead">What families, schools and workplaces ask us most, all in one place.</p>
+    <p>If yours is not here, call <a href="tel:1800560823">1800 560 823</a> or email <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a>. Planning a party at home? The <a href="guide.html">planning guide</a> puts it in order.</p>
   </div>
 </section>
 
@@ -586,7 +603,7 @@
           <div class="bmn-faq__a"><p>Not through the calendar, which is for parties at home at fixed prices. School, OSHC, corporate and community events are sized to your numbers and venue, so we quote each one. Request a quote from <a href="schools.html">school packages</a>, <a href="corporate.html">corporate events</a> or <a href="large-events.html">large events</a>.</p></div>
         </details>
         </div>
-              <div class="faq-next"><p>Ready to book?</p><div class="bmn-btn-row"><a class="bmn-btn bmn-btn--primary bmn-btn--sm" href="book-now.html">Pick a date</a><a class="bmn-btn bmn-btn--ghost bmn-btn--sm" href="packages.html">Compare the packages</a></div></div>
+              <div class="faq-next"><p>Ready to book?</p><div class="bmn-btn-row"><a class="bmn-btn bmn-btn--secondary bmn-btn--sm" href="book-now.html">Pick a date</a><a class="bmn-btn bmn-btn--ghost bmn-btn--sm" href="packages.html">Compare the packages</a></div></div>
       </section>
       <section class="faq-group" id="space" aria-labelledby="space-h">
         <h2 id="space-h">Your space and set-up</h2>
@@ -671,7 +688,7 @@
           <div class="bmn-faq__a"><p>As early as you can once the committee has approved it, ideally a full term ahead. The earlier you ask, the more dates you have to choose from.</p></div>
         </details>
         </div>
-              <div class="faq-next"><p>Planning a school night?</p><div class="bmn-btn-row"><a class="bmn-btn bmn-btn--primary bmn-btn--sm" href="schools.html#quote">Get a school quote</a></div></div>
+              <div class="faq-next"><p>Planning a school night?</p><div class="bmn-btn-row"><a class="bmn-btn bmn-btn--secondary bmn-btn--sm" href="schools.html#quote">Get a school quote</a></div></div>
       </section>
       <section class="faq-group" id="events" aria-labelledby="events-h">
         <h2 id="events-h">Corporate and large events</h2>
@@ -698,7 +715,7 @@
           <div class="bmn-faq__a"><p>Yes. Every quote is itemised line by line in AUD, and the tax invoice comes from Australian Movie Nights Pty Ltd, an Australian company.</p></div>
         </details>
         </div>
-              <div class="faq-next"><p>Planning a work or community event?</p><div class="bmn-btn-row"><a class="bmn-btn bmn-btn--primary bmn-btn--sm" href="corporate.html#quote">Get a corporate quote</a><a class="bmn-btn bmn-btn--ghost bmn-btn--sm" href="large-events.html#quote">Get a large-event quote</a></div></div>
+              <div class="faq-next"><p>Planning a work or community event?</p><div class="bmn-btn-row"><a class="bmn-btn bmn-btn--secondary bmn-btn--sm" href="corporate.html#quote">Get a corporate quote</a><a class="bmn-btn bmn-btn--ghost bmn-btn--sm" href="large-events.html#quote">Get a large-event quote</a></div></div>
       </section>
       <section class="faq-group" id="trust" aria-labelledby="trust-h">
         <h2 id="trust-h">Reviews, travel and crew</h2>
@@ -727,13 +744,13 @@
         </details>
         <details class="bmn-faq__item" id="who-am-i-booking-with">
           <summary class="bmn-faq__q">Who am I booking with?</summary>
-          <div class="bmn-faq__a"><p>Australian Movie Nights Pty Ltd, trading as Brisbane Movie Nights, based in Brisbane. Call 1800 560 823 or email <span class="bmn-email">hello@brisbanemovienights.com.au</span>. <a href="about.html">More about us</a>.</p></div>
+          <div class="bmn-faq__a"><p>Australian Movie Nights Pty Ltd, trading as Brisbane Movie Nights, based in Brisbane. Call <a href="tel:1800560823">1800 560 823</a> or email <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a>. <a href="about.html">More about us</a>.</p></div>
         </details>
         </div>
       </section>
       <div class="faq-none" id="faq-none" hidden>
         <p><strong>No questions match that search.</strong></p>
-        <p>Try a different word, or ask us directly on 1800 560 823.</p>
+        <p>Try a different word, or ask us directly on <a href="tel:1800560823">1800 560 823</a>.</p>
       </div>
     </div>
 
@@ -748,7 +765,7 @@
       <a class="bmn-btn bmn-btn--primary bmn-btn--lg" href="contact.html">Contact us</a>
       <a class="bmn-btn bmn-btn--ghost bmn-btn--lg" href="tel:1800560823">Call 1800 560 823</a>
     </div>
-    <p class="bmn-muted" style="margin-top: var(--sp-4);"><span class="bmn-email">hello@brisbanemovienights.com.au</span></p>
+    <p class="bmn-muted" style="margin-top: var(--sp-4);"><a class="bmn-tap faq-mail" href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a></p>
   </div>
 </section>
 
@@ -807,6 +824,7 @@
 <!-- pass 67: shipped hidden and inert; assets/js/bmn.js shows it when no [data-stickybar-hide] block is on screen -->
 <div class="bmn-stickybar" data-hidden="true" inert aria-label="Quick actions" role="region">
   <div class="bmn-stickybar__price">Parties from $350<small>$100 holds the date</small></div>
+  <a class="bmn-btn bmn-btn--ghost faq-call" href="tel:1800560823" aria-label="Call 1800 560 823"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.5 2.1L8 9.7a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.8.5 2.7.6a2 2 0 011.7 2z"/></svg></a>
   <a class="bmn-btn bmn-btn--primary" href="book-now.html">Pick a date</a>
 </div>
 

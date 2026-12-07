@@ -251,8 +251,8 @@
   .bmn-pkg--featured:hover { border-color: var(--navy-700); box-shadow: var(--shadow-xl); }
   .bmn-pkg.is-suggested { border-color: var(--navy-700); border-width: 2px; box-shadow: var(--shadow-lg), 0 0 0 4px rgba(17,28,92,.16); }
   /* .bmn-badge--featured: design-system.css. pass 67: card flags are white on the photo there; this one was red, like the buttons */
-  .bmn-pkg__foot .bmn-btn-row { gap: var(--sp-2); }
-  .bmn-pkg__foot .bmn-btn { min-height: 48px; padding-inline: var(--sp-4); font-size: var(--fs-sm); }
+  /* pass 67: the card foot (a navy block button and the "What's included" link) is design-system.css's; the two-button
+     row and its 48px small buttons are gone */
 
   /* Deposit nudge card (sixth grid cell) */
   .pk-nudge { display: flex; flex-direction: column; justify-content: center; background: var(--navy-700); color: var(--ink-on-dark); border-color: var(--navy-700);
@@ -273,6 +273,9 @@
   .pk-compare td.pk-best { color: var(--ink); font-family: var(--font-display); font-size: 1rem; font-weight: var(--fw-bold); line-height: 1.3; }   /* pass 32 */
   .pk-compare .pk-book { white-space: nowrap; }
   .pk-compare .bmn-btn { min-height: 44px; padding-inline: var(--sp-4); font-size: var(--fs-sm); }
+  /* pass 67: the notes under the table */
+  .pk-notes { display: grid; gap: var(--sp-3); margin-top: var(--sp-5); max-width: 75ch; }
+  .pk-notes strong { color: var(--ink); }
 
   @media (max-width: 68.6875em) {   /* pass 26: cards up to 1,099px (was 699) */
     .pk-compare, .pk-compare tbody, .pk-compare tr, .pk-compare th, .pk-compare td { display: block; }
@@ -392,7 +395,7 @@
   .pk-compare th, .pk-compare td, .pk-compare td.pk-book { display: table-cell; }
   .pk-compare td::before { content: none; display: none; }
   .pk-compare th, .pk-compare td { width: 10rem; min-width: 10rem; max-width: 10rem; padding: var(--sp-3); white-space: normal; }
-  .pk-compare thead th { font-size: .6875rem; }
+  .pk-compare thead th { font-size: var(--fs-xs); }   /* pass 67: was 11px */
   .pk-compare tbody th { position: sticky; left: 0; z-index: 1; width: 7.25rem; min-width: 7.25rem; max-width: 7.25rem;
     display: table-cell; background: var(--surface-sunken); box-shadow: 1px 0 0 var(--border); white-space: normal; font-size: .9375rem; line-height: 1.25; }
   .pk-compare thead th:first-child { position: sticky; left: 0; z-index: 2; width: 7.25rem; min-width: 7.25rem; max-width: 7.25rem; }
@@ -401,6 +404,11 @@
   .pk-compare td.pk-book { width: auto; min-width: 0; max-width: none; }
   .pk-compare td.pk-book .bmn-btn { width: auto; display: inline-flex; white-space: nowrap; }
   .pk-compare-hint { display: flex !important; align-items: center; gap: var(--sp-2); font-size: var(--fs-sm); font-weight: var(--fw-med); color: var(--ink-muted); margin-bottom: var(--sp-3); }
+  /* pass 67: the pinned column sticks at the screen edge, not 16px in (cells slid past in that strip as the table
+     moved), and a swipe settles with a whole column next to it */
+  .pk-compare tbody th, .pk-compare thead th:first-child { left: calc(-1 * var(--gutter)); }
+  .pk-compare-wrap { scroll-snap-type: x proximity; scroll-padding-inline-start: 7.25rem; }
+  .pk-compare td { scroll-snap-align: start; }
 }
 @media (max-width: 22em) {   /* very large text: back to one card per package */
   .pk-compare, .pk-compare tbody, .pk-compare tr, .pk-compare tbody tr, .pk-compare th, .pk-compare td, .pk-compare td.pk-book, .pk-compare tbody th {
@@ -530,13 +538,15 @@
     <div>
       <span class="bmn-eyebrow">Parties at home</span>
       <h1>The cinema comes to your place. We bring the lot, you bring the kids.</h1>
-      <p class="bmn-lead">Five party packages, one flat price each. Every one includes delivery, set-up and pack-down, with no travel fee within a 20-minute drive of the Brisbane CBD. Pick the one that fits your space and your crowd, choose a date, and hold it with a $100 deposit.</p>
+      <!-- pass 67: a two-sentence lead (it was 255 characters, seven lines at 360px). Delivery, set-up, pack-down and the travel line are in
+           "In every package", the table caption and the booking box; the deposit is the line right under this one. -->
+      <p class="bmn-lead">Five party packages, one flat price each. Pick the one that fits your space and your crowd, then choose a date.</p>
       <div class="pk-hero__from" style="margin-bottom:var(--sp-5)">
         <strong>From $350</strong><span>$100 deposit holds your date</span>
       </div>
       <div class="bmn-btn-row">
-        <a class="bmn-btn bmn-btn--primary bmn-btn--lg" href="#book">Pick a date &amp; pay deposit</a>
-        <a class="bmn-btn bmn-btn--ghost bmn-btn--lg" href="#compare">Compare packages</a>
+        <a class="bmn-btn bmn-btn--primary bmn-btn--lg" href="#book">Pick a date</a>
+        <a class="bmn-btn bmn-btn--ghost bmn-btn--lg" href="#compare">Compare the packages</a>
       </div>
     </div>
     <!-- Live-site photo on top, illustration underneath (shows when the live photo is blocked, as in the preview). -->
@@ -578,13 +588,16 @@
     <div class="bmn-grid bmn-grid--2" style="gap:var(--sp-5)">
 
 <!-- Cards: every line from the live package pages, Oct 2026. Photos match each package page. -->
+<!-- pass 67: the design system's one card (see .bmn-pkg in design-system.css), as on the homepage: the name links to the
+     package page, the tag says who it suits (the "Best for" line from the table; the old tags repeated the list),
+     a navy "Pick a date" and a "What's included" link. Red stays for the hero, "Hold a date now" and the sticky bar. -->
       <!-- Cushioned Comfort -->
       <article class="bmn-pkg" id="pkg-cushioned" data-pkg="cushioned">
         <div class="bmn-ph bmn-ph--4x3 bmn-pkg__media has-photo bmn-hd bmn-lazybg" role="img" aria-label="Cushioned Comfort set-up (screen blurred)" style="--bg:url('assets/photos/cushioned-deck-sm.jpg'), url('assets/art/pkg-cushioned.svg');background-size:cover;background-position:center;--bg-2x:url('assets/photos/cushioned-deck.jpg'), url('assets/art/pkg-cushioned.svg')"><span class="bmn-blurnote" aria-hidden="true">Screen blurred</span><span>Cushioned Comfort set-up</span></div>
         <div class="bmn-pkg__body">
-          <h3 class="bmn-pkg__name">Cushioned Comfort</h3>
-          <div class="bmn-pkg__price">$350 <small>delivered &amp; set up</small></div>
-          <p class="bmn-pkg__tag">Ten soft cushions, fairy lights and lanterns. Popular with kids, tweens and teens.</p>
+          <h3 class="bmn-pkg__name"><a href="package-cushioned-comfort.html">Cushioned Comfort</a></h3>
+          <p class="bmn-pkg__tag">Kids, tweens and teens, indoors or out.</p>
+          <div class="bmn-pkg__price"><span class="bmn-price"><span class="bmn-price__cur">$</span>350</span> <small>delivered &amp; set up</small></div>
           <ul class="bmn-pkg__incl">
             <li>10 large soft cushions on 3 m &times; 6 m ground covers</li>
             <li>Fairy lights and child-safe lanterns</li>
@@ -592,9 +605,9 @@
             <li>Indoors or outdoors</li>
             <li>Delivery, set-up and pack-down</li>
           </ul>
-          <div class="bmn-pkg__foot bmn-btn-row">
-            <a class="bmn-btn bmn-btn--primary" href="#book" data-book="Cushioned Comfort">Book this one<span class="bmn-sr">: Cushioned Comfort</span></a>
-            <a class="bmn-btn bmn-btn--ghost" href="package-cushioned-comfort.html">Details<span class="bmn-sr">: Cushioned Comfort</span></a>
+          <div class="bmn-pkg__foot">
+            <a class="bmn-btn bmn-btn--secondary bmn-btn--block" href="#book" data-book="Cushioned Comfort">Pick a date<span class="bmn-sr"> for Cushioned Comfort</span></a>
+            <a class="bmn-pkg__more" href="package-cushioned-comfort.html">What&rsquo;s included<span class="bmn-sr"> in Cushioned Comfort</span></a>
           </div>
         </div>
       </article>
@@ -604,9 +617,9 @@
         <span class="bmn-badge bmn-badge--hot bmn-pkg__flag">Poolside</span>
         <div class="bmn-ph bmn-ph--4x3 bmn-pkg__media has-photo is-portrait bmn-lazybg bmn-phone-sm" role="img" aria-label="Dive-In set-up" style="--bg:url('assets/photos/dive-in-4x3.jpg');background-size:cover;background-position:center;--bg-sm:url('assets/photos/dive-in-4x3-sm.jpg')"><span>Dive-In set-up</span></div>
         <div class="bmn-pkg__body">
-          <h3 class="bmn-pkg__name">Dive-In</h3>
-          <div class="bmn-pkg__price">$450 <small>delivered &amp; set up</small></div>
-          <p class="bmn-pkg__tag">The screen at the end of your pool, with a technician on site for the film.</p>
+          <h3 class="bmn-pkg__name"><a href="package-dive-in.html">Dive-In</a></h3>
+          <p class="bmn-pkg__tag">Summer parties at a home with a pool.</p>
+          <div class="bmn-pkg__price"><span class="bmn-price"><span class="bmn-price__cur">$</span>450</span> <small>delivered &amp; set up</small></div>
           <ul class="bmn-pkg__incl">
             <li>The screen at the end of your pool</li>
             <li>Projector and 2 speakers</li>
@@ -614,9 +627,9 @@
             <li>Outdoors, at your pool</li>
             <li>Delivery, set-up and pack-down</li>
           </ul>
-          <div class="bmn-pkg__foot bmn-btn-row">
-            <a class="bmn-btn bmn-btn--primary" href="#book" data-book="Dive-In">Book this one<span class="bmn-sr">: Dive-In</span></a>
-            <a class="bmn-btn bmn-btn--ghost" href="package-dive-in.html">Details<span class="bmn-sr">: Dive-In</span></a>
+          <div class="bmn-pkg__foot">
+            <a class="bmn-btn bmn-btn--secondary bmn-btn--block" href="#book" data-book="Dive-In">Pick a date<span class="bmn-sr"> for Dive-In</span></a>
+            <a class="bmn-pkg__more" href="package-dive-in.html">What&rsquo;s included<span class="bmn-sr"> in Dive-In</span></a>
           </div>
         </div>
       </article>
@@ -627,9 +640,9 @@
         <span class="bmn-badge bmn-pkg__flag">Free popcorn machine</span>
         <div class="bmn-ph bmn-ph--4x3 bmn-pkg__media has-photo bmn-hd bmn-lazybg" role="img" aria-label="Luxury Big Bed set-up" style="--bg:url('assets/photos/bigbed-sunset-sm.jpg'), url('assets/art/pkg-bigbed.svg');background-size:cover;background-position:center;--bg-2x:url('assets/photos/bigbed-sunset.jpg'), url('assets/art/pkg-bigbed.svg')"><span>Luxury Big Bed set-up</span></div>
         <div class="bmn-pkg__body">
-          <h3 class="bmn-pkg__name">Luxury Big Bed</h3>
-          <div class="bmn-pkg__price">$550 <small>delivered &amp; set up</small></div>
-          <p class="bmn-pkg__tag">Five queen airbeds with sheets and quilts, plus a free popcorn machine.</p>
+          <h3 class="bmn-pkg__name"><a href="package-detail.html">Luxury Big Bed</a></h3>
+          <p class="bmn-pkg__tag">Sleepover-style parties.</p>
+          <div class="bmn-pkg__price"><span class="bmn-price"><span class="bmn-price__cur">$</span>550</span> <small>delivered &amp; set up</small></div>
           <ul class="bmn-pkg__incl">
             <li>5 queen electric airbeds with sheets and quilts</li>
             <li>Popcorn machine hire, free</li>
@@ -637,9 +650,9 @@
             <li>Indoors or outdoors</li>
             <li>Delivery, set-up and pack-down</li>
           </ul>
-          <div class="bmn-pkg__foot bmn-btn-row">
-            <a class="bmn-btn bmn-btn--primary" href="#book" data-book="Luxury Big Bed">Book this one<span class="bmn-sr">: Luxury Big Bed</span></a>
-            <a class="bmn-btn bmn-btn--ghost" href="package-detail.html">Details<span class="bmn-sr">: Luxury Big Bed</span></a>
+          <div class="bmn-pkg__foot">
+            <a class="bmn-btn bmn-btn--secondary bmn-btn--block" href="#book" data-book="Luxury Big Bed">Pick a date<span class="bmn-sr"> for Luxury Big Bed</span></a>
+            <a class="bmn-pkg__more" href="package-detail.html">What&rsquo;s included<span class="bmn-sr"> in Luxury Big Bed</span></a>
           </div>
         </div>
       </article>
@@ -649,9 +662,9 @@
         <span class="bmn-badge bmn-badge--featured bmn-pkg__flag">Featured</span> <!-- Same featured package as the homepage. OWNER TO CONFIRM; move the flag if another sells better. -->
         <div class="bmn-ph bmn-ph--4x3 bmn-pkg__media has-photo bmn-hd bmn-lazybg" role="img" aria-label="Platinum set-up (screen blurred)" style="--bg:url('assets/photos/platinum-deck-sm.jpg'), url('assets/art/pkg-chesterfield.svg');background-size:cover;background-position:center;--bg-2x:url('assets/photos/platinum-deck.jpg'), url('assets/art/pkg-chesterfield.svg')"><span class="bmn-blurnote" aria-hidden="true">Screen blurred</span><span>Platinum set-up</span></div>
         <div class="bmn-pkg__body">
-          <h3 class="bmn-pkg__name">Platinum</h3>
-          <div class="bmn-pkg__price">$650 <small>delivered &amp; set up</small></div>
-          <p class="bmn-pkg__tag">Chesterfield air-lounges for ten, fairy lights and a popcorn machine.</p>
+          <h3 class="bmn-pkg__name"><a href="package-platinum.html">Platinum</a></h3>
+          <p class="bmn-pkg__tag">The most styled night in, for any age.</p>
+          <div class="bmn-pkg__price"><span class="bmn-price"><span class="bmn-price__cur">$</span>650</span> <small>delivered &amp; set up</small></div>
           <ul class="bmn-pkg__incl">
             <li>Chesterfield air-lounges for 10</li>
             <li>Popcorn machine included</li>
@@ -659,9 +672,9 @@
             <li>A technician on site for the night</li>
             <li>Delivery, set-up and pack-down</li>
           </ul>
-          <div class="bmn-pkg__foot bmn-btn-row">
-            <a class="bmn-btn bmn-btn--primary" href="#book" data-book="Platinum">Book this one<span class="bmn-sr">: Platinum</span></a>
-            <a class="bmn-btn bmn-btn--ghost" href="package-platinum.html">Details<span class="bmn-sr">: Platinum</span></a>
+          <div class="bmn-pkg__foot">
+            <a class="bmn-btn bmn-btn--secondary bmn-btn--block" href="#book" data-book="Platinum">Pick a date<span class="bmn-sr"> for Platinum</span></a>
+            <a class="bmn-pkg__more" href="package-platinum.html">What&rsquo;s included<span class="bmn-sr"> in Platinum</span></a>
           </div>
         </div>
       </article>
@@ -670,9 +683,9 @@
       <article class="bmn-pkg" id="pkg-picnic" data-pkg="picnic">
         <div class="bmn-ph bmn-ph--4x3 bmn-pkg__media has-photo bmn-hd bmn-lazybg" role="img" aria-label="Luxury Picnic set-up" style="--bg:url('assets/photos/picnic-night-sm.jpg'), url('assets/art/pkg-picnic.svg');background-size:cover;background-position:center;--bg-2x:url('assets/photos/picnic-night.jpg'), url('assets/art/pkg-picnic.svg')"><span>Luxury Picnic set-up</span></div>
         <div class="bmn-pkg__body">
-          <h3 class="bmn-pkg__name">Luxury Picnic</h3>
-          <div class="bmn-pkg__price">$650 <small>delivered &amp; set up</small></div>
-          <p class="bmn-pkg__tag">A long, low styled picnic table with ten soft cushions.</p>
+          <h3 class="bmn-pkg__name"><a href="package-luxury-picnic.html">Luxury Picnic</a></h3>
+          <p class="bmn-pkg__tag">Eating together, then the film.</p>
+          <div class="bmn-pkg__price"><span class="bmn-price"><span class="bmn-price__cur">$</span>650</span> <small>delivered &amp; set up</small></div>
           <ul class="bmn-pkg__incl">
             <li>A long, low styled picnic table</li>
             <li>10 large soft cushions on ground covers</li>
@@ -680,9 +693,9 @@
             <li>Screen, projector and 2 speakers</li>
             <li>Delivery, set-up and pack-down</li>
           </ul>
-          <div class="bmn-pkg__foot bmn-btn-row">
-            <a class="bmn-btn bmn-btn--primary" href="#book" data-book="Luxury Picnic">Book this one<span class="bmn-sr">: Luxury Picnic</span></a>
-            <a class="bmn-btn bmn-btn--ghost" href="package-luxury-picnic.html">Details<span class="bmn-sr">: Luxury Picnic</span></a>
+          <div class="bmn-pkg__foot">
+            <a class="bmn-btn bmn-btn--secondary bmn-btn--block" href="#book" data-book="Luxury Picnic">Pick a date<span class="bmn-sr"> for Luxury Picnic</span></a>
+            <a class="bmn-pkg__more" href="package-luxury-picnic.html">What&rsquo;s included<span class="bmn-sr"> in Luxury Picnic</span></a>
           </div>
         </div>
       </article>
@@ -708,6 +721,7 @@
     <p class="pk-compare-hint" aria-hidden="true">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       Swipe the table sideways to compare every package</p>
+    <!-- pass 67: the row buttons say "Book" (the package name is screen-reader text): "Book $350" read as paying the whole price now -->
     <div class="pk-compare-wrap" tabindex="0" role="region" aria-label="Package comparison table, scrollable" data-scroll-region="Package comparison table">
     <table class="pk-compare">
       <caption>All prices in AUD and include delivery, set-up and pack-down. No travel fee within a 20-minute drive of the Brisbane CBD.</caption>
@@ -732,7 +746,7 @@
           <td data-label="Where">Indoors or outdoors</td>
           <td data-label="Space">About 5&nbsp;m &times; 5&nbsp;m</td>
           <td data-label="Our team">Sets up and packs down</td>
-          <td class="pk-book"><a class="bmn-btn bmn-btn--primary" href="#book" data-book="Cushioned Comfort">Book $350</a></td>
+          <td class="pk-book"><a class="bmn-btn bmn-btn--secondary bmn-btn--sm" href="#book" data-book="Cushioned Comfort">Book<span class="bmn-sr"> Cushioned Comfort</span></a></td>
         </tr>
         <tr>
           <th scope="row">Dive-In <small>$450</small></th>
@@ -742,7 +756,7 @@
           <td data-label="Where">Outdoors, at your pool</td>
           <td data-label="Space">The screen at the end of your pool</td>
           <td data-label="Our team">Technician stays for the film</td>
-          <td class="pk-book"><a class="bmn-btn bmn-btn--primary" href="#book" data-book="Dive-In">Book $450</a></td>
+          <td class="pk-book"><a class="bmn-btn bmn-btn--secondary bmn-btn--sm" href="#book" data-book="Dive-In">Book<span class="bmn-sr"> Dive-In</span></a></td>
         </tr>
         <tr>
           <th scope="row">Luxury Big Bed <small>$550</small></th>
@@ -752,7 +766,7 @@
           <td data-label="Where">Indoors or outdoors</td>
           <td data-label="Space">About 6 to 7&nbsp;m each way</td>
           <td data-label="Our team">Sets up and packs down</td>
-          <td class="pk-book"><a class="bmn-btn bmn-btn--primary" href="#book" data-book="Luxury Big Bed">Book $550</a></td>
+          <td class="pk-book"><a class="bmn-btn bmn-btn--secondary bmn-btn--sm" href="#book" data-book="Luxury Big Bed">Book<span class="bmn-sr"> Luxury Big Bed</span></a></td>
         </tr>
         <tr>
           <th scope="row">Platinum <small>$650</small></th>
@@ -762,7 +776,7 @@
           <td data-label="Where">Indoors or outdoors</td>
           <td data-label="Space">Send us a photo and we will check</td>
           <td data-label="Our team">Technician stays for the night</td>
-          <td class="pk-book"><a class="bmn-btn bmn-btn--primary" href="#book" data-book="Platinum">Book $650</a></td>
+          <td class="pk-book"><a class="bmn-btn bmn-btn--secondary bmn-btn--sm" href="#book" data-book="Platinum">Book<span class="bmn-sr"> Platinum</span></a></td>
         </tr>
         <tr>
           <th scope="row">Luxury Picnic <small>$650</small></th>
@@ -772,14 +786,20 @@
           <td data-label="Where">Indoors or outdoors</td>
           <td data-label="Space">About 6 to 7&nbsp;m each way</td>
           <td data-label="Our team">Sets up and packs down</td>
-          <td class="pk-book"><a class="bmn-btn bmn-btn--primary" href="#book" data-book="Luxury Picnic">Book $650</a></td>
+          <td class="pk-book"><a class="bmn-btn bmn-btn--secondary bmn-btn--sm" href="#book" data-book="Luxury Picnic">Book<span class="bmn-sr"> Luxury Picnic</span></a></td>
         </tr>
       </tbody>
     </table>
     </div>
 
-    <p class="bmn-muted pk-fit" style="margin-top:var(--sp-4)">Every package needs one standard power point within about 20 m of the screen. Outdoors, the film starts once it is dark: around 5:30pm in winter and 6:45pm in summer. Not sure it will fit? Send a photo of the spot to <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a>.</p>
-    <p class="bmn-muted" style="margin-top:var(--sp-2)">Bigger group? When you book, add cushions ($10 each) to Cushioned Comfort or Luxury Picnic. Airbeds ($50 each) go with Luxury Big Bed, chesterfields ($50 each) with Platinum.</p>
+    <!-- pass 67: the fine print under the table is a short list with bold lead-ins at body size (it was two grey 14px
+         paragraphs). Every fact and amount is as it was. -->
+    <ul class="bmn-clean pk-notes">
+      <li><strong>Power:</strong> every package needs one standard power point within about 20 m of the screen.</li>
+      <li><strong>Start time:</strong> outdoors, the film starts once it is dark: around 5:30pm in winter and 6:45pm in summer.</li>
+      <li><strong>Not sure it will fit?</strong> Send a photo of the spot to <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a>.</li>
+      <li><strong>Bigger group?</strong> When you book, add cushions ($10 each) to Cushioned Comfort or Luxury Picnic. Airbeds ($50 each) go with Luxury Big Bed, chesterfields ($50 each) with Platinum.</li>
+    </ul>
   </div>
 </section>
 
@@ -821,6 +841,7 @@
         <p class="bmn-muted">Luxury Big Bed comes with the popcorn machine free, and Platinum includes one. Platinum also offers a champagne, cocktail or hot chocolate bar ($100).</p>
         <a class="bmn-btn bmn-btn--secondary" href="#book">Add them at booking</a>
       </div>
+      <!-- OWNER TO CONFIRM: fairy floss and the hot dog machine cost more with Platinum than with the other four packages. Is that right, and should the page say why? (pass 67: asked here, no reason written into the page) -->
       <ul class="bmn-clean pk-extras" aria-label="Popular add-ons and prices">
         <li><strong>Popcorn machine</strong><span>With popcorn and bags</span><b>$60</b></li>
         <li><strong>Fairy floss machine</strong><span>With sugar and sticks ($80 with Platinum)</span><b>$70</b></li>
@@ -900,7 +921,9 @@
   </div>
 </section>
 
-<section class="bmn-section" id="book" data-stickybar-hide>
+<!-- pass 67: id="book" is on the booking box, not on the section, so every "Pick a date" lands on the calendar and on the
+     "Booking: <package>" line (on a phone the steps column stacks above it). The section keeps data-stickybar-hide. -->
+<section class="bmn-section" data-stickybar-hide>
   <div class="bmn-container pk-book-grid">
     <div>
       <span class="bmn-eyebrow">Book now</span>
@@ -916,15 +939,17 @@
       <p class="bmn-muted">Already booked? <a href="#checklist">Your movie night on one page</a>. Still planning? The <a href="guide.html">planning guide</a> covers space, power and start times.</p>
     </div>
 
-    <div class="bmn-booking">
+    <div class="bmn-booking" id="book">
       <div class="bmn-booking__head">
         <h3>Reserve your party date</h3>
-        <p id="bookingFor">Choose a package in the calendar below, or tap “Book this one” on any package above.</p>
+        <p id="bookingFor">Choose a package in the calendar below, or tap “Pick a date” on any package above.</p>
       </div>
       <div class="bmn-booking__body">
         <!-- Amelia renders here. Configure the Amelia service list to show the five party packages
-             with $100 deposit enabled and balance due 48 hours before the event. -->
-        <div class="bmn-slot" id="ameliaSlot">[AMELIA BOOKING WIDGET]<small>Amelia date-picker and checkout. Party packages as services, $100 deposit, balance 48 hours prior.</small></div>
+             with $100 deposit enabled and balance due 48 hours before the event.
+             Amelia date-picker and checkout. Party packages as services, $100 deposit, balance 48 hours prior.
+             pass 67: that last line was the visible caption; the caption is now a line for the visitor. -->
+        <div class="bmn-slot" id="ameliaSlot">[AMELIA BOOKING WIDGET]<small>Pick a date and a package, then pay the deposit by card.</small></div>
       </div>
       <div class="bmn-booking__reassure">
         <span>✔ $100 deposit holds your date</span>
@@ -944,7 +969,7 @@
 
     <details>
       <summary>How much space do I need?</summary>
-      <p>Enough flat ground (or floor) for the screen with your guests in front of it. As a guide, the cushion packages lay 3 m &times; 6 m ground covers in front of the screen. Not sure? Send a photo of the space to <span class="bmn-email">hello@brisbanemovienights.com.au</span> and we will tell you whether it fits.</p>
+      <p>Enough flat ground (or floor) for the screen with your guests in front of it. As a guide, the cushion packages lay 3 m &times; 6 m ground covers in front of the screen. Not sure? Send a photo of the space to <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a> and we will tell you whether it fits.</p>
     </details>
     <details>
       <summary>What time does the movie start?</summary>
@@ -1027,6 +1052,14 @@
 @media (max-width: 19.9375em) {
   .pk-hero__from strong { font-size: 1.75rem; }
 }
+/* pass 67: on phones the checklist's fold row sits right under the heading block, and each tick-box line is a 44px
+   tall target (a one-line label was 24px at 430px): the padding is cancelled by the negative margin, and the wider
+   gap keeps neighbouring targets apart. Screen only: print keeps its own spacing. */
+@media screen and (max-width: 43.6875em) { .planner > .mfold > summary { margin-top: 0; } }
+@media screen and (max-width: 47.4375em) {
+  .planner__list { gap: var(--sp-5); }
+  .planner__list label { padding-block: 10px; margin-block: -10px; }
+}
 </style>
 <!-- ===================== HOST CHECKLIST (pass 31; research idea 8 for families) =====================
      Every line is already on this site (package pages, FAQ, booking confirmation). The write-in lines are blanks. -->
@@ -1039,8 +1072,11 @@
           <h2 id="checklist-title">Your movie night, on one page</h2>
           <p>What to have ready and when, as a checklist for the fridge. Fill in the blanks, tick as you go, or print it.</p>
         </div>
-        <button type="button" class="bmn-btn bmn-btn--primary planner__print" data-print-planner hidden>Print the checklist</button>
+        <button type="button" class="bmn-btn bmn-btn--secondary planner__print" data-print-planner hidden>Print the checklist</button>
       </div>
+      <!-- pass 67: the checklist is a phone fold (.mfold): closed under 44em behind "Show the checklist", open on wider screens,
+           in print and when a link points at #checklist (the shared script opens it). The print button stays outside. -->
+      <details class="mfold" open><summary>Show the checklist</summary>
       <div class="planner__fill">
         <label class="planner__blank"><span>Date</span><input type="text" autocomplete="off"></label>
         <label class="planner__blank"><span>Package</span><input type="text" autocomplete="off"></label>
@@ -1077,6 +1113,7 @@
         </div>
       </div>
       <p class="planner__note">Not sure it will fit? Send a photo of the space to <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a> and we will tell you whether it fits. Questions: <a href="tel:1800560823">1800 560 823</a>.</p>
+      </details>
     </div>
   </div>
 </section>
@@ -1205,7 +1242,7 @@
       var cardBtn = document.querySelector('.bmn-pkg[data-pkg="' + key + '"] [data-book]');
       var name = cardBtn ? cardBtn.getAttribute('data-book') : '';
       answer.innerHTML = '<span class="pk-picker__say">' + btn.getAttribute('data-say') + '</span>' +
-        '<span class="pk-picker__go"><a class="bmn-btn bmn-btn--primary bmn-btn--sm" href="#book" data-picker-book>Pick a date<span class="bmn-sr">: ' + name + '</span></a>' +
+        '<span class="pk-picker__go"><a class="bmn-btn bmn-btn--primary bmn-btn--sm" href="#book" data-picker-book>Pick a date<span class="bmn-sr"> for ' + name + '</span></a>' +
         '<a class="bmn-btn bmn-btn--ghost bmn-btn--sm" href="#pkg-' + key + '">See it</a></span>';
       var go = answer.querySelector('[data-picker-book]');
       if (go && cardBtn) go.addEventListener('click', function (e) { e.preventDefault(); cardBtn.click(); });

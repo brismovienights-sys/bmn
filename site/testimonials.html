@@ -62,6 +62,7 @@
   background: var(--surface-raised); border: 1px solid var(--border);
   border-radius: var(--r-lg); padding: var(--sp-5); box-shadow: var(--shadow-sm);
 }
+@media (max-width: 25em) { .tm-card { padding: var(--sp-4); } }   /* pass 67: more of the line for the quote on a phone */
 .tm-card blockquote { margin: 0; font-size: 1.0625rem; color: var(--ink-body); }
 .tm-card blockquote::before { content: "\201C"; font-family: var(--font-display); font-size: 2.5rem; line-height: .6; color: var(--navy-300); display: block; margin-bottom: var(--sp-2); }
 .tm-card figcaption { margin-top: auto; font-size: var(--fs-sm); }
@@ -262,7 +263,10 @@
       <button type="button" data-lane="corporate" aria-pressed="false">Corporate</button>
     </div>
 
-    <div class="tm-grid" id="tm-grid" aria-live="polite"><figure class="tm-card"><span class="tm-card__lane">Party at home</span><blockquote>I had a movie event for my Son's 10th birthday party last Saturday and it was just fabulous. Andrew and Sophie were very organized in the setting up of the screen and equipment and provided scatter cushions for the kids to lay on. The screen was bigger and better than I imagined and the sound was crystal clear. … A fabulous night was had by all including the adults. The perfect party for kids and parents alike.</blockquote><figcaption><cite>Natalie</cite><span>Riverhills · 10th birthday party</span></figcaption></figure><figure class="tm-card"><span class="tm-card__lane">Party at home</span><blockquote>Thank you. Our daughter couldn't have been more wrapped and it was an excellent way to keep 20 sixteen year old girls entertained for a couple of hours.</blockquote><figcaption><cite>Mila and John</cite><span>Forest Lake · 16th birthday party</span></figcaption></figure><figure class="tm-card"><span class="tm-card__lane">Party at home</span><blockquote>WOW! That was just amazing! We couldn't be happier and our daughter couldn't stop thanking us for such a great and unique party. All her friends were very impressed and so were we.</blockquote><figcaption><cite>Jillian</cite><span>Camp Hill · Birthday party</span></figcaption></figure><figure class="tm-card"><span class="tm-card__lane">Party at home</span><blockquote>We had a late request for a movie night and Sophie and Andrew were so accomodating, friendly and helpful. They turned up on time and worked incredibly hard to make the space look amazing, with lots of beautiful touches like fairy lights, flowers and the movie name written on a chalkboard. They stayed on site in case there were any issues (there weren't any). The kids had an absolute ball, and pack up was quick and perfectly done at the end of the night- you would never even know they had been there. I can't recommend them highly enough, and am already trying to think of an excuse to use them again.</blockquote><figcaption><cite>Paula</cite><span>Holland Park · Movie night at home</span></figcaption></figure></div>
+    <!-- pass 67: the grid is no longer a live region (a screen reader read every card again on each filter); a short count
+         is announced instead, and only when the filter is used -->
+    <p class="bmn-sr" id="tm-count" role="status"></p>
+    <div class="tm-grid" id="tm-grid"><figure class="tm-card"><span class="tm-card__lane">Party at home</span><blockquote>I had a movie event for my Son's 10th birthday party last Saturday and it was just fabulous. Andrew and Sophie were very organized in the setting up of the screen and equipment and provided scatter cushions for the kids to lay on. The screen was bigger and better than I imagined and the sound was crystal clear. … A fabulous night was had by all including the adults. The perfect party for kids and parents alike.</blockquote><figcaption><cite>Natalie</cite><span>Riverhills · 10th birthday party</span></figcaption></figure><figure class="tm-card"><span class="tm-card__lane">Party at home</span><blockquote>Thank you. Our daughter couldn't have been more wrapped and it was an excellent way to keep 20 sixteen year old girls entertained for a couple of hours.</blockquote><figcaption><cite>Mila and John</cite><span>Forest Lake · 16th birthday party</span></figcaption></figure><figure class="tm-card"><span class="tm-card__lane">Party at home</span><blockquote>WOW! That was just amazing! We couldn't be happier and our daughter couldn't stop thanking us for such a great and unique party. All her friends were very impressed and so were we.</blockquote><figcaption><cite>Jillian</cite><span>Camp Hill · Birthday party</span></figcaption></figure><figure class="tm-card"><span class="tm-card__lane">Party at home</span><blockquote>We had a late request for a movie night and Sophie and Andrew were so accomodating, friendly and helpful. They turned up on time and worked incredibly hard to make the space look amazing, with lots of beautiful touches like fairy lights, flowers and the movie name written on a chalkboard. They stayed on site in case there were any issues (there weren't any). The kids had an absolute ball, and pack up was quick and perfectly done at the end of the night- you would never even know they had been there. I can't recommend them highly enough, and am already trying to think of an excuse to use them again.</blockquote><figcaption><cite>Paula</cite><span>Holland Park · Movie night at home</span></figcaption></figure></div>
 
     <div class="tm-next" data-stickybar-hide>
       <h2>Your night next</h2>
@@ -398,6 +402,7 @@ var QUOTES = [
   var grid = document.getElementById('tm-grid');
   var empty = document.getElementById('tm-empty');
   var filter = document.getElementById('tm-filter');
+  var count = document.getElementById('tm-count');
   var LANES = { party: 'Party at home', school: 'School &amp; OSHC', corporate: 'Corporate' };
 
   function esc(s) {
@@ -435,6 +440,8 @@ var QUOTES = [
       btns[i].setAttribute('aria-pressed', String(btns[i] === b));
     }
     render(b.getAttribute('data-lane'));
+    var n = grid.querySelectorAll('.tm-card').length;
+    if (count) count.textContent = n === 1 ? 'Showing 1 review' : 'Showing ' + n + ' reviews';
   });
 })();
 </script>
