@@ -629,8 +629,8 @@
 </section>
 
 <!-- ===================== BOOKING: THE TICKET ===================== -->
-<!-- pass 67: id="book" is on the ticket, not on the section, so "Pick a date" lands on the calendar (on a phone the copy column stacks above the ticket, and the button used to land on its heading). The section keeps data-stickybar-hide. -->
-<section class="bmn-section bmn-section--sunken" data-stickybar-hide>
+<!-- pass 67: id="book" is on the ticket, not on the section, so "Pick a date" lands on the calendar (on a phone the copy column stacks above the ticket, and the button used to land on its heading). data-stickybar-hide is on the box too, so the bar still offers the action while the copy column stacked above the box is on screen. -->
+<section class="bmn-section bmn-section--sunken">
   <div class="bmn-container pd-book-grid">
     <div>
       <span class="bmn-eyebrow">Book Cushioned Comfort</span>
@@ -641,7 +641,7 @@
       </ul>
       <p class="bmn-muted" style="margin-top: var(--sp-5);">Rather book over the phone? Call <a href="tel:1800560823">1800 560 823</a>. Same price, same deposit.</p>
     </div>
-    <div class="ticket" id="book">
+    <div class="ticket" id="book" data-stickybar-hide>
       <div class="ticket__stub">
         <div>
           <span class="ticket__label">Admit &middot; <span class="bmn-nowrap">Cushioned Comfort</span> &middot; $350</span>

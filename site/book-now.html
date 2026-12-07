@@ -160,7 +160,8 @@
 .bk-hero .bmn-container { position: relative; }
 /* pass 67: the three terms left the hero for the light section (the design system's icon list), word for word, so
    "1. Choose a package" and the first card are on the first screen at every width (the hero was 700px of reassurance
-   at 390px, and the picker started below the fold even at 1440px). */
+   at 390px, and the picker started below the fold even at 1440px). Under the steps, the deposit and balance terms
+   repeated steps 3 and 4, so they were folded into those steps; only the delivery line stays. */
 .bk-terms strong { color: var(--ink); }
 
 /* pass 67: three blocks, in phone order: the package picker, then the calendar with the review under it, then the
@@ -242,6 +243,7 @@
 /* pass 67: the legend is step 1, so the list goes on at 2 (it restarted at 1 under "1. Which package?") */
 .bk-steps { list-style: none; margin: 0; padding: 0; counter-reset: step 1; }
 .bk-more .bk-terms { margin-top: var(--sp-5); }   /* pass 67: the steps continue "1. Choose a package", the terms follow */
+.bk-more .bk-terms + .bmn-muted { margin-top: var(--sp-5); }   /* pass 67: the call line is an aside, not a cramped last item (it sat 0px under the list) */
 .bk-steps li { position: relative; padding-left: 3rem; margin-bottom: var(--sp-4); counter-increment: step; }
 .bk-steps li::before {
   content: counter(step); position: absolute; left: 0; top: 0;
@@ -373,7 +375,8 @@
     <h1>Pick a date. Pay $100. That date is yours.</h1>
     <p class="bmn-lead">Choose a package and a date below and pay the $100 deposit online. No quote to wait for. This page is for parties at home; schools and workplaces get a quote (links at the foot of the page).</p>
     <!-- pass 67 (conv-booknow-first-screen): the three terms and the Google rating moved below, so the package picker
-         is on the first screen; same words. The terms sit under the picker, the rating under the calendar. -->
+         is on the first screen; same words. The terms sit under the picker, the rating under the calendar.
+         The deposit and balance terms were later folded into steps 3 and 4, which they repeated. -->
   </div>
 </section>
 
@@ -449,8 +452,11 @@
         <a class="bk-pick__more" href="package-luxury-picnic.html">What&rsquo;s included<span class="bmn-sr"> in Luxury Picnic</span></a>
       </div>
           </fieldset>
+          <!-- pass 67: the live region is always rendered, so the first choice is announced too; it was the line inside the
+               hidden box below, which appeared with its text already in it -->
+          <p class="bmn-sr" role="status" id="bk-next-say"></p>
           <div class="bk-next" id="bk-next" hidden>
-            <p class="bk-next__line" aria-live="polite"><strong id="bk-next-pkg"></strong> <span id="bk-next-split"></span></p>
+            <p class="bk-next__line"><strong id="bk-next-pkg"></strong> <span id="bk-next-split"></span></p>
             <a class="bmn-btn bmn-btn--primary bmn-btn--block" href="#book">Next: pick your date</a>
           </div>
         </form>
@@ -464,10 +470,12 @@
           </div>
           <div class="bmn-booking__body">
             <!-- Amelia renders here. Configure its service list as the five party
-                 packages, deposit $100, balance due 48 hours before the event. -->
+                 packages, deposit $100, balance due 48 hours before the event.
+                 Amelia date picker and checkout. Party packages as services, $100 deposit, balance 48 hours prior.
+                 pass 67: that last line was the visible caption; the caption is now a line for the visitor. -->
             <div class="bmn-slot" id="amelia-slot" data-integration="amelia">
               [AMELIA BOOKING WIDGET]
-              <small>Amelia date picker and checkout. Party packages as services, $100 deposit, balance 48 hours prior.</small>
+              <small>Pick your date, then pay the deposit by card.</small>
             </div>
             <dl class="bk-sum" id="bk-sum" hidden>
               <div><dt>Package</dt><dd id="sum-pkg">&mdash;</dd></div>
@@ -500,13 +508,11 @@
              says date > package > pay, this page asks for the package first; make both match the live widget. -->
         <ol class="bk-steps" start="2">
           <li><strong>Pick your date in the calendar</strong>If the date is still showing, it is available.</li>
-          <li><strong>Pay the $100 deposit</strong>Card payment through our booking system. That locks the date.</li>
+          <li><strong>Pay the $100 deposit</strong>Card payment through our booking system. That locks the date. The deposit comes off the package price.</li>
           <li><strong>Pay the balance 48 hours before</strong>We send a reminder with a payment link.</li>
           <li><strong>We turn up and do the lot</strong>Delivery, set-up, the screening and pack-down. You host.</li>
         </ol>
         <ul class="bmn-iconlist bk-terms">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg><div><strong>$100 holds the date.</strong> It comes off the package price.</div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Balance due 48 hours before the event.</strong> We email a reminder with a link.</div></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Delivery, set-up and pack-down included</strong>, with no travel fee within a 20-minute drive of the Brisbane CBD.</div></li>
         </ul>
         <p class="bmn-muted">Rather talk it through first? Call <a href="tel:1800560823">1800 560 823</a> or <a href="contact.html">send us a message</a>.</p>
@@ -668,6 +674,9 @@
       var el = e.target;
       if (!el || el.name !== 'pkg') return;
       var total = show(el);
+      // pass 67: speak the choice and its split from the always-rendered status line; restore() (Back) stays silent
+      var say = document.getElementById('bk-next-say'), line = document.querySelector('.bk-next__line');
+      if (say && line) say.textContent = line.textContent;
       if (window.dataLayer) window.dataLayer.push({ event: 'package_select', package: el.value, price: total });
     });
     // pass 67: Back from a package page brings the radio back checked without a change event; show its summary again

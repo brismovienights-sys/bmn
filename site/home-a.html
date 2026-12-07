@@ -593,6 +593,15 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
   .feature__media .bmn-vid__link { aspect-ratio: auto; }
 }
 @media (max-width: 56.1875em) { .feature__media { min-height: 0; } }
+/* pass 67: below 900px the card's overflow:hidden clips the film link's own ring on three sides, and the strip left under
+   the frame is navy on the navy caption panel (1.9:1), so the whole card shows the ring while the film has focus, as the
+   .pd-xsell cards do. Browsers without :has() keep the link's own ring. */
+@media (max-width: 56.1875em) {
+  @supports selector(:has(a)) {
+    .feature:has(.bmn-vid__link:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .feature__media .bmn-vid__link:focus-visible { outline: none; }
+  }
+}
 .feature__body { padding: var(--sp-5); display: flex; flex-direction: column; }
 @media (min-width: 56.25em) { .feature__body { padding: var(--sp-6); } }
 /* pass 67: navy (bmn-badge--solid in the markup), like every flag on a light surface; it was red, the colour of the buttons */
@@ -1279,7 +1288,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
       </ul>
       <!-- OWNER TO CONFIRM: whether add-ons are Amelia extras. (pass 41: the unchecked suburb examples were removed; add real ones back if you want them.) -->
       <!-- OWNER TO CONFIRM: why fairy floss and hot dogs are $80 each with Platinum but $70 with the other packages. A short reason here, if there is one, would stop it reading like a surcharge. -->
-      <p class="pkg-note__more"><a class="bmn-tap" href="packages.html#compare">Compare the packages</a></p>   <!-- pass 67: decision 1 label, and it lands on the table like the package pages' link -->
+      <p class="pkg-note__more"><a class="bmn-tap" href="packages.html#compare">Compare the packages<span class="bmn-sr"> side by side</span></a></p>   <!-- pass 67: decision 1 label, and it lands on the table like the package pages' link; the hidden words tell it apart from the hero's "Compare the packages" (to #parties) in a links list -->
     </div>
   </div>
 </section>
@@ -1439,7 +1448,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
       </details>
       <details class="bmn-faq__item" data-for="home">
         <summary class="bmn-faq__q">How much space do I need at home?</summary>
-        <div class="bmn-faq__a"><p>You don’t need a big lawn, and lounge rooms work too. As a guide, the cushion packages lay 3 m &times; 6 m ground covers in front of the screen. You also need a standard power point within about 20 metres. Not sure? Send a photo of the space to <span class="bmn-email">hello@brisbanemovienights.com.au</span> and we’ll tell you straight.</p></div>
+        <div class="bmn-faq__a"><p>You don’t need a big lawn, and lounge rooms work too. As a guide, the cushion packages lay 3 m &times; 6 m ground covers in front of the screen. You also need a standard power point within about 20 metres. Not sure? Send a photo of the space to <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a> and we’ll tell you straight.</p></div>
         <!-- OWNER TO CONFIRM: power distance (20 m is used on every page). -->
       </details>
       <details class="bmn-faq__item" data-for="all">

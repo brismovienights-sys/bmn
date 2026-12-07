@@ -1141,6 +1141,7 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
   letter-spacing: var(--tracking-h3); color: var(--ink);
   cursor: pointer; list-style: none;
   transition: color var(--dur-fast) var(--ease);
+  text-wrap: pretty;   /* pass 67: no one-word last line on two-line questions (phones) */
 }
 .bmn-faq__q::-webkit-details-marker { display: none; }
 .bmn-faq__q::after {
@@ -2001,6 +2002,12 @@ h1, h2, h3, .bmn-display { overflow-wrap: break-word; }
 .bmn-sophiie__fields li::before { content: ""; position: absolute; left: .2rem; top: .55em; width: .45rem; height: .45rem; border-radius: 50%; background: var(--cta); }
 .bmn-sophiie__btn { margin-top: var(--sp-1); }
 .bmn-slot.bmn-sophiie .bmn-sophiie__alt { margin: 0; font-size: var(--fs-sm); color: var(--ink-muted); }
+/* pass 67: phones: the quote form button sits under the label and above the field list, so "Get a ... quote" lands with
+   it on screen at 360x640 (it was 1-54px below the fold). Focus order is unchanged: the button, then the call link. */
+@media (max-width: 47.9375em) {
+  .bmn-slot.bmn-sophiie .bmn-sophiie__k { order: -2; }
+  .bmn-slot.bmn-sophiie .bmn-sophiie__btn { order: -1; margin-top: 0; }
+}
 .bmn-callus:empty { display: none; }
 
 /* v3.18 (pass 45): the live site's YouTube videos. .bmn-vid is a 16:9 poster that plays the video in place on the
@@ -2513,13 +2520,16 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
 .bmn-sub { font-size: var(--fs-sm); }
 
 /* 2. The booking bar at large text. With the browser's text at 24-32px the price wrapped to four or five lines and
-   the button to two or three, so the bar was 178-259px tall and hid Tab stops. When the screen is narrow for the
-   text (under 17em with at least 320px: never at the standard 16px, where 17em is 272px) the bar shows only its
-   button, full width; the price is in the hero and on every card. !important: the homepage's lane rules show the
-   right price with ID-strength selectors. Bars of two buttons (contact) are unchanged. */
-@media (min-width: 320px) and (max-width: 17em) {
+   the button to two or three, so the bar was 178-259px tall and hid Tab stops.
+   pass 67: when the bar is narrow for its text (under 17rem of bar width: 272px at the standard 16px, so no phone at
+   standard size; any phone with large text or page zoom, e.g. 195px at 200% zoom on a 390px iPhone) it shows only its
+   button(s), full width, in whole words; the price is in the hero and on every card. A container query in rem follows
+   both the text-size setting and page zoom; the old em media query with a 320px floor never matched under page zoom.
+   !important: the homepage's lane rules use ID-strength selectors. Two-button bars (contact) wrap inside the bar. */
+.bmn-stickybar { container-type: inline-size; }
+@container (max-width: 17rem) {
   .bmn-stickybar .bmn-stickybar__price { display: none !important; }
-  .bmn-stickybar:has(.bmn-stickybar__price) .bmn-btn { flex: 1 1 auto; margin-left: 0; }
+  .bmn-stickybar .bmn-btn { flex: 1 1 auto; margin-left: 0; min-width: 0; white-space: normal; overflow-wrap: normal; padding-inline: var(--sp-3); }
 }
 
 /* 3. Phone alignment. Long centred text is slow to read in a 358px column (every line starts somewhere else), and

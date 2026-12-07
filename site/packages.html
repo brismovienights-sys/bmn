@@ -809,7 +809,7 @@
 <section class="bmn-section bmn-section--dark">
   <div class="bmn-container">
     <span class="bmn-eyebrow">In every package</span>
-    <h2>We do all the work — including delivery, set-up and pack-down.</h2>
+    <h2>We do all the work — including delivery, <span class="bmn-nowrap">set-up</span> and pack-down.</h2>
     <div class="pk-incl" style="margin-top:var(--sp-6)">
       <div class="pk-incl__item">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
@@ -924,8 +924,9 @@
 </section>
 
 <!-- pass 67: id="book" is on the booking box, not on the section, so every "Pick a date" lands on the calendar and on the
-     "Booking: <package>" line (on a phone the steps column stacks above it). The section keeps data-stickybar-hide. -->
-<section class="bmn-section" data-stickybar-hide>
+     "Booking: <package>" line (on a phone the steps column stacks above it). data-stickybar-hide is on the box too, so
+     the bar still offers the action while the copy column stacked above the box is on screen. -->
+<section class="bmn-section">
   <div class="bmn-container pk-book-grid">
     <div>
       <span class="bmn-eyebrow">Book now</span>
@@ -941,7 +942,7 @@
       <p class="bmn-muted">Already booked? <a href="#checklist">Your movie night on one page</a>. Still planning? The <a href="guide.html">planning guide</a> covers space, power and start times.</p>
     </div>
 
-    <div class="bmn-booking" id="book">
+    <div class="bmn-booking" id="book" data-stickybar-hide>
       <div class="bmn-booking__head">
         <h3>Reserve your party date</h3>
         <p id="bookingFor">Choose a package in the calendar below, or tap “Pick a date” on any package above.</p>

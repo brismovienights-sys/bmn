@@ -200,6 +200,7 @@
 .route__foot { margin-top: auto; }
 .route__foot .bmn-btn { width: 100%; }
 .route__meta { font-size: var(--fs-sm); color: var(--ink-muted); margin: var(--sp-3) 0 0; text-align: center; }
+@media (min-width: 56.25em) { .route--party .route__meta, .route--school .route__meta { min-height: 3.2em; min-height: 2lh; } }   /* pass 67: the party note now wraps to two lines; both notes keep room for two so the two buttons stay level */
 
 /* Segmented picker */
 .picker { display: grid; gap: var(--sp-2); margin: 0 auto var(--sp-6); max-width: 560px; }
@@ -477,8 +478,9 @@
 <!-- pass 67: id="quote" is on the quote box, not on the section, so "Get a school quote", "Get a corporate quote" and the
      bar's "Get a quote" land on the form button (on a phone the copy column stacks above the box, and the buttons used to
      land on its heading, with "Open the quote form" below the first screen), as on schools, corporate and large-events.
-     The section keeps data-stickybar-hide. -->
-<section class="bmn-section bmn-section--dark" data-stickybar-hide>
+     data-stickybar-hide is on the box too, so the bar still offers the action while the copy column stacked above the
+     box is on screen. -->
+<section class="bmn-section bmn-section--dark">
   <div class="bmn-container">
     <div class="quote-wrap">
       <div>
@@ -493,7 +495,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Planning a party?</strong> You do not need a quote. <a href="book-now.html">Book online</a> and pay the $100 deposit instead.</div></li>
         </ul>
       </div>
-      <div class="bmn-booking" id="quote">
+      <div class="bmn-booking" id="quote" data-stickybar-hide>
         <div class="bmn-booking__head">
           <h3>Quote request</h3>
         </div>

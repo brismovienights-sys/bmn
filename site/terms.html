@@ -49,7 +49,15 @@
 
 /* Contents list: sticky beside the terms on a desktop, a plain list on a phone */
 .tc-toc { font-size: var(--fs-sm); }
-@media (min-width: 62.5em) { .tc-toc { position: sticky; top: calc(68px + var(--sp-5)); } }
+/* pass 67: the 17 links (838px) are taller than most laptop windows, so the stuck list scrolls itself rather than leaving
+   its last links, and their focus ring, below the window (WCAG 2.4.7). The 6px padding, cancelled by the margin and by
+   the 6px off top, keeps the 3px ring and its 3px offset inside the scroll box without moving the text. No
+   overscroll-behavior: at the list's end, Space, Page Down and the wheel carry on scrolling the page. */
+@media (min-width: 62.5em) {
+  .tc-toc { position: sticky; top: calc(68px + var(--sp-5) - 6px);
+    max-height: calc(100vh - 68px - 2 * var(--sp-5)); max-height: calc(100dvh - 68px - 2 * var(--sp-5));
+    overflow-y: auto; padding: 6px; margin: -6px; scroll-padding-block: 6px; }
+}
 .tc-toc h2 { font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: var(--sp-3); }
 .tc-toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; display: grid; gap: var(--sp-1); }
 .tc-toc li { counter-increment: toc; }
