@@ -653,6 +653,20 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
 /* Button micro-copy — new. "No payment until you pick a date" under a CTA. */
 .bmn-btn-note { display: block; margin-top: var(--sp-2); font-size: var(--fs-xs); color: var(--ink-muted); }
 .bmn-section--dark .bmn-btn-note { color: var(--ink-on-dark-muted); }
+/* pass 67: button labels. One job, one label, on every page and in Elementor:
+     Book a party      "Pick a date". The five package-page hero buttons keep "Pick a date & pay $100".
+                       On package cards and swipe rows add the name for screen readers:
+                       Pick a date<span class="bmn-sr"> for Dive-In</span>
+     Compare-table row Book<span class="bmn-sr"> Dive-In</span> (never a bare price such as "Book $450")
+     Details           "What's included", on cards with <span class="bmn-sr"> in Dive-In</span>
+     All packages      "Compare the packages"
+     Quote             Name the audience wherever quote buttons for different audiences share a page:
+                       "Get a school quote", "Get a corporate quote", "Get a large-event quote". On a page with
+                       one audience, and in the sticky bar (whose line names the audience), "Get a quote" is fine.
+                       Corporate's organiser button: "Get a corporate quote" with "You can forward it to finance."
+                       as its note.
+     Keep labels that do another job: "Add them at booking", "Hold a date now", "Next: pick your date",
+     "Open the quote form", "Call 1800 560 823". */
 
 /* ==========================================================================
    Badge / pill
@@ -1356,7 +1370,7 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
 
 /* Sticky mobile booking bar — recovers the CTA once the hero scrolls away.
    pass 67: one component on every page. Markup:
-     <div class="bmn-stickybar" data-hidden="true" inert role="region" aria-label="Quick booking">
+     <div class="bmn-stickybar" data-hidden="true" inert role="region" aria-label="Quick actions">
        <div class="bmn-stickybar__price">Parties from $350<small>$100 holds the date</small></div>
        <a class="bmn-btn bmn-btn--primary" href="book-now.html">Pick a date</a>
      </div>
@@ -1747,12 +1761,12 @@ h1, h2, h3, h4, .bmn-display, .bmn-pkg__name, .bmn-pkg__price, .bmn-price, .bmn-
    ========================================================================== */
 .bmn-nav__brand span { font-size: .6875rem; }
 .bmn-nav__brand.has-mark > .bmn-nav__words { font-size: inherit; }
-.bmn-footer__bottom a, .pd-breadcrumb a, .bk-pick__more a, .calc__row small a, .screen-card a:not(.bmn-btn) {
+.bmn-footer__bottom a, .pd-breadcrumb a, .calc__row small a, .screen-card a:not(.bmn-btn) {
   display: inline-block; padding-block: 5px; margin-block: -5px;
 }
-/* pass 67: the house 44px for the two that sit alone on a line: Book Now's "See what is included" (was 32px tall) and
-   the screen cards' links */
-.bk-pick__more a, .screen-card a:not(.bmn-btn) { padding-block: 11px; margin-block: -11px; }
+/* pass 67: the house 44px for the screen cards' links, which sit alone on a line. (Book Now's "What's included" is now
+   the a.bk-pick__more row itself, 44px tall in book-now.html, so it left both lists.) */
+.screen-card a:not(.bmn-btn) { padding-block: 11px; margin-block: -11px; }
 .ds-toc a { padding-inline: 4px; }
 /* Parties at Home comparison table: on phones the table becomes stacked cards, so its caption
    must become a plain block too (as a table-caption it shrank to one word per line). */
@@ -2150,7 +2164,7 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
 }
 .pd-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; margin-block: 0; }
 .tc-toc ol a { min-height: 44px; align-items: center; }
-@media print { .bmn-gal--2, .bmn-gal--3, .bmn-gal--4, div.pd-xsell { overflow: visible; grid-auto-flow: row; } }
+@media print { .bmn-gal--2, .bmn-gal--3, .bmn-gal--4, div.pd-xsell, div.pkg-grid { overflow: visible; grid-auto-flow: row; } }   /* pass 67: and home's package row */
 /* two link columns only while each column still fits a long word ("Testimonials") at the reader's text size */
 @media (min-width: 15em) and (max-width: 43.6875em) {
   .bmn-footer__grid > div:nth-child(2) > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-4); }
@@ -2164,7 +2178,7 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
 @media (max-width: 22em) { article.screen-card { display: flex; flex-direction: column; } }
 /* v3.20: at very large text (under 22em across) the swipe rows stack again, so no word has to break inside a card */
 @media (max-width: 22em) {
-  .bmn-gal--2, .bmn-gal--3, .bmn-gal--4, div.pd-xsell, .bmn-vidgrid, div.events, div.addons {
+  .bmn-gal--2, .bmn-gal--3, .bmn-gal--4, div.pd-xsell, .bmn-vidgrid, div.events, div.addons, div.pkg-grid {   /* pass 67: div.pkg-grid is home's package row */
     grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); overflow: visible; scroll-snap-type: none;
   }
 }
@@ -2242,8 +2256,12 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
   size-adjust: 114.9%; ascent-override: 85.1%; descent-override: 22.2%; line-gap-override: 0%; }
 @font-face { font-family: "Fraunces Fallback Linux"; font-weight: 600 799; src: local("Liberation Serif Bold"), local("LiberationSerif-Bold"), local("Times New Roman Bold");
   size-adjust: 114.3%; ascent-override: 85.6%; descent-override: 22.3%; line-gap-override: 0%; }
+/* pass 67 (integration): the 800-1000 face was 119%, about 2% wider than Fraunces 900 in the hero headings, so three
+   first-screen headings took one more line before the swap (packages and quote-received at 360px, large-events at
+   390px; layout shift 0.03 each). 117% to 118% matched every first-screen heading on all 21 pages at 360/390/412/430;
+   ascent and descent are scaled by 119/117.5 so the line metrics stay the same. */
 @font-face { font-family: "Fraunces Fallback Linux"; font-weight: 800 1000; src: local("Liberation Serif Bold"), local("LiberationSerif-Bold"), local("Times New Roman Bold");
-  size-adjust: 119%; ascent-override: 82.2%; descent-override: 21.4%; line-gap-override: 0%; }
+  size-adjust: 117.5%; ascent-override: 83.25%; descent-override: 21.67%; line-gap-override: 0%; }
 @font-face { font-family: "Source Sans 3 Fallback"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
   size-adjust: 93.1%; ascent-override: 110%; descent-override: 43%; line-gap-override: 0%; }
 @font-face { font-family: "Source Sans 3 Fallback"; font-weight: 600 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
@@ -2274,7 +2292,9 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
   :root .lane:has(input:checked) :is(.lane__t, .lane__d, .lane__i), :root .lane.is-on :is(.lane__t, .lane__d, .lane__i) { color: HighlightText !important; }
   :root .lane:has(input:checked)::after, :root .lane.is-on::after { background: HighlightText !important; }
   .lane { background-color: Canvas; }   /* the see-through fill would keep its alpha over the hero photo */
-  :root .bk-pick input:checked + .bk-pick__body { border: 3px solid Highlight !important; }
+  /* pass 67: Book Now's chosen card: Highlight round the whole card (.bk-pick__body is now its inside) */
+  :root .bk-pick:has(input:checked) { border: 3px solid Highlight !important; }
+  @supports not selector(:has(*)) { :root .bk-pick input:checked + .bk-pick__body { border: 3px solid Highlight !important; } }
   :root .bmn-addon:has(.bmn-addon__input:checked), :root .bmn-addon.is-selected { border: 2px solid Highlight !important; }
   .bmn-addon__box::after { border-color: CanvasText; }
   /* The current page in the menu: its marker is a coloured bar or colour alone, so use a real underline */
@@ -2457,9 +2477,9 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
    timeline, a checklist) sits closed behind a 52px "Show the ..." row on phones and is always open from 44em and in
    print, with no row. Markup, shipped open so it reads without the script:
      <details class="mfold" open><summary>Show the timeline</summary> ...the block... </details>
-   The shared script (bmn-mfold-js) closes every .mfold below 44em, opens them when the screen widens and before
-   printing, and opens the fold that holds a link's target (#checklist) on load, on hashchange and on same-page link
-   clicks. Write the summary in plain words that say what opens. */
+   The shared script (assets/js/bmn.js, part 9; it was bmn-mfold-js) closes every .mfold below 44em, opens them
+   when the screen widens and before printing, and opens the fold that holds a link's target (#checklist) on load,
+   on hashchange and on same-page link clicks. Write the summary in plain words that say what opens. */
 .mfold > summary { display: none; }
 @media (max-width: 43.6875em) {
   .mfold > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 52px;

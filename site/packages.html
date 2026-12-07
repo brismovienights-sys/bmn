@@ -274,7 +274,9 @@
   .pk-compare .pk-book { white-space: nowrap; }
   .pk-compare .bmn-btn { min-height: 44px; padding-inline: var(--sp-4); font-size: var(--fs-sm); }
   /* pass 67: the notes under the table */
-  .pk-notes { display: grid; gap: var(--sp-3); margin-top: var(--sp-5); max-width: 75ch; }
+  /* pass 67 (integration): .bmn-clean.pk-notes, because ul.bmn-clean { margin: 0 } in design-system.css outranked
+     .pk-notes and the list sat flush under the table */
+  .bmn-clean.pk-notes { display: grid; gap: var(--sp-3); margin-top: var(--sp-5); max-width: 75ch; }
   .pk-notes strong { color: var(--ink); }
 
   @media (max-width: 68.6875em) {   /* pass 26: cards up to 1,099px (was 699) */
@@ -1063,7 +1065,9 @@
 </style>
 <!-- ===================== HOST CHECKLIST (pass 31; research idea 8 for families) =====================
      Every line is already on this site (package pages, FAQ, booking confirmation). The write-in lines are blanks. -->
-<section class="bmn-section" id="checklist" aria-labelledby="checklist-title">
+<!-- pass 67: data-stickybar-hide: the "Parties from $350 | Pick a date" bar steps aside over the host checklist, which
+     booking-confirmed's "Print the host checklist" links to (that reader has already booked) -->
+<section class="bmn-section" id="checklist" aria-labelledby="checklist-title" data-stickybar-hide>
   <div class="bmn-container">
     <div class="planner">
       <div class="planner__head">
@@ -1202,7 +1206,7 @@
 
 <!-- ===================== STICKY MOBILE BAR ===================== -->
 <!-- pass 67: shipped hidden and inert; assets/js/bmn.js shows it when no [data-stickybar-hide] block is on screen -->
-<div class="bmn-stickybar" id="stickybar" data-hidden="true" inert aria-label="Quick booking" role="region">
+<div class="bmn-stickybar" id="stickybar" data-hidden="true" inert aria-label="Quick actions" role="region">
   <div class="bmn-stickybar__price" id="stickyPrice">Parties from $350<small>$100 holds the date</small></div>
   <a class="bmn-btn bmn-btn--primary" href="#book" id="stickyBtn">Pick a date</a>
 </div>

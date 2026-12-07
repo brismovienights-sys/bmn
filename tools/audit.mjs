@@ -242,6 +242,9 @@ async function bars(page) {
     const fixedNow = () => [...document.body.querySelectorAll('*')].filter(el => {
       const cs = getComputedStyle(el);
       if (!(cs.position === 'fixed' || cs.position === 'sticky')) return false;
+      // pass 67: an element that is sticky sideways only (top and bottom auto), like the pinned first column of the
+      // packages compare table, never stays on screen as you scroll down, so it is not a bar
+      if (cs.position === 'sticky' && cs.top === 'auto' && cs.bottom === 'auto') return false;
       if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.05) return false;
       const r = el.getBoundingClientRect();
       return r.width > 40 && r.height > 8 && r.bottom > 0 && r.top < vh && !el.closest('[hidden]');

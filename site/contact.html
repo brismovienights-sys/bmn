@@ -474,7 +474,11 @@
 <!-- ======================================================================
      QUOTE — Sophiie AI form shell (schools + corporate only)
      ====================================================================== -->
-<section class="bmn-section bmn-section--dark" id="quote" data-stickybar-hide>
+<!-- pass 67: id="quote" is on the quote box, not on the section, so "Get a school quote", "Get a corporate quote" and the
+     bar's "Get a quote" land on the form button (on a phone the copy column stacks above the box, and the buttons used to
+     land on its heading, with "Open the quote form" below the first screen), as on schools, corporate and large-events.
+     The section keeps data-stickybar-hide. -->
+<section class="bmn-section bmn-section--dark" data-stickybar-hide>
   <div class="bmn-container">
     <div class="quote-wrap">
       <div>
@@ -489,7 +493,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Planning a party?</strong> You do not need a quote. <a href="book-now.html">Book online</a> and pay the $100 deposit instead.</div></li>
         </ul>
       </div>
-      <div class="bmn-booking">
+      <div class="bmn-booking" id="quote">
         <div class="bmn-booking__head">
           <h3>Quote request</h3>
         </div>
@@ -758,7 +762,7 @@
       if (a) push('contact_click', { method: a.getAttribute('href').split(':')[0] });
       var c = ev.target.closest && ev.target.closest('.bmn-btn, .bmn-pkg__foot a');
       if (c) {
-        var sec = c.closest('section, header, footer');
+        var sec = c.closest('#quote, section, header, footer');   // pass 67: #quote is the quote box now, not its section; keeps location 'quote'
         push('cta_click', {
           label: (c.textContent || '').trim().slice(0, 60),
           location: (sec && (sec.id || sec.className.split(' ')[0])) || 'page'

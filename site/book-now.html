@@ -237,14 +237,7 @@
   :root:not([data-theme="light"]) .bk-pick__sel { background: var(--navy-100); color: var(--navy-950); }
   :root:not([data-theme="light"]) .bk-pick:has(input:checked) { border-color: var(--navy-100); }
 }
-/* pass 67: forced colours. The shared rule (design-system.css) draws Highlight round .bk-pick__body, which is now the
-   inside of the card, so its box sat inside the card's own border. Put the Highlight on the whole card instead. */
-@media (forced-colors: active) {
-  @supports selector(:has(*)) {
-    :root .bk-picks .bk-pick input:checked + .bk-pick__body { border: 0 !important; }
-    .bk-pick:has(input:checked) { border: 3px solid Highlight; }
-  }
-}
+/* pass 67: forced colours: the chosen card's Highlight border (round the whole card) is in design-system.css */
 
 /* pass 67: the legend is step 1, so the list goes on at 2 (it restarted at 1 under "1. Which package?") */
 .bk-steps { list-style: none; margin: 0; padding: 0; counter-reset: step 1; }
@@ -390,8 +383,9 @@
 <!-- pass 67: the section has no id now. id="book" is on the booking box below (it was #reserve), as the ticket is on
      the package pages, so the header's and the menu's "Pick a date" and the bar all land on the calendar. The bar
      makes way for the booking box only (data-stickybar-hide): over the package list it shows the choice and the next
-     step. -->
-<section class="bmn-section">
+     step. The section's own id="booking" only names it for the cta_click measurement ("Next: pick your date" reported
+     location "bmn-section" once the section lost id="book"); nothing links to it. -->
+<section class="bmn-section" id="booking">
   <div class="bmn-container">
     <div class="bk-grid">
       <div class="bk-pickcol">

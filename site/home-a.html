@@ -627,11 +627,9 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
   .pkg-grid > .bmn-pkg { scroll-snap-align: start; }
   .pkg-grid .bmn-pkg__incl { display: none; }
 }
-/* very large text (under 22em across): a list again, so no word has to break inside a card (as the v3.20 rows) */
-@media (max-width: 22em) {
-  .pkg-grid { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr); overflow: visible; scroll-snap-type: none; padding: 0; margin: 0; }
-}
-@media print { .pkg-grid { overflow: visible; grid-auto-flow: row; } }
+/* pass 67: at very large text (under 22em across) and in print the row is a list again: div.pkg-grid is in the v3.20
+   stack-back and print lists in design-system.css with the other swipe rows; here only the focus-room padding goes */
+@media (max-width: 22em) { .pkg-grid { padding: 0; margin: 0; } }
 .pkg-note { margin-top: var(--sp-6); max-width: 70ch; }
 .pkg-note p { margin: 0; }
 /* pass 67: the fine print under the cards is three short lines at reading size with a bold lead-in each (it was one
@@ -1172,6 +1170,8 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
         <div class="bmn-pkg__foot">
           <a class="bmn-btn bmn-btn--primary bmn-btn--block" href="#book" data-pkg="Platinum — $650">Pick a date<span class="bmn-sr"> for Platinum</span></a>
           <p class="bmn-pkg__note">Nothing to collect or return.</p>
+          <!-- pass 67 (integration): the feature gets the cards' "What's included" link too; it was the one package on the page with no way to its own page except the menu -->
+          <a class="bmn-pkg__more" href="package-platinum.html">What&rsquo;s included<span class="bmn-sr"> in Platinum</span></a>
         </div>
       </div>
     </article>
@@ -1279,7 +1279,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
       </ul>
       <!-- OWNER TO CONFIRM: whether add-ons are Amelia extras. (pass 41: the unchecked suburb examples were removed; add real ones back if you want them.) -->
       <!-- OWNER TO CONFIRM: why fairy floss and hot dogs are $80 each with Platinum but $70 with the other packages. A short reason here, if there is one, would stop it reading like a surcharge. -->
-      <p class="pkg-note__more"><a class="bmn-tap" href="packages.html">Compare all five side by side</a></p>
+      <p class="pkg-note__more"><a class="bmn-tap" href="packages.html#compare">Compare the packages</a></p>   <!-- pass 67: decision 1 label, and it lands on the table like the package pages' link -->
     </div>
   </div>
 </section>
@@ -1554,7 +1554,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 
 <!-- Sticky mobile bar: follows the lane; hidden while the stage is on screen -->
 <!-- pass 67: shipped hidden and inert; assets/js/bmn.js shows it when no [data-stickybar-hide] block is on screen -->
-<div class="bmn-stickybar" id="stickybar" data-hidden="true" inert aria-label="Quick booking" role="region">
+<div class="bmn-stickybar" id="stickybar" data-hidden="true" inert aria-label="Quick actions" role="region">
   <div class="bmn-stickybar__price" data-lane-only="home">Parties from $350<small>$100 holds the date</small></div>
   <a class="bmn-btn bmn-btn--primary" href="#book" data-lane-only="home">Pick a date</a>
   <div class="bmn-stickybar__price" data-lane-only="school">Schools &amp; OSHC<small>Quoted, not packaged</small></div>

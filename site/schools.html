@@ -299,7 +299,7 @@
   color: var(--ink-on-dark); transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
 }
 .fork a:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.35); }
-.fork a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+/* pass 67 (integration): no white ring of its own; the hero is .bmn-section--dark, so the site ring (--focus-on-dark) applies */
 .fork strong { font-family: var(--font-display); font-size: 1.0625rem; }
 .fork span { font-size: var(--fs-sm); color: var(--ink-on-dark-muted); }
 .fork small { font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .08em; text-transform: uppercase; color: var(--red-250); }
@@ -451,7 +451,7 @@
 .oshc-band .bmn-card .incl-list--you li::before { background: var(--navy-400); }
 .oshc-band .bmn-btn--ghost { color: #fff; border-color: rgba(255,255,255,.5); }
 .oshc-band .bmn-btn--ghost:hover { background: rgba(255,255,255,.1); }
-.oshc-band a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+/* pass 67 (integration): the band carries bmn-on-dark (on-dark link and focus tokens) instead of a white ring of its own */
 
 /* Add-on chips */
 .addons { display: grid; gap: var(--sp-4); }
@@ -1186,7 +1186,7 @@
 })();
 </script>
 
-<section class="bmn-section oshc-band" id="oshc">
+<section class="bmn-section oshc-band bmn-on-dark" id="oshc">
   <div class="bmn-container">
     <div class="oshc-grid">
       <div>
@@ -1549,7 +1549,8 @@
 <!-- Sticky mobile CTA: on quoted pages this points at the Sophiie form, never Amelia -->
 <!-- pass 67: shipped hidden and inert; assets/js/bmn.js shows it when no [data-stickybar-hide] block is on screen -->
 <div class="bmn-stickybar" data-hidden="true" inert aria-label="Quick actions" role="region">
-  <div class="bmn-stickybar__price">Quoted for your school<small>No obligation</small></div>
+  <!-- pass 67 (integration): "Itemised, no obligation" like the corporate and large-events bars; the page says every school quote is itemised -->
+  <div class="bmn-stickybar__price">Quoted for your school<small>Itemised, no obligation</small></div>
   <a class="bmn-btn bmn-btn--primary" href="#quote">Get a quote</a>
 </div>
 
