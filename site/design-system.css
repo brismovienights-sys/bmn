@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Brisbane Movie Nights — Design System  (v3.7 — see the v3.1–v3.7 notes at the end)
+   Brisbane Movie Nights — Design System  (v3.29 — the v3.x notes follow the components; v3.29, the fonts, follows this header)
    Portable to Elementor: no @import, no JS dependencies. The two brand fonts
-   are self-hosted in assets/fonts/ from v3.26 (pass 67); their @font-face
+   are self-hosted in assets/fonts/ from v3.29 (pass 67); their @font-face
    rules follow this header (the v3.4 note at the end has the history).
    Every value is a custom property so it can be mirrored into Elementor's
    Global Kit and changed in one place later.
@@ -119,7 +119,7 @@
    ========================================================================== */
 
 /* ==========================================================================
-   v3.26 — brand fonts self-hosted (pass 67). The Google Fonts stylesheet held up first paint on every page
+   v3.29 — brand fonts self-hosted (pass 67). The Google Fonts stylesheet held up first paint on every page
    (767-834 ms in Lighthouse mobile). These are Google's own latin files and @font-face rules, copied as served,
    with only the url() changed: one variable file per family serves every weight below (do not widen the weights
    to ranges; 600 and 800 text would render at a different weight). Each page preloads the two upright files:
@@ -312,7 +312,7 @@
   --tap: 44px;                    /* new — minimum tap target */
 
   /* ---- Radii ---- */
-  --r-sm: 6px;  --r-md: 12px;  --r-lg: 20px;  --r-xl: 28px;  --r-pill: 999px;
+  --r-sm: 6px;  --r-md: 12px;  --r-lg: 20px;  --r-xl: 28px;  --r-pill: 999px;  --r-gallery: 14px;   /* pass 67: gallery photos (was an undefined --radius-lg with a 14px fallback) */
 
   /* ---- Depth & light --------------------------------------------------------
      Model: one soft key light from above and slightly in front (a projector
@@ -480,6 +480,8 @@ p  { margin: 0 0 var(--sp-4); max-width: var(--measure); text-wrap: pretty; }
    into a dark Elementor section stays readable without an inline colour. */
 a  { color: var(--link, var(--cta-ink)); text-underline-offset: .18em; text-decoration-thickness: 1.5px; }
 a:hover { color: var(--link-hover, var(--cta-hover)); }
+/* pass 67: keep the phone number on one line in running text (each such link holds only the number) */
+p a[href^="tel:"]:not(.bmn-btn) { white-space: nowrap; }
 strong, b { font-weight: var(--fw-med); color: var(--ink); }
 :focus-visible {
   outline: 3px solid var(--focus);
@@ -811,8 +813,8 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
 /* the name links to the package page: no underline, the heading's colour, and a 44px tall target (the padding is
    cancelled by the negative margin, so the card's layout does not move) */
 .bmn-pkg__name a { display: inline-block; padding-block: 11px; margin-block: -11px; color: inherit; text-decoration: none; }   /* the name is 23px tall at 360-390px */
-/* "What's included": the quiet second action under the card's button (.pkg-more is home's older name for it) */
-.bmn-pkg__more, .pkg-more { display: inline-flex; align-items: center; min-height: var(--tap); margin-top: var(--sp-2); font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
+/* "What's included": the quiet second action under the card's button */
+.bmn-pkg__more { display: inline-flex; align-items: center; min-height: var(--tap); margin-top: var(--sp-2); font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
 /* The deposit line: the ticket's stub as figures ("Deposit $100 now / Balance $350 due 48 hours before"). Home's
    cards and the package-page heroes each had a copy; this is the light one, the navy hero has its own colours. */
 .stubline {
@@ -1391,16 +1393,13 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
   box-shadow: 0 -6px 20px rgba(7,11,34,.1);
   transition: transform var(--dur-med) var(--ease), visibility var(--dur-med);
 }
-/* hidden: slides below the screen, then visibility:hidden so it can't be tapped or reached with Tab; .is-hidden is
-   the packages page's older class, kept until its script uses data-hidden */
-.bmn-stickybar[data-hidden="true"], .bmn-stickybar.is-hidden { transform: translateY(110%); visibility: hidden; }
+/* hidden: slides below the screen, then visibility:hidden so it can't be tapped or reached with Tab */
+.bmn-stickybar[data-hidden="true"] { transform: translateY(110%); visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .bmn-stickybar { transition: none; } }
 @media (min-width: 62.5em) { .bmn-stickybar { display: none; } }
 .bmn-stickybar__price { font-family: var(--font-display); font-weight: var(--fw-bold); color: var(--ink); font-size: var(--fs-sm); line-height: 1.25; }
-/* pass 67: the second line is one quiet sans line whatever the markup: <small> (the standard), or the older
-   <br><span class="bmn-muted"> and packages' inline-styled <span>, which rendered as a second bold serif line */
-.bmn-stickybar__price :is(small, .bmn-muted, span) { display: block; font-family: var(--font-body); font-weight: var(--fw-body); font-size: .8125rem; line-height: 1.3; color: var(--ink-muted); }
-.bmn-stickybar__price br { display: none; }
+/* pass 67: the second line is one quiet sans line: <small> after the price */
+.bmn-stickybar__price small { display: block; font-family: var(--font-body); font-weight: var(--fw-body); font-size: .8125rem; line-height: 1.3; color: var(--ink-muted); }
 .bmn-stickybar .bmn-btn { margin-left: auto; padding-inline: var(--sp-5); }   /* pass 67: sp-5 (was sp-6) so "Cushioned Comfort · $350" keeps one line */
 .bmn-stickybar > .bmn-btn:first-child { margin-left: 0; }   /* pass 67: a bar of two buttons (contact: Call, Pick a date) starts at the left edge */
 
@@ -1572,7 +1571,7 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
           --ink-on-dark:#000; --ink-on-dark-muted:#333; --border:#bbb; }
   body { background:#fff !important; color:#000 !important; font-size:11pt; }
   .bmn-nav, .bmn-stickybar, .bmn-nav__menu, .bmn-nav__toggle,
-  .bmn-btn, .bmn-slot, .picker, .quote-switch, .pd-addon .bmn-btn,
+  .bmn-btn, .bmn-slot, .picker, .pd-addon .bmn-btn,
   .bmn-ph:not(.has-photo) { display:none !important; }
   .bmn-section--dark, .bmn-booking__head, .bmn-footer {
     background:#fff !important; color:#000 !important; border:1px solid #ccc;
@@ -1652,7 +1651,7 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
 /* ==========================================================================
    v3.4 (Oct 2026) — ONE TYPE PAIRING, SITE-WIDE; CLIENT NAMES
    Type: Fraunces (display) + Source Sans 3 (body), the pairing the homepage
-   and the five package pages already used, now on every page. Until v3.26
+   and the five package pages already used, now on every page. Until v3.29
    (pass 67: now self-hosted, see the rules after the header) each page
    loaded the fonts once, before this stylesheet:
      <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1712,7 +1711,7 @@ h1, h2, h3, h4, .bmn-display, .bmn-pkg__name, .bmn-pkg__price, .bmn-price, .bmn-
 @media (min-width: 68.75em) { .bmn-gal--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .bmn-gal--1 { max-width: 760px; }
 .bmn-gal__item { margin: 0; }
-.bmn-gal__item a { display: block; border-radius: var(--radius-lg, 14px); overflow: hidden; background: var(--surface-sunken); aspect-ratio: 4 / 3; }
+.bmn-gal__item a { display: block; border-radius: var(--r-gallery); overflow: hidden; background: var(--surface-sunken); aspect-ratio: 4 / 3; }
 .bmn-gal__item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
 .bmn-gal__item a:hover img, .bmn-gal__item a:focus-visible img { transform: scale(1.03); }
 .bmn-gal__item figcaption { font-size: var(--fs-sm); color: var(--ink-muted); margin-top: var(--sp-2); line-height: 1.45; }
@@ -1781,8 +1780,6 @@ h1, h2, h3, h4, .bmn-display, .bmn-pkg__name, .bmn-pkg__price, .bmn-price, .bmn-
    is one bottom fade, as .bmn-pkg__media intended.
    ========================================================================== */
 .bmn-pkg__media.bmn-ph::after { inset: auto 0 0 0; height: 55%; background: linear-gradient(to top, rgba(7,11,34,.42), rgba(7,11,34,0)); }
-/* Homepage schools lane: from 960px the photo sits beside a long column of text; keep it in view while that column scrolls. */
-@media (min-width: 60em) { .schools__photo { position: sticky; top: calc(var(--nav-h, 72px) + var(--sp-5)); } }
 /* .hero-film: a .bmn-ph that plays a muted .bmn-bgvideo, with a caption strip along the bottom (Schools, Large Events, Cushioned Comfort). */
 .hero-film { position: relative; overflow: hidden; }
 .hero-film > span.hero-film__cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: block; padding: var(--sp-4) var(--sp-4) var(--sp-3); font-size: var(--fs-sm); font-weight: 600; line-height: 1.4; color: #fff; background: linear-gradient(transparent, rgba(4,7,22,.75)); text-align: left; text-transform: none; letter-spacing: 0; }
@@ -1985,8 +1982,9 @@ h1, h2, h3, .bmn-display { overflow-wrap: break-word; }
 @media (forced-colors: active) { .bmn-nav__brand.has-mark > .bmn-logo-mark { background: CanvasText; } }
 
 /* v3.18 (pass 45): the live site's Sophiie AI enquiry form. Every "[SOPHIIE AI FORM]" slot now holds the real thing:
-   the live site's own form ("Book or Request a Quote" at forms.sophiie.ai), opened in a new tab exactly as the live
-   Contact page does, with the fields it asks for listed so nobody is surprised. The slot keeps data-integration=
+   the live site's own form ("Book or Request a Quote" at forms.sophiie.ai), opened in the same tab (pass 67: the live
+   Contact page opens a new one; in the same tab the form's redirect to /quote-received/ replaces this page and Back
+   works), with the fields it asks for listed so nobody is surprised. The slot keeps data-integration=
    "sophiie" so it can still be swapped for an in-page embed on WordPress. */
 .bmn-slot.bmn-sophiie, .bmn-booking__body .bmn-slot.bmn-sophiie {
   display: flex; flex-direction: column; align-items: flex-start; place-content: normal; gap: var(--sp-3);
@@ -2296,7 +2294,8 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
     forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; border-color: Highlight !important;
     box-shadow: none !important;
   }
-  :root .lane:has(input:checked) :is(.lane__t, .lane__d, .lane__i), :root .lane.is-on :is(.lane__t, .lane__d, .lane__i) { color: HighlightText !important; }
+  /* pass 67: the short price line (.lane__s) on the chosen lane takes HighlightText too */
+  :root .lane:has(input:checked) :is(.lane__t, .lane__d, .lane__s, .lane__i), :root .lane.is-on :is(.lane__t, .lane__d, .lane__s, .lane__i) { color: HighlightText !important; }
   :root .lane:has(input:checked)::after, :root .lane.is-on::after { background: HighlightText !important; }
   .lane { background-color: Canvas; }   /* the see-through fill would keep its alpha over the hero photo */
   /* pass 67: Book Now's chosen card: Highlight round the whole card (.bk-pick__body is now its inside) */
@@ -2313,10 +2312,10 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
     outline: 3px solid Highlight; outline-offset: 2px;
   }
   /* Play icons: the triangle is drawn with transparent borders, which turn solid; keep the authored shape */
-  :root :is(.bmn-vid__play, .video__play) { forced-color-adjust: none; background: ButtonText !important; box-shadow: none !important; }
-  :root :is(.bmn-vid__play, .video__play)::after { border-color: transparent transparent transparent ButtonFace !important; }
-  :root :is(.bmn-vid__link, a.video):is(:hover, :focus-visible) :is(.bmn-vid__play, .video__play) { background: Highlight !important; }
-  :root :is(.bmn-vid__link, a.video):is(:hover, :focus-visible) :is(.bmn-vid__play, .video__play)::after { border-left-color: HighlightText !important; }
+  :root .bmn-vid__play { forced-color-adjust: none; background: ButtonText !important; box-shadow: none !important; }
+  :root .bmn-vid__play::after { border-color: transparent transparent transparent ButtonFace !important; }
+  :root a.bmn-vid__link:is(:hover, :focus-visible) .bmn-vid__play { background: Highlight !important; }
+  :root a.bmn-vid__link:is(:hover, :focus-visible) .bmn-vid__play::after { border-left-color: HighlightText !important; }
   /* The skip link is a filled pill; give it an edge */
   .bmn-skip { border: 2px solid CanvasText; }
 }
@@ -2464,6 +2463,10 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
 @media (max-width: 22em) {
   .ticket__stub { grid-template-columns: 1fr; align-items: start; }
   .ticket__amount { text-align: left; }
+  /* pass 67: at large text the three stops left 67-90px columns and broke words ("Choo/se", "extra/s"); stack them */
+  .ticket__steps { grid-template-columns: 1fr; gap: var(--sp-2); text-align: left; }
+  .ticket__steps::before { display: none; }
+  .ticket__steps li { flex-direction: row; }
 }
 /* The torn stub after payment (booking-confirmed; the CSS was also in quote-received and 404, which have no stub).
    <div class="stub" role="img" aria-label="Ticket stub: ..."> .stub__top (.stub__label, .stub__title, .stub__amt),

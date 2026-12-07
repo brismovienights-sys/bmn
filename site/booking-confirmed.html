@@ -98,7 +98,7 @@
   ]
 }
 </script>
-<!-- pass 67: brand fonts are self-hosted (design-system.css v3.26), so no Google Fonts stylesheet holds up first paint; preload the two upright files -->
+<!-- pass 67: brand fonts are self-hosted (design-system.css v3.29), so no Google Fonts stylesheet holds up first paint; preload the two upright files -->
 <link rel="preload" href="assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-sans-3-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -155,6 +155,11 @@
 .help a:hover { border-color: var(--border-accent); transform: translateY(-2px); }
 .help b { display: block; font-family: var(--font-display); color: var(--ink); font-size: 1.0625rem; margin-bottom: var(--sp-1); }
 .help span { font-size: var(--fs-sm); overflow-wrap: anywhere; }   /* pass 34: the email address can break at large text sizes */
+/* pass 67: the email sat inside the call link, so tapping it dialled; call and email are now two links in one card */
+.help__call { padding: var(--sp-5); border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface-raised); box-shadow: var(--shadow-sm); color: var(--ink-body); }
+.help .help__call a { display: block; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; }
+.help .help__call a:hover { text-decoration: underline; }
+@media (max-width: 47.4375em) { .help__call { padding-block: var(--sp-3); } .help .help__call a { display: flex; flex-direction: column; justify-content: center; min-height: var(--tap); } }
 
 /* 404 */
 .lost { display: grid; gap: var(--sp-3); margin-top: var(--sp-6); }
@@ -309,7 +314,8 @@
     <div class="help" style="margin-top:var(--sp-5)">
       <a href="terms.html#changes"><b>Change the date or package</b><span>Tell us early and we move your deposit across.</span></a>
       <a href="faq.html"><b>Questions about the night</b><span>Space, power, start times and the movie.</span></a>
-      <a href="tel:1800560823"><b>Call 1800 560 823</b><span>Or email <span class="bmn-email">hello@brisbanemovienights.com.au</span></span></a>
+      <!-- pass 67: call and email are two links in one card; the email sat inside the call link, so tapping it dialled -->
+      <div class="help__call"><a href="tel:1800560823"><b>Call 1800 560 823</b></a><a href="mailto:hello@brisbanemovienights.com.au"><span>Or email <span class="bmn-email">hello@brisbanemovienights.com.au</span></span></a></div>
     </div>
   </div>
 </section>
@@ -369,7 +375,7 @@
 
 <script>
 (function () {
-  // Mobile nav (same behaviour as corporate.html)
+  // Mobile nav: the same toggle on every page (assets/js/bmn.js part 1 adds outside tap, Escape and Tab-out)
   var toggle = document.querySelector('.bmn-nav__toggle');
   var menu = document.getElementById('mobile-menu');
   if (toggle && menu) {
@@ -379,8 +385,9 @@
       toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
       menu.setAttribute('data-open', String(!open));
     });
+    // pass 67: closest('a'), so a tap on a link's inner span, icon or price also closes the panel
     menu.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') {
+      if (e.target.closest && e.target.closest('a')) {
         toggle.setAttribute('aria-expanded', 'false');
         toggle.setAttribute('aria-label', 'Open menu');
         menu.setAttribute('data-open', 'false');

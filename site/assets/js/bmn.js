@@ -14,6 +14,7 @@
      wp_enqueue_script( 'bmn', get_stylesheet_directory_uri() . '/assets/js/bmn.js', array(), '67',
                         array( 'strategy' => 'defer', 'in_footer' => false ) );
    Every part says what markup it expects and how to rebuild it in Elementor.
+   Enqueue it once. A part's "snippet" note is for a site that does not load this file; never do both.
 
    Parts
      1. Phone menu: a click outside, Escape or tabbing past the last link closes it   (was bmn-navout-js, bmn-navkeys-js)
@@ -30,6 +31,8 @@
    ========================================================================== */
 (function () {
   'use strict';
+  if (window.bmnShared) return;   // pass 67: one run per page, even if the file is enqueued and also pasted in
+  window.bmnShared = true;
 
   function part(name, fn) {
     try { fn(); } catch (e) { if (window.console) console.error('bmn.js (' + name + '):', e); }

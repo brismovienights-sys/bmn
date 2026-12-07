@@ -166,7 +166,7 @@
 </script>
 
 <meta name="description" content="Compare five cinema party packages from $350: cushions, your pool, queen airbeds, chesterfields or a picnic table. Set up for you; $100 holds the date.">
-<!-- pass 67: brand fonts are self-hosted (design-system.css v3.26), so no Google Fonts stylesheet holds up first paint; preload the two upright files -->
+<!-- pass 67: brand fonts are self-hosted (design-system.css v3.29), so no Google Fonts stylesheet holds up first paint; preload the two upright files -->
 <link rel="preload" href="assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-sans-3-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -321,7 +321,7 @@
 
   /* FAQ */
   .pk-faq details { border-bottom: 1px solid var(--border); }
-  .pk-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); padding: var(--sp-4) 0; min-height: 52px; font-family: var(--font-display); font-weight: var(--fw-bold); color: var(--ink); }
+  .pk-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); padding: var(--sp-4) 0; min-height: 52px; font-family: var(--font-display); font-weight: var(--fw-bold); color: var(--ink); text-wrap: pretty; }   /* pass 67: same as .bmn-faq__q, no one-word last line */
   .pk-faq summary::-webkit-details-marker { display: none; }
   .pk-faq summary::after { content: "+"; flex: none; width: 28px; height: 28px; display: grid; place-content: center; border-radius: var(--r-pill); background: var(--navy-050); color: var(--navy-700); font-weight: var(--fw-max); }
   .pk-faq details[open] summary::after { content: "\2013"; }
@@ -356,7 +356,7 @@
   .pk-lane--quiet p { font-size: var(--fs-sm); color: var(--ink-muted); }
   .pk-lane--quiet .bmn-btn { min-height: 44px; }
 
-  /* pass 67: the sticky bar's padding, slide and hidden state (.is-hidden too) are in design-system.css */
+  /* pass 67: the sticky bar's padding, slide and hidden state are in design-system.css */
 
   /* These scroll containers sat inside grid ancestors that could themselves
      grow, so max-width:100% resolved against a box that was already too wide.
@@ -1015,7 +1015,7 @@
 @media (min-width: 43.75em) { .planner__fill { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 62.5em) { .planner__fill { grid-template-columns: repeat(3, 1fr); } }
 .planner__blank { display: grid; gap: var(--sp-1); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
-.planner__blank input { width: 100%; min-width: 0; font: inherit; font-size: var(--fs-base, 1rem); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink); background: transparent; border: 0; border-bottom: 1.5px solid var(--border-strong); padding: var(--sp-2) 0; min-height: 44px; }
+.planner__blank input { width: 100%; min-width: 0; font: inherit; font-size: var(--fs-body); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink); background: transparent; border: 0; border-bottom: 1.5px solid var(--border-strong); padding: var(--sp-2) 0; min-height: 44px; }
 .planner__blank input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .planner__grid { display: grid; gap: var(--sp-6); }
 @media (min-width: 56.25em) { .planner__grid { grid-template-columns: 1fr 1fr; gap: var(--sp-7); } }
@@ -1226,9 +1226,11 @@
       toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
       menu.setAttribute('data-open', String(!open));
     });
+    // pass 67: closest('a'), so a tap on a link's inner span, icon or price also closes the panel
     menu.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') {
+      if (e.target.closest && e.target.closest('a')) {
         toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open menu');
         menu.setAttribute('data-open', 'false');
       }
     });

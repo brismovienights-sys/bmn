@@ -21,7 +21,7 @@
   <meta property="og:description" content="What families say about their cinema party at home with Brisbane Movie Nights, quoted word for word with a first name and suburb.">
   <meta name="theme-color" content="#111C5C">
 <meta name="description" content="What families say about their cinema party at home with Brisbane Movie Nights, quoted word for word with a first name and suburb.">
-<!-- pass 67: brand fonts are self-hosted (design-system.css v3.26), so no Google Fonts stylesheet holds up first paint; preload the two upright files -->
+<!-- pass 67: brand fonts are self-hosted (design-system.css v3.29), so no Google Fonts stylesheet holds up first paint; preload the two upright files -->
 <link rel="preload" href="assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-sans-3-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -560,7 +560,7 @@ var QUOTES = [
 <script>
 /* Mobile menu: the hamburger opens and closes the slide-down panel.
    Added Oct 2026 — this page had the button but no script, so the menu
-   never opened on phones. Same code as corporate.html. */
+   never opened on phones. Same toggle as every page. */
 (function () {
   var toggle = document.querySelector('.bmn-nav__toggle');
   var menu = document.getElementById('mobile-menu');
@@ -571,8 +571,9 @@ var QUOTES = [
     toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
     menu.setAttribute('data-open', String(!open));
   });
+  // pass 67: closest('a'), so a tap on a link's inner span, icon or price also closes the panel
   menu.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A') {
+    if (e.target.closest && e.target.closest('a')) {
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', 'Open menu');
       menu.setAttribute('data-open', 'false');

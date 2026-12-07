@@ -197,7 +197,7 @@
   ]
 }
 </script>
-<!-- pass 67: brand fonts are self-hosted (design-system.css v3.26), so no Google Fonts stylesheet holds up first paint; preload the two upright files -->
+<!-- pass 67: brand fonts are self-hosted (design-system.css v3.29), so no Google Fonts stylesheet holds up first paint; preload the two upright files -->
 <link rel="preload" href="assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-sans-3-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -212,7 +212,7 @@
 
 .pd-gallery { display:grid; grid-template-columns: 1fr; gap: var(--sp-4); align-items:center; max-width: 980px; margin-inline:auto; }
 @media (min-width: 47.5em) { .pd-gallery { grid-template-columns: 1.5fr 1fr; gap: var(--sp-6); } }
-.pd-gallery .bmn-ph { border-radius: var(--radius-lg, 14px); width:100%; }
+.pd-gallery .bmn-ph { border-radius: var(--r-gallery); width:100%; }
 .pd-gallery__cap h2 { margin: 0 0 var(--sp-2); }
 .pd-gallery__cap p { margin:0; color: var(--ink-muted); }
 
@@ -814,7 +814,7 @@
 
 <script>
 (function () {
-  // Mobile nav (same behaviour as corporate.html)
+  // Mobile nav: the same toggle on every page (assets/js/bmn.js part 1 adds outside tap, Escape and Tab-out)
   var toggle = document.querySelector('.bmn-nav__toggle');
   var menu = document.getElementById('mobile-menu');
   if (toggle && menu) {
@@ -824,8 +824,9 @@
       toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
       menu.setAttribute('data-open', String(!open));
     });
+    // pass 67: closest('a'), so a tap on a link's inner span, icon or price also closes the panel
     menu.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') {
+      if (e.target.closest && e.target.closest('a')) {
         toggle.setAttribute('aria-expanded', 'false');
         toggle.setAttribute('aria-label', 'Open menu');
         menu.setAttribute('data-open', 'false');

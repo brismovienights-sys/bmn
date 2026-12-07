@@ -134,7 +134,7 @@
 </script>
 
 <meta name="description" content="Pick a party package and a date, then hold it with a $100 deposit. Balance due 48 hours before. Delivery, set-up and pack-down included in Brisbane.">
-<!-- pass 67: brand fonts are self-hosted (design-system.css v3.26), so no Google Fonts stylesheet holds up first paint; preload the two upright files -->
+<!-- pass 67: brand fonts are self-hosted (design-system.css v3.29), so no Google Fonts stylesheet holds up first paint; preload the two upright files -->
 <link rel="preload" href="assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/source-sans-3-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -165,7 +165,7 @@
 .bk-terms strong { color: var(--ink); }
 
 /* pass 67: three blocks, in phone order: the package picker, then the calendar with the review under it, then the
-   terms and the steps. A phone reaches the calendar straight after choosing (it sat below the four steps and the call
+   steps and the terms. A phone reaches the calendar straight after choosing (it sat below the four steps and the call
    line). On a desktop the picker and the terms stack on the left and the calendar column stays beside them, as before. */
 .bk-grid { display: grid; gap: var(--sp-6); }
 @media (min-width: 62.5em) {
@@ -240,9 +240,9 @@
 }
 /* pass 67: forced colours: the chosen card's Highlight border (round the whole card) is in design-system.css */
 
-/* pass 67: the legend is step 1, so the list goes on at 2 (it restarted at 1 under "1. Which package?") */
-.bk-steps { list-style: none; margin: 0; padding: 0; counter-reset: step 1; }
-.bk-more .bk-terms { margin-top: var(--sp-5); }   /* pass 67: the steps continue "1. Choose a package", the terms follow */
+/* pass 67: the legend is step 1 and the booking box is step 2, so the list goes on at 3 (it restarted at 1 under "1. Which package?"). On phones it follows the calendar, so it starts at the deposit. */
+.bk-steps { list-style: none; margin: 0; padding: 0; counter-reset: step 2; }
+.bk-more .bk-terms { margin-top: var(--sp-5); }   /* pass 67: the steps continue "2. Reserve your date", the terms follow */
 .bk-more .bk-terms + .bmn-muted { margin-top: var(--sp-5); }   /* pass 67: the call line is an aside, not a cramped last item (it sat 0px under the list) */
 .bk-steps li { position: relative; padding-left: 3rem; margin-bottom: var(--sp-4); counter-increment: step; }
 .bk-steps li::before {
@@ -465,17 +465,18 @@
       <div class="bk-side">
         <div class="bmn-booking" id="book" tabindex="-1" data-stickybar-hide>
           <div class="bmn-booking__head">
-            <h2>Reserve your date</h2>
+            <h2>2. Reserve your date</h2>
             <p id="booking-for">Choose a package from the list, or pick one straight from the calendar below.</p>
           </div>
           <div class="bmn-booking__body">
             <!-- Amelia renders here. Configure its service list as the five party
                  packages, deposit $100, balance due 48 hours before the event.
                  Amelia date picker and checkout. Party packages as services, $100 deposit, balance 48 hours prior.
-                 pass 67: that last line was the visible caption; the caption is now a line for the visitor. -->
+                 pass 67: that last line was the visible caption; the caption is now a line for the visitor.
+                 It also holds the calendar hint that was step 2 of the list below, so keep it under the widget in the build. -->
             <div class="bmn-slot" id="amelia-slot" data-integration="amelia">
               [AMELIA BOOKING WIDGET]
-              <small>Pick your date, then pay the deposit by card.</small>
+              <small>Pick your date, then pay the deposit by card. If the date is still showing, it is available.</small>
             </div>
             <dl class="bk-sum" id="bk-sum" hidden>
               <div><dt>Package</dt><dd id="sum-pkg">&mdash;</dd></div>
@@ -503,11 +504,10 @@
       </div>
 
       <div class="bk-more">
-        <!-- pass 67: start="2" (and counter-reset: step 1) because the package legend is step 1.
+        <!-- pass 67: start="3" (and counter-reset: step 2): the package legend is step 1 and the booking box is step 2. On phones this list follows the calendar, so it starts at the deposit; the calendar hint is the slot caption.
              OWNER TO CONFIRM (developer): the order Amelia really runs (date, extras, details, pay $100?). Home's ticket
              says date > package > pay, this page asks for the package first; make both match the live widget. -->
-        <ol class="bk-steps" start="2">
-          <li><strong>Pick your date in the calendar</strong>If the date is still showing, it is available.</li>
+        <ol class="bk-steps" start="3">
           <li><strong>Pay the $100 deposit</strong>Card payment through our booking system. That locks the date. The deposit comes off the package price.</li>
           <li><strong>Pay the balance 48 hours before</strong>We send a reminder with a payment link.</li>
           <li><strong>We turn up and do the lot</strong>Delivery, set-up, the screening and pack-down. You host.</li>
@@ -801,7 +801,7 @@
 <script>
 /* Mobile menu: the hamburger opens and closes the slide-down panel.
    Added Oct 2026 — this page had the button but no script, so the menu
-   never opened on phones. Same code as corporate.html. */
+   never opened on phones. Same toggle as every page. */
 (function () {
   var toggle = document.querySelector('.bmn-nav__toggle');
   var menu = document.getElementById('mobile-menu');
@@ -812,8 +812,9 @@
     toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
     menu.setAttribute('data-open', String(!open));
   });
+  // pass 67: closest('a'), so a tap on a link's inner span, icon or price also closes the panel
   menu.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A') {
+    if (e.target.closest && e.target.closest('a')) {
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', 'Open menu');
       menu.setAttribute('data-open', 'false');
