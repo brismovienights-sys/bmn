@@ -50,16 +50,28 @@ const TYPES = {
   '.ico': 'image/x-icon', '.txt': 'text/plain', '.xml': 'application/xml',
 };
 
-// Static server for site/ with long-lived caching and gzip for text, like a
-// real host, so speed numbers are not skewed by the test server.
+// The folder to serve: site/ by default, or `--root <dir>`, e.g. --root dist
+// after `npm run build` (pass 67: so the minified build can be shot, audited
+// and measured like the source).
+export function siteRoot(args = {}) {
+  if (!args.root || args.root === true) return SITE;
+  const dir = path.resolve(ROOT, String(args.root));
+  if (!fs.existsSync(path.join(dir, 'home-a.html'))) {
+    throw new Error(`--root ${args.root}: no home-a.html in ${dir}${/dist/.test(String(args.root)) ? ' (run npm run build first)' : ''}`);
+  }
+  return dir;
+}
+
+// Static server for site/ (or another root) with long-lived caching and gzip
+// for text, like a real host, so speed numbers are not skewed by the test server.
 const gzCache = new Map();
-export function serve(port = 0) {
+export function serve(port = 0, root = SITE) {
   return new Promise(resolve => {
     const srv = http.createServer((req, res) => {
       let p = decodeURIComponent(req.url.split('?')[0].split('#')[0]);
       if (p === '/') p = '/home-a.html';
-      const f = path.join(SITE, p);
-      if (!f.startsWith(SITE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) {
+      const f = path.join(root, p);
+      if (!f.startsWith(root + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) {
         res.statusCode = 404; return res.end('not found');
       }
       const type = TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream';
@@ -81,18 +93,22 @@ export function serve(port = 0) {
 
 // Chromium behind the sandbox's TLS-inspecting proxy: route through it so
 // Google Fonts load (the real fonts matter for layout), and accept its CA.
-export async function launch() {
+// pass 67: `fontconfig` swaps the system fonts Chromium sees (Linux only), via
+// FONTCONFIG_FILE; tools/fonts-android.mjs writes an Android-like set.
+export async function launch({ fontconfig } = {}) {
   const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
   return chromium.launch({
     executablePath: CHROME,
     args: ['--disable-dev-shm-usage', '--font-render-hinting=none'],
     proxy: proxy ? { server: proxy, bypass: '127.0.0.1,localhost' } : undefined,
+    env: fontconfig ? { ...process.env, FONTCONFIG_FILE: fontconfig } : undefined,
   });
 }
 
 export const VIEWPORTS = {
   360: { width: 360, height: 780 },   // small Android
   390: { width: 390, height: 844 },   // iPhone 12-15
+  412: { width: 412, height: 915 },   // pass 67: Pixel 6-8 and most current Android phones
   430: { width: 430, height: 932 },   // iPhone Pro Max
   768: { width: 768, height: 1024 },  // tablet portrait
   1440: { width: 1440, height: 900 }, // laptop

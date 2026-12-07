@@ -171,6 +171,9 @@
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="design-system.css">
+<!-- pass 67: the shared behaviour (menu keys, sticky bar, folds, lightbox, films, print) is one cached file,
+     run after the page is parsed; see the parts list at the top of assets/js/bmn.js -->
+<script src="assets/js/bmn.js" defer></script>
 <style id="bmn-phone-sm-css">@media (max-width: 47.5em){.bmn-phone-sm:not(.bmn-lazybg),.bmn-phone-sm.bmn-lazybg.is-in{background-image:var(--bg-sm)!important}}</style>
 <style>
 
@@ -275,9 +278,6 @@
 [hidden] { display: none !important; }
 /* Keep the phone number and the nav button on one line each */
 .bmn-nav__phone, .bmn-nav__cta { white-space: nowrap; }
-/* Room for the sticky mobile bar */
-body { padding-bottom: 84px; }
-@media (min-width: 62.5em) { body { padding-bottom: 0; } }
 /* pass 43: the plain-words line is the first line of the page's h1; the big line keeps its look */
 .hero h1 .hero__kick { display: block; font-family: var(--font-body); line-height: 1.5; text-wrap: balance; }
 .hero h1 .hero__big { display: block; }
@@ -318,10 +318,13 @@ body { padding-bottom: 84px; }
       <svg class="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
-  <div class="bmn-nav__menu" id="mobile-menu" data-open="false">
+  <!-- pass 67: the phone menu panel is a <nav> landmark too (the desktop links are hidden whenever it shows) -->
+  <nav class="bmn-nav__menu" id="mobile-menu" aria-label="Main" data-open="false">
     <a href="home-a.html">Home</a>
     <a href="schools.html">School Packages</a>
     <a href="corporate.html">Corporate Events</a>
+    <!-- OWNER TO CONFIRM: the live site's menu has "Book Now" here. Pass 67 put Large Events in its place on phones (the "Pick a date" button below still books in one tap). Should Large Events also be in the desktop nav? -->
+    <a href="large-events.html" aria-current="page">Large Events</a>
     <div class="bmn-nav__item" data-nav-item>
       <div class="bmn-nav__group">
         <a href="packages.html">Parties at Home</a>
@@ -336,11 +339,10 @@ body { padding-bottom: 84px; }
         <li class="bmn-nav__sub-all"><a href="packages.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5" width="7" height="14" rx="1.5"/><rect x="13.5" y="5" width="7" height="14" rx="1.5"/><path d="M5.8 9h2.4M15.8 9h2.4M5.8 12h2.4M15.8 12h2.4"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Compare all five</span><span class="bmn-nav__pk-d">Side by side, with what each includes</span></span><b>from $350</b></a></li>
       </ul>
     </div>
-    <a href="book-now.html">Book Now</a>
     <a href="contact.html">Contact</a>
     <a href="tel:1800560823">Call 1800 560 823</a>
     <a class="bmn-btn bmn-btn--primary" href="#quote">Get a quote</a>
-  </div>
+  </nav>
 </header>
 
 <main id="main">
@@ -348,7 +350,7 @@ body { padding-bottom: 84px; }
 <!-- ======================================================================
      HERO
      ====================================================================== -->
-<section class="hero bmn-section bmn-section--dark">
+<section class="hero bmn-section bmn-section--dark" data-stickybar-hide>
   <div class="bmn-container">
     <div class="hero__grid">
       <div>
@@ -528,7 +530,7 @@ body { padding-bottom: 84px; }
 <!-- ======================================================================
      QUOTE — Sophiie AI form shell (same component as corporate.html)
      ====================================================================== -->
-<section class="bmn-section bmn-section--dark" id="quote">
+<section class="bmn-section bmn-section--dark" id="quote" data-stickybar-hide>
   <div class="bmn-container">
     <div class="quote-wrap">
       <div>
@@ -539,7 +541,7 @@ body { padding-bottom: 84px; }
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><div><strong>No obligation.</strong> Get the figure, take it to your committee or council, and come back when it is approved.</div></li>
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Everything itemised.</strong> Screen, seating, crew, add-ons and any travel fee, line by line in AUD.</div></li>
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Dates in mind?</strong> Give us two or three and we will tell you which are open.</div></li>
-          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Prefer to talk?</strong> Call <a href="tel:1800560823" style="color:#fff">1800 560 823</a> or email <span class="bmn-email">hello@brisbanemovienights.com.au</span>.</div></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Prefer to talk?</strong> Call <a href="tel:1800560823">1800 560 823</a> or email <span class="bmn-email">hello@brisbanemovienights.com.au</span>.</div></li>
         </ul>
       </div>
       <div class="bmn-booking">
@@ -607,7 +609,7 @@ body { padding-bottom: 84px; }
 <!-- ======================================================================
      CLOSING CTA
      ====================================================================== -->
-<section class="bmn-section bmn-section--sunken bmn-center closing">
+<section class="bmn-section bmn-section--sunken bmn-center closing" data-stickybar-hide>
   <div class="bmn-container bmn-container--narrow">
     <h2>Put your event on the big screen</h2>
     <p class="bmn-lead">Request a quote: you get an itemised figure for your committee or council, from a supplier with 10 years of Brisbane events.</p>
@@ -670,8 +672,9 @@ body { padding-bottom: 84px; }
   </div>
 </footer>
 
-<div class="bmn-stickybar" aria-label="Quick actions" role="region">
-  <div class="bmn-stickybar__price">Quoted for your crowd<br><span class="bmn-muted">Itemised, no obligation</span></div>
+<!-- pass 67: shipped hidden and inert; assets/js/bmn.js shows it when no [data-stickybar-hide] block is on screen -->
+<div class="bmn-stickybar" data-hidden="true" inert aria-label="Quick actions" role="region">
+  <div class="bmn-stickybar__price">Quoted for your crowd<small>Itemised, no obligation</small></div>
   <a class="bmn-btn bmn-btn--primary" href="#quote">Get a quote</a>
 </div>
 
@@ -698,14 +701,7 @@ body { padding-bottom: 84px; }
   // Footer year
   var y = document.getElementById('year');
   if (y) y.textContent = String(new Date().getFullYear());
-  // Hide the sticky bar while a quote form is on screen
-  var bar = document.querySelector('.bmn-stickybar');
-  var quote = document.getElementById('quote');
-  if (bar && quote && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      bar.style.display = entries[0].isIntersecting ? 'none' : '';
-    }, { threshold: 0.15 }).observe(quote);
-  }
+  // pass 67: the sticky bar is shown and hidden by assets/js/bmn.js, from the page's [data-stickybar-hide] blocks
 })();
 </script>
 
@@ -855,125 +851,6 @@ body { padding-bottom: 84px; }
 })();
 </script>
 
-<script id="bmn-navout-js">
-/* pass 46: the menu panel closes when you click or tap outside it */
-(function () {
-  var t = document.querySelector('.bmn-nav__toggle'), m = document.getElementById('mobile-menu');
-  if (!t || !m) return;
-  document.addEventListener('click', function (e) {
-    if (m.getAttribute('data-open') !== 'true') return;
-    if (m.contains(e.target) || t.contains(e.target)) return;
-    t.click();
-  });
-})();
-</script>
-<script id="bmn-vidlater-js">
-(function () {
-  /* pass 53: the muted background clips wait until the page has loaded, so the text, photos and stylesheet get the
-     connection first. Data saver, 2G and "reduce motion" keep them off (the poster stays). */
-  function start() {
-    var net = navigator.connection;
-    if (net && (net.saveData || /(^|-)2g$/.test(net.effectiveType || ''))) return;
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    Array.prototype.forEach.call(document.querySelectorAll('video.bmn-bgvideo'), function (v) {
-      var srcs = v.querySelectorAll('source[data-src]');
-      if (!srcs.length) return;
-      Array.prototype.forEach.call(srcs, function (s) { s.src = s.getAttribute('data-src'); s.removeAttribute('data-src'); });
-      v.preload = 'auto'; v.load();
-      var p = v.play(); if (p && p.catch) p.catch(function () {});
-    });
-  }
-  function later() { (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(start, { timeout: 1500 }); }
-  if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
-})();
-</script>
-<script id="bmn-media-js">
-/* Site media: photo lightbox, click-to-play YouTube, background video and reduced motion. */
-(function () {
-  var links = document.querySelectorAll('a[data-lightbox]');
-  if (links.length && window.HTMLDialogElement) {
-    /* Pass 27: browse a whole gallery inside the dialog: previous / next buttons, arrow keys and swipe,
-       "Photo 2 of 4" read out on each change. Focus stays inside the dialog; closing returns it to the photo. */
-    var d = document.createElement('dialog');
-    d.className = 'bmn-lightbox'; d.setAttribute('aria-label', 'Photo');
-    d.innerHTML = '<button type="button" class="bmn-lightbox__close" aria-label="Close photo">&times;</button>' +
-      '<button type="button" class="bmn-lightbox__nav bmn-lightbox__prev" aria-label="Previous photo">&#8249;</button>' +
-      '<button type="button" class="bmn-lightbox__nav bmn-lightbox__next" aria-label="Next photo">&#8250;</button>' +
-      '<img alt=""><p class="bmn-lightbox__cap"></p><p class="bmn-lightbox__count" aria-live="polite"></p>';
-    document.body.appendChild(d);
-    var img = d.querySelector('img'), cap = d.querySelector('.bmn-lightbox__cap'), count = d.querySelector('.bmn-lightbox__count');
-    var prev = d.querySelector('.bmn-lightbox__prev'), next = d.querySelector('.bmn-lightbox__next');
-    var group = [], at = 0;
-    function setOf(a) {
-      var g = a.closest('.bmn-gal');
-      return g ? Array.prototype.slice.call(g.querySelectorAll('a[data-lightbox]')) : [a];
-    }
-    function show(i) {
-      at = (i + group.length) % group.length;
-      var a = group[at], im = a.querySelector('img'), fc = a.closest('figure');
-      img.src = a.getAttribute('href'); img.alt = im ? im.alt : '';
-      var c = fc && fc.querySelector('figcaption') ? fc.querySelector('figcaption').textContent : '';
-      cap.textContent = c;
-      var many = group.length > 1;
-      prev.hidden = next.hidden = !many;
-      count.textContent = many ? 'Photo ' + (at + 1) + ' of ' + group.length : '';
-      d.setAttribute('aria-label', (many ? 'Photo ' + (at + 1) + ' of ' + group.length : 'Photo') + (c ? ': ' + c : ''));
-      if (many) { [at - 1, at + 1].forEach(function (k) { var n = group[(k + group.length) % group.length]; (new Image()).src = n.getAttribute('href'); }); }
-    }
-    d.querySelector('.bmn-lightbox__close').addEventListener('click', function () { d.close(); });
-    prev.addEventListener('click', function () { show(at - 1); });
-    next.addEventListener('click', function () { show(at + 1); });
-    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
-    d.addEventListener('keydown', function (e) {
-      if (group.length < 2) return;
-      if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
-    });
-    var x0 = null, y0 = null;
-    d.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-    d.addEventListener('touchend', function (e) {
-      if (x0 === null || group.length < 2) return;
-      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(at + (dx < 0 ? 1 : -1));
-    });
-    Array.prototype.forEach.call(links, function (a) {
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
-        group = setOf(a); show(group.indexOf(a));
-        d.showModal();
-      });
-    });
-  }
-  /* YouTube: embed on click (privacy-enhanced domain). Preview sandboxes block embeds, so there the link opens YouTube. */
-  var sandbox = location.protocol === 'file:' || /claude|anthropic|usercontent/.test(location.hostname);
-  Array.prototype.forEach.call(document.querySelectorAll('a[data-yt]'), function (a) {
-    a.addEventListener('click', function (e) {
-      if (sandbox) return;
-      e.preventDefault();
-      var wrap = document.createElement('div'); wrap.className = a.className;
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
-      f.title = a.getAttribute('aria-label') || 'Video';
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
-      wrap.appendChild(f); a.parentNode.replaceChild(wrap, a);
-    });
-  });
-  // Data saver or a 2G connection: the muted clips are decoration, so stop them loading and keep the poster still
-  var net = navigator.connection;
-  if (net && (net.saveData || /(^|-)2g$/.test(net.effectiveType || ''))) {
-    Array.prototype.forEach.call(document.querySelectorAll('video.bmn-bgvideo'), function (v) {
-      v.removeAttribute('autoplay'); v.pause();
-      Array.prototype.forEach.call(v.querySelectorAll('source'), function (s) { s.parentNode.removeChild(s); });
-      v.load();
-    });
-  } else if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    Array.prototype.forEach.call(document.querySelectorAll('video[autoplay]'), function (v) { v.removeAttribute('autoplay'); v.pause(); });
-  } else {
-    // some browsers skip the autoplay attribute (headless, data-saver); a muted play() still works, and if it is refused the poster stays
-    Array.prototype.forEach.call(document.querySelectorAll('video.bmn-bgvideo[autoplay]'), function (v) { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
-  }
-})();
-</script>
 <style id="bmn-lazybg-css">.bmn-lazybg.is-in{background-image:var(--bg)}</style>
 <noscript><style>.bmn-lazybg{background-image:var(--bg)}</style></noscript>
 <script id="bmn-lazybg-js">
@@ -992,45 +869,6 @@ body { padding-bottom: 84px; }
   }, { rootMargin: '600px 0px' });
   els.forEach(function (el) { io.observe(el); });
   window.addEventListener('beforeprint', function () { els.forEach(show); });
-})();
-</script>
-<script id="bmn-print-js">
-(function () {
-  // print every FAQ answer, then put the page back as the reader left it
-  var opened = [];
-  window.addEventListener('beforeprint', function () { document.querySelectorAll('details:not([open])').forEach(function (d) { d.open = true; opened.push(d); }); });
-  window.addEventListener('afterprint', function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
-})();
-</script>
-<script id="bmn-scrollregion-js">
-(function () {
-  // A scroll box is a Tab stop only while it really scrolls. On phones the package comparison becomes stacked
-  // cards, and a Tab stop there would land on a 2,500px box with nothing to scroll. Without JavaScript every
-  // box keeps its Tab stop.
-  var els = document.querySelectorAll('[data-scroll-region]');
-  function check() {
-    els.forEach(function (el) {
-      var scrolls = el.scrollWidth > el.clientWidth + 1, base = el.getAttribute('data-scroll-region');
-      if (scrolls) { el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', base + ', scrolls sideways'); }
-      else { el.removeAttribute('tabindex'); el.setAttribute('aria-label', base); }
-    });
-  }
-  check(); window.addEventListener('resize', check);
-})();
-</script>
-<script id="bmn-navkeys-js">
-(function () {
-  // Phone menu, keyboard: Escape closes it and puts focus back on the menu button; tabbing past the last link
-  // closes it too, so the next control on the page is never hidden under the open menu.
-  var toggle = document.querySelector('.bmn-nav__toggle'), nav = toggle && toggle.closest('.bmn-nav');
-  if (!toggle || !nav) return;
-  function isOpen() { return toggle.getAttribute('aria-expanded') === 'true'; }
-  nav.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && isOpen()) { toggle.click(); toggle.focus(); }
-  });
-  nav.addEventListener('focusout', function (e) {
-    if (isOpen() && e.relatedTarget && !nav.contains(e.relatedTarget)) toggle.click();
-  });
 })();
 </script>
 

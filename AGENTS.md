@@ -32,10 +32,16 @@ npm run lighthouse    Lighthouse mobile scores per page
 npm run shots         phone screenshots and contact sheets in .loop/shots/
 npm run loop          all of the above, plus .loop/report.md compared with the saved baseline
 npm run vdiff         before/after screenshot diff: -- --a before --b after --width 1440
+npm run build         dist/: site/ with minified CSS and no HTML comments, checked in Chrome. Deploy and measure dist/.
+npm run stickybar     phone booking bar: hidden on load beside a hero button and while #book/#quote/.ticket shows?
+npm run fonts-android Android fallback fonts for the audit, then: npm run audit -- --fontconfig .loop/fonts/android.conf
+                      (the same as FONTCONFIG_FILE=.loop/fonts/android.conf npm run audit; Linux only)
 ```
 
-All of them take `--pages home-a,faq` to narrow the run. `audit` and `shots` take
-`--widths 360,390,1440`. Set `CHROME_PATH` if Chrome is not found.
+`audit`, `lighthouse`, `shots`, `loop`, `vdiff` and `stickybar` take `--pages home-a,faq`
+to narrow the run. `audit` and `shots` take `--widths 360,390,412,1440`. `audit`,
+`lighthouse`, `shots`, `loop` and `stickybar` take `--root dist` to measure the build
+instead of site/. Set `CHROME_PATH` if Chrome is not found.
 
 ## Rules
 

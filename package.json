@@ -10,7 +10,10 @@
     "lighthouse": "node tools/lighthouse.mjs",
     "loop": "node tools/loop.mjs",
     "vdiff": "node tools/vdiff.mjs",
-    "facts": "node tools/facts.mjs"
+    "facts": "node tools/facts.mjs",
+    "build": "node tools/build.mjs",
+    "stickybar": "node tools/probe-stickybar.mjs",
+    "fonts-android": "node tools/fonts-android.mjs"
   },
   "devDependencies": {
     "axe-core": "4.14.1",

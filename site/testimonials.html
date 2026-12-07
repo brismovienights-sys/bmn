@@ -28,6 +28,9 @@
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="design-system.css">
+<!-- pass 67: the shared behaviour (menu keys, sticky bar, folds, lightbox, films, print) is one cached file,
+     run after the page is parsed; see the parts list at the top of assets/js/bmn.js -->
+<script src="assets/js/bmn.js" defer></script>
 <style>
 /* ---------- Page-specific styles (testimonials.html) ----------
 
@@ -80,8 +83,6 @@
 .tm-ask .bmn-card h3 { font-size: 1.0625rem; }
 .tm-ask .bmn-card p { font-size: var(--fs-sm); margin: 0; }
 
-body { padding-bottom: 84px; }
-@media (min-width: 62.5em) { body { padding-bottom: 0; } }
 /* pass 48: a next step after the reviews (hidden while the empty-state box, which has its own buttons, shows) */
 .tm-next { margin-top: var(--sp-7); padding: var(--sp-6); border-radius: var(--r-lg); background: var(--surface-sunken); border: 1px solid var(--border); text-align: center; }
 .tm-next h2 { margin: 0 0 var(--sp-2); }
@@ -214,10 +215,13 @@ body { padding-bottom: 84px; }
       <svg class="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
-  <div class="bmn-nav__menu" id="mobile-menu" data-open="false">
+  <!-- pass 67: the phone menu panel is a <nav> landmark too (the desktop links are hidden whenever it shows) -->
+  <nav class="bmn-nav__menu" id="mobile-menu" aria-label="Main" data-open="false">
     <a href="home-a.html">Home</a>
     <a href="schools.html">School Packages</a>
     <a href="corporate.html">Corporate Events</a>
+    <!-- OWNER TO CONFIRM: the live site's menu has "Book Now" here. Pass 67 put Large Events in its place on phones (the "Pick a date" button below still books in one tap). Should Large Events also be in the desktop nav? -->
+    <a href="large-events.html">Large Events</a>
     <div class="bmn-nav__item" data-nav-item>
       <div class="bmn-nav__group">
         <a href="packages.html">Parties at Home</a>
@@ -232,11 +236,10 @@ body { padding-bottom: 84px; }
         <li class="bmn-nav__sub-all"><a href="packages.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5" width="7" height="14" rx="1.5"/><rect x="13.5" y="5" width="7" height="14" rx="1.5"/><path d="M5.8 9h2.4M15.8 9h2.4M5.8 12h2.4M15.8 12h2.4"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Compare all five</span><span class="bmn-nav__pk-d">Side by side, with what each includes</span></span><b>from $350</b></a></li>
       </ul>
     </div>
-    <a href="book-now.html">Book Now</a>
     <a href="contact.html">Contact</a>
     <a href="tel:1800560823">Call 1800 560 823</a>
     <a class="bmn-btn bmn-btn--primary" href="book-now.html">Pick a date</a>
-  </div>
+  </nav>
 </header>
 
 <main id="main">
@@ -261,7 +264,7 @@ body { padding-bottom: 84px; }
 
     <div class="tm-grid" id="tm-grid" aria-live="polite"><figure class="tm-card"><span class="tm-card__lane">Party at home</span><blockquote>I had a movie event for my Son's 10th birthday party last Saturday and it was just fabulous. Andrew and Sophie were very organized in the setting up of the screen and equipment and provided scatter cushions for the kids to lay on. The screen was bigger and better than I imagined and the sound was crystal clear. … A fabulous night was had by all including the adults. The perfect party for kids and parents alike.</blockquote><figcaption><cite>Natalie</cite><span>Riverhills · 10th birthday party</span></figcaption></figure><figure class="tm-card"><span class="tm-card__lane">Party at home</span><blockquote>Thank you. Our daughter couldn't have been more wrapped and it was an excellent way to keep 20 sixteen year old girls entertained for a couple of hours.</blockquote><figcaption><cite>Mila and John</cite><span>Forest Lake · 16th birthday party</span></figcaption></figure><figure class="tm-card"><span class="tm-card__lane">Party at home</span><blockquote>WOW! That was just amazing! We couldn't be happier and our daughter couldn't stop thanking us for such a great and unique party. All her friends were very impressed and so were we.</blockquote><figcaption><cite>Jillian</cite><span>Camp Hill · Birthday party</span></figcaption></figure><figure class="tm-card"><span class="tm-card__lane">Party at home</span><blockquote>We had a late request for a movie night and Sophie and Andrew were so accomodating, friendly and helpful. They turned up on time and worked incredibly hard to make the space look amazing, with lots of beautiful touches like fairy lights, flowers and the movie name written on a chalkboard. They stayed on site in case there were any issues (there weren't any). The kids had an absolute ball, and pack up was quick and perfectly done at the end of the night- you would never even know they had been there. I can't recommend them highly enough, and am already trying to think of an excuse to use them again.</blockquote><figcaption><cite>Paula</cite><span>Holland Park · Movie night at home</span></figcaption></figure></div>
 
-    <div class="tm-next">
+    <div class="tm-next" data-stickybar-hide>
       <h2>Your night next</h2>
       <p>Pick a package and a date, and $100 holds it. Schools and workplaces get a written quote.</p>
       <div class="bmn-btn-row">
@@ -349,8 +352,9 @@ body { padding-bottom: 84px; }
   </div>
 </footer>
 
-<div class="bmn-stickybar" aria-label="Quick actions" role="region">
-  <div class="bmn-stickybar__price">Packages from $350<br><span class="bmn-muted">$100 holds the date</span></div>
+<!-- pass 67: shipped hidden and inert; assets/js/bmn.js shows it when no [data-stickybar-hide] block is on screen -->
+<div class="bmn-stickybar" data-hidden="true" inert aria-label="Quick actions" role="region">
+  <div class="bmn-stickybar__price">Parties from $350<small>$100 holds the date</small></div>
   <a class="bmn-btn bmn-btn--primary" href="book-now.html">Pick a date</a>
 </div>
 
@@ -570,21 +574,6 @@ var QUOTES = [
 })();
 </script>
 
-<script id="bmn-navkeys-js">
-(function () {
-  // Phone menu, keyboard: Escape closes it and puts focus back on the menu button; tabbing past the last link
-  // closes it too, so the next control on the page is never hidden under the open menu.
-  var toggle = document.querySelector('.bmn-nav__toggle'), nav = toggle && toggle.closest('.bmn-nav');
-  if (!toggle || !nav) return;
-  function isOpen() { return toggle.getAttribute('aria-expanded') === 'true'; }
-  nav.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && isOpen()) { toggle.click(); toggle.focus(); }
-  });
-  nav.addEventListener('focusout', function (e) {
-    if (isOpen() && e.relatedTarget && !nav.contains(e.relatedTarget)) toggle.click();
-  });
-})();
-</script>
 </body>
 </html>
 
@@ -622,15 +611,3 @@ var QUOTES = [
 })();
 </script>
 
-<script id="bmn-navout-js">
-/* pass 46: the menu panel closes when you click or tap outside it */
-(function () {
-  var t = document.querySelector('.bmn-nav__toggle'), m = document.getElementById('mobile-menu');
-  if (!t || !m) return;
-  document.addEventListener('click', function (e) {
-    if (m.getAttribute('data-open') !== 'true') return;
-    if (m.contains(e.target) || t.contains(e.target)) return;
-    t.click();
-  });
-})();
-</script>

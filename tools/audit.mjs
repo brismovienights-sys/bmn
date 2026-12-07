@@ -2,6 +2,17 @@
 //
 //   node tools/audit.mjs                       # all pages at 360 and 390
 //   node tools/audit.mjs --pages faq --widths 390 --json
+//   node tools/audit.mjs --widths 360,390,412,430 --root dist      # the npm run build output
+//   node tools/audit.mjs --pages areas,book-now --widths 360,412 --fontconfig .loop/fonts/android.conf
+//
+// Font sets (pass 67, Linux): Chromium paints with whatever system fonts
+// fontconfig offers, here Liberation and DejaVu, so the font-swap layout shift
+// measured is a Linux desktop's. Android phones paint Noto Serif and Roboto
+// until Fraunces and Source Sans 3 arrive. --fontconfig <file> (or the
+// FONTCONFIG_FILE environment variable, which Chromium also reads) swaps in
+// another font set: `node tools/fonts-android.mjs` writes an Android-like one
+// to .loop/fonts/android.conf. Such runs write to .loop/audit-fonts-<name>/ so
+// they never overwrite the default audit; --root runs go to .loop/audit-<root>/.
 //
 // Per page: horizontal overflow, clipped text, tap targets, small text, form
 // zoom (inputs under 16px), images (size, dimensions, lazy-loading above the
@@ -14,7 +25,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { serve, launch, newMobileContext, settle, pickPages, parseArgs, OUT, ensureDir, SITE } from './lib.mjs';
+import { spawnSync } from 'node:child_process';
+import { serve, siteRoot, launch, newMobileContext, settle, pickPages, parseArgs, OUT, ensureDir, SITE } from './lib.mjs';
 
 const require = createRequire(import.meta.url);
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -23,6 +35,24 @@ const args = parseArgs();
 const pages = pickPages(args.pages || args._[0]);
 const widths = String(args.widths || '360,390').split(',').map(Number);
 const conc = Number(args.concurrency || 3);
+const root = siteRoot(args);
+
+// pass 67: an optional font set (see the top). fc-list, where installed, names the families in it, and an empty set
+// stops the run: Chromium would otherwise render with no fonts at all and every number would be wrong.
+function fontSet(file) {
+  if (!file || file === true) return null;
+  const conf = path.resolve(String(file));
+  if (!fs.existsSync(conf)) throw new Error(`--fontconfig ${file}: no such file`);
+  let families = null;
+  const r = spawnSync('fc-list', [':', 'family'], { env: { ...process.env, FONTCONFIG_FILE: conf }, encoding: 'utf8' });
+  if (!r.error) {
+    families = [...new Set(r.stdout.split('\n').map(l => l.split(',')[0].trim()).filter(Boolean))].sort();
+    if (!families.length) throw new Error(`--fontconfig ${file}: the font set has no fonts (check its <dir> entries)`);
+  }
+  return { conf, name: path.basename(conf).replace(/\.conf$/, ''), families };
+}
+const fonts = fontSet(args.fontconfig || process.env.FONTCONFIG_FILE);
+const AUDIT_DIR = path.join(OUT, ['audit', root !== SITE && path.basename(root), fonts && `fonts-${fonts.name}`].filter(Boolean).join('-'));
 
 // ---------------------------------------------------------------------------
 // In-page inspection. Runs in the browser; must be self-contained.
@@ -358,14 +388,17 @@ async function pool(items, n, fn) {
 }
 
 export async function runAudit({ pages: ps = pages, widths: ws = widths, quiet = false } = {}) {
-  const { srv, url } = await serve();
-  const browser = await launch();
+  const { srv, url } = await serve(0, root);
+  const browser = await launch({ fontconfig: fonts?.conf });
+  if (root !== SITE) console.log(`site: ${path.relative(process.cwd(), root) || root}`);
+  if (fonts) console.log(`fonts: ${fonts.families ? fonts.families.join(', ') : '(fc-list not found: not checked)'} from FONTCONFIG_FILE=${fonts.conf}`);
   const jobs = ws.flatMap(w => ps.map(p => ({ p, w })));
   const results = await pool(jobs, conc, async ({ p, w }) => {
     try {
       const r = await auditOne(browser, url, p, w);
-      ensureDir(path.join(OUT, 'audit', String(w)));
-      fs.writeFileSync(path.join(OUT, 'audit', String(w), p.replace(/\.html$/, '.json')), JSON.stringify(r, null, 2));
+      if (fonts) r.fonts = { conf: fonts.conf, families: fonts.families };
+      ensureDir(path.join(AUDIT_DIR, String(w)));
+      fs.writeFileSync(path.join(AUDIT_DIR, String(w), p.replace(/\.html$/, '.json')), JSON.stringify(r, null, 2));
       if (!quiet) console.log(`${String(w).padStart(4)} ${p.padEnd(32)} ${r.errors.length ? `✗ ${r.errors.length} error(s)` : '✓'}${r.warns.length ? `  ${r.warns.length} warning(s)` : ''}`);
       return r;
     } catch (e) {
@@ -379,10 +412,10 @@ export async function runAudit({ pages: ps = pages, widths: ws = widths, quiet =
     page: r.page, width: r.width, errors: r.errors, warns: r.warns,
     screens: r.screens, weightKB: r.weight ? Math.round(r.weight.total / 1024) : null,
     cls: r.cls?.total, axe: (r.axe || []).map(v => `${v.id}:${v.impact}:${v.n}`), taps: r.taps?.length, small: r.smallCount,
-    lcp: r.lcp, midCoverPct: r.bars?.midCoverPct,
+    lcp: r.lcp, midCoverPct: r.bars?.midCoverPct, ...(fonts ? { fonts: fonts.name } : {}),
   }));
-  ensureDir(path.join(OUT, 'audit'));
-  fs.writeFileSync(path.join(OUT, 'audit', 'summary.json'), JSON.stringify(summary, null, 2));
+  ensureDir(AUDIT_DIR);
+  fs.writeFileSync(path.join(AUDIT_DIR, 'summary.json'), JSON.stringify(summary, null, 2));
   return { results, summary };
 }
 
@@ -399,6 +432,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     }
   }
   const bad = results.filter(r => r.errors.length).length;
-  console.log(`\n${results.length} page-widths audited; ${bad} with errors. Details: .loop/audit/<width>/<page>.json`);
+  console.log(`\n${results.length} page-widths audited; ${bad} with errors. Details: ${path.relative(process.cwd(), AUDIT_DIR)}/<width>/<page>.json`);
   if (bad && !args['no-fail']) process.exitCode = 1;
 }

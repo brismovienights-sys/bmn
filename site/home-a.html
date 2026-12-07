@@ -169,6 +169,9 @@
 
 <meta name="description" content="Outdoor and indoor movie nights at home from $350; a $100 deposit holds your date. School, OSHC and corporate cinema quoted in writing. Set-up included.">
 <link rel="stylesheet" href="design-system.css">
+<!-- pass 67: the shared behaviour (menu keys, sticky bar, folds, lightbox, films, print) is one cached file,
+     run after the page is parsed; see the parts list at the top of assets/js/bmn.js -->
+<script src="assets/js/bmn.js" defer></script>
 <style id="bmn-phone-sm-css">@media (max-width: 47.5em){.bmn-phone-sm:not(.bmn-lazybg),.bmn-phone-sm.bmn-lazybg.is-in{background-image:var(--bg-sm)!important}}</style>
 <!-- Google Fonts: the only external asset. Elementor > Site Settings > Typography can
      load these natively instead; if so, remove this link and keep the --font-* overrides. -->
@@ -316,7 +319,7 @@ main > #trust-strip { order: 1; }   /* pass 29: straight under the hero */
   .bmn-nav__brand { font-size: .9375rem; }
   .bmn-nav__brand span { display: none; }
 }
-.hero .bmn-display { color: #fff; margin-bottom: var(--sp-5); max-width: 17ch; }
+.hero .bmn-display { color: #fff; margin-bottom: var(--sp-5); max-width: 12.2em; }   /* pass 67: em, not 17ch (ch follows the font's "0", narrower in the fallback serif) */
 
 /* ---- The headline word and the option cards (pass 45) ----------------------
    The word in the sentence is text: one span per option, only the chosen one
@@ -455,79 +458,11 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 
 /* ==========================================================================
    THE TICKET — the one cinema device. Stub = deposit. Body = the booking.
+   pass 67: the component (stub, notches, tear, steps, fine print, secure line, the chosen-package pill) is in
+   design-system.css, shared with the package pages; .ticket--light there gives this one its deeper shadow on the
+   photo hero. Only the taller calendar slot stays here.
    ========================================================================== */
-.ticket {
-  position: relative;
-  color: var(--ink-body);
-  border-radius: var(--r-md);
-  box-shadow: 0 30px 80px rgba(0,0,0,.55), var(--glow-screen);
-  --notch: 14px;
-}
-/* The perforation notches: the stub bites its bottom corners, the body bites
-   its top corners, so the cut tracks the stub height on any screen. Engines
-   without mask support simply get a straight tear line. */
-.ticket__stub {
-  -webkit-mask: radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + .5px)), radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + .5px));
-  -webkit-mask-composite: source-in;
-  mask: radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + .5px)), radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + .5px));
-  mask-composite: intersect;
-}
-.ticket__main {
-  background: var(--surface-raised); border-radius: 0 0 var(--r-md) var(--r-md);
-  -webkit-mask: radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + .5px)), radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + .5px));
-  -webkit-mask-composite: source-in;
-  mask: radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + .5px)), radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + .5px));
-  mask-composite: intersect;
-}
-.ticket--light { --focus: var(--navy-500); }
-.ticket__stub {
-  display: grid; grid-template-columns: 1fr auto; align-items: end; gap: var(--sp-3) var(--sp-4);
-  min-height: 128px; padding: var(--sp-4) var(--sp-5);
-  background: var(--navy-700); color: #fff;
-  border-radius: var(--r-md) var(--r-md) 0 0;
-  --focus: var(--navy-100);
-}
-.ticket__label { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--navy-100); display: block; margin-bottom: var(--sp-1); }
-.ticket__title { font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 1; font-weight: 900; font-size: var(--fs-h3); line-height: 1.1; color: #fff; margin: 0; }
-.ticket__amount { text-align: right; }
-.ticket__amount .bmn-price { color: #fff; font-size: 2.75rem; }
-.ticket__amount small { display: block; font-size: var(--fs-xs); color: var(--navy-100); letter-spacing: .06em; text-transform: uppercase; font-weight: 700; margin-top: 2px; }
-/* the perforation itself, carrying the balance date */
-.ticket__tear {
-  display: flex; align-items: flex-start; justify-content: center;
-  margin: 0 calc(var(--notch) + var(--sp-2)); padding-top: var(--sp-3);
-  border-top: 2px dashed var(--navy-200);
-}
-.ticket__tear span {
-  padding: 2px var(--sp-3); border-radius: var(--r-pill);
-  background: var(--navy-050); color: var(--ink-accent);
-  font-size: var(--fs-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-  white-space: nowrap;
-}
-.ticket__body { padding: var(--sp-4) var(--sp-5) var(--sp-5); }
-@media (min-width: 48em) { .ticket__body { padding: var(--sp-5) var(--sp-6) var(--sp-6); } }
 .ticket__body .bmn-slot { min-height: 360px; }
-.ticket__steps { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); margin: 0 0 var(--sp-4); padding: 0; list-style: none; counter-reset: t; font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
-.ticket__steps li { counter-increment: t; display: inline-flex; align-items: center; gap: var(--sp-2); }
-.ticket__steps li::before { content: counter(t); width: 22px; height: 22px; border-radius: 50%; display: grid; place-content: center; background: var(--navy-700); color: #fff; font-size: var(--fs-xs); font-weight: 700; }
-.ticket__fine {
-  display: grid; gap: var(--sp-2); margin: 0; padding: var(--sp-4) var(--sp-5);
-  border-top: 1px solid var(--border); background: var(--surface-sunken);
-  font-size: var(--fs-sm); color: var(--ink-body); border-radius: 0 0 var(--r-md) var(--r-md);
-}
-.ticket__fine div { display: grid; grid-template-columns: 9.5em 1fr; gap: var(--sp-3); }
-.ticket__fine dt { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); padding-top: .2em; }
-.ticket__fine dd { margin: 0; color: var(--ink); }
-.ticket__fine dd a { color: var(--ink); }
-.ticket__secure { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-5); font-size: var(--fs-xs); color: var(--ink-muted); border-top: 1px solid var(--border); }
-.ticket__secure svg { width: 14px; height: 14px; color: var(--ok-ink); }
-.ticket__selected {
-  display: inline-flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-3);
-  padding: var(--sp-1) var(--sp-3); border-radius: var(--r-pill);
-  background: var(--navy-050); border: 1px solid var(--navy-100); color: var(--navy-700);
-  font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-}
-.ticket__selected[hidden] { display: none; }
 
 /* ---- Quote panels (schools, office): a plain card, on purpose. No ticket:
         nothing here is for sale on the page. ---- */
@@ -622,22 +557,13 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 .video__id { font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: #fff; }
 .video__role { font-size: var(--fs-sm); color: rgba(255,255,255,.75); max-width: 36ch; margin: var(--sp-1) auto 0; }
 
-/* Price + the ticket stub in figures */
-.stubline {
-  display: grid; grid-template-columns: auto 1fr; gap: var(--sp-1) var(--sp-3); align-items: baseline;
-  margin: 0 0 var(--sp-4); padding: var(--sp-3) 0; border-top: 1px dashed var(--navy-200); border-bottom: 1px dashed var(--navy-200);
-  font-size: var(--fs-sm); color: var(--ink-body); font-variant-numeric: tabular-nums;
-}
-.stubline b { font-weight: 700; color: var(--ink); }
-.stubline span:nth-child(odd) { color: var(--ink-muted); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+/* Price + the ticket stub in figures: .stubline, in design-system.css (pass 67) */
 
 .pkg-grid { display: grid; gap: var(--sp-5); grid-template-columns: 1fr; }
 .pkg-grid .bmn-pkg__foot .bmn-btn { min-height: 56px; text-wrap: balance; }
 @media (min-width: 37.5em) { .pkg-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 68.75em) { .pkg-grid { grid-template-columns: repeat(4, 1fr); gap: var(--sp-4); } .pkg-grid .bmn-pkg__foot .bmn-btn { padding-inline: var(--sp-3); } }   /* pass 30: all four buttons on one line */
 @media (min-width: 68.75em) and (max-width: 74.9375em) { .pkg-grid .bmn-pkg__foot .bmn-btn { font-size: .9375rem; padding-inline: var(--sp-2); } }   /* pass 32: and from 1,100 px */
-.bmn-pkg__tag { font-size: var(--fs-sm); color: var(--ink-muted); margin: 0 0 var(--sp-3); }
-.bmn-pkg .stubline { margin-bottom: var(--sp-3); }
 .pkg-note { margin-top: var(--sp-6); max-width: 70ch; }
 .pkg-note p { margin: 0; }
 
@@ -690,7 +616,6 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 .run b { display: block; color: #fff; font-weight: 600; }
 .run span { font-size: var(--fs-sm); color: var(--ink-on-dark-muted); }
 .run + p { margin-top: var(--sp-5); font-size: var(--fs-sm); color: var(--ink-on-dark-muted); }
-.run + p a { color: #fff; }
 
 /* ==========================================================================
    PROOF — one qualitative slot per lane
@@ -735,7 +660,7 @@ html[data-lane="home"][data-chosen] #faq .bmn-faq__item[data-for="home"] { order
 .encore::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50% 60% at 50% 100%, rgba(214,219,240,.12), transparent 70%); }
 .encore .bmn-container { position: relative; }
 .encore .bmn-eyebrow { color: var(--navy-100); }
-.encore h2 { color: #fff; font-size: var(--fs-h1); max-width: 18ch; }
+.encore h2 { color: #fff; font-size: var(--fs-h1); max-width: 12.4em; }   /* pass 67: em, not 18ch */
 .encore p { color: var(--ink-on-dark-muted); }
 .encore__contact { margin-top: var(--sp-5); font-size: var(--fs-sm); }
 .encore__contact a { color: #fff; font-weight: 700; text-decoration: none; }
@@ -749,9 +674,7 @@ html[data-lane="home"][data-chosen] #faq .bmn-faq__item[data-for="home"] { order
 /* ==========================================================================
    STICKY BAR (mobile) — follows the lane
    ========================================================================== */
-@media (max-width: 62.4375em) { body { padding-bottom: 84px; } }
-.bmn-stickybar { transition: transform var(--dur-med) var(--ease); }
-.bmn-stickybar[data-hidden="true"] { transform: translateY(110%); }
+/* pass 67: the bar's padding, slide and hidden state are in design-system.css (.bmn-stickybar) */
 .bmn-stickybar [data-lane-only] { display: none; }
 .bmn-stickybar [data-lane-only="home"] { display: block; }
 .bmn-stickybar a[data-lane-only="home"] { display: inline-flex; margin-left: auto; }
@@ -781,8 +704,6 @@ html[data-lane="home"][data-chosen] #faq .bmn-faq__item[data-for="home"] { order
 #proof .bmn-container { text-align: center; }   /* pass 28: a centred pull quote now the fact list has moved */
 #proof .home-review, #proof .proof-note { margin-inline: auto; }
 #proof .home-review blockquote::before { content: "\201C"; display: block; font-size: 3rem; line-height: .5; margin-bottom: var(--sp-3); color: var(--red-400); }
-/* Package card: name links to its page, plus a quiet "what's included" link */
-.pkg-more { display: inline-flex; align-items: center; min-height: var(--tap); margin-top: var(--sp-2); font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
 a.video { text-decoration: none; }
 a.video:hover .video__play { transform: scale(1.06); }
 .video__play { transition: transform var(--dur-fast) var(--ease); }
@@ -793,10 +714,6 @@ a.video:hover .video__play { transform: scale(1.06); }
 /* pass 35: 200% text on a phone */
 @media (max-width: 22em) {
   .run li { grid-template-columns: 1fr; gap: var(--sp-1); }
-  .ticket__stub { grid-template-columns: 1fr; align-items: start; }
-  .ticket__amount { text-align: left; }
-  .ticket__tear span { white-space: normal; text-align: center; }
-  .ticket__fine div { grid-template-columns: 1fr; gap: 0; }
 }
 /* pass 35: hero photo on phones */
 @media (max-width: 37.4375em) {
@@ -860,10 +777,13 @@ a.video:hover .video__play { transform: scale(1.06); }
       <svg class="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
-  <div class="bmn-nav__menu" id="mobile-menu" data-open="false">
+  <!-- pass 67: the phone menu panel is a <nav> landmark too (the desktop links are hidden whenever it shows) -->
+  <nav class="bmn-nav__menu" id="mobile-menu" aria-label="Main" data-open="false">
     <a href="home-a.html" aria-current="page">Home</a>
     <a href="schools.html">School Packages</a>
     <a href="corporate.html">Corporate Events</a>
+    <!-- OWNER TO CONFIRM: the live site's menu has "Book Now" here. Pass 67 put Large Events in its place on phones (the "Pick a date" button below still books in one tap). Should Large Events also be in the desktop nav? -->
+    <a href="large-events.html">Large Events</a>
     <div class="bmn-nav__item" data-nav-item>
       <div class="bmn-nav__group">
         <a href="packages.html">Parties at Home</a>
@@ -878,11 +798,10 @@ a.video:hover .video__play { transform: scale(1.06); }
         <li class="bmn-nav__sub-all"><a href="packages.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5" width="7" height="14" rx="1.5"/><rect x="13.5" y="5" width="7" height="14" rx="1.5"/><path d="M5.8 9h2.4M15.8 9h2.4M5.8 12h2.4M15.8 12h2.4"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Compare all five</span><span class="bmn-nav__pk-d">Side by side, with what each includes</span></span><b>from $350</b></a></li>
       </ul>
     </div>
-    <a href="book-now.html">Book Now</a>
     <a href="contact.html">Contact</a>
     <a href="tel:1800560823">Call 1800 560 823</a>
     <a class="bmn-btn bmn-btn--primary" href="book-now.html">Pick a date</a>
-  </div>
+  </nav>
 </header>
 
 <main id="main">
@@ -891,7 +810,7 @@ a.video:hover .video__play { transform: scale(1.06); }
      HERO — the dark room. Drone footage behind, the headline selector in
      front, and the current lane's action panel beside it.
      ===================================================================== -->
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero" aria-labelledby="hero-title" data-stickybar-hide>
 
   <!-- VIDEO PLACEHOLDER · YouTube ctLmdA2bSyM · role: HERO BACKGROUND (the owner's drone footage).
        External iframes are blocked in the review environment; the block below stands in. -->
@@ -1433,7 +1352,7 @@ a.video:hover .video__play { transform: scale(1.06); }
 <!-- =====================================================================
      ENCORE — the closing call, in the current lane's words
      ===================================================================== -->
-<section class="bmn-section encore" id="encore" aria-labelledby="encore-title">
+<section class="bmn-section encore" id="encore" aria-labelledby="encore-title" data-stickybar-hide>
   <div class="bmn-container">
     <div data-lane-only="home">
       <span class="bmn-eyebrow">Now showing: your night</span>
@@ -1510,7 +1429,8 @@ a.video:hover .video__play { transform: scale(1.06); }
 </footer>
 
 <!-- Sticky mobile bar: follows the lane; hidden while the stage is on screen -->
-<div class="bmn-stickybar" id="stickybar" data-hidden="true" aria-label="Quick booking" role="region">
+<!-- pass 67: shipped hidden and inert; assets/js/bmn.js shows it when no [data-stickybar-hide] block is on screen -->
+<div class="bmn-stickybar" id="stickybar" data-hidden="true" inert aria-label="Quick booking" role="region">
   <div class="bmn-stickybar__price" data-lane-only="home">Parties from $350<small>$100 holds the date</small></div>
   <a class="bmn-btn bmn-btn--primary" href="#book" data-lane-only="home">Pick a date</a>
   <div class="bmn-stickybar__price" data-lane-only="school">Schools &amp; OSHC<small>Quoted, not packaged</small></div>
@@ -1530,9 +1450,11 @@ a.video:hover .video__play { transform: scale(1.06); }
   var word = document.querySelector('.pick-word');
   function radios() { return sel ? sel.querySelectorAll('input[name="for"]') : []; }
   function current() { var c = sel && sel.querySelector('input[name="for"]:checked'); return c ? c.value : 'home'; }
-  var stage = document.getElementById('stage');
   var announce = document.getElementById('lane-announce');
   var main = document.getElementById('main');
+  // pass 67: scripted scrolls glide only when the visitor has not asked for reduced motion; "auto" follows the
+  // stylesheet, which is already instant for them (an explicit "smooth" overrode it)
+  function motion() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
   var LANES = { home: 1, school: 1, office: 1 };
   var NAMES = { home: 'parties at home', school: 'schools and OSHC', office: 'workplaces' };
   var ORDER = {
@@ -1582,7 +1504,7 @@ a.video:hover .video__play { transform: scale(1.06); }
         setTimeout(function () {
           var r = panel.getBoundingClientRect();
           if (r.top < 60 || r.top > window.innerHeight * 0.6) {
-            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            panel.scrollIntoView({ behavior: motion(), block: 'start' });
           }
         }, 450);
       }
@@ -1606,7 +1528,7 @@ a.video:hover .video__play { transform: scale(1.06); }
       setLane(lane, true, false);
       var target = lane === 'home' ? document.getElementById('book') : document.getElementById('panel-' + lane);
       if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.scrollIntoView({ behavior: motion(), block: 'start' });
         var h = target.querySelector('h2');
         if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
       }
@@ -1624,19 +1546,7 @@ a.video:hover .video__play { transform: scale(1.06); }
   window.addEventListener('resize', size);
   window.addEventListener('load', size);
 
-  // 4. Sticky bar: only once the stage has scrolled away.
-  var bar = document.getElementById('stickybar');
-  if (bar && stage && 'IntersectionObserver' in window) {
-    // pass 48: hidden while the ticket OR the hero's own buttons are on screen (two "Pick a date" at once was noise)
-    var watched = [stage, document.querySelector('.hero__cta')].filter(Boolean), onScreen = [];
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { onScreen[watched.indexOf(e.target)] = e.isIntersecting; });
-      bar.setAttribute('data-hidden', onScreen.indexOf(true) > -1 ? 'true' : 'false');
-    }, { threshold: 0.1 });
-    watched.forEach(function (el) { io.observe(el); });
-  } else if (bar) {
-    bar.setAttribute('data-hidden', 'false');
-  }
+  // 4. pass 67: the sticky bar is shown and hidden by assets/js/bmn.js, from the page's [data-stickybar-hide] blocks
 
   // 5. Package buttons: remember the choice on the ticket, and pass ?package=
   //    for Amelia pre-selection if it is configured.
@@ -1794,93 +1704,6 @@ a.video:hover .video__play { transform: scale(1.06); }
   });
 })();
 </script>
-<script id="bmn-media-js">
-/* Site media: photo lightbox, click-to-play YouTube, background video and reduced motion. */
-(function () {
-  var links = document.querySelectorAll('a[data-lightbox]');
-  if (links.length && window.HTMLDialogElement) {
-    /* Pass 27: browse a whole gallery inside the dialog: previous / next buttons, arrow keys and swipe,
-       "Photo 2 of 4" read out on each change. Focus stays inside the dialog; closing returns it to the photo. */
-    var d = document.createElement('dialog');
-    d.className = 'bmn-lightbox'; d.setAttribute('aria-label', 'Photo');
-    d.innerHTML = '<button type="button" class="bmn-lightbox__close" aria-label="Close photo">&times;</button>' +
-      '<button type="button" class="bmn-lightbox__nav bmn-lightbox__prev" aria-label="Previous photo">&#8249;</button>' +
-      '<button type="button" class="bmn-lightbox__nav bmn-lightbox__next" aria-label="Next photo">&#8250;</button>' +
-      '<img alt=""><p class="bmn-lightbox__cap"></p><p class="bmn-lightbox__count" aria-live="polite"></p>';
-    document.body.appendChild(d);
-    var img = d.querySelector('img'), cap = d.querySelector('.bmn-lightbox__cap'), count = d.querySelector('.bmn-lightbox__count');
-    var prev = d.querySelector('.bmn-lightbox__prev'), next = d.querySelector('.bmn-lightbox__next');
-    var group = [], at = 0;
-    function setOf(a) {
-      var g = a.closest('.bmn-gal');
-      return g ? Array.prototype.slice.call(g.querySelectorAll('a[data-lightbox]')) : [a];
-    }
-    function show(i) {
-      at = (i + group.length) % group.length;
-      var a = group[at], im = a.querySelector('img'), fc = a.closest('figure');
-      img.src = a.getAttribute('href'); img.alt = im ? im.alt : '';
-      var c = fc && fc.querySelector('figcaption') ? fc.querySelector('figcaption').textContent : '';
-      cap.textContent = c;
-      var many = group.length > 1;
-      prev.hidden = next.hidden = !many;
-      count.textContent = many ? 'Photo ' + (at + 1) + ' of ' + group.length : '';
-      d.setAttribute('aria-label', (many ? 'Photo ' + (at + 1) + ' of ' + group.length : 'Photo') + (c ? ': ' + c : ''));
-      if (many) { [at - 1, at + 1].forEach(function (k) { var n = group[(k + group.length) % group.length]; (new Image()).src = n.getAttribute('href'); }); }
-    }
-    d.querySelector('.bmn-lightbox__close').addEventListener('click', function () { d.close(); });
-    prev.addEventListener('click', function () { show(at - 1); });
-    next.addEventListener('click', function () { show(at + 1); });
-    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
-    d.addEventListener('keydown', function (e) {
-      if (group.length < 2) return;
-      if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
-    });
-    var x0 = null, y0 = null;
-    d.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-    d.addEventListener('touchend', function (e) {
-      if (x0 === null || group.length < 2) return;
-      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(at + (dx < 0 ? 1 : -1));
-    });
-    Array.prototype.forEach.call(links, function (a) {
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
-        group = setOf(a); show(group.indexOf(a));
-        d.showModal();
-      });
-    });
-  }
-  /* YouTube: embed on click (privacy-enhanced domain). Preview sandboxes block embeds, so there the link opens YouTube. */
-  var sandbox = location.protocol === 'file:' || /claude|anthropic|usercontent/.test(location.hostname);
-  Array.prototype.forEach.call(document.querySelectorAll('a[data-yt]'), function (a) {
-    a.addEventListener('click', function (e) {
-      if (sandbox) return;
-      e.preventDefault();
-      var wrap = document.createElement('div'); wrap.className = a.className;
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
-      f.title = a.getAttribute('aria-label') || 'Video';
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
-      wrap.appendChild(f); a.parentNode.replaceChild(wrap, a);
-    });
-  });
-  // Data saver or a 2G connection: the muted clips are decoration, so stop them loading and keep the poster still
-  var net = navigator.connection;
-  if (net && (net.saveData || /(^|-)2g$/.test(net.effectiveType || ''))) {
-    Array.prototype.forEach.call(document.querySelectorAll('video.bmn-bgvideo'), function (v) {
-      v.removeAttribute('autoplay'); v.pause();
-      Array.prototype.forEach.call(v.querySelectorAll('source'), function (s) { s.parentNode.removeChild(s); });
-      v.load();
-    });
-  } else if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    Array.prototype.forEach.call(document.querySelectorAll('video[autoplay]'), function (v) { v.removeAttribute('autoplay'); v.pause(); });
-  } else {
-    // some browsers skip the autoplay attribute (headless, data-saver); a muted play() still works, and if it is refused the poster stays
-    Array.prototype.forEach.call(document.querySelectorAll('video.bmn-bgvideo[autoplay]'), function (v) { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
-  }
-})();
-</script>
 <style id="bmn-lazybg-css">.bmn-lazybg.is-in{background-image:var(--bg)}</style>
 <noscript><style>.bmn-lazybg{background-image:var(--bg)}</style></noscript>
 <script id="bmn-lazybg-js">
@@ -1899,29 +1722,6 @@ a.video:hover .video__play { transform: scale(1.06); }
   }, { rootMargin: '600px 0px' });
   els.forEach(function (el) { io.observe(el); });
   window.addEventListener('beforeprint', function () { els.forEach(show); });
-})();
-</script>
-<script id="bmn-print-js">
-(function () {
-  // print every FAQ answer, then put the page back as the reader left it
-  var opened = [];
-  window.addEventListener('beforeprint', function () { document.querySelectorAll('details:not([open])').forEach(function (d) { d.open = true; opened.push(d); }); });
-  window.addEventListener('afterprint', function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
-})();
-</script>
-<script id="bmn-navkeys-js">
-(function () {
-  // Phone menu, keyboard: Escape closes it and puts focus back on the menu button; tabbing past the last link
-  // closes it too, so the next control on the page is never hidden under the open menu.
-  var toggle = document.querySelector('.bmn-nav__toggle'), nav = toggle && toggle.closest('.bmn-nav');
-  if (!toggle || !nav) return;
-  function isOpen() { return toggle.getAttribute('aria-expanded') === 'true'; }
-  nav.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && isOpen()) { toggle.click(); toggle.focus(); }
-  });
-  nav.addEventListener('focusout', function (e) {
-    if (isOpen() && e.relatedTarget && !nav.contains(e.relatedTarget)) toggle.click();
-  });
 })();
 </script>
 </body>
@@ -1961,15 +1761,3 @@ a.video:hover .video__play { transform: scale(1.06); }
 })();
 </script>
 
-<script id="bmn-navout-js">
-/* pass 46: the menu panel closes when you click or tap outside it */
-(function () {
-  var t = document.querySelector('.bmn-nav__toggle'), m = document.getElementById('mobile-menu');
-  if (!t || !m) return;
-  document.addEventListener('click', function (e) {
-    if (m.getAttribute('data-open') !== 'true') return;
-    if (m.contains(e.target) || t.contains(e.target)) return;
-    t.click();
-  });
-})();
-</script>

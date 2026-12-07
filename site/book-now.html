@@ -141,6 +141,9 @@
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="design-system.css">
+<!-- pass 67: the shared behaviour (menu keys, sticky bar, folds, lightbox, films, print) is one cached file,
+     run after the page is parsed; see the parts list at the top of assets/js/bmn.js -->
+<script src="assets/js/bmn.js" defer></script>
 <style>
 /* ---------- Page-specific styles (book-now.html) ---------- */
 /* The booking summary is shown and hidden with the hidden attribute; never let a display rule beat it. */
@@ -208,8 +211,6 @@
 .bk-lane h3 { margin: 0; font-size: 1.0625rem; }
 .bk-lane p { margin: 0; font-size: var(--fs-sm); }
 
-body { padding-bottom: 84px; }
-@media (min-width: 62.5em) { body { padding-bottom: 0; } }
 /* pass 35: 200% text on a phone */
 @media (max-width: 22em) {
   .bk-pick__body { grid-template-columns: 1fr; }
@@ -266,10 +267,13 @@ body { padding-bottom: 84px; }
       <svg class="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
-  <div class="bmn-nav__menu" id="mobile-menu" data-open="false">
+  <!-- pass 67: the phone menu panel is a <nav> landmark too (the desktop links are hidden whenever it shows) -->
+  <nav class="bmn-nav__menu" id="mobile-menu" aria-label="Main" data-open="false">
     <a href="home-a.html">Home</a>
     <a href="schools.html">School Packages</a>
     <a href="corporate.html">Corporate Events</a>
+    <!-- OWNER TO CONFIRM: the live site's menu has "Book Now" here. Pass 67 put Large Events in its place on phones (the "Pick a date" button below still books in one tap). Should Large Events also be in the desktop nav? -->
+    <a href="large-events.html">Large Events</a>
     <div class="bmn-nav__item" data-nav-item>
       <div class="bmn-nav__group">
         <a href="packages.html">Parties at Home</a>
@@ -284,11 +288,10 @@ body { padding-bottom: 84px; }
         <li class="bmn-nav__sub-all"><a href="packages.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5" width="7" height="14" rx="1.5"/><rect x="13.5" y="5" width="7" height="14" rx="1.5"/><path d="M5.8 9h2.4M15.8 9h2.4M5.8 12h2.4M15.8 12h2.4"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Compare all five</span><span class="bmn-nav__pk-d">Side by side, with what each includes</span></span><b>from $350</b></a></li>
       </ul>
     </div>
-    <a href="book-now.html" aria-current="page">Book Now</a>
     <a href="contact.html">Contact</a>
     <a href="tel:1800560823">Call 1800 560 823</a>
     <a class="bmn-btn bmn-btn--primary" href="#book">Pick a date</a>
-  </div>
+  </nav>
 </header>
 
 <main id="main">
@@ -313,7 +316,7 @@ body { padding-bottom: 84px; }
 <!-- ======================================================================
      THE BOOKING ITSELF — package picker on the left, Amelia on the right
      ====================================================================== -->
-<section class="bmn-section" id="book">
+<section class="bmn-section" id="book" data-stickybar-hide>
   <div class="bmn-container">
     <div class="bk-grid">
       <div>
@@ -510,8 +513,9 @@ body { padding-bottom: 84px; }
   </div>
 </footer>
 
-<div class="bmn-stickybar" aria-label="Quick actions" role="region">
-  <div class="bmn-stickybar__price">Packages from $350<br><span class="bmn-muted">$100 holds the date</span></div>
+<!-- pass 67: shipped hidden and inert; assets/js/bmn.js shows it when no [data-stickybar-hide] block is on screen -->
+<div class="bmn-stickybar" data-hidden="true" inert aria-label="Quick actions" role="region">
+  <div class="bmn-stickybar__price">Parties from $350<small>$100 holds the date</small></div>
   <a class="bmn-btn bmn-btn--primary" href="#book">Pick a date</a>
 </div>
 
@@ -549,14 +553,7 @@ body { padding-bottom: 84px; }
     });
   }
 
-  // Hide the sticky bar while the calendar is on screen
-  var bar = document.querySelector('.bmn-stickybar');
-  var book = document.getElementById('book');
-  if (bar && book && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      bar.style.display = entries[0].isIntersecting ? 'none' : '';
-    }, { threshold: 0.15 }).observe(book);
-  }
+  // pass 67: the sticky bar is shown and hidden by assets/js/bmn.js, from the page's [data-stickybar-hide] blocks
 })();
 </script>
 <script>
@@ -695,29 +692,6 @@ body { padding-bottom: 84px; }
 })();
 </script>
 
-<script id="bmn-print-js">
-(function () {
-  // print every FAQ answer, then put the page back as the reader left it
-  var opened = [];
-  window.addEventListener('beforeprint', function () { document.querySelectorAll('details:not([open])').forEach(function (d) { d.open = true; opened.push(d); }); });
-  window.addEventListener('afterprint', function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
-})();
-</script>
-<script id="bmn-navkeys-js">
-(function () {
-  // Phone menu, keyboard: Escape closes it and puts focus back on the menu button; tabbing past the last link
-  // closes it too, so the next control on the page is never hidden under the open menu.
-  var toggle = document.querySelector('.bmn-nav__toggle'), nav = toggle && toggle.closest('.bmn-nav');
-  if (!toggle || !nav) return;
-  function isOpen() { return toggle.getAttribute('aria-expanded') === 'true'; }
-  nav.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && isOpen()) { toggle.click(); toggle.focus(); }
-  });
-  nav.addEventListener('focusout', function (e) {
-    if (isOpen() && e.relatedTarget && !nav.contains(e.relatedTarget)) toggle.click();
-  });
-})();
-</script>
 </body>
 </html>
 
@@ -755,15 +729,3 @@ body { padding-bottom: 84px; }
 })();
 </script>
 
-<script id="bmn-navout-js">
-/* pass 46: the menu panel closes when you click or tap outside it */
-(function () {
-  var t = document.querySelector('.bmn-nav__toggle'), m = document.getElementById('mobile-menu');
-  if (!t || !m) return;
-  document.addEventListener('click', function (e) {
-    if (m.getAttribute('data-open') !== 'true') return;
-    if (m.contains(e.target) || t.contains(e.target)) return;
-    t.click();
-  });
-})();
-</script>

@@ -202,6 +202,9 @@
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="design-system.css">
+<!-- pass 67: the shared behaviour (menu keys, sticky bar, folds, lightbox, films, print) is one cached file,
+     run after the page is parsed; see the parts list at the top of assets/js/bmn.js -->
+<script src="assets/js/bmn.js" defer></script>
 <style id="bmn-phone-sm-css">@media (max-width: 47.5em){.bmn-phone-sm:not(.bmn-lazybg),.bmn-phone-sm.bmn-lazybg.is-in{background-image:var(--bg-sm)!important}}</style>
 <style>
 
@@ -229,27 +232,15 @@
   .pd-hero .pd-hero__grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: var(--sp-7); }
 }
 .pd-hero__grid > * { min-width: 0; }
-.pd-breadcrumb { font-size: var(--fs-sm); margin-bottom: var(--sp-4); }
-.pd-breadcrumb a { color: var(--ink-on-dark-muted); text-decoration: none; }
-.pd-breadcrumb a:hover { color: #fff; }
-.pd-breadcrumb span { color: var(--ink-on-dark-muted); margin-inline: var(--sp-2); }
-.pd-flag { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); }
-.pd-flag .bmn-badge { background: var(--cta); color: #fff; }
-.pd-hero h1 { max-width: 14ch; }
+/* .pd-breadcrumb: design-system.css (pass 67) */
+/* .pd-flag (and its white badge, which was red): design-system.css (pass 67) */
+.pd-hero h1 { max-width: 10em; }   /* pass 67: em, not 14ch: ch is the width of Fraunces' wide "0", and the fallback serif's is 20% narrower, so the subtitle re-wrapped when the font loaded */
 .pd-price { display: flex; align-items: baseline; gap: var(--sp-3); flex-wrap: wrap; margin: var(--sp-4) 0 var(--sp-3); }
 .pd-price strong { font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 1; font-size: clamp(2.75rem, 2rem + 3vw, 4rem); font-weight: var(--fw-max); letter-spacing: -.03em; line-height: 1; color: var(--ink-on-dark); }
 .pd-price span { color: var(--ink-on-dark-muted); font-size: var(--fs-sm); max-width: 26ch; line-height: 1.3; }
-.stubline {
-  display: grid; grid-template-columns: auto 1fr; gap: var(--sp-1) var(--sp-3); align-items: baseline;
-  margin: 0 0 var(--sp-5); padding: var(--sp-3) 0; border-top: 1px dashed var(--navy-300); border-bottom: 1px dashed var(--navy-300);
-  font-size: var(--fs-sm); color: var(--ink-on-dark-muted); font-variant-numeric: tabular-nums; max-width: 34rem;
-}
-.stubline > * { min-width: 0; }
-.stubline b { font-weight: 700; color: #fff; }
-.stubline span:nth-child(odd) { color: var(--navy-100); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+/* .stubline (the deposit line): design-system.css, with its navy-hero colours (pass 67) */
 .pd-hero__facts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0 0 var(--sp-5); padding: 0; list-style: none; }
 .pd-hero__facts li { font-size: var(--fs-sm); font-weight: var(--fw-med); color: var(--ink-on-dark); background: rgba(255,255,255,.1); border: 1px solid var(--border-on-dark); border-radius: var(--r-pill); padding: var(--sp-2) var(--sp-4); min-height: 40px; display: inline-flex; align-items: center; }
-.pd-hero__caption { margin: var(--sp-3) 0 0; font-size: var(--fs-xs); color: var(--ink-on-dark-muted); letter-spacing: .06em; text-transform: uppercase; }
 .pd-hero .bmn-ph { box-shadow: 0 30px 80px rgba(0,0,0,.5); }
 
 /* Video placeholder (Platinum walkthrough) — the real embed is in the comment beside it */
@@ -312,53 +303,16 @@
 .pd-review figcaption { margin-top: var(--sp-4); font-size: var(--fs-sm); color: var(--ink-muted); }
 .pd-review figcaption b { color: var(--ink); }
 
-/* Booking ticket: stub = the $100 deposit, body = the Amelia widget */
+/* Booking ticket: stub = the $100 deposit, body = the Amelia widget. pass 67: the .ticket component is in
+   design-system.css; only the grid around it stays here. */
 .pd-book-grid { display: grid; gap: var(--sp-6); }
 @media (min-width: 62.5em) { .pd-book-grid { grid-template-columns: .8fr 1.2fr; align-items: start; } }
 .pd-book-grid > * { min-width: 0; }
-.ticket { position: relative; color: var(--ink-body); border-radius: var(--r-md); box-shadow: 0 30px 80px rgba(0,0,0,.25), var(--glow-screen); --notch: 14px; }
-.ticket__stub {
-  display: grid; grid-template-columns: 1fr auto; align-items: end; gap: var(--sp-3) var(--sp-4);
-  min-height: 128px; padding: var(--sp-4) var(--sp-5); background: var(--navy-700); color: #fff;
-  border-radius: var(--r-md) var(--r-md) 0 0; --focus: var(--navy-100);
-  -webkit-mask: radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + .5px)), radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + .5px));
-  -webkit-mask-composite: source-in;
-  mask: radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + .5px)), radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + .5px));
-  mask-composite: intersect;
-}
-.ticket__main {
-  background: var(--surface-raised); border-radius: 0 0 var(--r-md) var(--r-md);
-  -webkit-mask: radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + .5px)), radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + .5px));
-  -webkit-mask-composite: source-in;
-  mask: radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + .5px)), radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + .5px));
-  mask-composite: intersect;
-}
-.ticket__label { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--navy-100); display: block; margin-bottom: var(--sp-1); }
-.ticket__title { font-family: var(--font-display); font-weight: 900; font-size: var(--fs-h3); line-height: 1.1; color: #fff; margin: 0; }
-.ticket__amount { text-align: right; }
-.ticket__amount .bmn-price { color: #fff; font-size: 2.75rem; }
-.ticket__amount small { display: block; font-size: var(--fs-xs); color: var(--navy-100); letter-spacing: .06em; text-transform: uppercase; font-weight: 700; margin-top: 2px; }
-@media (max-width: 22em) {   /* pass 35: 200% text on a phone. The add-on price and the ticket's $100 sat beside their text and left it
-  too little room, so the page asked for 438 to 445px. Under 22em each stacks: price under the name, amount under the title. */
+@media (max-width: 22em) {   /* pass 35: 200% text on a phone. The add-on price sat beside its text and left it
+  too little room, so the page asked for 438 to 445px. Under 22em it stacks under the name (the ticket's $100 does the same, in design-system.css). */
   .pd-addon { grid-template-columns: 1fr; }
-  .ticket__stub { grid-template-columns: 1fr; align-items: start; }
-  .ticket__amount { text-align: left; }
   .pd-specs { grid-template-columns: 1fr; }   /* two across left 86px for each label */
 }
-.ticket__tear { display: flex; justify-content: center; margin: 0 calc(var(--notch) + var(--sp-2)); padding-top: var(--sp-3); border-top: 2px dashed var(--navy-200); }
-.ticket__tear span { padding: 2px var(--sp-3); border-radius: var(--r-pill); background: var(--navy-050); color: var(--navy-700); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-align: center; }
-.ticket__body { padding: var(--sp-4) var(--sp-5) var(--sp-5); }
-@media (min-width: 48em) { .ticket__body { padding: var(--sp-5) var(--sp-6) var(--sp-6); } }
-.ticket__body .bmn-slot { min-height: 340px; }
-.ticket__steps { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); margin: 0 0 var(--sp-4); padding: 0; list-style: none; counter-reset: t; font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
-.ticket__steps li { counter-increment: t; display: inline-flex; align-items: center; gap: var(--sp-2); }
-.ticket__steps li::before { content: counter(t); width: 22px; height: 22px; border-radius: 50%; display: grid; place-content: center; background: var(--navy-700); color: #fff; font-size: var(--fs-xs); font-weight: 700; }
-.ticket__fine { display: grid; gap: var(--sp-2); margin: 0; padding: var(--sp-4) var(--sp-5); border-top: 1px solid var(--border); background: var(--surface-sunken); font-size: var(--fs-sm); color: var(--ink-body); border-radius: 0 0 var(--r-md) var(--r-md); }
-.ticket__fine div { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr); gap: var(--sp-3); }   /* pass 33: minmax so long words wrap at large text sizes */
-@media (max-width: 26.25em) { .ticket__fine div { grid-template-columns: 1fr; gap: 0; } }   /* pass 33: em (420px at standard text size) */
-.ticket__fine dt { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); padding-top: .2em; }
-.ticket__fine dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
-.ticket__fine a { color: var(--ink); }
 
 /* FAQ */
 .pd-faq details { border-bottom: 1px solid var(--border); }
@@ -385,9 +339,6 @@
 [hidden] { display: none !important; }
 /* Keep the phone number and the nav button on one line each */
 .bmn-nav__phone, .bmn-nav__cta { white-space: nowrap; }
-/* Room for the sticky mobile bar */
-body { padding-bottom: 84px; }
-@media (min-width: 62.5em) { body { padding-bottom: 0; } }
 /* pass 44: a plain-words second line inside the h1 */
 .pd-hero h1 .pd-h1-sub, h1 .pd-h1-sub { display: block; margin-top: var(--sp-2); font-family: var(--font-body); font-size: var(--fs-lead, 1.125rem); font-weight: 600; letter-spacing: 0; line-height: 1.4; color: var(--ink-on-dark-muted); text-wrap: balance; }
 /* pass 48: the buttons now come before the chips */
@@ -432,10 +383,13 @@ body { padding-bottom: 84px; }
       <svg class="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
-  <div class="bmn-nav__menu" id="mobile-menu" data-open="false">
+  <!-- pass 67: the phone menu panel is a <nav> landmark too (the desktop links are hidden whenever it shows) -->
+  <nav class="bmn-nav__menu" id="mobile-menu" aria-label="Main" data-open="false">
     <a href="home-a.html">Home</a>
     <a href="schools.html">School Packages</a>
     <a href="corporate.html">Corporate Events</a>
+    <!-- OWNER TO CONFIRM: the live site's menu has "Book Now" here. Pass 67 put Large Events in its place on phones (the "Pick a date" button below still books in one tap). Should Large Events also be in the desktop nav? -->
+    <a href="large-events.html">Large Events</a>
     <div class="bmn-nav__item" data-nav-item>
       <div class="bmn-nav__group">
         <a href="packages.html">Parties at Home</a>
@@ -450,20 +404,19 @@ body { padding-bottom: 84px; }
         <li class="bmn-nav__sub-all"><a href="packages.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5" width="7" height="14" rx="1.5"/><rect x="13.5" y="5" width="7" height="14" rx="1.5"/><path d="M5.8 9h2.4M15.8 9h2.4M5.8 12h2.4M15.8 12h2.4"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Compare all five</span><span class="bmn-nav__pk-d">Side by side, with what each includes</span></span><b>from $350</b></a></li>
       </ul>
     </div>
-    <a href="book-now.html">Book Now</a>
     <a href="contact.html">Contact</a>
     <a href="tel:1800560823">Call 1800 560 823</a>
     <a class="bmn-btn bmn-btn--primary" href="#book">Pick a date</a>
-  </div>
+  </nav>
 </header>
 
 <main id="main">
 
 <!-- ===================== HERO ===================== -->
-<section class="bmn-section bmn-section--dark pd-hero">
+<section class="bmn-section bmn-section--dark pd-hero" data-stickybar-hide>
   <div class="bmn-container pd-hero__grid">
     <div>
-      <nav class="pd-breadcrumb" aria-label="Breadcrumb"><a href="packages.html">Parties at Home</a><span>/</span><a href="package-cushioned-comfort.html" aria-current="page" style="color:#fff">Cushioned Comfort</a></nav>
+      <nav class="pd-breadcrumb" aria-label="Breadcrumb"><a href="packages.html">Parties at Home</a><span>/</span><a href="package-cushioned-comfort.html" aria-current="page">Cushioned Comfort</a></nav>
       <div class="pd-flag"><span class="bmn-eyebrow" style="margin:0">Party package &middot; Indoors or outdoors</span></div>
       <h1>Cushioned Comfort <span class="pd-h1-sub">Movie night party at home in Brisbane</span></h1>
       <p class="bmn-lead">Ten big, soft cushions on ground covers, fairy lights down the side of the screen and child-safe lanterns, with the screen, projector and sound. Popular with kids, tweens and teens.</p>
@@ -636,7 +589,7 @@ body { padding-bottom: 84px; }
 </section>
 
 <!-- ===================== BOOKING: THE TICKET ===================== -->
-<section class="bmn-section bmn-section--sunken" id="book">
+<section class="bmn-section bmn-section--sunken" id="book" data-stickybar-hide>
   <div class="bmn-container pd-book-grid">
     <div>
       <span class="bmn-eyebrow">Book Cushioned Comfort</span>
@@ -652,7 +605,7 @@ body { padding-bottom: 84px; }
     <div class="ticket">
       <div class="ticket__stub">
         <div>
-          <span class="ticket__label">Admit &middot; Cushioned Comfort &middot; $350</span>
+          <span class="ticket__label">Admit &middot; <span class="bmn-nowrap">Cushioned Comfort</span> &middot; $350</span>
           <h3 class="ticket__title">Your date, held today</h3>
         </div>
         <div class="ticket__amount"><span class="bmn-price"><span class="bmn-price__cur">$</span>100</span><small>holds the date</small></div>
@@ -818,8 +771,9 @@ body { padding-bottom: 84px; }
   </div>
 </footer>
 
-<div class="bmn-stickybar" aria-label="Quick actions" role="region">
-  <div class="bmn-stickybar__price">Cushioned Comfort &middot; $350<br><span class="bmn-muted">$100 holds the date</span></div>
+<!-- pass 67: shipped hidden and inert; assets/js/bmn.js shows it when no [data-stickybar-hide] block is on screen -->
+<div class="bmn-stickybar" data-hidden="true" inert aria-label="Quick actions" role="region">
+  <div class="bmn-stickybar__price">Cushioned Comfort &middot; $350<small>$100 holds the date</small></div>
   <a class="bmn-btn bmn-btn--primary" href="#book">Pick a date</a>
 </div>
 
@@ -846,14 +800,7 @@ body { padding-bottom: 84px; }
   // Footer year
   var y = document.getElementById('year');
   if (y) y.textContent = String(new Date().getFullYear());
-  // Hide the sticky bar while a quote form is on screen
-  var bar = document.querySelector('.bmn-stickybar');
-  var quote = document.getElementById('quote');
-  if (bar && quote && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      bar.style.display = entries[0].isIntersecting ? 'none' : '';
-    }, { threshold: 0.15 }).observe(quote);
-  }
+  // pass 67: the sticky bar is shown and hidden by assets/js/bmn.js, from the page's [data-stickybar-hide] blocks
 })();
 </script>
 
@@ -1003,125 +950,6 @@ body { padding-bottom: 84px; }
 })();
 </script>
 
-<script id="bmn-navout-js">
-/* pass 46: the menu panel closes when you click or tap outside it */
-(function () {
-  var t = document.querySelector('.bmn-nav__toggle'), m = document.getElementById('mobile-menu');
-  if (!t || !m) return;
-  document.addEventListener('click', function (e) {
-    if (m.getAttribute('data-open') !== 'true') return;
-    if (m.contains(e.target) || t.contains(e.target)) return;
-    t.click();
-  });
-})();
-</script>
-<script id="bmn-vidlater-js">
-(function () {
-  /* pass 53: the muted background clips wait until the page has loaded, so the text, photos and stylesheet get the
-     connection first. Data saver, 2G and "reduce motion" keep them off (the poster stays). */
-  function start() {
-    var net = navigator.connection;
-    if (net && (net.saveData || /(^|-)2g$/.test(net.effectiveType || ''))) return;
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    Array.prototype.forEach.call(document.querySelectorAll('video.bmn-bgvideo'), function (v) {
-      var srcs = v.querySelectorAll('source[data-src]');
-      if (!srcs.length) return;
-      Array.prototype.forEach.call(srcs, function (s) { s.src = s.getAttribute('data-src'); s.removeAttribute('data-src'); });
-      v.preload = 'auto'; v.load();
-      var p = v.play(); if (p && p.catch) p.catch(function () {});
-    });
-  }
-  function later() { (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(start, { timeout: 1500 }); }
-  if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
-})();
-</script>
-<script id="bmn-media-js">
-/* Site media: photo lightbox, click-to-play YouTube, background video and reduced motion. */
-(function () {
-  var links = document.querySelectorAll('a[data-lightbox]');
-  if (links.length && window.HTMLDialogElement) {
-    /* Pass 27: browse a whole gallery inside the dialog: previous / next buttons, arrow keys and swipe,
-       "Photo 2 of 4" read out on each change. Focus stays inside the dialog; closing returns it to the photo. */
-    var d = document.createElement('dialog');
-    d.className = 'bmn-lightbox'; d.setAttribute('aria-label', 'Photo');
-    d.innerHTML = '<button type="button" class="bmn-lightbox__close" aria-label="Close photo">&times;</button>' +
-      '<button type="button" class="bmn-lightbox__nav bmn-lightbox__prev" aria-label="Previous photo">&#8249;</button>' +
-      '<button type="button" class="bmn-lightbox__nav bmn-lightbox__next" aria-label="Next photo">&#8250;</button>' +
-      '<img alt=""><p class="bmn-lightbox__cap"></p><p class="bmn-lightbox__count" aria-live="polite"></p>';
-    document.body.appendChild(d);
-    var img = d.querySelector('img'), cap = d.querySelector('.bmn-lightbox__cap'), count = d.querySelector('.bmn-lightbox__count');
-    var prev = d.querySelector('.bmn-lightbox__prev'), next = d.querySelector('.bmn-lightbox__next');
-    var group = [], at = 0;
-    function setOf(a) {
-      var g = a.closest('.bmn-gal');
-      return g ? Array.prototype.slice.call(g.querySelectorAll('a[data-lightbox]')) : [a];
-    }
-    function show(i) {
-      at = (i + group.length) % group.length;
-      var a = group[at], im = a.querySelector('img'), fc = a.closest('figure');
-      img.src = a.getAttribute('href'); img.alt = im ? im.alt : '';
-      var c = fc && fc.querySelector('figcaption') ? fc.querySelector('figcaption').textContent : '';
-      cap.textContent = c;
-      var many = group.length > 1;
-      prev.hidden = next.hidden = !many;
-      count.textContent = many ? 'Photo ' + (at + 1) + ' of ' + group.length : '';
-      d.setAttribute('aria-label', (many ? 'Photo ' + (at + 1) + ' of ' + group.length : 'Photo') + (c ? ': ' + c : ''));
-      if (many) { [at - 1, at + 1].forEach(function (k) { var n = group[(k + group.length) % group.length]; (new Image()).src = n.getAttribute('href'); }); }
-    }
-    d.querySelector('.bmn-lightbox__close').addEventListener('click', function () { d.close(); });
-    prev.addEventListener('click', function () { show(at - 1); });
-    next.addEventListener('click', function () { show(at + 1); });
-    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
-    d.addEventListener('keydown', function (e) {
-      if (group.length < 2) return;
-      if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
-    });
-    var x0 = null, y0 = null;
-    d.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-    d.addEventListener('touchend', function (e) {
-      if (x0 === null || group.length < 2) return;
-      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(at + (dx < 0 ? 1 : -1));
-    });
-    Array.prototype.forEach.call(links, function (a) {
-      a.addEventListener('click', function (e) {
-        e.preventDefault();
-        group = setOf(a); show(group.indexOf(a));
-        d.showModal();
-      });
-    });
-  }
-  /* YouTube: embed on click (privacy-enhanced domain). Preview sandboxes block embeds, so there the link opens YouTube. */
-  var sandbox = location.protocol === 'file:' || /claude|anthropic|usercontent/.test(location.hostname);
-  Array.prototype.forEach.call(document.querySelectorAll('a[data-yt]'), function (a) {
-    a.addEventListener('click', function (e) {
-      if (sandbox) return;
-      e.preventDefault();
-      var wrap = document.createElement('div'); wrap.className = a.className;
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
-      f.title = a.getAttribute('aria-label') || 'Video';
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
-      wrap.appendChild(f); a.parentNode.replaceChild(wrap, a);
-    });
-  });
-  // Data saver or a 2G connection: the muted clips are decoration, so stop them loading and keep the poster still
-  var net = navigator.connection;
-  if (net && (net.saveData || /(^|-)2g$/.test(net.effectiveType || ''))) {
-    Array.prototype.forEach.call(document.querySelectorAll('video.bmn-bgvideo'), function (v) {
-      v.removeAttribute('autoplay'); v.pause();
-      Array.prototype.forEach.call(v.querySelectorAll('source'), function (s) { s.parentNode.removeChild(s); });
-      v.load();
-    });
-  } else if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    Array.prototype.forEach.call(document.querySelectorAll('video[autoplay]'), function (v) { v.removeAttribute('autoplay'); v.pause(); });
-  } else {
-    // some browsers skip the autoplay attribute (headless, data-saver); a muted play() still works, and if it is refused the poster stays
-    Array.prototype.forEach.call(document.querySelectorAll('video.bmn-bgvideo[autoplay]'), function (v) { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
-  }
-})();
-</script>
 <style id="bmn-lazybg-css">.bmn-lazybg.is-in{background-image:var(--bg)}</style>
 <noscript><style>.bmn-lazybg{background-image:var(--bg)}</style></noscript>
 <script id="bmn-lazybg-js">
@@ -1140,29 +968,6 @@ body { padding-bottom: 84px; }
   }, { rootMargin: '600px 0px' });
   els.forEach(function (el) { io.observe(el); });
   window.addEventListener('beforeprint', function () { els.forEach(show); });
-})();
-</script>
-<script id="bmn-print-js">
-(function () {
-  // print every FAQ answer, then put the page back as the reader left it
-  var opened = [];
-  window.addEventListener('beforeprint', function () { document.querySelectorAll('details:not([open])').forEach(function (d) { d.open = true; opened.push(d); }); });
-  window.addEventListener('afterprint', function () { opened.forEach(function (d) { d.open = false; }); opened = []; });
-})();
-</script>
-<script id="bmn-navkeys-js">
-(function () {
-  // Phone menu, keyboard: Escape closes it and puts focus back on the menu button; tabbing past the last link
-  // closes it too, so the next control on the page is never hidden under the open menu.
-  var toggle = document.querySelector('.bmn-nav__toggle'), nav = toggle && toggle.closest('.bmn-nav');
-  if (!toggle || !nav) return;
-  function isOpen() { return toggle.getAttribute('aria-expanded') === 'true'; }
-  nav.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && isOpen()) { toggle.click(); toggle.focus(); }
-  });
-  nav.addEventListener('focusout', function (e) {
-    if (isOpen() && e.relatedTarget && !nav.contains(e.relatedTarget)) toggle.click();
-  });
 })();
 </script>
 

@@ -4,6 +4,7 @@
 //   node tools/loop.mjs --save-baseline     # first run: record "before"
 //   node tools/loop.mjs                     # later runs: report vs baseline
 //   node tools/loop.mjs --pages home-a,faq --no-lh --no-shots
+//   node tools/loop.mjs --root dist --label dist --no-lh   # measure the npm run build output
 //
 // Output: .loop/report.md (human summary) and .loop/report.json.
 import fs from 'node:fs';
@@ -34,7 +35,7 @@ if (!args['no-lh']) {
 
 if (!args['no-shots']) {
   console.log('— screenshots');
-  spawnSync(process.execPath, [path.join(path.dirname(new URL(import.meta.url).pathname), 'shoot.mjs'), '--pages', pages.join(','), '--widths', String(args['shot-widths'] || '390'), '--label', String(args.label || 'current')], { stdio: 'inherit' });
+  spawnSync(process.execPath, [path.join(path.dirname(new URL(import.meta.url).pathname), 'shoot.mjs'), '--pages', pages.join(','), '--widths', String(args['shot-widths'] || '390'), '--label', String(args.label || 'current'), ...(args.root ? ['--root', String(args.root)] : [])], { stdio: 'inherit' });
 }
 
 // ---- metrics per page ------------------------------------------------------

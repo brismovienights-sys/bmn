@@ -109,6 +109,9 @@
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="design-system.css">
+<!-- pass 67: the shared behaviour (menu keys, sticky bar, folds, lightbox, films, print) is one cached file,
+     run after the page is parsed; see the parts list at the top of assets/js/bmn.js -->
+<script src="assets/js/bmn.js" defer></script>
 <style>
 /* ---------- Page-specific styles (contact.html) ---------- */
 /* Palette: navy #111C5C, red #DD0000, page #F5F5F5, body #4B4F58 and derived neutrals only. No warm accent. */
@@ -263,8 +266,6 @@
 .details .bmn-card h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-muted); }
 .details .bmn-card p { margin: 0; overflow-wrap: anywhere; }
 
-body { padding-bottom: 84px; }
-@media (min-width: 62.5em) { body { padding-bottom: 0; } }
 /* pass 35: 200% text on a phone */
 @media (max-width: 22em) {
   .route { padding: var(--sp-4); }
@@ -311,10 +312,13 @@ body { padding-bottom: 84px; }
       <svg class="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
-  <div class="bmn-nav__menu" id="mobile-menu" data-open="false">
+  <!-- pass 67: the phone menu panel is a <nav> landmark too (the desktop links are hidden whenever it shows) -->
+  <nav class="bmn-nav__menu" id="mobile-menu" aria-label="Main" data-open="false">
     <a href="home-a.html">Home</a>
     <a href="schools.html">School Packages</a>
     <a href="corporate.html">Corporate Events</a>
+    <!-- OWNER TO CONFIRM: the live site's menu has "Book Now" here. Pass 67 put Large Events in its place on phones (the "Pick a date" button below still books in one tap). Should Large Events also be in the desktop nav? -->
+    <a href="large-events.html">Large Events</a>
     <div class="bmn-nav__item" data-nav-item>
       <div class="bmn-nav__group">
         <a href="packages.html">Parties at Home</a>
@@ -329,11 +333,10 @@ body { padding-bottom: 84px; }
         <li class="bmn-nav__sub-all"><a href="packages.html"><span class="bmn-nav__ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5" width="7" height="14" rx="1.5"/><rect x="13.5" y="5" width="7" height="14" rx="1.5"/><path d="M5.8 9h2.4M15.8 9h2.4M5.8 12h2.4M15.8 12h2.4"/></svg></span><span class="bmn-nav__pk"><span class="bmn-nav__pk-n">Compare all five</span><span class="bmn-nav__pk-d">Side by side, with what each includes</span></span><b>from $350</b></a></li>
       </ul>
     </div>
-    <a href="book-now.html">Book Now</a>
     <a href="contact.html" aria-current="page">Contact</a>
     <a href="tel:1800560823">Call 1800 560 823</a>
     <a class="bmn-btn bmn-btn--primary" href="book-now.html">Pick a date</a>
-  </div>
+  </nav>
 </header>
 
 <main id="main">
@@ -468,7 +471,7 @@ body { padding-bottom: 84px; }
 <!-- ======================================================================
      QUOTE — Sophiie AI form shell (schools + corporate only)
      ====================================================================== -->
-<section class="bmn-section bmn-section--dark" id="quote">
+<section class="bmn-section bmn-section--dark" id="quote" data-stickybar-hide>
   <div class="bmn-container">
     <div class="quote-wrap">
       <div>
@@ -478,7 +481,7 @@ body { padding-bottom: 84px; }
         <ul class="quote-points">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><strong>No obligation.</strong> Take the quote to your P&amp;C, committee or manager and come back when you are ready. Schools book on a term calendar; tell us the term and we will work around it.</div></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Everything itemised.</strong> Screen, seating, add-ons, crew and any travel fee, in AUD.</div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Planning a party?</strong> You do not need a quote. <a href="book-now.html" style="color:#fff">Book online</a> and pay the $100 deposit instead.</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Planning a party?</strong> You do not need a quote. <a href="book-now.html">Book online</a> and pay the $100 deposit instead.</div></li>
         </ul>
       </div>
       <div class="bmn-booking">
@@ -585,8 +588,9 @@ body { padding-bottom: 84px; }
 </footer>
 
 <!-- Sticky mobile bar: call, or book a party (Amelia) -->
-<div class="bmn-stickybar" aria-label="Quick actions" role="region">
-  <a class="bmn-btn bmn-btn--ghost" href="tel:1800560823" style="margin-left:0;">Call</a>
+<!-- pass 67: shipped hidden and inert; assets/js/bmn.js shows it when no [data-stickybar-hide] block is on screen -->
+<div class="bmn-stickybar" data-hidden="true" inert aria-label="Quick actions" role="region">
+  <a class="bmn-btn bmn-btn--ghost" href="tel:1800560823">Call</a>
   <a class="bmn-btn bmn-btn--primary" href="book-now.html">Pick a date</a>
 </div>
 
@@ -633,6 +637,9 @@ body { padding-bottom: 84px; }
     if (slotLabel) slotLabel.textContent = (kind === 'corporate' ? 'Corporate enquiry' : 'School enquiry');
   }
 
+  // pass 67: scripted scrolls glide only when the visitor has not asked for reduced motion; "auto" follows the
+  // stylesheet, which is already instant for them (an explicit "smooth" overrode it)
+  function motion() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
   function pick(route, scroll) {
     if (!picker) return;
     var btns = picker.querySelectorAll('button');
@@ -649,7 +656,7 @@ body { padding-bottom: 84px; }
     if (route === 'school' || route === 'corporate') setKind(route);
     if (scroll && target) {
       var top = target.getBoundingClientRect().top + window.pageYOffset - 88;
-      window.scrollTo({ top: top, behavior: 'smooth' });
+      window.scrollTo({ top: top, behavior: motion() });
     }
   }
 
@@ -790,21 +797,6 @@ body { padding-bottom: 84px; }
   });
 })();
 </script>
-<script id="bmn-navkeys-js">
-(function () {
-  // Phone menu, keyboard: Escape closes it and puts focus back on the menu button; tabbing past the last link
-  // closes it too, so the next control on the page is never hidden under the open menu.
-  var toggle = document.querySelector('.bmn-nav__toggle'), nav = toggle && toggle.closest('.bmn-nav');
-  if (!toggle || !nav) return;
-  function isOpen() { return toggle.getAttribute('aria-expanded') === 'true'; }
-  nav.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && isOpen()) { toggle.click(); toggle.focus(); }
-  });
-  nav.addEventListener('focusout', function (e) {
-    if (isOpen() && e.relatedTarget && !nav.contains(e.relatedTarget)) toggle.click();
-  });
-})();
-</script>
 </body>
 </html>
 
@@ -842,15 +834,3 @@ body { padding-bottom: 84px; }
 })();
 </script>
 
-<script id="bmn-navout-js">
-/* pass 46: the menu panel closes when you click or tap outside it */
-(function () {
-  var t = document.querySelector('.bmn-nav__toggle'), m = document.getElementById('mobile-menu');
-  if (!t || !m) return;
-  document.addEventListener('click', function (e) {
-    if (m.getAttribute('data-open') !== 'true') return;
-    if (m.contains(e.target) || t.contains(e.target)) return;
-    t.click();
-  });
-})();
-</script>

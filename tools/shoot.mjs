@@ -4,11 +4,12 @@
 //
 //   node tools/shoot.mjs --pages home-a,faq --widths 360,390 --label before
 //   node tools/shoot.mjs --pages all --widths 390 --no-sheet
+//   node tools/shoot.mjs --pages home-a --widths 390 --root dist --label dist   # the npm run build output
 //
 // Output: .loop/shots/<label>/<width>/<page>--NN.png and <page>--sheet.png
 import fs from 'node:fs';
 import path from 'node:path';
-import { serve, launch, newMobileContext, settle, pickPages, parseArgs, OUT, ensureDir } from './lib.mjs';
+import { serve, siteRoot, launch, newMobileContext, settle, pickPages, parseArgs, OUT, ensureDir } from './lib.mjs';
 
 const args = parseArgs();
 const pages = pickPages(args.pages || args._[0]);
@@ -19,7 +20,7 @@ const dpr = Number(args.dpr || 1);
 const wantSheet = !args['no-sheet'];
 const wantFrames = !args['sheet-only'];
 
-const { srv, url } = await serve();
+const { srv, url } = await serve(0, siteRoot(args));
 const browser = await launch();
 
 async function sheet(ctx, files, w, vh, out) {

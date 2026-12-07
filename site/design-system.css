@@ -242,6 +242,13 @@
   --on-cta:     #FFFFFF;
 
   --focus: var(--navy-500);          /* 8.85:1 on page. Dark surfaces override to --focus-on-dark (navy-100). */
+  /* pass 67: the page's own ring, for white cards inside navy bands (they inherited the navy-100 ring: 1.3:1 on white) */
+  --focus-page: var(--navy-500);
+  /* pass 67: links on navy bands (used by .bmn-section--dark, .bmn-beam, .bmn-booking__head, .bmn-on-dark).
+     #F2F4FB on navy-700 15.4:1, on the beam peak 12.9:1; hover #FF7A7A 6.19 / 5.12:1, so a tapped link that keeps
+     :hover on a phone stays readable (red-600 hover was about 2.5:1 there). */
+  --link-on-dark: var(--ink-on-dark);
+  --link-hover-on-dark: var(--accent-on-dark);
 
   /* ---- Status (notices, add-on states) — new ---- */
   --ok-ink:     #0B4A28;  --ok-bg:     #DBF3E4;  --ok-line:     #7ED3A3;
@@ -371,6 +378,7 @@
     --cta-soft:  rgba(232,20,26,.14);
 
     --focus: var(--navy-100);   /* 13.48:1 on surface */
+    --focus-page: var(--navy-100);   /* pass 67: white cards are navy-800 in dark mode */
 
     --ok-ink:     #9BE8BC;  --ok-bg:     rgba(46,160,96,.16);   --ok-line:     rgba(126,211,163,.35);
     --info-ink:   #C9D2F2;  --info-bg:   rgba(122,136,201,.16); --info-line:   rgba(174,184,224,.35);
@@ -412,6 +420,7 @@
   --cta-ink:   var(--red-250);
   --cta-soft:  rgba(232,20,26,.14);
   --focus: var(--navy-100);
+  --focus-page: var(--navy-100);   /* pass 67 */
   --ok-ink:     #9BE8BC;  --ok-bg:     rgba(46,160,96,.16);   --ok-line:     rgba(126,211,163,.35);
   --info-ink:   #C9D2F2;  --info-bg:   rgba(122,136,201,.16); --info-line:   rgba(174,184,224,.35);
   --warn-ink:   #E4E8F5;  --warn-bg:   rgba(255,255,255,.09);  --warn-line:   rgba(255,255,255,.35);
@@ -466,8 +475,11 @@ h2 { font-size: var(--fs-h2); font-weight: var(--fw-bold); letter-spacing: var(-
 h3 { font-size: var(--fs-h3); font-weight: var(--fw-bold); letter-spacing: var(--tracking-h3); }
 h4 { font-size: var(--fs-h4); font-weight: var(--fw-bold); }
 p  { margin: 0 0 var(--sp-4); max-width: var(--measure); text-wrap: pretty; }
-a  { color: var(--cta-ink); text-underline-offset: .18em; text-decoration-thickness: 1.5px; }
-a:hover { color: var(--cta-hover); }
+/* pass 67: link colour is a context token, like --focus. Pages and white cards use red (--cta-ink); navy bands set
+   --link / --link-hover to the on-dark pair (see "Links on navy" under Layout), so an inline link an editor drops
+   into a dark Elementor section stays readable without an inline colour. */
+a  { color: var(--link, var(--cta-ink)); text-underline-offset: .18em; text-decoration-thickness: 1.5px; }
+a:hover { color: var(--link-hover, var(--cta-hover)); }
 strong, b { font-weight: var(--fw-med); color: var(--ink); }
 :focus-visible {
   outline: 3px solid var(--focus);
@@ -504,6 +516,15 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
 .bmn-section--dark h1, .bmn-section--dark h2, .bmn-section--dark h3, .bmn-section--dark h4 { color: var(--ink-on-dark); }
 .bmn-section--dark p { color: var(--ink-on-dark-muted); }
 .bmn-section--dark strong, .bmn-section--dark b { color: var(--ink-on-dark); }
+/* pass 67: Links on navy. Inline links in dark bands were #9E0000 on navy (1.8:1, axe color-contrast on home #how and
+   the FAQ hero), and pages patched them one by one with style="color:#fff". Navy surfaces now set the on-dark link
+   pair; white islands inside them (the quote/booking card, Sophiie and Amelia slots, cards) go back to the page pair
+   and the page focus ring. A new navy band outside .bmn-section--dark can opt in with class="bmn-on-dark" or by
+   setting the same three properties. Footer, breadcrumb, button and rating links keep their own colours. */
+.bmn-booking, .bmn-slot, .bmn-card { --link: var(--cta-ink); --link-hover: var(--cta-hover); --focus: var(--focus-page); }
+.bmn-section--dark, .bmn-beam, .bmn-booking__head, .bmn-on-dark {
+  --link: var(--link-on-dark); --link-hover: var(--link-hover-on-dark); --focus: var(--focus-on-dark);
+}
 .bmn-section--sunken { background: var(--surface-sunken); }
 .bmn-section--warm { background: var(--surface-warm); }   /* new */
 
@@ -649,9 +670,9 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
 .bmn-badge--hot   { background: var(--red-100); color: var(--red-700); }
 .bmn-badge--tint, .bmn-badge--gold { background: var(--navy-100); color: var(--navy-700); }   /* 11.34:1. --tint is the v3 name; --gold is the v2 name, kept as an alias */
 .bmn-badge--solid { background: var(--navy-700); color: #fff; }     /* new */
-.bmn-badge--light { background: #FFFFFF; color: var(--navy-700); box-shadow: var(--shadow-sm); }  /* "Featured" on a photo — 15.62:1 */
+.bmn-badge--light, .bmn-badge--featured { background: #FFFFFF; color: var(--navy-700); box-shadow: var(--shadow-sm); }  /* "Featured" on a photo — 15.62:1. pass 67: --featured (the card flag in the anatomy below) is the same flag; packages.html had it red */
 .bmn-section--dark .bmn-badge { background: rgba(255,255,255,.1); color: var(--ink-on-dark); }
-.bmn-section--dark .bmn-badge--light { background: #FFFFFF; color: var(--navy-700); }
+.bmn-section--dark :is(.bmn-badge--light, .bmn-badge--featured) { background: #FFFFFF; color: var(--navy-700); }
 .bmn-badge svg { width: 1em; height: 1em; }
 
 /* ==========================================================================
@@ -684,7 +705,28 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
          .bmn-pkg__incl
          .bmn-pkg__foot  → .bmn-btn--block + .bmn-pkg__note (new)
    Value story: big price, then IMMEDIATELY the $100 reframing, then a long
-   inclusions list that makes the number feel earned. */
+   inclusions list that makes the number feel earned.
+   pass 67: ONE card for packages.html and home's .pkg-grid (the .pd-xsell cross-sell row keeps its short card). The
+   two pages had drifted: red "Book this one" + ghost "Details" (five red buttons) against navy "Book X" + a link, the
+   deposit line on one page only. Markup, in this order:
+     <article class="bmn-pkg">                                    (bmn-pkg--featured on at most one card)
+       <span class="bmn-badge bmn-badge--featured bmn-pkg__flag">Most popular</span>     (optional; always white on the photo)
+       <div class="bmn-ph bmn-ph--4x3 bmn-pkg__media has-photo" role="img" aria-label="Dive-In set-up"></div>
+       <div class="bmn-pkg__body">
+         <h3 class="bmn-pkg__name"><a href="package-dive-in.html">Dive-In</a></h3>
+         <p class="bmn-pkg__tag">Movie night, in the pool.</p>
+         <div class="bmn-pkg__price"><span class="bmn-price"><span class="bmn-price__cur">$</span>450</span></div>
+         <div class="stubline"><span>Deposit</span><span><b>$100</b> now</span><span>Balance</span><span><b>$350</b> due 48 hours before</span></div>
+         <ul class="bmn-pkg__incl"><li>...</li></ul>
+         <div class="bmn-pkg__foot">
+           <a class="bmn-btn bmn-btn--secondary bmn-btn--block" href="...">Pick a date<span class="bmn-sr"> for Dive-In</span></a>
+           <a class="bmn-pkg__more" href="package-dive-in.html">What&rsquo;s included<span class="bmn-sr"> in Dive-In</span></a>
+         </div>
+       </div>
+     </article>
+   Navy (secondary) card buttons: red is for the hero, the ticket and the sticky bar; the featured card may keep a red
+   one. Show "delivered & set up" on every card or on none. The deposit line (.stubline) uses the amounts home already
+   prints; packages.html may use it or leave it out. Names and inclusion text stay as they are. */
 .bmn-pkg {
   position: relative;
   display: flex; flex-direction: column;
@@ -750,6 +792,27 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
 .bmn-pkg__incl li strong { color: var(--ink); font-weight: var(--fw-med); }
 .bmn-pkg__foot { margin-top: auto; padding-top: var(--sp-4); }
 .bmn-pkg__note { margin: var(--sp-3) 0 0; font-size: var(--fs-xs); color: var(--ink-muted); text-align: center; line-height: 1.4; }  /* new */
+/* pass 67: card parts that were in the pages' own CSS (home and packages), moved here */
+.bmn-pkg__tag { font-size: var(--fs-sm); color: var(--ink-muted); margin: 0 0 var(--sp-3); }
+/* the name links to the package page: no underline, the heading's colour, and a 44px tall target (the padding is
+   cancelled by the negative margin, so the card's layout does not move) */
+.bmn-pkg__name a { display: inline-block; padding-block: 11px; margin-block: -11px; color: inherit; text-decoration: none; }   /* the name is 23px tall at 360-390px */
+/* "What's included": the quiet second action under the card's button (.pkg-more is home's older name for it) */
+.bmn-pkg__more, .pkg-more { display: inline-flex; align-items: center; min-height: var(--tap); margin-top: var(--sp-2); font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
+/* The deposit line: the ticket's stub as figures ("Deposit $100 now / Balance $350 due 48 hours before"). Home's
+   cards and the package-page heroes each had a copy; this is the light one, the navy hero has its own colours. */
+.stubline {
+  display: grid; grid-template-columns: auto 1fr; gap: var(--sp-1) var(--sp-3); align-items: baseline;
+  margin: 0 0 var(--sp-4); padding: var(--sp-3) 0; border-top: 1px dashed var(--navy-200); border-bottom: 1px dashed var(--navy-200);
+  font-size: var(--fs-sm); color: var(--ink-body); font-variant-numeric: tabular-nums;
+}
+.stubline > * { min-width: 0; }
+.stubline b { font-weight: 700; color: var(--ink); }
+.stubline span:nth-child(odd) { color: var(--ink-muted); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.bmn-pkg .stubline { margin-bottom: var(--sp-3); }
+.bmn-section--dark .stubline { margin-bottom: var(--sp-5); max-width: 34rem; border-color: var(--navy-300); color: var(--ink-on-dark-muted); }
+.bmn-section--dark .stubline b { color: #fff; }
+.bmn-section--dark .stubline span:nth-child(odd) { color: var(--navy-100); }
 
 /* Featured (v3): a 2px navy-700 border, a solid 4px red rule along the top
    (the only red on the card apart from the button — it reads as "this one is
@@ -803,7 +866,10 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
 }
 @media (min-width: 48em) { .bmn-booking__head { padding: var(--sp-6); } }
 .bmn-booking__head .bmn-eyebrow { color: var(--accent-on-dark); }
-.bmn-booking__head h3 { color: #fff; margin-bottom: var(--sp-2); font-size: var(--fs-h2); letter-spacing: var(--tracking-h2); }
+/* pass 67: h2 as well as h3 (book-now's "Reserve your date" is an h2 and was navy on navy, 1.0:1), and the
+   on-dark token rather than #fff, so the heading prints black on the white print head instead of vanishing. */
+.bmn-booking__head :is(h2, h3) { color: var(--ink-on-dark); margin-bottom: var(--sp-2); }
+.bmn-booking__head h3 { font-size: var(--fs-h2); letter-spacing: var(--tracking-h2); }
 .bmn-booking__head p { color: var(--ink-on-dark-muted); margin: 0; font-size: var(--fs-body); max-width: var(--measure-narrow); }
 .bmn-booking__steps {
   display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4);
@@ -946,6 +1012,9 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
   outline: none; border-color: var(--navy-500);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus) 22%, transparent);
 }
+/* pass 67: the house ring on fields too (the 22% halo alone failed 3:1 in dark mode on the FAQ search). After the
+   rule above on purpose: same specificity. The halo stays as an extra. */
+.bmn-input:focus-visible, .bmn-select:focus-visible, .bmn-textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .bmn-input::placeholder, .bmn-textarea::placeholder { color: var(--ink-muted); opacity: 1; }
 .bmn-input[aria-invalid="true"], .bmn-select[aria-invalid="true"], .bmn-textarea[aria-invalid="true"] { border-color: var(--cta); box-shadow: 0 0 0 4px color-mix(in srgb, var(--cta) 14%, transparent); }
 .bmn-input:disabled, .bmn-select:disabled, .bmn-textarea:disabled { opacity: .55; background: var(--surface-sunken); cursor: not-allowed; }
@@ -1285,22 +1354,40 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
   .bmn-nav__sub, .bmn-nav__caret svg { transition: none; }
 }
 
-/* Sticky mobile booking bar — recovers the CTA once the hero scrolls away */
+/* Sticky mobile booking bar — recovers the CTA once the hero scrolls away.
+   pass 67: one component on every page. Markup:
+     <div class="bmn-stickybar" data-hidden="true" inert role="region" aria-label="Quick booking">
+       <div class="bmn-stickybar__price">Parties from $350<small>$100 holds the date</small></div>
+       <a class="bmn-btn bmn-btn--primary" href="book-now.html">Pick a date</a>
+     </div>
+   The shared script (assets/js/bmn.js) sets data-hidden="true" plus inert while any [data-stickybar-hide] element
+   (a hero with its own button, the booking ticket, the quote card, a closing call-to-action band) is on screen,
+   "false" otherwise, and keeps --stickybar-h on <html> equal to the bar's height. A bar without data-hidden simply
+   shows. 8px above and below the row: the bar is 71px at the standard text size (was 79px). */
 .bmn-stickybar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
   display: flex; gap: var(--sp-3); align-items: center;
-  padding: var(--sp-3) var(--gutter);
-  padding-bottom: calc(var(--sp-3) + env(safe-area-inset-bottom, 0px));
+  padding: var(--sp-2) var(--gutter);
+  padding-bottom: calc(var(--sp-2) + env(safe-area-inset-bottom, 0px));
   background: var(--surface-overlay);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--border);
   box-shadow: 0 -6px 20px rgba(7,11,34,.1);
+  transition: transform var(--dur-med) var(--ease), visibility var(--dur-med);
 }
+/* hidden: slides below the screen, then visibility:hidden so it can't be tapped or reached with Tab; .is-hidden is
+   the packages page's older class, kept until its script uses data-hidden */
+.bmn-stickybar[data-hidden="true"], .bmn-stickybar.is-hidden { transform: translateY(110%); visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .bmn-stickybar { transition: none; } }
 @media (min-width: 62.5em) { .bmn-stickybar { display: none; } }
 .bmn-stickybar__price { font-family: var(--font-display); font-weight: var(--fw-bold); color: var(--ink); font-size: var(--fs-sm); line-height: 1.25; }
-.bmn-stickybar__price small { display: block; font-weight: var(--fw-body); font-family: var(--font-body); color: var(--ink-muted); font-size: var(--fs-xs); }
-.bmn-stickybar .bmn-btn { margin-left: auto; }
+/* pass 67: the second line is one quiet sans line whatever the markup: <small> (the standard), or the older
+   <br><span class="bmn-muted"> and packages' inline-styled <span>, which rendered as a second bold serif line */
+.bmn-stickybar__price :is(small, .bmn-muted, span) { display: block; font-family: var(--font-body); font-weight: var(--fw-body); font-size: .8125rem; line-height: 1.3; color: var(--ink-muted); }
+.bmn-stickybar__price br { display: none; }
+.bmn-stickybar .bmn-btn { margin-left: auto; padding-inline: var(--sp-5); }   /* pass 67: sp-5 (was sp-6) so "Cushioned Comfort · $350" keeps one line */
+.bmn-stickybar > .bmn-btn:first-child { margin-left: 0; }   /* pass 67: a bar of two buttons (contact: Call, Pick a date) starts at the left edge */
 
 /* ==========================================================================
    Footer
@@ -1370,6 +1457,8 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
 .bmn-section--dark .bmn-contact svg { color: var(--accent-on-dark); }
 
 .bmn-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* pass 67: keeps a name or a figure on one line (a package name in the ticket label, "big-screen") so a line never breaks inside it */
+.bmn-nowrap { white-space: nowrap; }
 
 /* Real photography wired in from the live WordPress media library.
    The placeholder label stays in the DOM (as data-shot) so the brief
@@ -1661,6 +1750,9 @@ h1, h2, h3, h4, .bmn-display, .bmn-pkg__name, .bmn-pkg__price, .bmn-price, .bmn-
 .bmn-footer__bottom a, .pd-breadcrumb a, .bk-pick__more a, .calc__row small a, .screen-card a:not(.bmn-btn) {
   display: inline-block; padding-block: 5px; margin-block: -5px;
 }
+/* pass 67: the house 44px for the two that sit alone on a line: Book Now's "See what is included" (was 32px tall) and
+   the screen cards' links */
+.bk-pick__more a, .screen-card a:not(.bmn-btn) { padding-block: 11px; margin-block: -11px; }
 .ds-toc a { padding-inline: 4px; }
 /* Parties at Home comparison table: on phones the table becomes stacked cards, so its caption
    must become a plain block too (as a table-caption it shrank to one word per line). */
@@ -1710,8 +1802,14 @@ h1, h2, h3, h4, .bmn-display, .bmn-pkg__name, .bmn-pkg__price, .bmn-price, .bmn-
 
 /* v3.9: keyboard focus is never hidden. When Tab moves to something under the sticky header or, on phones,
    under the booking bar at the bottom, the page scrolls far enough to show it in full. */
-html { scroll-padding-top: 88px; }
-@media (max-width: 62.4375em) { html:has(.bmn-stickybar) { scroll-padding-bottom: 104px; } }
+html { scroll-padding-top: max(88px, 3.5rem); }   /* pass 67: grows with the text size, like the header */
+/* pass 67: the room under the page for the booking bar lives here once (it was a fixed 84px in every page's CSS,
+   which also left an 84px grey strip under the footer on the three pages with no bar). It follows the bar's real
+   height (--stickybar-h, kept by the shared script), so the last footer links clear a taller bar at large text;
+   the fallback is the bar's height at the reader's text size. Placed before the landscape and short-screen rules
+   below on purpose: they zero both values where the bar steps aside. */
+@media (max-width: 62.4375em) { html:has(.bmn-stickybar) { scroll-padding-bottom: calc(var(--stickybar-h, max(88px, 5.5rem)) + 16px); } }
+@media screen and (max-width: 62.4375em) { body:has(.bmn-stickybar) { padding-bottom: var(--stickybar-h, max(71px, 4.4375rem)); } }
 
 /* v3.9: photos whose screen we blurred (a commercial film or a studio logo was showing) carry a small
    "Screen blurred" tag; gallery captions and labels say the same. Added by the build, never by hand. */
@@ -1720,7 +1818,8 @@ html { scroll-padding-top: 88px; }
   width: auto !important; height: auto !important; transform: none !important;   /* card photos size and zoom their children */
   padding: .125rem .5rem; border-radius: 999px;
   background: rgba(7,11,34,.72); color: #fff;
-  font-family: var(--font-body); font-size: .75rem; font-weight: 600; line-height: 1.5; letter-spacing: .02em;
+  font-family: var(--font-body); font-size: .75rem; font-weight: var(--fw-med); line-height: 1.5; letter-spacing: .02em;
+  text-transform: none;   /* pass 67: inside a .bmn-ph it inherited uppercase, so 21 photos shouted "SCREEN BLURRED" */
   white-space: nowrap; pointer-events: none;
 }
 .hero__video > .bmn-blurnote { top: auto; left: auto; right: var(--gutter, 1rem); bottom: 1rem; }
@@ -1811,7 +1910,7 @@ a[href^="mailto:"], .bmn-email { overflow-wrap: anywhere; }
    (and the page) to 449px. When the screen is narrow for the text size (under 22em: 352px at standard size, any
    phone with large text) the button may wrap onto two lines instead. */
 @media (max-width: 22em) {
-  .bmn-stickybar .bmn-btn { white-space: normal; text-align: center; line-height: 1.2; }
+  .bmn-stickybar .bmn-btn { white-space: normal; text-align: center; line-height: 1.2; padding-inline: var(--sp-4); }   /* pass 67: padding as for every button at this size */
   .bmn-stickybar > * { min-width: 0; }
 }
 /* Very large text (32px) on a phone: long headings, the brand and two-button rows were the widest things left.
@@ -2034,7 +2133,8 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
   .bmn-footer ul.bmn-clean a { display: flex; align-items: center; min-height: 44px; padding-block: 0; }
   .bmn-footer__grid > div:nth-child(3) li { padding-block: 2px; margin-top: 0; font-size: var(--fs-sm); }
   .bmn-footer__grid > div:nth-child(3) ul { display: grid; gap: var(--sp-2); }
-  .bmn-footer__bottom a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; margin-block: 0; }
+  .bmn-footer__bottom a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; margin-block: 0;
+    padding-inline: 4px; margin-inline: -4px; }   /* pass 67: "Contact" was 39px wide; the words do not move */
 }
 @media (max-width: 39.99em) {
   .bmn-gal--2, .bmn-gal--3, .bmn-gal--4 {
@@ -2205,11 +2305,11 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
   :root { --fs-display: clamp(2rem, 1rem + 5vh, 2.5rem); --fs-h1: clamp(1.75rem, 1rem + 4vh, 2.25rem); --fs-h2: clamp(1.5rem, 1rem + 3vh, 1.875rem); }
   .bmn-section { padding-block: var(--sp-6); }
   /* the homepage headline sizes itself to its column (container units); here it follows the height too */
-  :root .hero .bmn-display { font-size: clamp(2rem, 1rem + 5vh, 2.5rem); max-width: 24ch; }
+  :root .hero .bmn-display { font-size: clamp(2rem, 1rem + 5vh, 2.5rem); max-width: 17em; }   /* pass 67: em, was 24ch (see v3.28 §5) */
   :root .hero__inner { padding-block: var(--sp-5) var(--sp-7); }
   /* package pages: less space above the heading, and the heading on fewer lines */
   :root .bmn-section.pd-hero { padding-top: var(--sp-5); }
-  :root .pd-hero h1 { max-width: 22ch; }
+  :root .pd-hero h1 { max-width: 15.5em; }   /* pass 67: was 22ch */
 }
 @media (orientation: landscape) and (max-height: 31.25em) and (min-width: 40em) {   /* photo beside the text: phones on their side, not 400% zoom */
   :root .pd-hero .pd-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); align-items: start; gap: var(--sp-6); }
@@ -2229,3 +2329,272 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
   html { scroll-padding-top: 0; }
   html:has(.bmn-stickybar) { scroll-padding-bottom: 0; }
 }
+
+/* ==========================================================================
+   v3.28 (pass 67) — PHONES: READING SIZE, ALIGNMENT AND SHARED COMPONENTS
+   Measured at 360-430px. Secondary reading text was 14px (notes 12px); long centred paragraphs, trust lists and steps
+   were ragged; the booking ticket, the phone folds (.mfold), the package breadcrumb, the package flag and the card
+   tag were copied into each page's own CSS. They are one component each here now, and the page copies are gone.
+   Desktop is unchanged unless a comment says otherwise.
+   ========================================================================== */
+
+/* 0. Shared parts that were copied into each page's own CSS. The page copies are deleted; change them here. */
+/* The package hero caption (the line under the Platinum photo), from the five package pages. */
+.pd-hero__caption { margin: var(--sp-3) 0 0; font-size: var(--fs-xs); color: var(--ink-on-dark-muted); letter-spacing: .06em; text-transform: uppercase; }
+/* The package flag row (the eyebrow, plus a badge on Platinum and Luxury Big Bed), from the five package pages. Its
+   badge is white on the navy hero, like a flag on a card photo; it was red, the colour of the buttons.
+   pass 67: under 600px the row stacks, so its height no longer depends on the font. At 412-430px the eyebrow and
+   the badge fitted one line in Source Sans 3 but took two in every fallback font, so the whole Platinum hero moved
+   up when the web font arrived (CLS 0.25, all of its lost Lighthouse points). At 360-390px it stacked already.
+   .pd-hero raises the rule over the page's own CSS; the 12px gap stays. */
+.pd-flag { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); }
+.pd-flag .bmn-badge { background: var(--light-on-dark); color: var(--navy-700); }
+@media (max-width: 37.5em) { .pd-hero .pd-flag { flex-direction: column; align-items: flex-start; } }
+
+/* The booking ticket, the site's one cinema device: the stub is the $100 deposit, the body is the Amelia booking
+   widget, and the perforation carries the balance date. It was copied into home and the five package pages (the
+   copies had drifted: shadow, tear colour, slot height, fine-print columns) with a seventh variant, the torn .stub,
+   on booking-confirmed, quote-received and 404. Keep every word and amount as the page has them. Markup:
+     <div class="ticket" id="book">                     home: <div class="panel ticket ticket--light" id="panel-home">
+       <div class="ticket__stub">
+         <div><span class="ticket__label">Admit &middot; <span class="bmn-nowrap">Dive-In</span> &middot; $450</span>
+              <h3 class="ticket__title">Your date, held today</h3></div>
+         <div class="ticket__amount"><span class="bmn-price"><span class="bmn-price__cur">$</span>100</span><small>holds the date</small></div>
+       </div>
+       <div class="ticket__main">
+         <div class="ticket__tear" aria-hidden="true"><span>Balance $350 due 48 hours before the event</span></div>
+         <div class="ticket__body">
+           <span class="ticket__selected" hidden>...</span>                                  (optional, home)
+           <ol class="ticket__steps" aria-label="How booking works"><li>Pick a date</li><li>Add extras</li><li>Pay $100</li></ol>
+           <div class="bmn-slot" data-integration="amelia">[AMELIA BOOKING WIDGET]<small>...</small></div>
+         </div>
+         <dl class="ticket__fine"><div><dt>Deposit</dt><dd>...</dd></div> ...</dl>
+         <div class="ticket__secure"><svg aria-hidden="true">...</svg>Card payments are ...</div>   (optional, home)
+       </div>
+     </div>
+   Three steps (the phone layout draws them as three stops on a line). .ticket--light: the ticket on the dark photo
+   hero (home), with a deeper shadow. The notches: the stub bites its bottom corners and the body its top corners,
+   so the cut tracks the stub height on any screen; engines without mask support get a straight tear line. */
+.ticket { position: relative; color: var(--ink-body); border-radius: var(--r-md); box-shadow: 0 30px 80px rgba(0,0,0,.25), var(--glow-screen); --notch: 14px; }
+.ticket--light { box-shadow: 0 30px 80px rgba(0,0,0,.55), var(--glow-screen); }
+.ticket__stub {
+  display: grid; grid-template-columns: 1fr auto; align-items: end; gap: var(--sp-3) var(--sp-4);
+  min-height: 128px; padding: var(--sp-4) var(--sp-5); background: var(--navy-700); color: #fff;
+  border-radius: var(--r-md) var(--r-md) 0 0; --focus: var(--focus-on-dark);
+  -webkit-mask: radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + .5px)), radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + .5px));
+  -webkit-mask-composite: source-in;
+  mask: radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + .5px)), radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + .5px));
+  mask-composite: intersect;
+}
+.ticket__main {
+  background: var(--surface-raised); border-radius: 0 0 var(--r-md) var(--r-md);
+  --link: var(--cta-ink); --link-hover: var(--cta-hover); --focus: var(--focus-page);   /* a light island, also on a dark hero */
+  -webkit-mask: radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + .5px)), radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + .5px));
+  -webkit-mask-composite: source-in;
+  mask: radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + .5px)), radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + .5px));
+  mask-composite: intersect;
+}
+.ticket__label { display: block; margin-bottom: var(--sp-1); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--navy-100); text-wrap: balance; }
+.ticket__title { font-family: var(--font-display); font-weight: 900; font-size: var(--fs-h3); line-height: 1.1; color: #fff; margin: 0; }
+.ticket__amount { text-align: right; }
+.ticket__amount .bmn-price { color: #fff; font-size: 2.75rem; }
+.ticket__amount small { display: block; margin-top: 2px; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--navy-100); }
+.ticket__tear { display: flex; justify-content: center; margin: 0 calc(var(--notch) + var(--sp-2)); padding-top: var(--sp-3); border-top: 2px dashed var(--navy-200); }
+/* navy-700 on the navy-050 pill in both themes (home's --ink-accent went pale on the pale pill in dark mode); balanced,
+   so a pill that needs two lines splits evenly instead of leaving "EVENT" alone on the second */
+.ticket__tear span { padding: 2px var(--sp-3); border-radius: var(--r-pill); background: var(--navy-050); color: var(--navy-700); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-align: center; text-wrap: balance; }
+.ticket__body { padding: var(--sp-4) var(--sp-5) var(--sp-5); }
+@media (min-width: 48em) { .ticket__body { padding: var(--sp-5) var(--sp-6) var(--sp-6); } }
+.ticket__body .bmn-slot { min-height: 340px; }
+.ticket__selected {
+  display: inline-flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-3);
+  padding: var(--sp-1) var(--sp-3); border-radius: var(--r-pill);
+  background: var(--navy-050); border: 1px solid var(--navy-100); color: var(--navy-700);
+  font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+}
+.ticket__selected[hidden] { display: none; }
+.ticket__steps { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); margin: 0 0 var(--sp-4); padding: 0; list-style: none; counter-reset: t; font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
+.ticket__steps li { counter-increment: t; display: inline-flex; align-items: center; gap: var(--sp-2); }
+.ticket__steps li::before { content: counter(t); width: 22px; height: 22px; border-radius: 50%; display: grid; place-content: center; background: var(--navy-700); color: #fff; font-size: var(--fs-xs); font-weight: 700; }
+.ticket__fine { display: grid; gap: var(--sp-2); margin: 0; padding: var(--sp-4) var(--sp-5); border-top: 1px solid var(--border); background: var(--surface-sunken); font-size: var(--fs-sm); color: var(--ink-body); border-radius: 0 0 var(--r-md) var(--r-md); }
+.ticket__fine div { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr); gap: var(--sp-3); }   /* minmax: long words wrap at large text */
+@media (max-width: 26.25em) { .ticket__fine div { grid-template-columns: 1fr; gap: 0; } }   /* phones: label above its line */
+.ticket__fine dt { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); padding-top: .2em; }
+.ticket__fine dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.ticket__fine a { color: var(--ink); }
+.ticket__secure { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-5); font-size: var(--fs-xs); color: var(--ink-muted); border-top: 1px solid var(--border); }
+.ticket__secure svg { width: 14px; height: 14px; color: var(--ok-ink); flex: none; }
+/* phones: the three steps are three stops on one line (they wrapped two and one, leaving "Pay $100" alone under
+   "Pick a date"); label and pill tracking tighten so the package name and the balance line wrap less */
+@media (max-width: 30em) {
+  .ticket__label { letter-spacing: .08em; }
+  .ticket__tear span { letter-spacing: .03em; padding: 4px 12px; }
+  .ticket__steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; text-align: center; }
+  .ticket__steps::before { content: ""; position: absolute; top: 11px; left: 16.6%; right: 16.6%; height: 2px; background: var(--navy-100); }
+  .ticket__steps li { position: relative; flex-direction: column; gap: 6px; line-height: 1.25; }
+}
+/* 200% text on a phone (pass 35): the $100 sat beside the title and left it too little room; under 22em it stacks */
+@media (max-width: 22em) {
+  .ticket__stub { grid-template-columns: 1fr; align-items: start; }
+  .ticket__amount { text-align: left; }
+}
+/* The torn stub after payment (booking-confirmed; the CSS was also in quote-received and 404, which have no stub).
+   <div class="stub" role="img" aria-label="Ticket stub: ..."> .stub__top (.stub__label, .stub__title, .stub__amt),
+   .stub__tear, .stub__body. */
+.stub { background: var(--surface-raised); color: var(--ink-body); border-radius: var(--r-lg); box-shadow: 0 30px 80px rgba(0,0,0,.45); overflow: hidden; max-width: 440px; width: 100%; justify-self: center; }
+.stub__top { background: var(--navy-700); color: #fff; padding: var(--sp-5); display: grid; grid-template-columns: 1fr auto; gap: var(--sp-3); align-items: end; }
+@media (max-width: 22em) { .stub__top { grid-template-columns: 1fr; align-items: start; padding: var(--sp-4); } .stub__body { padding: var(--sp-4); } }   /* pass 35: 200% text on a phone */
+.stub__label { display: block; font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .14em; text-transform: uppercase; color: var(--navy-100); margin-bottom: var(--sp-1); }
+.stub .stub__title { font-family: var(--font-display); font-weight: var(--fw-max); font-size: var(--fs-h3); line-height: 1.1; color: #fff; margin: 0; }
+.stub__amt { text-align: right; font-family: var(--font-display); font-weight: var(--fw-max); font-size: 2.25rem; line-height: 1; color: #fff; }
+.stub__amt small { display: block; font-family: var(--font-body); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .08em; text-transform: uppercase; color: var(--navy-100); margin-top: 4px; }
+.stub__tear { border-top: 2px dashed var(--border-strong); margin: 0 var(--sp-4); padding-top: var(--sp-3); text-align: center; }
+.stub__tear span { display: inline-block; padding: 2px var(--sp-3); border-radius: var(--r-pill); background: var(--surface-sunken); color: var(--ink-accent); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .08em; text-transform: uppercase; }
+.stub__body { padding: var(--sp-4) var(--sp-5) var(--sp-5); font-size: var(--fs-sm); }
+.stub .stub__body p { margin: 0; color: var(--ink-body); }
+
+/* The phone fold (.mfold), from schools and corporate (pass 47): a long reference block (a table, a calculator, a
+   timeline, a checklist) sits closed behind a 52px "Show the ..." row on phones and is always open from 44em and in
+   print, with no row. Markup, shipped open so it reads without the script:
+     <details class="mfold" open><summary>Show the timeline</summary> ...the block... </details>
+   The shared script (bmn-mfold-js) closes every .mfold below 44em, opens them when the screen widens and before
+   printing, and opens the fold that holds a link's target (#checklist) on load, on hashchange and on same-page link
+   clicks. Write the summary in plain words that say what opens. */
+.mfold > summary { display: none; }
+@media (max-width: 43.6875em) {
+  .mfold > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 52px;
+    margin-top: var(--sp-4); padding: var(--sp-3) var(--sp-4); border: 1.5px solid var(--border-accent, var(--border)); border-radius: var(--r-md);
+    background: var(--surface-raised); color: var(--ink); font-weight: var(--fw-bold); cursor: pointer; list-style: none; }
+  .mfold > summary::-webkit-details-marker { display: none; }
+  .mfold > summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: var(--cta-ink); }
+  .mfold[open] > summary::after { content: "\2212"; }
+  .bmn-section--dark .mfold > summary { background: rgba(255,255,255,.06); color: #fff; border-color: var(--border-on-dark, rgba(255,255,255,.3)); }
+  .bmn-section--dark .mfold > summary::after { color: var(--accent-on-dark); }
+  .mfold[open] > summary { margin-bottom: var(--sp-4); }
+}
+@media print { .mfold > summary { display: none !important; } }
+
+/* 1. Reading text is at least 15px on phones (AGENTS.md rule 6). Package inclusions, deposit fine print, steps,
+   add-on descriptions and the after-booking lists all used --fs-sm (14px), and the notes under buttons 12px
+   (.bmn-slot small computed to 11.67px). Below 768px --fs-sm is 15px and the notes and captions join it. The sticky
+   booking bar keeps 14px so its two lines and its button never wrap. Tablets and desktop are unchanged. */
+@media (max-width: 47.9375em) {
+  :root { --fs-sm: .9375rem; }
+  .bmn-stickybar { --fs-sm: .875rem; }
+  .bmn-pkg__note, .bmn-btn-note, .bmn-slot small, .ticket__secure, .pd-hero__caption { font-size: var(--fs-sm); }
+  .pd-hero__caption { text-transform: none; letter-spacing: 0; }   /* a sentence, not a label, once it is 15px */
+}
+/* .bmn-sub: the description line under a bold lead ("We arrive and set up" / "The screen goes up, ..."). The span
+   was inline, so its wrapped lines kept the parent's 27px line pitch (1.9 times its size) and looked like separate
+   items. Use <b>Lead</b><span class="bmn-sub">Description</span>. The four lists that already have this shape
+   (home #how .run, the after-booking .next steps, packages .pk-incl__item, the package pages' .pd-incl) get the same
+   spacing without new markup. */
+.bmn-sub, :where(.run, .next, .pk-incl__item, .pd-incl) :is(b, strong) + span { display: block; margin-top: 2px; line-height: 1.45; }
+.bmn-sub { font-size: var(--fs-sm); }
+
+/* 2. The booking bar at large text. With the browser's text at 24-32px the price wrapped to four or five lines and
+   the button to two or three, so the bar was 178-259px tall and hid Tab stops. When the screen is narrow for the
+   text (under 17em with at least 320px: never at the standard 16px, where 17em is 272px) the bar shows only its
+   button, full width; the price is in the hero and on every card. !important: the homepage's lane rules show the
+   right price with ID-strength selectors. Bars of two buttons (contact) are unchanged. */
+@media (min-width: 320px) and (max-width: 17em) {
+  .bmn-stickybar .bmn-stickybar__price { display: none !important; }
+  .bmn-stickybar:has(.bmn-stickybar__price) .bmn-btn { flex: 1 1 auto; margin-left: 0; }
+}
+
+/* 3. Phone alignment. Long centred text is slow to read in a 358px column (every line starts somewhere else), and
+   headings flipped between centred and left 5 to 9 times down schools, corporate and large-events. Under 640px:
+   section heads (<div class="bmn-center">, large-events' .sec-head--center) and one-line cross links go left, like
+   every hero and body; closing bands (<section class="bmn-center">) stay centred. Tick lists become one left-aligned
+   column, centred as a block (their ticks were at four different x positions). Review quotes read left, with their
+   opening mark; their rating row follows. :root lifts a rule over the page's own CSS, which loads after this file. */
+@media (max-width: 39.99em) {
+  .bmn-center:not(section), :root .sec-head--center { text-align: left; }
+  .bmn-center:not(section) p, :root .sec-head--center p { margin-inline: 0; }
+  .bmn-trust { display: grid; justify-content: center; justify-items: start; gap: var(--sp-3); text-align: left; }
+  :root :is(.home-review, .pd-review, .pk-review) { text-align: left; }
+  :root :is(.home-review, .pd-review, .pk-review) blockquote { margin-inline: 0; }
+  :root :is(.home-review, .pd-review, .pk-review) + .bmn-grating-row { justify-content: flex-start; }
+}
+/* Steps: wherever they stack in one column (under 768px), the 44px disc sits beside the words instead of a 56px disc
+   above centred text (corporate's four steps were 659px tall, about 393px now). */
+@media (max-width: 47.9375em) {
+  .bmn-step { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: var(--sp-4); align-items: start; text-align: left; }
+  .bmn-step__n { grid-row: 1 / span 2; width: 44px; height: 44px; margin: 0; font-size: 1.0625rem; }
+  .bmn-step > :not(.bmn-step__n) { grid-column: 2; }
+  :root .bmn-step p { margin-inline: 0; }
+}
+
+/* 4. Targets, swipe rows, cards, menus. */
+/* .bmn-tap: a 44px tall target for a standalone text link (24px tall as text) without moving the layout: the padding
+   is cancelled by the negative margin. For a link of another height use (44 - its height) / 2. The contact route
+   line and the guide's table-heading links (20px tall) get 12px. */
+.bmn-tap { display: inline-block; padding-block: 10px; margin-block: -10px; }
+:is(.route__meta, .g-table th) a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+/* The video band's "More videos on our YouTube channel" (24px tall, alone in its paragraph on seven pages). */
+.bmn-vidband__text p > a:only-child { display: inline-block; padding-block: 10px; margin-block: -10px; }
+/* Swipe rows: room for the 3px focus ring and its 3px offset, which the row's edge clipped; the padding is cancelled
+   by the margin, so cards still snap to the 16px gutter. The shared script scrolls a focused card into view. */
+@media (max-width: 39.99em) {
+  .bmn-vidgrid, .bmn-gal--2, .bmn-gal--3, .bmn-gal--4, div.pd-xsell { padding: 6px 6px var(--sp-3); margin: -6px -6px 0; scroll-padding-inline: 6px; }
+}
+/* Cards on small phones: 16px inside instead of 24px, so long text (reviews, quote cards) gets about two words more a
+   line at 360px. Only below 400px; the 22em block above keeps its zoom-only rules. */
+@media (max-width: 25em) { .bmn-card { padding: var(--sp-4); } }
+/* Desktop submenus: Escape hides an open "Parties at Home" panel even while the pointer rests on it (WCAG 1.4.13).
+   The shared nav script sets data-dismissed="true" on the item and removes it when the pointer leaves. */
+.bmn-nav__links .bmn-nav__item[data-dismissed="true"] .bmn-nav__sub { opacity: 0; visibility: hidden; }
+/* The breadcrumb (package pages and the planning guide; it was copied into six pages and the guide's version floated
+   its "/" 11px above the links and underlined them). One row, centred on the 44px link height, no underline; the
+   current page is the light one. <nav class="pd-breadcrumb" aria-label="Breadcrumb"><a href="packages.html">Parties
+   at Home</a><span>/</span><a href="..." aria-current="page">Dive-In</a></nav> */
+.pd-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--sp-2); margin-bottom: var(--sp-4); font-size: var(--fs-sm); color: var(--ink-on-dark-muted); }
+.pd-breadcrumb a { color: var(--ink-on-dark-muted); text-decoration: none; }
+.pd-breadcrumb a:hover { color: #fff; }
+.pd-breadcrumb a[aria-current="page"] { color: var(--ink-on-dark); }
+.pd-breadcrumb span { color: var(--ink-on-dark-muted); }
+
+/* 5. Flags, photo notes, featured films, lines at the wrap point, heading widths. */
+/* Flags have two looks. On a photo (every card flag sits on the card photo) and on the navy package hero (.pd-flag,
+   section 0) a flag is white with navy text, like .bmn-badge--light; on a plain light surface use .bmn-badge--solid
+   (book-now's picker does). The card flags were four looks (navy "Most popular", red "Featured", red-tint
+   "Poolside", pale "Free popcorn machine"), and the red ones read as buttons. The blur note under them is sentence
+   case now (see v3.9). */
+.bmn-pkg__flag.bmn-badge { background: #FFFFFF; color: var(--navy-700); box-shadow: var(--shadow-sm); }
+
+/* .bmn-vid--feature: the large play disc for a featured film (home's Platinum feature, the Platinum hero), so a page
+   has one play button, not two. The pages drew a 64-68px white disc with an underlined caption over the photo, a few
+   screens from the small red .bmn-vid pill. This is the same red disc, centred and larger, with "Play video" under
+   it; the caption sits under the frame in the figcaption, not over a busy photo. Markup:
+     <figure class="bmn-vid bmn-vid--feature">
+       <a class="bmn-vid__link" href="https://www.youtube.com/watch?v=ID" data-yt="ID" target="_blank" rel="noopener"
+          aria-label="Play video: a Platinum set-up, filmed by us at a Brisbane home">
+         <img src="assets/photos/platinum-deck.jpg" alt="" decoding="async">            (or a background poster)
+         <span class="bmn-blurnote" aria-hidden="true">Screen blurred</span>             (when the screen was blurred)
+         <span class="bmn-vid__tag" aria-hidden="true"><span class="bmn-vid__play"></span><span class="bmn-vid__t">Play video</span></span>
+       </a>
+       <figcaption>Watch a Platinum set-up, filmed by us at a Brisbane home</figcaption>
+     </figure>
+   The frame keeps 16:9; a page that fills a taller box with it (home's .feature__media) sizes .bmn-vid__link itself. */
+.bmn-vid--feature .bmn-vid__tag { left: 50%; top: 50%; transform: translate(-50%, -50%); flex-direction: column; gap: var(--sp-2); padding: 0; background: none; }
+.bmn-vid--feature .bmn-vid__play { width: 64px; height: 64px; box-shadow: 0 6px 20px rgba(7,11,34,.45); }
+.bmn-vid--feature .bmn-vid__play::after { left: 25px; top: 20px; border-width: 12px 0 12px 19px; }
+.bmn-vid--feature .bmn-vid__t { display: block; padding: 4px 12px; border-radius: var(--r-pill); background: rgba(7,11,34,.82); }   /* shown at every size: no title-card logo to clear */
+
+/* Lines at the wrap point. At 360px a few lines were within 1-5% of their box, so they took one line in one font and
+   two in the other, and the page moved when the web font arrived (booking-confirmed CLS 0.21, testimonials 0.10,
+   book-now 0.07). Under 368px they take the same room in every font: the rating chip's "Read the reviews" always
+   gets its own row (the web font already put it there), booking-confirmed's junk-folder line (class="bk-junk", the
+   words unchanged) keeps room for two lines, and the stub's balance label is tracked a little tighter so it stays on
+   one. 375px iPhones and everything wider are unchanged. */
+@media (max-width: 23em) {
+  .bmn-grating__go { flex-basis: 100%; }
+  .bk-junk { min-height: 2lh; }
+  .stub__tear span { letter-spacing: .04em; }
+}
+
+/* Display headings are capped in em, not ch (the page CSS and the v3.26 landscape rules). ch is the width of the
+   font's "0": 0.72em in Fraunces Black but 0.57em in the Android fallback serif, so a 14ch heading was 20% narrower
+   until the web font arrived and the subtitle inside it re-wrapped (CLS 0.017-0.037 on each package page). The em
+   values match today's Fraunces widths; no heading changes its line count from 360 to 1440px or in landscape.
+   Keep ch for body-font paragraphs. */
