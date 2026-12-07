@@ -3,8 +3,10 @@
    Portable to Elementor: no @import, no JS dependencies. The two brand fonts
    are self-hosted in assets/fonts/ from v3.29 (pass 67); their @font-face
    rules follow this header (the v3.4 note at the end has the history).
-   Every value is a custom property so it can be mirrored into Elementor's
-   Global Kit and changed in one place later.
+   Every value is a custom property. Some values in the first :root block are
+   set again by later v3.x notes, and the later value wins (pass 67: the list
+   is at the top of that block). Mirror the values that win into Elementor's
+   Global Kit, and change a token where it is last set.
 
    COMPATIBILITY: v3 changes VALUES only. No class or custom property from
    v1/v2 has been renamed or removed. The --gold-* properties still exist
@@ -20,6 +22,9 @@
    Targets: body text >= 4.5:1, large/display text >= 3:1,
             non-text UI (borders, focus rings, icons) >= 3:1.
    Every pair below was re-measured after the gold removal (v3).
+   pass 67: v3.23 (pass 54) supersedes the --ink-muted, --cta-ink, --red-250 and --ink-on-dark-muted rows in both
+   themes, the notice/warn line row, and the --red-250 note under KNOWN MARGINS. The v3.23 note has the current
+   values and ratios.
    ------------------------------------------------------------------------
    LIGHT THEME
      --ink        #111C5C on --page    #F5F5F5 ....... 14.33  AAA
@@ -128,6 +133,9 @@
    The italic is not preloaded (only about and terms use it). Licence: SIL Open Font License 1.1, see the
    *-OFL.txt files next to the fonts. WordPress: the theme's 'load Google Fonts locally' setting or the OMGF
    plugin does the same; add the two preloads through wp_head.
+   The Fraunces file has only the opsz and wght axes. SOFT and WONK are fixed at the font's defaults, SOFT 0 and
+   WONK 1 (the leaning h, m and n at heading sizes). With a full-axis Fraunces in WordPress, set no
+   font-variation-settings: "SOFT" 100 would soften and widen every heading, and "WONK" 0 would straighten the h, m and n.
    ========================================================================== */
 @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/fraunces-latin-var.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/fraunces-latin-var.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -138,6 +146,13 @@
 @font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/source-sans-3-latin-var.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
+  /* pass 67: EFFECTIVE VALUES. These tokens are set again further down and the later value wins; mirror these, not the lines below.
+       --font-display "Fraunces", "Fraunces Fallback", "Fraunces Fallback Android", "Fraunces Fallback Linux", Georgia, serif   (v3.24)
+       --font-body "Source Sans 3", "Source Sans 3 Fallback", "Source Sans 3 Fallback Android", "Segoe UI", Arial, sans-serif   (v3.24)
+       --fw-bold 700; --lh-tight 1.04; --tracking-display -.015em; --tracking-h1 -.012em; --tracking-h2 -.008em; --tracking-h3 0   (v3.4)
+       --n-500 #474C5E (so light --ink-muted and --warn-line); --cta-ink #9E0000 (replaces v3.2's red-600); --red-250 #FF8F8F;
+       --ink-on-dark-muted #BCC3E0   (v3.23). Dark theme: --ink-muted #B0B7D6, --cta-ink var(--red-250), --ink-on-dark-muted #BCC3E0   (v3.23)
+       --fs-sm .9375rem below 48em; the sticky bar keeps .875rem   (v3.28 section 1) */
   /* ---- Brand primitives — the four values from the live Elementor kit ---- */
   --brand-navy: #111C5C;
   --brand-red:  #DD0000;
@@ -257,6 +272,8 @@
   --danger-ink: var(--red-700);  --danger-bg: var(--red-100); --danger-line: #F5A3A3;
 
   /* ---- Type ----------------------------------------------------------------
+     Superseded (pass 67 note): v3.4 and v3.24 set Fraunces and Source Sans 3; see EFFECTIVE VALUES at the top of
+     this block. The v1 note follows.
      System stack, on purpose: zero dependencies, instant paint, Elementor-safe.
      "Segoe UI Variable Display/Text" are named first so Windows 11 gets real
      optical sizing; macOS/iOS get SF via system-ui, which is optically sized
@@ -327,8 +344,8 @@
   --shadow-cta: 0 1px 0 rgba(255,255,255,.22) inset, 0 8px 22px -6px rgba(221,0,0,.45);
   --shadow-cta-hover: 0 1px 0 rgba(255,255,255,.22) inset, 0 12px 28px -6px rgba(221,0,0,.5); /* new */
   --edge-light: inset 0 1px 0 rgba(255,255,255,.75);                                    /* new */
-  --glow-navy: 0 0 40px rgba(17,28,92,.16);                                            /* v3 — featured card halo */
-  --glow-navy-lg: 0 0 0 1px rgba(17,28,92,.18), 0 0 80px -10px rgba(17,28,92,.30);     /* v3 — featured hover */
+  --glow-navy: 0 0 40px rgba(17,28,92,.16);                                            /* v3 — halo on home's Platinum feature (.feature) */
+  --glow-navy-lg: 0 0 0 1px rgba(17,28,92,.18), 0 0 80px -10px rgba(17,28,92,.30);     /* v3 — unused since pass 67 (the featured card has no halo); kept for compatibility */
   --glow-gold: var(--glow-navy);          /* DEPRECATED alias — see the --gold-* note above */
   --glow-gold-lg: var(--glow-navy-lg);    /* DEPRECATED alias */
   --glow-screen: 0 0 90px -20px rgba(174,182,216,.55);                                 /* new — cool screen light */
@@ -362,6 +379,7 @@
 
     --ink:         #F2F4FB;
     --ink-body:    #C6CDE6;
+    /* pass 67: v3.23 sets the dark --ink-muted to #B0B7D6 and --ink-on-dark-muted to #BCC3E0 */
     --ink-muted:   #8992B5;
     --ink-accent:  var(--navy-200);   /* 8.87:1 on raised */
     --ink-on-dark: #F2F4FB;
@@ -407,6 +425,7 @@
   --surface-overlay: rgba(11,16,48,.88);
   --ink:         #F2F4FB;
   --ink-body:    #C6CDE6;
+  /* pass 67: v3.23 sets the dark --ink-muted to #B0B7D6 and --ink-on-dark-muted to #BCC3E0 */
   --ink-muted:   #8992B5;
   --ink-accent:  var(--navy-200);
   --ink-on-dark: #F2F4FB;
@@ -810,9 +829,12 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
 .bmn-pkg__note { margin: var(--sp-3) 0 0; font-size: var(--fs-xs); color: var(--ink-muted); text-align: center; line-height: 1.4; }  /* new */
 /* pass 67: card parts that were in the pages' own CSS (home and packages), moved here */
 .bmn-pkg__tag { font-size: var(--fs-sm); color: var(--ink-muted); margin: 0 0 var(--sp-3); }
-/* the name links to the package page: no underline, the heading's colour, and a 44px tall target (the padding is
-   cancelled by the negative margin, so the card's layout does not move) */
-.bmn-pkg__name a { display: inline-block; padding-block: 11px; margin-block: -11px; color: inherit; text-decoration: none; }   /* the name is 23px tall at 360-390px */
+/* the name links to the package page: no underline, the heading's colour, and a 44px tall target (the padding on all
+   four sides is cancelled by the negative margin, so the card's layout does not move) */
+.bmn-pkg__name a { display: inline-block; padding: 11px; margin: -11px; color: inherit; text-decoration: none; }   /* the name is 23px tall at 360-390px */
+/* pass 67: the padded box put the focus ring through the tag line under the name; pull the ring in so it sits 3-6px
+   round the name, as it did before the padding */
+.bmn-pkg__name a:focus-visible { outline-offset: -8px; border-radius: calc(var(--r-sm) + 8px); }
 /* "What's included": the quiet second action under the card's button */
 .bmn-pkg__more { display: inline-flex; align-items: center; min-height: var(--tap); margin-top: var(--sp-2); font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
 /* The deposit line: the ticket's stub as figures ("Deposit $100 now / Balance $350 due 48 hours before"). Home's
@@ -830,16 +852,20 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
 .bmn-section--dark .stubline b { color: #fff; }
 .bmn-section--dark .stubline span:nth-child(odd) { color: var(--navy-100); }
 
-/* Featured (v3): a 2px navy-700 border, a solid 4px red rule along the top
+/* Featured (v3): a 2px navy-700 border, a solid 5px red rule along the top
    (the only red on the card apart from the button — it reads as "this one is
-   on the booking path"), a deeper shadow and a soft navy halo. Weight and
-   elevation do the work gold used to. The flag badge is white on the photo. */
-.bmn-pkg--featured { border-color: var(--navy-700); border-width: 2px; box-shadow: var(--edge-light), var(--shadow-lg), var(--glow-navy); }
+   on the booking path"), and a deeper shadow (no halo; the border stays navy
+   on hover). Weight and elevation do the work gold used to. The flag badge is
+   white on the photo.
+   pass 67: the one definition. packages.html, the only page with a featured
+   card, had its own copy, and that copy is what rendered; these values now
+   match it and the copy is gone. */
+.bmn-pkg--featured { border-color: var(--navy-700); border-width: 2px; box-shadow: var(--shadow-lg); }
 .bmn-pkg--featured::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; z-index: 3;
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; z-index: 3;
   background: var(--cta);   /* 5.15:1 vs the white card, 3.76:1 vs raised in dark */
 }
-.bmn-pkg--featured:hover { box-shadow: var(--edge-light), var(--shadow-xl), var(--glow-navy-lg); }
+.bmn-pkg--featured:hover { border-color: var(--navy-700); box-shadow: var(--shadow-xl); }
 :root[data-theme="dark"] .bmn-pkg--featured { border-color: rgba(174,184,224,.55); }   /* #666F9A: 3.55:1 vs raised */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bmn-pkg--featured { border-color: rgba(174,184,224,.55); } }
 .bmn-pkg__flag {
@@ -1663,7 +1689,7 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
    the system grotesk, so tracking relaxes and bold drops to 700, the weight
    the fonts are loaded at. To return to the system stack, delete this block's
    :root and body rules.
-   Overrides the "no external fonts" line in the header above.
+   Overrides the system stacks in the first :root block; v3.24 sets the final stacks.
    ========================================================================== */
 :root {
   --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
@@ -1783,6 +1809,11 @@ h1, h2, h3, h4, .bmn-display, .bmn-pkg__name, .bmn-pkg__price, .bmn-price, .bmn-
 /* .hero-film: a .bmn-ph that plays a muted .bmn-bgvideo, with a caption strip along the bottom (Schools, Large Events, Cushioned Comfort). */
 .hero-film { position: relative; overflow: hidden; }
 .hero-film > span.hero-film__cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: block; padding: var(--sp-4) var(--sp-4) var(--sp-3); font-size: var(--fs-sm); font-weight: 600; line-height: 1.4; color: #fff; background: linear-gradient(transparent, rgba(4,7,22,.75)); text-align: left; text-transform: none; letter-spacing: 0; }
+/* pass 67: at 200% text the film caption (--fs-sm, now 15px on phones) grew to the 4:3 frame's height and its first
+   line ran under the "Screen blurred" pill (schools, large events). Under 12.5em, reached only at about 190% text or
+   more on a phone and never at standard text, the 4:3 film frame goes square. Portrait film frames (packages) keep
+   their shape. */
+@media (max-width: 12.5em) { .hero-film.bmn-ph--4x3:not(.is-portrait) { aspect-ratio: 1 / 1; } }
 /* Print (v3.7): photos are CSS backgrounds or lazy images, which browsers leave blank on paper by default, so
    print drops them rather than leaving empty frames; FAQ answers print open; the footer prints only the
    business details, not the menu. */
@@ -2463,6 +2494,10 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
 @media (max-width: 22em) {
   .ticket__stub { grid-template-columns: 1fr; align-items: start; }
   .ticket__amount { text-align: left; }
+  /* pass 67: a package name wider than the label ("Cushioned Comfort" at 200% text on a 360px phone) ran past the
+     stub's edge and the notch mask cut it ("CUSHIONED COMFOR"). As an inline-block capped at the label's width the
+     name still moves to its own line whole when it fits, and wraps between its words only when it cannot. */
+  .ticket__label .bmn-nowrap { display: inline-block; max-width: 100%; white-space: normal; }
   /* pass 67: at large text the three stops left 67-90px columns and broke words ("Choo/se", "extra/s"); stack them */
   .ticket__steps { grid-template-columns: 1fr; gap: var(--sp-2); text-align: left; }
   .ticket__steps::before { display: none; }
@@ -2502,6 +2537,9 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
   .bmn-section--dark .mfold > summary::after { color: var(--accent-on-dark); }
   .mfold[open] > summary { margin-bottom: var(--sp-4); }
 }
+/* pass 67: at 200% text the fold row kept rem padding and a 24px gap beside the "+", so its words broke mid-word
+   ("Sho/w the chec/klist"); under 22em both drop a step */
+@media (max-width: 22em) { .mfold > summary { padding-inline: var(--sp-3); gap: var(--sp-2); } }
 @media print { .mfold > summary { display: none !important; } }
 
 /* 1. Reading text is at least 15px on phones (AGENTS.md rule 6). Package inclusions, deposit fine print, steps,

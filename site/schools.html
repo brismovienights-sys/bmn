@@ -1119,6 +1119,8 @@
 }
 /* pass 35: 200% text on a phone */
 @media (max-width: 22em) {
+  .planner { padding: var(--sp-5) var(--sp-4); }   /* pass 67: at 200% text the card's 48px sides left the fold row about 86px for its words (.bmn-card already drops to 1rem here) */
+  .calc > .mfold > summary, .committee > .mfold > summary { margin: var(--sp-3); }   /* pass 67: "Show the summary" broke as "summa/ry" at 200% text */
   .scope-card h3 { flex-wrap: wrap; }
   .calc__out div { flex-wrap: wrap; }
   .calc__out dd { margin-left: auto; }
@@ -1718,7 +1720,7 @@
     // the homepage headline selector
     var lane = document.getElementById('lane-pick');
     if (lane) lane.addEventListener('change', function () {
-      push('lane_select', { lane: lane.value });
+      push('lane_select', { lane: (lane.querySelector('input:checked') || lane).value });
     });
 
     // phone and email

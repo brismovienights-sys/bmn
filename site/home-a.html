@@ -223,10 +223,13 @@
    ========================================================================== */
 
 /* ---- Type: Fraunces (display) + Source Sans 3 (body). ----------------------
-   Fraunces at 900 with the SOFT and WONK axes up is a warm, slightly
-   old-poster serif — a cinema face with a family in it. Source Sans 3 is a
-   plain, well-hinted workhorse with tabular figures for prices and phone
-   numbers. Fallbacks are real serifs/sans, not a system grotesk. */
+   Fraunces at 900, in its default shapes (sharp serifs; the leaning
+   "wonky" h, m and n at heading sizes), is a warm, slightly old-poster serif
+   — a cinema face with a family in it. Source Sans 3 is a plain, well-hinted
+   workhorse with tabular figures for prices and phone numbers. Fallbacks are
+   real serifs/sans, not a system grotesk.
+   pass 67: no font-variation-settings; the v3.29 note in design-system.css
+   says why. */
 :root {
   --font-display: "Fraunces", "Fraunces Fallback", "Fraunces Fallback Android", "Fraunces Fallback Linux", Georgia, serif; /* pass 67: same stack as design-system.css v3.24 */
   --font-body: "Source Sans 3", "Source Sans 3 Fallback", "Source Sans 3 Fallback Android", "Segoe UI", Arial, sans-serif;
@@ -239,10 +242,6 @@
   --fw-max: 900;
   --fw-bold: 700;
   --fw-med: 600;
-}
-h1, h2, h3, h4, .bmn-display, .bmn-pkg__name, .bmn-pkg__price, .bmn-price, .bmn-nav__brand, .bmn-legend, .bmn-faq__q {
-  font-variation-settings: "SOFT" 100, "WONK" 1;
-  font-optical-sizing: auto;
 }
 .bmn-btn { font-family: var(--font-body); font-weight: 700; letter-spacing: .01em; }
 body { font-size: 1.0625rem; }
@@ -665,7 +664,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 .schools__eyebrow { color: var(--ink-accent); }
 .uses { margin: var(--sp-5) 0 0; padding: 0; list-style: none; display: grid; gap: 0; border-top: 1px solid var(--navy-200); }
 .uses li { display: grid; grid-template-columns: 7.5em 1fr; gap: var(--sp-4); padding: var(--sp-4) 0; border-bottom: 1px solid var(--navy-200); }
-.uses b { font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 1; font-weight: 700; color: var(--ink); font-size: var(--fs-h4); line-height: 1.2; }
+.uses b { font-family: var(--font-display); font-weight: 700; color: var(--ink); font-size: var(--fs-h4); line-height: 1.2; }
 .uses span { font-size: var(--fs-sm); color: var(--ink-body); }
 @media (max-width: 30em) { .uses li { grid-template-columns: 1fr; gap: var(--sp-1); } }
 .committee {
@@ -693,7 +692,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 #how h2 { color: #fff; }
 .run { margin: var(--sp-6) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--border-on-dark); }
 .run li { display: grid; grid-template-columns: 6em 1fr; gap: var(--sp-4); padding: var(--sp-4) 0; border-bottom: 1px solid var(--border-on-dark); }
-.run time { font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 1; font-weight: 700; font-size: var(--fs-h4); color: #fff; font-variant-numeric: tabular-nums; }
+.run time { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h4); color: #fff; font-variant-numeric: tabular-nums; }
 .run b { display: block; color: #fff; font-weight: 600; }
 .run span { font-size: var(--fs-sm); color: var(--ink-on-dark-muted); }
 .run + p { margin-top: var(--sp-5); font-size: var(--fs-sm); color: var(--ink-on-dark-muted); }
@@ -787,7 +786,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 @media (min-width: 47.5em) { .proof-band { grid-template-columns: repeat(3, 1fr); gap: var(--sp-6); } }
 .proof-band li { display: grid; gap: var(--sp-2); align-content: start; padding-top: var(--sp-4); border-top: 2px solid var(--navy-700); }
 .proof-band b {
-  font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-family: var(--font-display);
   font-weight: var(--fw-max); font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
   line-height: 1; letter-spacing: -.02em; color: var(--ink);
 }
@@ -796,7 +795,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 
 /* Review above the proof band */
 .home-review { margin: var(--sp-4) 0 var(--sp-6); max-width: 62ch; }
-.home-review blockquote { margin: 0 0 var(--sp-3); font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 1; font-size: clamp(1.2rem, 1rem + .6vw, 1.5rem); line-height: 1.45; color: var(--ink); }
+.home-review blockquote { margin: 0 0 var(--sp-3); font-family: var(--font-display); font-size: clamp(1.2rem, 1rem + .6vw, 1.5rem); line-height: 1.45; color: var(--ink); }
 .home-review figcaption { font-size: var(--fs-sm); color: var(--ink-muted); }
 #proof .bmn-container { text-align: center; }   /* pass 28: a centred pull quote now the fact list has moved */
 #proof .home-review, #proof .proof-note { margin-inline: auto; }
@@ -1021,15 +1020,16 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
             <li>Choose a package</li>
             <li>Pay $100</li>
           </ol>
-          <!-- OWNER TO CONFIRM: the real order of the Amelia booking steps. This strip (and the line under the calendar) says date, then package, then pay $100; Book Now asks for the package first. Ask the developer to confirm Amelia's order and make both pages say it. -->
+          <!-- OWNER TO CONFIRM: the real order of the Amelia booking steps. This strip says date, then package, then pay $100; Book Now asks for the package first. Ask the developer to confirm Amelia's order and make both pages say it. -->
           <!-- AMELIA: paste the shortcode here, e.g. [ameliastepbooking] or [ameliabooking].
                Each of the five party packages is an Amelia service with a $100 deposit
                configured. Schools and corporate are never Amelia services — they go to
                Sophiie in the other two panels. If Amelia can pre-select a service from
-               the URL, the package buttons below pass ?package=<slug>. -->
+               the URL, the package buttons below pass ?package=<slug>.
+               Expected flow (the step order is the owner question just above): date picker → package → your details → $100 deposit paid online.
+               pass 67: that line was the visible caption; it went because the ticket steps above already list the flow. -->
           <div class="bmn-slot" role="region" aria-label="Booking calendar">
             [AMELIA BOOKING WIDGET]
-            <small>Date picker → package → your details → $100 deposit paid online</small>
           </div>
         </div>
         <dl class="ticket__fine">
@@ -1783,7 +1783,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
       if (a) push('contact_click', { method: a.getAttribute('href').split(':')[0] });
       var c = ev.target.closest && ev.target.closest('.bmn-btn, .bmn-pkg__foot a');
       if (c) {
-        var sec = c.closest('section, header, footer');
+        var sec = c.closest('#quote, section, header, footer');   // pass 67: #quote is the quote box now, not its section; keeps location 'quote'
         push('cta_click', {
           label: (c.textContent || '').trim().slice(0, 60),
           location: (sec && (sec.id || sec.className.split(' ')[0])) || 'page'

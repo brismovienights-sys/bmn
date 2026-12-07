@@ -252,6 +252,7 @@
   font-family: var(--font-display); font-weight: var(--fw-max);
 }
 .bk-steps strong { display: block; color: var(--ink); }
+#amelia-slot small { font-size: var(--fs-sm); }   /* pass 67: the calendar hint lives here now: 14px from 768px (15px on phones), not the default small size (11.67px) */
 
 .bk-sum { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--border); font-size: var(--fs-sm); }
 .bk-sum div { display: flex; gap: var(--sp-2); align-items: baseline; }
@@ -292,7 +293,7 @@
    Google rating that left the hero. Reused word for word; nothing new is claimed. */
 .bk-proof { margin-top: var(--sp-6); }
 .bk-review { margin: 0; }
-.bk-review blockquote { margin: 0; font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 1; font-size: clamp(1.125rem, 1rem + .6vw, 1.375rem); line-height: 1.5; color: var(--ink); }
+.bk-review blockquote { margin: 0; font-family: var(--font-display); font-size: clamp(1.125rem, 1rem + .6vw, 1.375rem); line-height: 1.5; color: var(--ink); }
 .bk-review blockquote::before { content: "\201C"; display: block; font-size: 3rem; line-height: .6; color: var(--cta-ink); margin-bottom: var(--sp-3); }
 .bk-review figcaption { margin-top: var(--sp-3); font-size: var(--fs-sm); color: var(--ink-muted); }
 .bk-review figcaption b { color: var(--ink); }
@@ -473,7 +474,7 @@
                  packages, deposit $100, balance due 48 hours before the event.
                  Amelia date picker and checkout. Party packages as services, $100 deposit, balance 48 hours prior.
                  pass 67: that last line was the visible caption; the caption is now a line for the visitor.
-                 It also holds the calendar hint that was step 2 of the list below, so keep it under the widget in the build. -->
+                 It also holds the calendar hint that was step 2 of the list below, so keep it under the widget in the build, at --fs-sm (15px on phones, 14px from 768px). -->
             <div class="bmn-slot" id="amelia-slot" data-integration="amelia">
               [AMELIA BOOKING WIDGET]
               <small>Pick your date, then pay the deposit by card. If the date is still showing, it is available.</small>
@@ -731,7 +732,7 @@
     // the homepage headline selector
     var lane = document.getElementById('lane-pick');
     if (lane) lane.addEventListener('change', function () {
-      push('lane_select', { lane: lane.value });
+      push('lane_select', { lane: (lane.querySelector('input:checked') || lane).value });
     });
 
     // phone and email
@@ -740,7 +741,7 @@
       if (a) push('contact_click', { method: a.getAttribute('href').split(':')[0] });
       var c = ev.target.closest && ev.target.closest('.bmn-btn, .bmn-pkg__foot a');
       if (c) {
-        var sec = c.closest('section, header, footer');
+        var sec = c.closest('#quote, section, header, footer');   // pass 67: #quote is the quote box now, not its section; keeps location 'quote'
         push('cta_click', {
           label: (c.textContent || '').trim().slice(0, 60),
           location: (sec && (sec.id || sec.className.split(' ')[0])) || 'page'

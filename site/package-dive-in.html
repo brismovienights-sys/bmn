@@ -262,7 +262,7 @@
 /* .pd-flag (and its white badge, which was red): design-system.css (pass 67) */
 .pd-hero h1 { max-width: 10em; }   /* pass 67: em, not 14ch: ch is the width of Fraunces' wide "0", and the fallback serif's is 20% narrower, so the subtitle re-wrapped when the font loaded */
 .pd-price { display: flex; align-items: baseline; gap: var(--sp-3); flex-wrap: wrap; margin: var(--sp-4) 0 var(--sp-3); }
-.pd-price strong { font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 1; font-size: clamp(2.75rem, 2rem + 3vw, 4rem); font-weight: var(--fw-max); letter-spacing: -.03em; line-height: 1; color: var(--ink-on-dark); }
+.pd-price strong { font-family: var(--font-display); font-size: clamp(2.75rem, 2rem + 3vw, 4rem); font-weight: var(--fw-max); letter-spacing: -.03em; line-height: 1; color: var(--ink-on-dark); }
 .pd-price span { color: var(--ink-on-dark-muted); font-size: var(--fs-sm); max-width: 26ch; line-height: 1.3; }
 /* .stubline (the deposit line): design-system.css, with its navy-hero colours (pass 67) */
 .pd-hero__facts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0 0 var(--sp-5); padding: 0; list-style: none; }
@@ -316,7 +316,7 @@
 
 /* Review */
 .pd-review { margin: 0; text-align: center; }
-.pd-review blockquote { margin: 0 auto; max-width: 60ch; font-family: var(--font-display); font-variation-settings: "SOFT" 100, "WONK" 1; font-size: clamp(1.125rem, 1rem + .6vw, 1.375rem); line-height: 1.5; color: var(--ink); }
+.pd-review blockquote { margin: 0 auto; max-width: 60ch; font-family: var(--font-display); font-size: clamp(1.125rem, 1rem + .6vw, 1.375rem); line-height: 1.5; color: var(--ink); }
 .pd-review blockquote::before { content: "\201C"; display: block; font-size: 4rem; line-height: .6; color: var(--cta-ink); margin-bottom: var(--sp-3); }
 .pd-review figcaption { margin-top: var(--sp-4); font-size: var(--fs-sm); color: var(--ink-muted); }
 .pd-review figcaption b { color: var(--ink); }
@@ -917,7 +917,7 @@
     // the homepage headline selector
     var lane = document.getElementById('lane-pick');
     if (lane) lane.addEventListener('change', function () {
-      push('lane_select', { lane: lane.value });
+      push('lane_select', { lane: (lane.querySelector('input:checked') || lane).value });
     });
 
     // phone and email
@@ -926,7 +926,7 @@
       if (a) push('contact_click', { method: a.getAttribute('href').split(':')[0] });
       var c = ev.target.closest && ev.target.closest('.bmn-btn, .bmn-pkg__foot a');
       if (c) {
-        var sec = c.closest('section, header, footer');
+        var sec = c.closest('#quote, section, header, footer');   // pass 67: #quote is the quote box now, not its section; keeps location 'quote'
         push('cta_click', {
           label: (c.textContent || '').trim().slice(0, 60),
           location: (sec && (sec.id || sec.className.split(' ')[0])) || 'page'

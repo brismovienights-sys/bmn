@@ -755,7 +755,7 @@
     // the homepage headline selector
     var lane = document.getElementById('lane-pick');
     if (lane) lane.addEventListener('change', function () {
-      push('lane_select', { lane: lane.value });
+      push('lane_select', { lane: (lane.querySelector('input:checked') || lane).value });
     });
 
     // phone and email

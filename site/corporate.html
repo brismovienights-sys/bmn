@@ -330,6 +330,7 @@
 .hero h1 .hero__big { display: block; }
 /* pass 47: on phones three reference blocks open on a tap. pass 67: the .mfold component is in design-system.css. */
 .calc > .mfold > summary, .committee > .mfold > summary { margin: var(--sp-4); }
+@media (max-width: 22em) { .calc > .mfold > summary, .committee > .mfold > summary { margin: var(--sp-3); } }   /* pass 67: "Show the summary" broke as "summa/ry" at 200% text */
 /* pass 47: on phones these card sets are a row you swipe, one and a bit cards wide */
 @media (max-width: 39.99em) {
   div.events, div.addons { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; gap: var(--sp-3);
@@ -965,7 +966,7 @@
     // the homepage headline selector
     var lane = document.getElementById('lane-pick');
     if (lane) lane.addEventListener('change', function () {
-      push('lane_select', { lane: lane.value });
+      push('lane_select', { lane: (lane.querySelector('input:checked') || lane).value });
     });
 
     // phone and email

@@ -242,13 +242,8 @@
   .pk-picker__answer { margin-top: var(--sp-4); min-height: 1.6em; font-weight: var(--fw-med); color: var(--ink); }
   .pk-picker__answer a { font-weight: var(--fw-bold); }
 
-  /* Package cards.
-     Featured = navy 2px border, red hairline along the top, deeper shadow. No glow.
-     Suggested (from the picker) = navy border plus a navy ring at low alpha. */
+  /* Package cards. Featured: design-system.css. Suggested (from the picker) = navy border plus a navy ring at low alpha. */
   .bmn-pkg { position: relative; }
-  .bmn-pkg--featured { border-color: var(--navy-700); border-width: 2px; box-shadow: var(--shadow-lg); }
-  .bmn-pkg--featured::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--cta); z-index: 3; }
-  .bmn-pkg--featured:hover { border-color: var(--navy-700); box-shadow: var(--shadow-xl); }
   .bmn-pkg.is-suggested { border-color: var(--navy-700); border-width: 2px; box-shadow: var(--shadow-lg), 0 0 0 4px rgba(17,28,92,.16); }
   /* .bmn-badge--featured: design-system.css. pass 67: card flags are white on the photo there; this one was red, like the buttons */
   /* pass 67: the card foot (a navy block button and the "What's included" link) is design-system.css's; the two-button
@@ -1046,6 +1041,7 @@
 }
 /* pass 35: 200% text on a phone */
 @media (max-width: 22em) {
+  .planner { padding: var(--sp-5) var(--sp-4); }   /* pass 67: at 200% text the card's 48px sides left the fold row about 86px for its words (.bmn-card already drops to 1rem here) */
   .pk-extras li { grid-template-columns: 1fr; padding: var(--sp-4); }
   .pk-extras b { grid-column: 1; grid-row: auto; }
   .pk-hero__from strong { white-space: normal; }
@@ -1320,7 +1316,7 @@
     // the homepage headline selector
     var lane = document.getElementById('lane-pick');
     if (lane) lane.addEventListener('change', function () {
-      push('lane_select', { lane: lane.value });
+      push('lane_select', { lane: (lane.querySelector('input:checked') || lane).value });
     });
 
     // phone and email
@@ -1329,7 +1325,7 @@
       if (a) push('contact_click', { method: a.getAttribute('href').split(':')[0] });
       var c = ev.target.closest && ev.target.closest('.bmn-btn, .bmn-pkg__foot a');
       if (c) {
-        var sec = c.closest('section, header, footer');
+        var sec = c.closest('#quote, section, header, footer');   // pass 67: #quote is the quote box now, not its section; keeps location 'quote'
         push('cta_click', {
           label: (c.textContent || '').trim().slice(0, 60),
           location: (sec && (sec.id || sec.className.split(' ')[0])) || 'page'
