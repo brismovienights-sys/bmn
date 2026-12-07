@@ -213,6 +213,13 @@
 }
 .picker button[aria-pressed="true"] { background: var(--navy-700); border-color: var(--navy-700); color: #fff; }
 .picker button:hover { border-color: var(--navy-700); }
+/* pass 67: dark mode: navy-700 is 1.2:1 on the navy page, so the chosen button goes pale, as Book Now's picks do */
+:root[data-theme="dark"] .picker button[aria-pressed="true"] { background: var(--navy-100); border-color: var(--navy-100); color: var(--navy-950); }
+:root[data-theme="dark"] .picker button:hover { border-color: var(--navy-100); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .picker button[aria-pressed="true"] { background: var(--navy-100); border-color: var(--navy-100); color: var(--navy-950); }
+  :root:not([data-theme="light"]) .picker button:hover { border-color: var(--navy-100); }
+}
 /* pass 67: the cards not chosen step back with a sunken fill, a thin border and no shadow. They faded to 45% opacity,
    which took their text and links to 2.2-2.9:1 while they stayed live; now they keep full contrast. */
 .route[data-dim="true"] { background: var(--surface-sunken); box-shadow: none; border-color: var(--border); }
@@ -505,7 +512,7 @@
              the switch back and pass the choice on. The label below still follows the route a visitor picks above. -->
         <div class="bmn-booking__body">
           <div class="bmn-slot bmn-sophiie" data-integration="sophiie" id="sophiie-slot">
-            <!-- SOPHIIE AI ENQUIRY FORM: the live site's own form ("Book or Request a Quote", https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5), checked 18 Oct 2026. pass 67: it opens in the same tab (the live Contact page opens a new one), so the form's redirect to /quote-received/ takes this page's place and Back works as people expect. On WordPress keep this link, or show the form in the page with <iframe src="https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5" title="Book or request a quote" loading="lazy" style="width:100%;min-height:960px;border:0"></iframe> (the form allows framing). Success page for the form's redirect setting: /quote-received/. -->
+            <!-- SOPHIIE AI ENQUIRY FORM: the live site's own form ("Book or Request a Quote", https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5), checked 18 Oct 2026. pass 67: it opens in the same tab (the live Contact page opens a new one), so the form's redirect to /quote-received/ takes this page's place and Back works as people expect. On WordPress keep this link, or, only if the owner wants it and staging shows the success redirect leaves the frame, show the form in the page with <iframe src="https://forms.sophiie.ai/w/wbf_2RxUd2C66t4FQHdBAL7eRypaqqG5" title="Book or request a quote" loading="lazy" style="width:100%;min-height:960px;border:0"></iframe> (the form allows framing). Success page for the form's redirect setting: /quote-received/. -->
             <span class="bmn-sophiie__k" id="sophiie-label">School or corporate enquiry</span>
             <p class="bmn-sophiie__p">Our quote form asks for:</p>
             <ul class="bmn-sophiie__fields"><li>Your name, email and phone</li><li>The address</li><li>The service and a preferred date</li><li>How we can help, plus any photos or documents</li></ul>

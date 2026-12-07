@@ -809,6 +809,8 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 /* pass 35: 200% text on a phone */
 @media (max-width: 22em) {
   .run li { grid-template-columns: 1fr; gap: var(--sp-1); }
+  .committee { padding: var(--sp-4); }   /* pass 67: 'School package/s in full' at 200% text; 1rem, as .bmn-card */
+  .also a small { white-space: nowrap; }   /* pass 67: '· quote/d' broke inside the Also showing chip */
 }
 /* pass 35: hero photo on phones */
 @media (max-width: 37.4375em) {
@@ -828,6 +830,15 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 /* pass 56: the hero column never grows past the screen, whatever font is showing (phones and tablets; the desktop grid is unchanged) */
 @media (max-width: 62.4375em) { .hero__inner { grid-template-columns: minmax(0, 1fr); } }
 .hero__copy { min-width: 0; }
+/* pass 67: 200% text on a 360px phone (or 200% page zoom). The headline's 2.5rem floor (80px) and this page's own
+   --fs-display (in :root above) overrode the design system's 2rem heading floor, so "becomes" split mid-word and the
+   headline was taller than the screen. Under 20em for the text size (never at the standard 16px) it takes 2rem; an
+   "Also showing" chip puts "· quoted" under the name instead of splitting it. The committee box drops a padding
+   step, as .bmn-card does, in the 22em block above, so "School packages in full" keeps whole words here too. */
+@media (max-width: 19.9375em) {
+  .hero .bmn-display { font-size: 2rem; }
+  .also a { flex-wrap: wrap; }
+}
 </style>
 </head>
 <body>
@@ -1027,8 +1038,9 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
                Sophiie in the other two panels. If Amelia can pre-select a service from
                the URL, the package buttons below pass ?package=<slug>.
                Expected flow (the step order is the owner question just above): date picker → package → your details → $100 deposit paid online.
-               pass 67: that line was the visible caption; it went because the ticket steps above already list the flow. -->
-          <div class="bmn-slot" role="region" aria-label="Booking calendar">
+               pass 67: that line was the visible caption; it went because the ticket steps above already list the flow.
+               pass 67: data-integration="amelia", as on the other six Amelia slots, is what the measurement script's booking_view reads once the shortcode replaces the placeholder text; keep it on the element that holds the shortcode. -->
+          <div class="bmn-slot" role="region" aria-label="Booking calendar" data-integration="amelia">
             [AMELIA BOOKING WIDGET]
           </div>
         </div>

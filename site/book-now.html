@@ -272,6 +272,22 @@
 /* pass 35: 200% text on a phone (pass 67: the price may drop under the name) */
 @media (max-width: 22em) {
   .bk-pick__head { flex-wrap: wrap; }
+  .bk-lane { padding: var(--sp-4); }   /* pass 67: 'Get a corporat/e quote' at 200% text; 1rem, as .bmn-card */
+}
+/* pass 67: at 150-200% text the wrap left the tick alone above a long name, and the name and price at the card's edge
+   while the description and flag sit past the tick. Under 20em for the text size the head is a two-column grid: the
+   tick beside the name, the price under the name, all four on one left edge. Under 12.5em (a phone under 400px wide at
+   200% zoom or 200% text) that column split "Cushioned" and "Platinum", so there the tick takes its own row above the
+   name and all the text starts at the card's edge. */
+@media (max-width: 19.9375em) {
+  .bk-pick__head { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: var(--sp-3); align-items: center; }
+  .bk-pick__price { grid-column: 2; }
+}
+@media (max-width: 12.5em) {
+  .bk-pick__head { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .bk-pick__price { grid-column: auto; }
+  .bk-pick__flag, .bk-pick__tag { margin-left: 0; }
+  .bk-pick__more { padding-left: 0; }
 }
 /* pass 48: popularity flag, and the next step once a package is chosen */
 .bk-pick__flag { justify-self: start; margin-bottom: var(--sp-1); }

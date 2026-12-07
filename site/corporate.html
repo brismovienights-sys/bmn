@@ -331,6 +331,7 @@
 /* pass 47: on phones three reference blocks open on a tap. pass 67: the .mfold component is in design-system.css. */
 .calc > .mfold > summary, .committee > .mfold > summary { margin: var(--sp-4); }
 @media (max-width: 22em) { .calc > .mfold > summary, .committee > .mfold > summary { margin: var(--sp-3); } }   /* pass 67: "Show the summary" broke as "summa/ry" at 200% text */
+@media (max-width: 22em) { .committee__head, .committee__body { padding: var(--sp-4); } }   /* pass 67: at 200% text the 48px sides broke 'Copy summar/y' and 'Organisati/on'; 1rem, as .bmn-card in design-system.css v3.15 */
 /* pass 47: on phones these card sets are a row you swipe, one and a bit cards wide */
 @media (max-width: 39.99em) {
   div.events, div.addons { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; gap: var(--sp-3);
@@ -1041,7 +1042,8 @@
     el.classList.add('is-in');
     // pass 47: in a row you swipe on a phone, the cards off to the side load with the first one, so a swipe never
     // lands on an empty card
-    var row = el.closest && el.closest('.events, .addons, .pd-xsell, .bmn-gal--2, .bmn-gal--3, .bmn-gal--4, .bmn-vidgrid');
+    // pass 67: and home's package row (.pkg-grid), so cards 3 and 4 have their photos before they are swiped in
+    var row = el.closest && el.closest('.events, .addons, .pd-xsell, .bmn-gal--2, .bmn-gal--3, .bmn-gal--4, .bmn-vidgrid, .pkg-grid');
     if (row) Array.prototype.forEach.call(row.querySelectorAll('.bmn-lazybg:not(.is-in)'), function (x) { x.classList.add('is-in'); });
   }
   if (!('IntersectionObserver' in window)) { els.forEach(show); return; }

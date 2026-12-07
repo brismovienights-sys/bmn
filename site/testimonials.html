@@ -52,6 +52,13 @@
 }
 .tm-filter button:hover { border-color: var(--navy-700); }
 .tm-filter button[aria-pressed="true"] { background: var(--navy-700); border-color: var(--navy-700); color: #fff; }
+/* pass 67: dark mode: navy-700 is 1.2:1 on the navy page, so the chosen button goes pale, as Book Now's picks do */
+:root[data-theme="dark"] .tm-filter button[aria-pressed="true"] { background: var(--navy-100); border-color: var(--navy-100); color: var(--navy-950); }
+:root[data-theme="dark"] .tm-filter button:hover { border-color: var(--navy-100); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tm-filter button[aria-pressed="true"] { background: var(--navy-100); border-color: var(--navy-100); color: var(--navy-950); }
+  :root:not([data-theme="light"]) .tm-filter button:hover { border-color: var(--navy-100); }
+}
 
 .tm-grid { columns: 1; column-gap: var(--sp-4); }   /* pass 25: balanced columns, each card as tall as its quote */
 @media (min-width: 43.75em) { .tm-grid { columns: 2; } }

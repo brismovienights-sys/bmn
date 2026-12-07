@@ -1867,6 +1867,9 @@ html { scroll-padding-top: max(88px, 3.5rem); }   /* pass 67: grows with the tex
 }
 .hero__video > .bmn-blurnote { top: auto; left: auto; right: var(--gutter, 1rem); bottom: 1rem; }
 .bmn-ph.has-photo > .bmn-blurnote { display: block; }   /* photo frames hide their text children; not this one */
+/* pass 67: at 175-200% text (or 200% zoom) the pill grows with the text and covered the card's top-right flag
+   ("Featured" on Platinum, packages.html). Under 20em for the text size it moves to the photo's bottom-left. */
+@media (max-width: 19.9375em) { .bmn-pkg__media > .bmn-blurnote { top: auto; bottom: .5rem; } }
 @media print { .bmn-blurnote { display: none !important; } }
 
 /* v3.9: .bmn-factstrip — three checkable facts in a slim band straight under a hero. Stacked on phones; one row from

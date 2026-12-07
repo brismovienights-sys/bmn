@@ -1121,6 +1121,7 @@
 @media (max-width: 22em) {
   .planner { padding: var(--sp-5) var(--sp-4); }   /* pass 67: at 200% text the card's 48px sides left the fold row about 86px for its words (.bmn-card already drops to 1rem here) */
   .calc > .mfold > summary, .committee > .mfold > summary { margin: var(--sp-3); }   /* pass 67: "Show the summary" broke as "summa/ry" at 200% text */
+  .committee__head, .committee__body { padding: var(--sp-4); }   /* pass 67: 'Copy summar/y' at 200% text; 1rem, as .bmn-card */
   .scope-card h3 { flex-wrap: wrap; }
   .calc__out div { flex-wrap: wrap; }
   .calc__out dd { margin-left: auto; }
@@ -1795,7 +1796,8 @@
     el.classList.add('is-in');
     // pass 47: in a row you swipe on a phone, the cards off to the side load with the first one, so a swipe never
     // lands on an empty card
-    var row = el.closest && el.closest('.events, .addons, .pd-xsell, .bmn-gal--2, .bmn-gal--3, .bmn-gal--4, .bmn-vidgrid');
+    // pass 67: and home's package row (.pkg-grid), so cards 3 and 4 have their photos before they are swiped in
+    var row = el.closest && el.closest('.events, .addons, .pd-xsell, .bmn-gal--2, .bmn-gal--3, .bmn-gal--4, .bmn-vidgrid, .pkg-grid');
     if (row) Array.prototype.forEach.call(row.querySelectorAll('.bmn-lazybg:not(.is-in)'), function (x) { x.classList.add('is-in'); });
   }
   if (!('IntersectionObserver' in window)) { els.forEach(show); return; }

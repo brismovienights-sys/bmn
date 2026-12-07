@@ -245,6 +245,15 @@
   /* Package cards. Featured: design-system.css. Suggested (from the picker) = navy border plus a navy ring at low alpha. */
   .bmn-pkg { position: relative; }
   .bmn-pkg.is-suggested { border-color: var(--navy-700); border-width: 2px; box-shadow: var(--shadow-lg), 0 0 0 4px rgba(17,28,92,.16); }
+  /* pass 67: dark mode: navy-700 is 1.2:1 on the navy page, so the chosen button and the suggested card's border go pale, as Book Now's picks do */
+  :root[data-theme="dark"] .pk-picker button[aria-pressed="true"] { background: var(--navy-100); border-color: var(--navy-100); color: var(--navy-950); }
+  :root[data-theme="dark"] .pk-picker button:hover { border-color: var(--navy-100); }
+  :root[data-theme="dark"] .bmn-pkg.is-suggested { border-color: var(--navy-100); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .pk-picker button[aria-pressed="true"] { background: var(--navy-100); border-color: var(--navy-100); color: var(--navy-950); }
+    :root:not([data-theme="light"]) .pk-picker button:hover { border-color: var(--navy-100); }
+    :root:not([data-theme="light"]) .bmn-pkg.is-suggested { border-color: var(--navy-100); }
+  }
   /* .bmn-badge--featured: design-system.css. pass 67: card flags are white on the photo there; this one was red, like the buttons */
   /* pass 67: the card foot (a navy block button and the "What's included" link) is design-system.css's; the two-button
      row and its 48px small buttons are gone */
@@ -946,8 +955,9 @@
         <!-- Amelia renders here. Configure the Amelia service list to show the five party packages
              with $100 deposit enabled and balance due 48 hours before the event.
              Amelia date-picker and checkout. Party packages as services, $100 deposit, balance 48 hours prior.
-             pass 67: that last line was the visible caption; the caption is now a line for the visitor. -->
-        <div class="bmn-slot" id="ameliaSlot">[AMELIA BOOKING WIDGET]<small>Pick a date and a package, then pay the deposit by card.</small></div>
+             pass 67: that last line was the visible caption; the caption is now a line for the visitor.
+             pass 67: data-integration="amelia", as on the other six Amelia slots, is what the measurement script's booking_view reads once the shortcode replaces the placeholder text; keep it on the element that holds the shortcode. -->
+        <div class="bmn-slot" id="ameliaSlot" data-integration="amelia">[AMELIA BOOKING WIDGET]<small>Pick a date and a package, then pay the deposit by card.</small></div>
       </div>
       <div class="bmn-booking__reassure">
         <span>✔ $100 deposit holds your date</span>
@@ -1391,7 +1401,8 @@
     el.classList.add('is-in');
     // pass 47: in a row you swipe on a phone, the cards off to the side load with the first one, so a swipe never
     // lands on an empty card
-    var row = el.closest && el.closest('.events, .addons, .pd-xsell, .bmn-gal--2, .bmn-gal--3, .bmn-gal--4, .bmn-vidgrid');
+    // pass 67: and home's package row (.pkg-grid), so cards 3 and 4 have their photos before they are swiped in
+    var row = el.closest && el.closest('.events, .addons, .pd-xsell, .bmn-gal--2, .bmn-gal--3, .bmn-gal--4, .bmn-vidgrid, .pkg-grid');
     if (row) Array.prototype.forEach.call(row.querySelectorAll('.bmn-lazybg:not(.is-in)'), function (x) { x.classList.add('is-in'); });
   }
   if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
