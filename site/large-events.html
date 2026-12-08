@@ -259,6 +259,10 @@
 .dash li { position: relative; padding-left: 1.5em; margin-bottom: var(--sp-3); }
 .dash li:last-child { margin-bottom: 0; }
 .dash li::before { content: ""; position: absolute; left: .15em; top: .72em; width: .7em; height: 2.5px; background: var(--ink-accent); border-radius: 2px; }
+/* pass 67: about 190% text or more (under 12.5em, as design-system.css v3.28 section 6): the event cards' 24px sides,
+   the dash list's 1.5em indent and the 18px card headings broke words inside ("community", "management"); one step
+   less of each */
+@media (max-width: 12.5em) { .event__body { padding-inline: var(--sp-4); } .dash li { padding-left: 1.25em; } .event__body h3 { font-size: 1rem; } }
 
 /* Event file */
 .file-card { display: grid; gap: var(--sp-5); }

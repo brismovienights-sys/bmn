@@ -518,6 +518,10 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
   transition: top var(--dur-fast) var(--ease);
 }
 .bmn-skip:focus { top: var(--sp-3); color: #fff; }
+/* pass 67: at 200% text on a 320px phone "Skip to content" wraps to about 157px, so top:-100px left its lower 57px over
+   the logo and the menu button, and a tap on the menu button followed the skip link instead. Parked by its bottom edge
+   it sits wholly above the page at any height; on focus it shows at the top as before. Never matches at 16px. */
+@media (max-width: 22em) { .bmn-skip:not(:focus) { top: auto; bottom: 100%; } }
 
 /* ==========================================================================
    Layout
@@ -1636,8 +1640,8 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
    display rule); wider than that it overflowed the container or wrapped.
    Now: hamburger (with the phone number beside it) until 1,240px; from there
    the six links and the button, and the number lives in the menu, the footer
-   and every booking block. !important because several pages repeat the old
-   1,000px rules inline.
+   and every booking block. !important because the MOBILE NAV block above
+   hides the open panel from 1,000px (62.5em) with !important.
    ========================================================================== */
 .bmn-nav__phone, .bmn-nav__cta { white-space: nowrap; }
 @media (min-width: 62.5em) and (max-width: 77.4375em) {
@@ -1794,9 +1798,6 @@ h1, h2, h3, h4, .bmn-display, .bmn-pkg__name, .bmn-pkg__price, .bmn-price, .bmn-
    the a.bk-pick__more row itself, 44px tall in book-now.html, so it left both lists.) */
 .screen-card a:not(.bmn-btn) { padding-block: 11px; margin-block: -11px; }
 .ds-toc a { padding-inline: 4px; }
-/* Parties at Home comparison table: on phones the table becomes stacked cards, so its caption
-   must become a plain block too (as a table-caption it shrank to one word per line). */
-@media (max-width: 43.6875em) { .pk-compare caption { display: block; width: auto; } }
 
 /* ==========================================================================
    v3.7 (Oct 2026) — PACKAGE CARD PHOTOS: ONE CLEAN FADE
@@ -1811,9 +1812,10 @@ h1, h2, h3, h4, .bmn-display, .bmn-pkg__name, .bmn-pkg__price, .bmn-price, .bmn-
 .hero-film > span.hero-film__cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: block; padding: var(--sp-4) var(--sp-4) var(--sp-3); font-size: var(--fs-sm); font-weight: 600; line-height: 1.4; color: #fff; background: linear-gradient(transparent, rgba(4,7,22,.75)); text-align: left; text-transform: none; letter-spacing: 0; }
 /* pass 67: at 200% text the film caption (--fs-sm, now 15px on phones) grew to the 4:3 frame's height and its first
    line ran under the "Screen blurred" pill (schools, large events). Under 12.5em, reached only at about 190% text or
-   more on a phone and never at standard text, the 4:3 film frame goes square. Portrait film frames (packages) keep
-   their shape. */
-@media (max-width: 12.5em) { .hero-film.bmn-ph--4x3:not(.is-portrait) { aspect-ratio: 1 / 1; } }
+   more on a phone and never at standard text, the 4:3 film frame goes taller. Portrait film frames (packages) keep
+   their shape. pass 67: 4:5, not square: at 320px with 200% text the caption still ran under the pill in a square
+   frame (schools); 4:5 clears it. */
+@media (max-width: 12.5em) { .hero-film.bmn-ph--4x3:not(.is-portrait) { aspect-ratio: 4 / 5; } }
 /* Print (v3.7): photos are CSS backgrounds or lazy images, which browsers leave blank on paper by default, so
    print drops them rather than leaving empty frames; FAQ answers print open; the footer prints only the
    business details, not the menu. */
@@ -2013,7 +2015,8 @@ h1, h2, h3, .bmn-display { overflow-wrap: break-word; }
 }
 .bmn-nav__brand.has-mark { padding-block: 4px; }
 @media (max-width: 32.5em) { .bmn-nav__brand.has-mark > .bmn-logo-mark { height: 2.75rem; } }
-@media (forced-colors: active) { .bmn-nav__brand.has-mark > .bmn-logo-mark { background: CanvasText; } }
+/* pass 67: the footer's full logo is the same currentColor mask; contrast themes force its background to Canvas, so it vanished. CanvasText, like the header mark */
+@media (forced-colors: active) { .bmn-nav__brand.has-mark > .bmn-logo-mark, .bmn-logo-full { background: CanvasText; } }
 
 /* v3.18 (pass 45): the live site's Sophiie AI enquiry form. Every "[SOPHIIE AI FORM]" slot now holds the real thing:
    the live site's own form ("Book or Request a Quote" at forms.sophiie.ai), opened in the same tab (pass 67: the live
@@ -2527,15 +2530,18 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
      <details class="mfold" open><summary>Show the timeline</summary> ...the block... </details>
    The shared script (assets/js/bmn.js, part 9; it was bmn-mfold-js) closes every .mfold below 44em, opens them
    when the screen widens and before printing, and opens the fold that holds a link's target (#checklist) on load,
-   on hashchange and on same-page link clicks. Write the summary in plain words that say what opens. */
+   on hashchange and on same-page link clicks. Write the summary in plain words that say what opens.
+   pass 67: the +/− is drawn with empty alternative text (content: "+" / "") so screen readers do not add "plus" or
+   "minus" to the summary's name (it already says collapsed or expanded); keep the plain content: "+" first as the
+   fallback for browsers without alt-text support. */
 .mfold > summary { display: none; }
 @media (max-width: 43.6875em) {
   .mfold > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 52px;
     margin-top: var(--sp-4); padding: var(--sp-3) var(--sp-4); border: 1.5px solid var(--border-accent, var(--border)); border-radius: var(--r-md);
     background: var(--surface-raised); color: var(--ink); font-weight: var(--fw-bold); cursor: pointer; list-style: none; }
   .mfold > summary::-webkit-details-marker { display: none; }
-  .mfold > summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: var(--cta-ink); }
-  .mfold[open] > summary::after { content: "\2212"; }
+  .mfold > summary::after { content: "+"; content: "+" / ""; font-size: 1.5rem; line-height: 1; color: var(--cta-ink); }
+  .mfold[open] > summary::after { content: "\2212"; content: "\2212" / ""; }
   .bmn-section--dark .mfold > summary { background: rgba(255,255,255,.06); color: #fff; border-color: var(--border-on-dark, rgba(255,255,255,.3)); }
   .bmn-section--dark .mfold > summary::after { color: var(--accent-on-dark); }
   .mfold[open] > summary { margin-bottom: var(--sp-4); }
@@ -2589,6 +2595,7 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
   :root :is(.home-review, .pd-review, .pk-review) { text-align: left; }
   :root :is(.home-review, .pd-review, .pk-review) blockquote { margin-inline: 0; }
   :root :is(.home-review, .pd-review, .pk-review) + .bmn-grating-row { justify-content: flex-start; }
+  li, figcaption { text-wrap: pretty; }   /* pass 67: as p and FAQ questions. With 15px phone text, 58 list items and captions at 390 ended on one word, the footer's "CBD" on every page among them */
 }
 /* Steps: wherever they stack in one column (under 768px), the 44px disc sits beside the words instead of a 56px disc
    above centred text (corporate's four steps were 659px tall, about 393px now). */
@@ -2672,3 +2679,45 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
    until the web font arrived and the subtitle inside it re-wrapped (CLS 0.017-0.037 on each package page). The em
    values match today's Fraunces widths; no heading changes its line count from 360 to 1440px or in landscape.
    Keep ch for body-font paragraphs. */
+
+/* 6. Very large text on phones (pass 67, review round 5). Measured with the browser's text size at 125-200% and at
+   150% and 200% page zoom on 320-430px phones, with the menu and every fold open. Two tiers, both in em so they follow
+   the reader's text size and never match at the standard 16px: under 19.9375em (319px at 16px, so only a phone with
+   large text or zoom) and under 12.5em (about 190% text or more on a phone). */
+/* The phone menu's package rows were one flex line that could not wrap: the icon tile, the name and description, and
+   the price (flex: none). At 175-200% text the middle column shrank to a few letters and every word broke ("Lux/ury",
+   "C/o/m/p/a/r/e"). The tile is aria-hidden decoration, so it steps aside, and the price drops under the name and
+   description on every row (flex-basis 100%), so the rows stay alike. The desktop dropdown is not touched. */
+@media (max-width: 19.9375em) {
+  .bmn-nav__menu .bmn-nav__ico { display: none; }
+  .bmn-nav__menu .bmn-nav__sub li a { flex-wrap: wrap; row-gap: 2px; }
+  .bmn-nav__menu .bmn-nav__sub .bmn-nav__pk { flex-basis: 100%; }
+}
+/* Under 12.5em the 22em and 19.9375em rules above still left boxes nested two or three deep with rem padding that
+   doubles with the text, 40-56px headings in a 280-330px column, nowrap phrases wider than the screen, and figures
+   that broke inside ("$10" over "0"). Pages with their own boxes add a 12.5em rule beside them. */
+@media (max-width: 12.5em) {
+  /* Figures stay whole: the deposit line stacks each label over its figure, and the ticket stub's $100 gets room. */
+  .stubline { grid-template-columns: minmax(0, 1fr); }
+  .ticket__body, .ticket__stub { padding-inline: var(--sp-4); }
+  .ticket__amount .bmn-price { font-size: 2.25rem; }
+  /* Boxes inside boxes drop one more step of padding (the 22em rules set 1rem), so 24-30px words fit. */
+  .bmn-card, .bmn-pkg__body, .bmn-booking__head, .bmn-booking__body { padding: var(--sp-3); }
+  .bmn-btn, .bmn-btn--lg, .bmn-btn--sm { padding-inline: var(--sp-3); }
+  .bmn-slot { padding: var(--sp-4) var(--sp-3); }
+  .bmn-booking__body .bmn-slot.bmn-sophiie, .bmn-slot.bmn-sophiie { padding: var(--sp-3) var(--sp-2); }
+  .bmn-sophiie__fields li { padding-left: 1rem; }
+  /* Headings one step below the 19.9375em floor (h1 to h3 still larger than body text); FAQ questions (--fs-h4) and
+     their gap beside the icon drop with them. */
+  :root { --fs-display: 1.75rem; --fs-h1: 1.5rem; --fs-h2: 1.25rem; --fs-h3: 1.125rem; --fs-h4: 1rem; }
+  .bmn-faq__q { gap: var(--sp-3); }
+  /* A nowrap phrase wider than the line (schools' "movie-night" heading) made the page wider than the screen and was
+     cut off. As an inline-block capped at the line it still moves to a new line whole, and wraps inside only when it
+     must (the same pattern as .ticket__label .bmn-nowrap under 22em). */
+  .bmn-nowrap { display: inline-block; max-width: 100%; white-space: normal; }
+  /* Film frames tall enough for their labels: the featured film (home's Platinum feature, the Platinum hero) cut
+     "Play video" in its 16:9 frame, and Cushioned Comfort's phone hero film (16:9 in its page CSS; the one .hero-film
+     inside a .pd-hero) cut the first line of its caption. */
+  .bmn-vid--feature .bmn-vid__link { aspect-ratio: 1 / 1; }
+  .pd-hero .pd-hero__grid .bmn-ph.hero-film { aspect-ratio: 4 / 3; }
+}

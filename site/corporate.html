@@ -191,36 +191,7 @@
 <style>
 /* ---------- Page-specific styles (corporate.html) ---------- */
 /* Palette note: navy, red, page and body plus neutrals only. No warm accent anywhere on this page. */
-/* Mobile nav toggle + panel */
-.bmn-nav__toggle {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px; border: 1.5px solid var(--border-strong); border-radius: var(--r-md);
-  background: transparent; color: var(--ink); cursor: pointer; padding: 0;
-}
-.bmn-nav__toggle svg { width: 22px; height: 22px; }
-.bmn-nav__toggle .ico-close { display: none; }
-.bmn-nav__toggle[aria-expanded="true"] .ico-open { display: none; }
-.bmn-nav__toggle[aria-expanded="true"] .ico-close { display: block; }
-@media (min-width: 62.5em) { .bmn-nav__toggle { display: none; } }
-.bmn-nav__menu {
-  display: none; border-top: 1px solid var(--border);
-  background: var(--surface); padding: var(--sp-3) 0 var(--sp-4);
-}
-.bmn-nav__menu[data-open="true"] { display: block; }
-@media (min-width: 62.5em) { .bmn-nav__menu { display: none !important; } }
-.bmn-nav__menu a {
-  display: flex; align-items: center; min-height: 48px;
-  padding: 0 var(--gutter); color: var(--ink); text-decoration: none; font-weight: var(--fw-med);
-}
-.bmn-nav__menu a[aria-current="page"] { color: var(--cta-ink); }
-.bmn-nav__menu .bmn-btn { margin: var(--sp-3) var(--gutter) 0; }
-.bmn-nav__menu .nav-quiet { color: var(--ink-muted); font-weight: var(--fw-body); }
-/* Two-lane nav: parties and schools are primary destinations; corporate is present but quieter. */
-.bmn-nav__links .nav-quiet { color: var(--ink-muted); font-weight: var(--fw-body); }
-.bmn-nav__links .nav-quiet[aria-current="page"] { color: var(--ink); }
-/* The nav CTA does not fit beside the brand and hamburger on narrow phones; the sticky bar covers it there. */
-.bmn-nav__cta { display: none; }
-@media (min-width: 40em) { .bmn-nav__cta { display: inline-flex; } }
+/* pass 67: the menu button, menu panel and header button are styled in design-system.css (MOBILE NAV) */
 
 /* Hero */
 .hero { position: relative; overflow: hidden; background: var(--navy-900); }
@@ -242,6 +213,7 @@
 }
 .hero__years b { font-size: 2.5rem; font-weight: var(--fw-max); line-height: 1; color: #fff; letter-spacing: -.02em; }
 .hero__years span { font-size: var(--fs-sm); color: var(--ink-on-dark-muted); }
+.hero__years b { flex: none; }   /* pass 67: the figure keeps its width and the caption beside it wraps; as a shrinkable flex item "10" broke into "1" over "0" on a 320px phone, and on every phone at 125% text */
 
 /* Event types */
 .events { display: grid; gap: var(--sp-4); }
@@ -332,6 +304,10 @@
 .calc > .mfold > summary, .committee > .mfold > summary { margin: var(--sp-4); }
 @media (max-width: 22em) { .calc > .mfold > summary, .committee > .mfold > summary { margin: var(--sp-3); } }   /* pass 67: "Show the summary" broke as "summa/ry" at 200% text */
 @media (max-width: 22em) { .committee__head, .committee__body { padding: var(--sp-4); } }   /* pass 67: at 200% text the 48px sides broke 'Copy summar/y' and 'Organisati/on'; 1rem, as .bmn-card in design-system.css v3.15 */
+/* pass 67: about 190% text or more (under 12.5em, as design-system.css v3.28 section 6): the event cards' 24px sides,
+   the tick list's 1.75em indent and the 18px card headings broke words inside ("appreciation", "community",
+   "Approximate"); one step less of each */
+@media (max-width: 12.5em) { .event__body { padding-inline: var(--sp-4); } .check li { padding-left: 1.25em; } .event__body h3 { font-size: 1rem; } }
 /* pass 47: on phones these card sets are a row you swipe, one and a bit cards wide */
 @media (max-width: 39.99em) {
   div.events, div.addons { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; gap: var(--sp-3);

@@ -192,29 +192,7 @@
 <style>
   /* ---------- Page-specific styles: Parties at Home overview ---------- */
 
-  /* Nav: two-lane weighting. Parties and Schools are the primary destinations; Corporate is quieter. */
-  .bmn-nav__links a.is-primary { font-weight: var(--fw-bold); color: var(--ink); }
-  .bmn-nav__links a.is-quiet { color: var(--ink-muted); font-size: var(--fs-sm); }
-  .bmn-nav__toggle {
-    display: inline-flex; align-items: center; justify-content: center; margin-left: auto;
-    width: 44px; height: 44px; border: 1.5px solid var(--border-strong); border-radius: var(--r-md);
-    background: transparent; color: var(--ink); cursor: pointer; padding: 0;
-  }
-  .bmn-nav__toggle svg { width: 22px; height: 22px; }
-  .bmn-nav__toggle .ico-close { display: none; }
-  .bmn-nav__toggle[aria-expanded="true"] .ico-open { display: none; }
-  .bmn-nav__toggle[aria-expanded="true"] .ico-close { display: block; }
-  @media (min-width: 62.5em) { .bmn-nav__toggle { display: none; } }
-  .bmn-nav__menu { display: none; border-top: 1px solid var(--border); background: var(--surface); padding: var(--sp-3) 0 var(--sp-4); }
-  .bmn-nav__menu[data-open="true"] { display: block; }
-  @media (min-width: 62.5em) { .bmn-nav__menu { display: none !important; } }
-  .bmn-nav__menu a { display: flex; align-items: center; min-height: 48px; padding: 0 var(--gutter); color: var(--ink); text-decoration: none; font-weight: var(--fw-med); }
-  .bmn-nav__menu a.is-primary { font-weight: var(--fw-bold); }
-  .bmn-nav__menu a.is-quiet { color: var(--ink-muted); font-size: var(--fs-sm); }
-  .bmn-nav__menu a[aria-current="page"] { color: var(--cta-ink); }
-  .bmn-nav__menu .bmn-btn { margin: var(--sp-3) var(--gutter) 0; }
-  .bmn-nav__cta { display: none; }
-  @media (min-width: 40em) { .bmn-nav__cta { display: inline-flex; } }
+  /* pass 67: the menu button, menu panel and header button are styled in design-system.css (MOBILE NAV) */
 
   /* Hero */
   .pk-hero { position: relative; overflow: hidden; }
@@ -327,8 +305,8 @@
   .pk-faq details { border-bottom: 1px solid var(--border); }
   .pk-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); padding: var(--sp-4) 0; min-height: 52px; font-family: var(--font-display); font-weight: var(--fw-bold); color: var(--ink); text-wrap: pretty; }   /* pass 67: same as .bmn-faq__q, no one-word last line */
   .pk-faq summary::-webkit-details-marker { display: none; }
-  .pk-faq summary::after { content: "+"; flex: none; width: 28px; height: 28px; display: grid; place-content: center; border-radius: var(--r-pill); background: var(--navy-050); color: var(--navy-700); font-weight: var(--fw-max); }
-  .pk-faq details[open] summary::after { content: "\2013"; }
+  .pk-faq summary::after { content: "+"; content: "+" / ""; flex: none; width: 28px; height: 28px; display: grid; place-content: center; border-radius: var(--r-pill); background: var(--navy-050); color: var(--navy-700); font-weight: var(--fw-max); }   /* pass 67: empty alt text, so each question is read without "plus" */
+  .pk-faq details[open] summary::after { content: "\2013"; content: "\2013" / ""; }
   .pk-faq details p { padding-bottom: var(--sp-4); }
 
   [hidden] { display: none !important; }
@@ -1061,6 +1039,9 @@
 @media (max-width: 19.9375em) {
   .pk-hero__from strong { font-size: 1.75rem; }
 }
+/* pass 67: about 190% text or more (under 12.5em, as design-system.css v3.28 section 6): the two lane boxes' 24px sides
+   broke "Organising" inside the word; one step less */
+@media (max-width: 12.5em) { .pk-lane { padding: var(--sp-4); } }
 /* pass 67: on phones the checklist's fold row sits right under the heading block, and each tick-box line is a 44px
    tall target (a one-line label was 24px at 430px): the padding is cancelled by the negative margin, and the wider
    gap keeps neighbouring targets apart. Screen only: print keeps its own spacing. */

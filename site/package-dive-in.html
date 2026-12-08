@@ -293,6 +293,9 @@
 .pd-provide ul { margin: 0; padding-left: 1.2em; font-size: var(--fs-sm); }
 .pd-provide li { margin-bottom: var(--sp-2); }
 .pd-provide p { font-size: var(--fs-sm); margin: var(--sp-3) 0 0; }
+/* pass 67: about 190% text or more (under 12.5em, as design-system.css v3.28 section 6) the box's 24px sides broke
+   "streaming" and "reasonably" inside the word; one step less */
+@media (max-width: 12.5em) { .pd-provide { padding: var(--sp-4) var(--sp-3); } }
 
 /* Add-ons: a price list, not photo cards */
 .pd-addons { display: grid; gap: var(--sp-3); }

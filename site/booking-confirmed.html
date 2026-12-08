@@ -143,6 +143,10 @@
 .extras { margin-top: var(--sp-5); }
 .extras ul { list-style: none; margin: 0 0 var(--sp-3); padding: 0; border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; }
 .extras li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--border); font-size: var(--fs-sm); color: var(--ink-body); }
+/* pass 67: about 190% text or more (under 12.5em, as design-system.css v3.28 section 6) the name and price shared too
+   little width and broke inside words ("Platinum)", "Popcorn", "machine"); each price sits under its name, on every row
+   alike (a wrapping row would drop some prices and not others) */
+@media (max-width: 12.5em) { .extras li { flex-direction: column; gap: var(--sp-1); } }
 .extras li:last-child { border-bottom: 0; }
 .extras li b { color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .extras__acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-3); }

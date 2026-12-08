@@ -91,6 +91,7 @@
    is in: .bmn-review-note { display: none; }. Until then they stay visible on purpose. */
   .tc-src { display: inline-block; margin-left: .35em; padding: 1px 8px; border-radius: 999px; font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .04em; color: var(--ink-accent); background: color-mix(in srgb, var(--ink-accent) 10%, transparent); vertical-align: 1px; white-space: nowrap; }
 @media (max-width: 47.9375em) { .tc-src { font-size: .8125rem; } }   /* pass 67: the tags were 12px on phones */
+@media (max-width: 19.9375em) { .tc-src { white-space: normal; max-width: 100%; } }   /* pass 67: at 200% text the nowrap tag "From the current T&Cs" was wider than a 320px phone, so the page grew sideways and the tag was cut off; it may wrap now, only when it is wider than the line */
 </style>
 </head>
 <body>

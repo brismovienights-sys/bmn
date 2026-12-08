@@ -289,6 +289,9 @@
   .bk-pick__flag, .bk-pick__tag { margin-left: 0; }
   .bk-pick__more { padding-left: 0; }
 }
+/* pass 67: once a package is picked, the summary's label and figure shared one row that could not wrap, so at large
+   text the figure shrank and broke ("$45" over "0"); the figure now drops under its label instead */
+@media (max-width: 19.9375em) { .bk-sum div { flex-wrap: wrap; } }
 /* pass 48: popularity flag, and the next step once a package is chosen */
 .bk-pick__flag { justify-self: start; margin-bottom: var(--sp-1); }
 .bk-next { margin-top: var(--sp-4); padding: var(--sp-4); border-radius: var(--r-md); background: var(--surface-sunken); border: 1px solid var(--border); display: grid; gap: var(--sp-3); }

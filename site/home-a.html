@@ -570,7 +570,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 #parties { padding-block: var(--sp-8) var(--sp-7); }
 @media (min-width: 48em) { #parties { padding-block: var(--sp-9) var(--sp-8); } }
 .feature {
-  display: grid; gap: 0; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; overflow: hidden;   /* pass 67: one column that never outgrows the card; the implicit track took the headings' min-content at 200% text and ran past it, cutting off the film, the list and the button */
   background: var(--surface-raised); border: 2px solid var(--navy-700); border-radius: var(--r-lg);
   box-shadow: var(--edge-light), var(--shadow-lg), var(--glow-navy);
   margin-bottom: var(--sp-6);
@@ -838,6 +838,14 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 @media (max-width: 19.9375em) {
   .hero .bmn-display { font-size: 2rem; }
   .also a { flex-wrap: wrap; }
+}
+/* pass 67: about 190% text or more (under 12.5em, as design-system.css v3.28 section 6, whose heading tokens this
+   page's own headline size overrides): the headline takes 1.75rem, and the quote panels and the Platinum feature
+   drop a padding step, so "committee", "headcount" and the feature's words stay whole */
+@media (max-width: 12.5em) {
+  .hero .bmn-display { font-size: 1.75rem; }
+  .quote-panel__head, .quote-panel__body { padding: var(--sp-4); }
+  .feature__body { padding: var(--sp-3); }
 }
 </style>
 </head>
