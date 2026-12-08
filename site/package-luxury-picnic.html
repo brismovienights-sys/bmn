@@ -286,6 +286,10 @@
 @media (min-width: 43.75em) { .pd-addons { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 68.75em) { .pd-addons { grid-template-columns: repeat(3, 1fr); } }
 .pd-addon { display: grid; grid-template-columns: 1fr auto; gap: var(--sp-1) var(--sp-4); align-items: baseline; padding: var(--sp-4) var(--sp-5); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-md); min-width: 0; }
+/* pass 67: an add-on box takes the same padding step as the cards and the ticket at large text (never at the standard 16px),
+   so 'Electric heated throw blankets' no longer runs one word a line */
+@media (max-width: 19.9375em) { .pd-addon { padding-inline: var(--sp-4); } }
+@media (max-width: 12.5em) { .pd-addon { padding-inline: var(--sp-3); } }
 .pd-addon h3 { font-size: 1.0625rem; margin: 0; }
 .pd-addon__price { font-family: var(--font-display); font-weight: var(--fw-max); font-size: 1.25rem; color: var(--ink); letter-spacing: -.01em; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pd-addon p { grid-column: 1 / -1; margin: 0; font-size: var(--fs-sm); color: var(--ink-body); }
@@ -354,6 +358,9 @@
 .pd-hero h1 .pd-h1-sub, h1 .pd-h1-sub { display: block; margin-top: var(--sp-2); font-family: var(--font-body); font-size: var(--fs-lead, 1.125rem); font-weight: 600; letter-spacing: 0; line-height: 1.4; color: var(--ink-on-dark-muted); text-wrap: balance; }
 /* pass 48: the buttons now come before the chips */
 .pd-hero .bmn-btn-row { margin-bottom: var(--sp-5); }
+/* pass 67: in the two-column hero the two buttons need 521px in Source Sans 3 but the column is at most 517px, so they stack;
+   the fallback face is 7px narrower and kept them on one row, so the hero jumped 72px when the font arrived. Stack them from the start. */
+@media (min-width: 56.25em) { .pd-hero .bmn-btn-row { flex-direction: column; align-items: flex-start; } }
 .pd-hero__facts { margin-bottom: 0; }
 /* pass 48: less air above the hero */
 @media (min-width: 48em) { .bmn-section.pd-hero { padding-top: var(--sp-7); } }
@@ -548,7 +555,7 @@
           <li>The movie: a streaming login, a Blu-ray or a USB</li>
           
         </ul>
-        <p>Not sure it will fit? Send a photo of the space to <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a> and we will tell you whether it fits. <a href="packages.html#checklist">The host checklist</a> has it all on one page.</p>
+        <p>Not sure it will fit? Send a photo of the space to <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a> and we will tell you whether it fits. <a href="packages.html#checklist">The host checklist</a> has it all on one page.</p>
       </div>
     </div>
   </div>
@@ -677,7 +684,7 @@
           <div><dt>Deposit</dt><dd>$100 holds the date. Balance due 48 hours before the event.</dd></div>
           <div><dt>Included</dt><dd>Delivery, set-up and pack-down.</dd></div>
           <div><dt>Travel</dt><dd>No travel fee within a 20-minute drive of the Brisbane CBD.</dd></div>
-          <div><dt>Questions</dt><dd class="pd-reach"><a href="tel:1800560823">1800 560 823</a><span class="pd-reach__sep" aria-hidden="true"> &middot; </span><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr>brisbanemovienights.com.au</span></a></dd></div>
+          <div><dt>Questions</dt><dd class="pd-reach"><a href="tel:1800560823">1800 560 823</a><span class="pd-reach__sep" aria-hidden="true"> &middot; </span><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr>brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a></dd></div>
         </dl>
       </div>
     </div>
@@ -790,7 +797,7 @@
         <span class="bmn-logo-full" aria-hidden="true"></span>
         <h2 class="bmn-footer__h">Brisbane Movie Nights</h2>
         <p>Brisbane’s Popup Cinema Experts. Outdoor and indoor pop-up cinema hire for parties at home, schools and OSHC, and corporate events. We do all the work, including delivery, set-up and pack-down.</p>
-        <p><a href="tel:1800560823">1800 560 823</a><br><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a></p>
+        <p><a href="tel:1800560823">1800 560 823</a><br><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a></p>
         <ul class="bmn-social" aria-label="Brisbane Movie Nights on social media"><li><a href="https://www.instagram.com/brisbane_movie_nights/" target="_blank" rel="noopener">Instagram<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.facebook.com/brisbanemovienights/" target="_blank" rel="noopener">Facebook<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.youtube.com/channel/UC9vPgnKaU8J4iyx1QvZbd3A/videos" target="_blank" rel="noopener">YouTube<span class="bmn-sr"> (opens in a new tab)</span></a></li></ul>
       </div>
       <div>

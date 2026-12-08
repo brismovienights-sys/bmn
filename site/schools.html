@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>School &amp; OSHC Movie Night Hire | Brisbane Movie Nights</title>
-<!-- pass 67: no video poster attribute (it ignores media queries, so phones fetched the 1,280 px photo first); preload the photo each width paints -->
-<link rel="preload" as="image" href="assets/photos/school-oval-poster-sm.jpg" media="(max-width: 47.5em)" fetchpriority="high">
+<!-- pass 67: no video poster attribute (it ignores media queries, so phones fetched the 1,280 px photo first); preload the photo
+     only where the film is on the first screen (upright from 35em, and the desktop file from 47.5625em). On phones, upright or
+     on their side, it starts below the first screen, and a high-priority preload there only delayed first paint. -->
+<link rel="preload" as="image" href="assets/photos/school-oval-poster-sm.jpg" media="(min-width: 35em) and (max-width: 47.5em) and (orientation: portrait)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/photos/school-oval-poster.jpg" media="(min-width: 47.5625em)" fetchpriority="high">
   <link rel="canonical" href="https://brisbanemovienights.com.au/school-packages/">
   <meta property="og:type" content="website">
@@ -1087,6 +1089,7 @@
   .planner__list input { accent-color: #000; }
   body.bmn-print-planner > *:not(main), body.bmn-print-planner main > *:not(#planner) { display: none !important; }
   body.bmn-print-planner #planner { padding: 0 !important; }
+  .calc__out { background: #fff !important; border-top: 1px solid #999; } .calc__out, .calc__out * { color: #000 !important; }   /* pass 67: the navy figures panel printed its figures #ABABAB with background graphics off */
 }
 /* pass 35: 200% text on a phone */
 @media (max-width: 22em) {
@@ -1100,7 +1103,9 @@
 }
 /* pass 67: when a row wraps (175% text and up), its figure sat 21-24px under its own label but 14-16px above the next
    label, so it read as the next row's figure. A wrapped figure now sits right under its label and rows stand further apart. */
-@media (max-width: 19.9375em) { .calc__out div { row-gap: 0; } .calc__out dl { gap: var(--sp-3); } }
+@media (max-width: 19.9375em) { .calc__out div { row-gap: 0; } .calc__out dl { gap: var(--sp-3); }
+  .calc__head, .calc__body { padding: var(--sp-4); }   /* pass 67: the calculator takes the same padding step as the committee box beside it (1rem), so their text edges line up at large text */
+}
 /* pass 67: about 190% text or more (under 12.5em, as design-system.css v3.28 section 6): the figures panel's 24px
    sides, the tick lists' 1.75em indent and the 17px fork labels broke words inside ("$4,900", "programming",
    "Programming"); one step less of each */
@@ -1153,7 +1158,7 @@
 <li><b>Credits</b> We pack everything down and leave the oval as we found it. You lock the gate and count the takings.</li>
 </ol>
 </div>
-</div><p class="planner__note">We bring the screen, projector, speakers and seating, deliver and set up, send a crew member to run the screening, and pack it all down. Popcorn, fairy floss, extra front-row seating and sponsor slides can go on the quote. Questions: <a href="tel:1800560823">1800 560 823</a> or <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a>.</p></details>
+</div><p class="planner__note">We bring the screen, projector, speakers and seating, deliver and set up, send a crew member to run the screening, and pack it all down. Popcorn, fairy floss, extra front-row seating and sponsor slides can go on the quote. Questions: <a href="tel:1800560823">1800 560 823</a> or <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a>.</p></details>
 
 
 </div>
@@ -1285,7 +1290,7 @@
 <div><dt>Timeline</dt><dd>Quote now. Committee approval 8 to 10 weeks out. Date and film confirmed 6 weeks out. Tickets and sponsors 4 weeks out. Run sheet and volunteer roster the week of the event.</dd></div>
 <div><dt>Decision required</dt><dd>Approve the event in principle, the preferred date (and a backup), the ticket price and the stall plan. Authorise the coordinator to confirm the booking on receipt of the itemised quote.</dd></div>
 <div><dt>Staff screening</dt><dd>All crew hold current Blue Cards (Queensland Working with Children Check). Card numbers are supplied with the quote.</dd></div>
-<div><dt>Contact</dt><dd>1800 560 823 · <span class="bmn-email">hello@brisbanemovienights.com.au</span></dd></div>
+<div><dt>Contact</dt><dd>1800 560 823 · <span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></dd></div>
 </dl>
 <!-- Insurance is not mentioned on the site (owner, 4 Oct 2026). Blue Cards confirmed by the owner. -->
 <p aria-live="polite" class="committee__copied" id="copy-status"></p>
@@ -1352,7 +1357,7 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><strong>No obligation.</strong> A quote is a quote. Take it to the committee and come back when you are ready.</div></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Everything itemised.</strong> Screen, seating, crew, add-ons and any travel fee, listed line by line so it drops straight into the calculator above.</div></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Dates in mind?</strong> Give us two or three and we will tell you which are open.</div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Prefer to talk?</strong> Call <a href="tel:1800560823">1800 560 823</a> or email <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a>.</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><div><strong>Prefer to talk?</strong> Call <a href="tel:1800560823">1800 560 823</a> or email <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a>.</div></li>
         </ul>
       </div>
       <div class="bmn-booking" id="quote" data-stickybar-hide>
@@ -1491,7 +1496,7 @@
         <span class="bmn-logo-full" aria-hidden="true"></span>
         <h2 class="bmn-footer__h">Brisbane Movie Nights</h2>
         <p>Brisbane’s Popup Cinema Experts. Outdoor and indoor pop-up cinema hire for parties at home, schools and OSHC, and corporate events. We do all the work, including delivery, set-up and pack-down.</p>
-        <p><a href="tel:1800560823">1800 560 823</a><br><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a></p>
+        <p><a href="tel:1800560823">1800 560 823</a><br><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a></p>
         <ul class="bmn-social" aria-label="Brisbane Movie Nights on social media"><li><a href="https://www.instagram.com/brisbane_movie_nights/" target="_blank" rel="noopener">Instagram<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.facebook.com/brisbanemovienights/" target="_blank" rel="noopener">Facebook<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.youtube.com/channel/UC9vPgnKaU8J4iyx1QvZbd3A/videos" target="_blank" rel="noopener">YouTube<span class="bmn-sr"> (opens in a new tab)</span></a></li></ul>
       </div>
       <div>

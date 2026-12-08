@@ -140,6 +140,7 @@
 .direct b { display: block; font-size: 1.0625rem; }
 .direct span { display: block; font-size: var(--fs-sm); color: var(--ink-on-dark-muted); }
 .direct .wrap { overflow-wrap: anywhere; text-align: left; }   /* pass 67: "Call us" sat centred under a left-aligned number */
+.direct .bmn-email .bmn-wbr { display: inline; }   /* pass 67: the tile's address sits on its own line, so its break points (design-system.css) change nothing until it stops fitting; at 125% text on a 430px phone it split "...com.a / u" */
 /* pass 67: at 175-200% text the 26px icon, its gap and 1.5rem sides left the number too little room ("1800 560 / 823") and the
    email five lines. One step less side padding and gap under 19.9375em; under 12.5em the icon goes above the words. */
 @media (max-width: 19.9375em) { .direct a { padding-inline: var(--sp-4); gap: var(--sp-3); } }
@@ -341,7 +342,7 @@
       </a>
       <a href="mailto:hello@brisbanemovienights.com.au">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-        <span class="wrap"><b><span class="bmn-email">hello@brisbanemovienights.com.au</span></b><span>Email us</span></span>
+        <span class="wrap"><b><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></b><span>Email us</span></span>
       </a>
     </div>
     <div class="bmn-callus" id="sophiie-call" data-integration="sophiie-call"></div>
@@ -516,7 +517,7 @@
       </div>
       <div class="bmn-card">
         <h3>Email</h3>
-        <p><a class="bmn-tap" href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a></p>
+        <p><a class="bmn-tap" href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a></p>
       </div>
       <div class="bmn-card">
         <h3>Business</h3>
@@ -539,7 +540,7 @@
         <span class="bmn-logo-full" aria-hidden="true"></span>
         <h2 class="bmn-footer__h">Brisbane Movie Nights</h2>
         <p>Brisbane’s Popup Cinema Experts. Outdoor and indoor pop-up cinema hire for parties at home, schools and OSHC, and corporate events. We do all the work, including delivery, set-up and pack-down.</p>
-        <p><a href="tel:1800560823">1800 560 823</a><br><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a></p>
+        <p><a href="tel:1800560823">1800 560 823</a><br><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a></p>
         <ul class="bmn-social" aria-label="Brisbane Movie Nights on social media"><li><a href="https://www.instagram.com/brisbane_movie_nights/" target="_blank" rel="noopener">Instagram<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.facebook.com/brisbanemovienights/" target="_blank" rel="noopener">Facebook<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.youtube.com/channel/UC9vPgnKaU8J4iyx1QvZbd3A/videos" target="_blank" rel="noopener">YouTube<span class="bmn-sr"> (opens in a new tab)</span></a></li></ul>
       </div>
       <div>

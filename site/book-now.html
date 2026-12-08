@@ -187,6 +187,7 @@
    the flag and the line under it (aria-describedby): 20 to 40 characters instead of 121 to 174. */
 .bk-picks { display: grid; gap: var(--sp-3); margin: 0; padding: 0; border: 0; min-width: 0; }
 .bk-picks legend { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: 1.0625rem; color: var(--ink); margin-bottom: var(--sp-3); padding: 0; }
+.bk-picks legend h2 { font: inherit; letter-spacing: inherit; margin: 0; }   /* pass 67: the step 1 heading looks exactly as the legend did */
 .bk-pick {
   position: relative; border: 1.5px solid var(--border-strong); border-radius: var(--r-lg); background: var(--surface-raised);
   transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
@@ -413,8 +414,10 @@
     <div class="bk-grid">
       <div class="bk-pickcol">
         <form id="pick-form">
+          <!-- pass 67: step 1 is an h2 inside the legend, like "2. Reserve your date", so moving by headings no longer skips the
+               package cards. The radio group keeps the legend as its name. Keep the heading inside the legend in the build. -->
           <fieldset class="bk-picks">
-            <legend>1. Choose a package</legend>
+            <legend><h2 class="bk-picks__h">1. Choose a package</h2></legend>
       <div class="bk-pick">
         <label class="bk-pick__label">
           <input type="radio" name="pkg" value="Luxury Big Bed" data-price="$550" aria-labelledby="bk-n1 bk-p1" aria-describedby="bk-f1 bk-t1">
@@ -602,7 +605,7 @@
         <span class="bmn-logo-full" aria-hidden="true"></span>
         <h2 class="bmn-footer__h">Brisbane Movie Nights</h2>
         <p>Brisbane’s Popup Cinema Experts. Outdoor and indoor pop-up cinema hire for parties at home, schools and OSHC, and corporate events. We do all the work, including delivery, set-up and pack-down.</p>
-        <p><a href="tel:1800560823">1800 560 823</a><br><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a></p>
+        <p><a href="tel:1800560823">1800 560 823</a><br><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a></p>
         <ul class="bmn-social" aria-label="Brisbane Movie Nights on social media"><li><a href="https://www.instagram.com/brisbane_movie_nights/" target="_blank" rel="noopener">Instagram<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.facebook.com/brisbanemovienights/" target="_blank" rel="noopener">Facebook<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.youtube.com/channel/UC9vPgnKaU8J4iyx1QvZbd3A/videos" target="_blank" rel="noopener">YouTube<span class="bmn-sr"> (opens in a new tab)</span></a></li></ul>
       </div>
       <div>

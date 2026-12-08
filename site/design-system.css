@@ -1771,8 +1771,10 @@ h1, h2, h3, h4, .bmn-display, .bmn-pkg__name, .bmn-pkg__price, .bmn-price, .bmn-
 @media print {
   .bmn-nav, .bmn-stickybar, .bmn-skip, .bmn-btn, .bmn-btn-row, video, .bmn-bgvideo, .bmn-lightbox, .tc-toc { display: none !important; }
   body { background: #fff !important; color: #000 !important; font-size: 11pt; }
-  .bmn-section, .bmn-section--dark, .hero, .bmn-footer { background: #fff !important; color: #000 !important; padding-block: 12pt !important; }
-  .bmn-section--dark *, .hero *, .bmn-footer * { color: #000 !important; text-shadow: none !important; }
+  /* pass 67: and the navy bands that opt in with .bmn-on-dark (schools' OSHC band), whose headings printed white on white;
+     whitened and inked together, so an opted-in band that is not a .bmn-section is covered too */
+  .bmn-section, .bmn-section--dark, .bmn-on-dark, .hero, .bmn-footer { background: #fff !important; color: #000 !important; padding-block: 12pt !important; }
+  .bmn-section--dark *, .bmn-on-dark *, .hero *, .bmn-footer * { color: #000 !important; text-shadow: none !important; }
   a { color: #000 !important; text-decoration: underline; }
   .tc-clause, .bmn-faq details, figure { break-inside: avoid; }
   details:not(.mfold) > *:not(summary) { display: block !important; }   /* v3.20: not the phone fold-outs, whose grids must stay grids */
@@ -1959,6 +1961,14 @@ html { scroll-padding-top: max(88px, 3.5rem); }   /* pass 67: grows with the tex
    break anywhere (every visible copy is wrapped in .bmn-email by the build), and the footer's single column can
    shrink below its longest word. */
 a[href^="mailto:"], .bmn-email { overflow-wrap: anywhere; }
+/* pass 67: on its own, overflow-wrap broke the address at whatever letter met the edge ("...com.a / u",
+   "...movieni / ghts.com.au"). It now breaks after the @, between brisbane and movienights, and before .com.au:
+     <span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span>
+   (the package tickets keep a plain <wbr> after the @, which 430px phones use at standard size). These break points
+   apply only on a phone with large text or zoom (under 19.9375em, never at the standard 16px), so wrapping at standard
+   size is unchanged. WordPress: print the address from one helper so every copy carries them. */
+.bmn-email .bmn-wbr { display: none; }
+@media (max-width: 19.9375em) { .bmn-email .bmn-wbr { display: inline; } }
 @media (max-width: 43.6875em) { .bmn-footer__grid { grid-template-columns: minmax(0, 1fr); } }
 /* The sticky booking bar: its button never wrapped, so "Request a corporate quote" at large text pushed the bar
    (and the page) to 449px. When the screen is narrow for the text size (under 22em: 352px at standard size, any
@@ -2272,6 +2282,7 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
 :root { --n-500: #474C5E; --cta-ink: #9E0000; --red-250: #FF8F8F; --ink-on-dark-muted: #BCC3E0; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink-muted: #B0B7D6; --cta-ink: var(--red-250); --ink-on-dark-muted: #BCC3E0; } }
 :root[data-theme="dark"] { --ink-muted: #B0B7D6; --cta-ink: var(--red-250); --ink-on-dark-muted: #BCC3E0; }
+@media print { :root { --ink-on-dark-muted: #333; } }   /* pass 67: the PRINT block's remap of this token sits above v3.23 and lost to it, so muted text on the booking heads printed #BCC3E0 */
 
 /* ==========================================================================
    v3.24 — no jump when the web fonts arrive (pass 56). On a slow phone the page first paints in a fallback font
@@ -2340,7 +2351,7 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
   /* pass 67: the short price line (.lane__s) on the chosen lane takes HighlightText too */
   :root .lane:has(input:checked) :is(.lane__t, .lane__d, .lane__s, .lane__i), :root .lane.is-on :is(.lane__t, .lane__d, .lane__s, .lane__i) { color: HighlightText !important; }
   :root .lane:has(input:checked)::after, :root .lane.is-on::after { background: HighlightText !important; }
-  .lane { background-color: Canvas; }   /* the see-through fill would keep its alpha over the hero photo */
+  :root .lane, :root .lane:hover { background-color: Canvas; }   /* pass 67: :root, as the rules above: home's .lane and .lane:hover fills are in its own <style>, after this file, so the plain .lane rule never applied and the see-through fill kept its alpha over the hero photo */
   /* pass 67: Book Now's chosen card: Highlight round the whole card (.bk-pick__body is now its inside) */
   :root .bk-pick:has(input:checked) { border: 3px solid Highlight !important; }
   @supports not selector(:has(*)) { :root .bk-pick input:checked + .bk-pick__body { border: 3px solid Highlight !important; } }
@@ -2520,7 +2531,7 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
    .stub__tear, .stub__body. */
 .stub { background: var(--surface-raised); color: var(--ink-body); border-radius: var(--r-lg); box-shadow: 0 30px 80px rgba(0,0,0,.45); overflow: hidden; max-width: 440px; width: 100%; justify-self: center; }
 .stub__top { background: var(--navy-700); color: #fff; padding: var(--sp-5); display: grid; grid-template-columns: 1fr auto; gap: var(--sp-3); align-items: end; }
-@media (max-width: 22em) { .stub__top { grid-template-columns: 1fr; align-items: start; padding: var(--sp-4); } .stub__body { padding: var(--sp-4); } }   /* pass 35: 200% text on a phone */
+@media (max-width: 22em) { .stub__top { grid-template-columns: 1fr; align-items: start; padding: var(--sp-4); } }   /* pass 35: 200% text on a phone (pass 67: the .stub__body rule that sat here never applied, as the base rule below comes later; it is now under the base rule) */
 .stub__label { display: block; font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .14em; text-transform: uppercase; color: var(--navy-100); margin-bottom: var(--sp-1); }
 .stub .stub__title { font-family: var(--font-display); font-weight: var(--fw-max); font-size: var(--fs-h3); line-height: 1.1; color: #fff; margin: 0; }
 .stub__amt { text-align: right; font-family: var(--font-display); font-weight: var(--fw-max); font-size: 2.25rem; line-height: 1; color: #fff; }
@@ -2528,6 +2539,9 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
 .stub__tear { border-top: 2px dashed var(--border-strong); margin: 0 var(--sp-4); padding-top: var(--sp-3); text-align: center; }
 .stub__tear span { display: inline-block; padding: 2px var(--sp-3); border-radius: var(--r-pill); background: var(--surface-sunken); color: var(--ink-accent); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .08em; text-transform: uppercase; }
 .stub__body { padding: var(--sp-4) var(--sp-5) var(--sp-5); font-size: var(--fs-sm); }
+/* pass 67: the stub's body takes the same padding step as its top, so their text edges line up at large text
+   (under 19.9375em, never at the standard 16px; between 19.9375em and 22em it stays 0.5rem further in, as before) */
+@media (max-width: 19.9375em) { .stub__body { padding: var(--sp-4); } }
 .stub .stub__body p { margin: 0; color: var(--ink-body); }
 
 /* The phone fold (.mfold), from schools and corporate (pass 47): a long reference block (a table, a calculator, a
@@ -2703,6 +2717,10 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
    turned the pill into a circle or an oval. A 2em radius still rounds a one-line button fully and a two-line one almost
    fully, so mainly the three-line buttons change: rounded rectangles. */
 @media (max-width: 19.9375em) { .bmn-btn { border-radius: 2em; } }
+/* pass 67: strips take the same padding step as the card body they close, so text edges line up at large text: the
+   booking card's reassure strip here (the body is 1rem from the 22em rules), the ticket's fine print and secure line
+   and the reassure strip again under 12.5em, below */
+@media (max-width: 19.9375em) { .bmn-booking__reassure { padding-inline: var(--sp-4); } }
 /* Under 12.5em the 22em and 19.9375em rules above still left boxes nested two or three deep with rem padding that
    doubles with the text, 40-56px headings in a 280-330px column, nowrap phrases wider than the screen, and figures
    that broke inside ("$10" over "0"). Pages with their own boxes add a 12.5em rule beside them. */
@@ -2710,9 +2728,11 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
   /* Figures stay whole: the deposit line stacks each label over its figure, and the ticket stub's $100 gets room. */
   .stubline { grid-template-columns: minmax(0, 1fr); }
   .ticket__body, .ticket__stub { padding-inline: var(--sp-4); }
+  .ticket__fine, .ticket__secure { padding-inline: var(--sp-4); }   /* pass 67: the strips under the ticket body take its step, so their text edges line up */
   .ticket__amount .bmn-price { font-size: 2.25rem; }
   /* Boxes inside boxes drop one more step of padding (the 22em rules set 1rem), so 24-30px words fit. */
   .bmn-card, .bmn-pkg__body, .bmn-booking__head, .bmn-booking__body { padding: var(--sp-3); }
+  .bmn-booking__reassure { padding-inline: var(--sp-3); }   /* pass 67: the strip under the booking body takes its step, as above */
   .bmn-btn, .bmn-btn--lg, .bmn-btn--sm { padding-inline: var(--sp-3); }
   .bmn-slot { padding: var(--sp-4) var(--sp-3); }
   .bmn-booking__body .bmn-slot.bmn-sophiie, .bmn-slot.bmn-sophiie { padding: var(--sp-3) var(--sp-2); }

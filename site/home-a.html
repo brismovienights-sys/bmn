@@ -455,6 +455,7 @@ main > #trust-strip { order: 1; }   /* pass 29: straight under the hero */
 .hero__cta .bmn-btn--ghost:hover { border-color: #fff; background: rgba(255,255,255,.08); }
 @media (max-width: 34em) { .hero__cta .bmn-btn { flex: 1 1 100%; } }
 @media print { .hero__cta { display: none !important; } }
+@media print { .encore * { color: #000 !important; text-shadow: none !important; } }   /* pass 67: print whitens the encore like every .bmn-section; its heading printed pale grey, or white on white with background graphics */
 /* pass 67: phones: the buttons come straight after the options, so the promise, a price (on the Home card) and
    "Pick a date" share the first screen down to a 360 x 640 phone; the lead paragraph and the terms follow. Visual
    order only: the lead has no links, so the Tab order is unchanged, and wider screens keep lead-then-buttons.
@@ -846,6 +847,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
   .hero .bmn-display { font-size: 1.75rem; }
   .quote-panel__head, .quote-panel__body { padding: var(--sp-4); }
   .feature__body { padding: var(--sp-3); }
+  .feature__media .bmn-vid figcaption { padding-inline: var(--sp-3); }   /* pass 67: the film's caption takes the feature body's step, so their text edges line up at large text */
 }
 </style>
 </head>
@@ -1174,7 +1176,10 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
         <!-- pass 67: the design system's featured video (.bmn-vid--feature): the red play disc used by every video, the caption under the frame.
              The link's name holds the words shown on it in the order they come ("Screen blurred", "Play video"), so voice control finds it. -->
         <figure class="bmn-vid bmn-vid--feature">
-          <a class="bmn-vid__link bmn-phone-sm" href="https://www.youtube.com/watch?v=_vHR05c56C0" data-yt="_vHR05c56C0" style="background:url('assets/photos/platinum-deck.jpg') center/cover, url('assets/art/pkg-chesterfield.svg') center/cover, var(--navy-900);--bg-sm:url('assets/photos/platinum-deck-sm.jpg'), url('assets/art/pkg-chesterfield.svg')" aria-label="Screen blurred. Play video: a Platinum set-up, filmed by us at a Brisbane home" target="_blank" rel="noopener"><span class="bmn-blurnote" aria-hidden="true">Screen blurred</span>
+          <!-- pass 67: the poster loads as the film comes near the screen (bmn-lazybg, as home's other photo frames), not with the first
+               screen: it starts three or more screens down on a phone. Longhands, not the background shorthand, which would reset
+               background-image and beat .bmn-lazybg.is-in. The Platinum page keeps its eager poster: there it is the hero. -->
+          <a class="bmn-vid__link bmn-phone-sm bmn-lazybg" href="https://www.youtube.com/watch?v=_vHR05c56C0" data-yt="_vHR05c56C0" style="--bg:url('assets/photos/platinum-deck.jpg'), url('assets/art/pkg-chesterfield.svg');background-size:cover;background-position:center;background-color:var(--navy-900);--bg-sm:url('assets/photos/platinum-deck-sm.jpg'), url('assets/art/pkg-chesterfield.svg')" aria-label="Screen blurred. Play video: a Platinum set-up, filmed by us at a Brisbane home" target="_blank" rel="noopener"><span class="bmn-blurnote" aria-hidden="true">Screen blurred</span>
             <span class="bmn-vid__tag" aria-hidden="true"><span class="bmn-vid__play"></span><span class="bmn-vid__t">Play video</span></span>
           </a>
           <figcaption>Watch a Platinum set-up, filmed by us at a Brisbane home</figcaption>
@@ -1485,7 +1490,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
       </details>
       <details class="bmn-faq__item" data-for="home">
         <summary class="bmn-faq__q">How much space do I need at home?</summary>
-        <div class="bmn-faq__a"><p>You don’t need a big lawn, and lounge rooms work too. As a guide, the cushion packages lay 3 m &times; 6 m ground covers in front of the screen. You also need a standard power point within about 20 metres. Not sure? Send a photo of the space to <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a> and we’ll tell you straight.</p></div>
+        <div class="bmn-faq__a"><p>You don’t need a big lawn, and lounge rooms work too. As a guide, the cushion packages lay 3 m &times; 6 m ground covers in front of the screen. You also need a standard power point within about 20 metres. Not sure? Send a photo of the space to <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a> and we’ll tell you straight.</p></div>
         <!-- OWNER TO CONFIRM: power distance (20 m is used on every page). -->
       </details>
       <details class="bmn-faq__item" data-for="all">
@@ -1542,7 +1547,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
       <p class="bmn-lead">Tell us where, when and how many. We’ll quote it in writing and run the night.</p>
       <div class="bmn-btn-row"><a class="bmn-btn bmn-btn--primary bmn-btn--lg" href="#panel-office" data-lane-to="office">Get a corporate quote</a></div>
     </div>
-    <p class="encore__contact">Rather talk? <a href="tel:1800560823">1800 560 823</a> · <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a></p>
+    <p class="encore__contact">Rather talk? <a href="tel:1800560823">1800 560 823</a> · <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a></p>
     <div class="bmn-callus" id="sophiie-call" data-integration="sophiie-call"></div>
   </div>
 </section>
@@ -1559,7 +1564,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
         <span class="bmn-logo-full" aria-hidden="true"></span>
         <h2 class="bmn-footer__h">Brisbane Movie Nights</h2>
         <p>Brisbane’s Popup Cinema Experts. Outdoor and indoor pop-up cinema hire for parties at home, schools and OSHC, and corporate events. We do all the work, including delivery, set-up and pack-down.</p>
-        <p><a href="tel:1800560823">1800 560 823</a><br><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@brisbanemovienights.com.au</span></a></p>
+        <p><a href="tel:1800560823">1800 560 823</a><br><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a></p>
         <ul class="bmn-social" aria-label="Brisbane Movie Nights on social media"><li><a href="https://www.instagram.com/brisbane_movie_nights/" target="_blank" rel="noopener">Instagram<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.facebook.com/brisbanemovienights/" target="_blank" rel="noopener">Facebook<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.youtube.com/channel/UC9vPgnKaU8J4iyx1QvZbd3A/videos" target="_blank" rel="noopener">YouTube<span class="bmn-sr"> (opens in a new tab)</span></a></li></ul>
       </div>
       <div>
