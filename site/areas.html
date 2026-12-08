@@ -162,6 +162,15 @@
 .ar-hero .bmn-lead { color: var(--ink-on-dark-muted); max-width: 52ch; }
 .ar-legend { list-style: none; margin: var(--sp-5) 0 0; padding: 0; display: grid; gap: var(--sp-3); max-width: 46ch; }
 .ar-legend li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: var(--sp-3); align-items: start; color: var(--ink-on-dark-muted); }
+/* pass 67: on a phone held upright the buttons come before the legend, so "Pick a date" is on the first screen at about
+   390x664 and 360x640, and the legend sits right above the map it explains. In a flex column the lead's 16px margin
+   no longer collapses into the buttons' 32px, so it goes to 0. Only the order on screen changes, not the reading or
+   Tab order. */
+@media screen and (max-width: 47.4375em) and (orientation: portrait) {
+  .ar-hero__grid > :first-child { display: flex; flex-direction: column; }
+  .ar-hero .bmn-lead { margin-bottom: 0; }
+  .ar-hero .ar-legend { order: 1; }
+}
 .ar-sw { width: 1rem; height: 1rem; border-radius: 50%; margin-top: .2em; }
 .ar-sw--inner { background: rgba(255,255,255,.85); }
 .ar-sw--outer { background: rgba(255,255,255,.25); border: 1px solid rgba(255,255,255,.6); }

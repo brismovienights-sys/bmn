@@ -158,12 +158,14 @@
 .help a { display: block; padding: var(--sp-5); border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface-raised); text-decoration: none; color: var(--ink-body); box-shadow: var(--shadow-sm); transition: border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
 .help a:hover { border-color: var(--border-accent); transform: translateY(-2px); }
 .help b { display: block; font-family: var(--font-display); color: var(--ink); font-size: 1.0625rem; margin-bottom: var(--sp-1); }
-.help span { font-size: var(--fs-sm); overflow-wrap: anywhere; }   /* pass 34: the email address can break at large text sizes */
+.help a > span { font-size: var(--fs-sm); overflow-wrap: anywhere; }   /* pass 34: the email address can break at large text sizes */
 /* pass 67: the email sat inside the call link, so tapping it dialled; call and email are now two links in one card */
 .help__call { padding: var(--sp-5); border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface-raised); box-shadow: var(--shadow-sm); color: var(--ink-body); }
 .help .help__call a { display: block; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; }
 .help .help__call a:hover { text-decoration: underline; }
 @media (max-width: 47.4375em) { .help__call { padding-block: var(--sp-3); } .help .help__call a { display: flex; flex-direction: column; justify-content: center; min-height: var(--tap); } }
+/* pass 67: under 12.5em (about 190% text) one step less side padding, so the number fits on its own line */
+@media (max-width: 12.5em) { .help a, .help__call { padding-inline: var(--sp-3); } }
 
 /* 404 */
 .lost { display: grid; gap: var(--sp-3); margin-top: var(--sp-6); }
@@ -319,7 +321,7 @@
       <a href="terms.html#changes"><b>Change the date or package</b><span>Tell us early and we move your deposit across.</span></a>
       <a href="faq.html"><b>Questions about the night</b><span>Space, power, start times and the movie.</span></a>
       <!-- pass 67: call and email are two links in one card; the email sat inside the call link, so tapping it dialled -->
-      <div class="help__call"><a href="tel:1800560823"><b>Call 1800 560 823</b></a><a href="mailto:hello@brisbanemovienights.com.au"><span>Or email <span class="bmn-email">hello@brisbanemovienights.com.au</span></span></a></div>
+      <div class="help__call"><a href="tel:1800560823"><b>Call <span class="bmn-nowrap">1800 560 823</span></b></a><a href="mailto:hello@brisbanemovienights.com.au"><span>Or email <span class="bmn-email">hello@brisbanemovienights.com.au</span></span></a></div>
     </div>
   </div>
 </section>

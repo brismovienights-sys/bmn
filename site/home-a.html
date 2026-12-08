@@ -946,8 +946,15 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
       <link rel="preload" as="image" href=".../bigbed-sunset-sm.jpg" media="(max-width: 47.5em)" fetchpriority="high">
     Desktop keeps the film, started only after the page has loaded and the browser is idle, and not at all with
     Save-Data, a 2G connection or prefers-reduced-motion (the rules of assets/js/bmn.js part 6), with a visible
-    pause button over it (an HTML widget). If the owner wants motion on phones, use a short self-hosted clip under the
-    same rules, not YouTube. On staging, check that no youtube.com or googlevideo.com request fires at 390px.
+    pause button over it: an HTML widget holding
+      <button type="button" class="bmn-film-toggle" aria-label="Pause the video">,
+    44px and round, in the hero's top right (copy the .bmn-film-toggle rules from assets/js/bmn.js part 6; bmn.js
+    adds them only with its own button on a <video>, never for a YouTube player). Elementor's YouTube background
+    has no pause of its own, so the button hides the film instead: it hides the section's video container
+    (.elementor-background-video-container; check the class on staging), the Background Fallback still shows, and
+    the label becomes "Play the video" (a second click shows the film again). WCAG 2.2.2 accepts hiding as well as
+    pausing. If the owner wants motion on phones, use a short self-hosted clip under the same rules, not YouTube.
+    On staging, check that no youtube.com or googlevideo.com request fires at 390px.
     Then Background Overlay → a gradient, not a flat colour: #070B22 at about 55% at the top edge, fading to about 15%
     by a fifth of the way down, as this page's .hero__veil does on phones and tablets (pass 67: under the old veil the
     page's h1 measured 3:1 where it crosses the lit screen, and a flat 55% would not lift that corner either; the new
@@ -965,6 +972,9 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
         allow="autoplay; encrypted-media; picture-in-picture"
         style="position:absolute;top:50%;left:50%;width:177.78vh;min-width:100%;height:56.25vw;min-height:100%;transform:translate(-50%,-50%)"></iframe>
     </div>
+    The raw embed needs the same button, placed outside this pointer-events:none wrapper. Pause can remove the
+    iframe and Play insert it again, or add &enablejsapi=1 to the src and send pauseVideo / playVideo through the
+    YouTube IFrame API (without enablejsapi=1, YouTube ignores those commands).
   -->
   <div class="hero__veil" aria-hidden="true"></div>
 

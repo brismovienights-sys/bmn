@@ -1098,6 +1098,9 @@
   .calc__out dd { margin-left: auto; }
   .day li { grid-template-columns: 1fr; gap: var(--sp-1); }
 }
+/* pass 67: when a row wraps (175% text and up), its figure sat 21-24px under its own label but 14-16px above the next
+   label, so it read as the next row's figure. A wrapped figure now sits right under its label and rows stand further apart. */
+@media (max-width: 19.9375em) { .calc__out div { row-gap: 0; } .calc__out dl { gap: var(--sp-3); } }
 /* pass 67: about 190% text or more (under 12.5em, as design-system.css v3.28 section 6): the figures panel's 24px
    sides, the tick lists' 1.75em indent and the 17px fork labels broke words inside ("$4,900", "programming",
    "Programming"); one step less of each */

@@ -188,7 +188,8 @@
      inside a .bmn-gal. A click opens the large photo in a <dialog class="bmn-lightbox">; previous / next buttons,
      arrow keys and swipe browse the whole gallery, "Photo 2 of 4" is read out on each change, focus stays in the
      dialog, and closing returns it to the photo.
-     Elementor: the Gallery widget's lightbox does this (turn on "Lightbox" and the gallery navigation).
+     Elementor: the Gallery widget's lightbox does this (turn on "Lightbox" and the gallery navigation). Check that
+     its close and arrow buttons show a focus ring on the dark overlay.
      ------------------------------------------------------------------------ */
   part('lightbox', function () {
     var links = document.querySelectorAll('a[data-lightbox]');
@@ -286,7 +287,8 @@
        corner (WCAG 2.2.2 Pause, Stop, Hide). The button sits outside the role="img" box, which hides its children
        from screen readers, so the box is wrapped in <div class="bmn-film">; the button's styles are added with it.
        Turning reduced motion on while a film plays pauses it.
-     Elementor: background video with "Play on Mobile" off; add a pause button (HTML widget) over any film shown.
+     Elementor: background video with "Play on Mobile" off; add a pause button (HTML widget) over any film shown
+     (for a YouTube background, one that hides it: see the home-a.html hero note).
      ------------------------------------------------------------------------ */
   part('films', function () {
     var vids = document.querySelectorAll('video.bmn-bgvideo, video[autoplay]');

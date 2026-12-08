@@ -140,6 +140,10 @@
 .direct b { display: block; font-size: 1.0625rem; }
 .direct span { display: block; font-size: var(--fs-sm); color: var(--ink-on-dark-muted); }
 .direct .wrap { overflow-wrap: anywhere; text-align: left; }   /* pass 67: "Call us" sat centred under a left-aligned number */
+/* pass 67: at 175-200% text the 26px icon, its gap and 1.5rem sides left the number too little room ("1800 560 / 823") and the
+   email five lines. One step less side padding and gap under 19.9375em; under 12.5em the icon goes above the words. */
+@media (max-width: 19.9375em) { .direct a { padding-inline: var(--sp-4); gap: var(--sp-3); } }
+@media (max-width: 12.5em) { .direct a { flex-direction: column; align-items: flex-start; gap: var(--sp-2); } }
 
 /* Router — three cards, two lanes.
    Party (red border) and School (navy border) are the primary paths and sit side by side.

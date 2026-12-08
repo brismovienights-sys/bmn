@@ -360,12 +360,12 @@
 
 /* pass 67: on a phone held upright (up to 759px) the page opens on the product, not on a screen of navy text. The
    photo (on Platinum, the film) moves above the text, full width and flush under the menu bar, in a 16:9 frame;
-   then the name, the price, the deposit line and the button, with the lead and the fact chips after the button.
+   then the name, the price, the button and the deposit line, with the lead and the fact chips after them.
    Only the order on screen changes: the reading order (and the Tab order) is the same as before. The 16:9 frame
    beats the 4:5 portrait shape and the 460px tablet cap in design-system.css. Tablets, desktops, phones on their
    side, 400% zoom (both landscape) and print keep the two-column or text-first hero. */
 @media screen and (max-width: 47.4375em) and (orientation: portrait) {
-  .pd-hero .pd-hero__grid { gap: var(--sp-5); }
+  .pd-hero .pd-hero__grid { gap: var(--sp-4); }
   .pd-hero .pd-hero__grid > :last-child { order: -1; margin: calc(-1 * var(--sp-7)) calc(-1 * var(--gutter)) 0; }
   .pd-hero .pd-hero__grid .bmn-ph { width: 100%; max-width: none; margin-inline: 0; aspect-ratio: 16 / 9; border-radius: 0; box-shadow: none; }
   .pd-hero .bmn-vid__link { border-radius: 0; box-shadow: none; }
@@ -375,7 +375,13 @@
   .pd-hero .bmn-vid figcaption { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .pd-hero .pd-hero__caption { display: none; }
   .pd-hero .pd-hero__grid > :first-child { display: flex; flex-direction: column; }
+  .pd-hero .pd-breadcrumb { margin-bottom: var(--sp-2); }   /* 8px, was 16px: its links' 44px boxes already leave room under the words */
   .pd-hero .pd-price { margin-top: 0; }   /* flex items keep both margins; the h1's 16px is the gap */
+  /* pass 67: the hero hides the bar, so the button comes before the Deposit/Balance lines: it has to be on the first
+     screen at about 390x664 (an iPhone's Safari with its bars shown) and 360x640, not only at 360x780. The 16px gap
+     under the photo (was 24px) and the breadcrumb's 8px margin (was 16px) do the rest. No margin needed here: the
+     buttons' 24px sits above the lines and design-system.css gives them 24px below. */
+  .pd-hero .stubline { order: 8; }
   .pd-hero .bmn-lead { order: 9; margin: 0 0 var(--sp-5); }
   .pd-hero .pd-hero__facts { order: 10; }
 }
