@@ -128,7 +128,8 @@
      without the slide. A bar holding keyboard focus is not hidden until focus leaves it. While the phone menu is
      open, design-system.css hides the bar (the height below then reads 0 and is ignored).
      --stickybar-h on <html> follows the bar's real height (71px at the standard text size, taller at large text),
-     for the page's bottom padding and scroll-padding in design-system.css.
+     for the page's bottom padding and scroll-padding in design-system.css; while the bar is hidden that bottom room is
+     painted footer navy, so it never shows as a grey strip under the footer (pass 67).
      Elementor: one global sticky-bar template (shown below 1000px) plus this part as a snippet; add the
      data-stickybar-hide attribute to the matching sections under Advanced > Attributes.
      ------------------------------------------------------------------------ */
@@ -269,7 +270,7 @@
         var wrap = document.createElement('div'); wrap.className = a.className;
         var f = document.createElement('iframe');
         f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
-        f.title = a.getAttribute('aria-label') || 'Video';
+        f.title = (a.getAttribute('aria-label') || 'Video').replace(/^Screen blurred\.\s*/i, '').replace(/^Play video:\s*/i, 'Video: ');   // pass 67: the player is named for what it shows, not for the poster's "Play video"
         f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
         wrap.appendChild(f); a.parentNode.replaceChild(wrap, a);
         f.focus({ preventScroll: true });

@@ -234,8 +234,6 @@
    a real review -> the booking ticket (stub = deposit) -> FAQ -> the other four.
    Type: Fraunces + Source Sans 3, as on the homepage. Tokens from design-system.css. */
 /* Type: Fraunces + Source Sans 3 come from design-system.css. pass 67: they are self-hosted there (v3.29 @font-face) and the head only preloads the two upright files; there is no font stylesheet link to add. */
-.bmn-section--dark { --focus: var(--navy-100); }
-.bmn-section--dark .bmn-eyebrow { color: var(--red-250); }
 
 /* Hero */
 .pd-hero { overflow: hidden; }
@@ -385,6 +383,10 @@
   .pd-hero .bmn-vid__link[style*="--bg-strip"] { background-image: var(--bg-strip) !important; }   /* pass 67: the 16:9 frame shows only the middle band of the 4:3 film poster, so upright phones get just that band, a lossless crop (its specificity, 0,3,0, beats the !important .bmn-phone-sm swap at 0,2,0) */
   .pd-hero .bmn-vid__link { border-radius: 0; box-shadow: none; }
   .pd-hero .bmn-vid__link:focus-visible { outline-offset: -6px; box-shadow: inset 0 0 0 3px var(--navy-900); }   /* pass 67: the film is full-bleed and flush under the menu bar here, so a ring outside it fell under the bar and off both sides (only its bottom edge showed). Draw it inside the frame, with a navy band so it shows over any part of the photo; forced colours keep the outline. */
+  @supports selector(:has(a)) {
+    .pd-hero .bmn-vid__link:has(> iframe:focus-visible) { outline-offset: -3px; }
+    .pd-hero .bmn-vid__link > iframe:focus-visible { inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); }   /* pass 67: full-bleed under the menu bar, so the player's ring is drawn in a 3px band inside the frame */
+  }
   /* Platinum: both captions under the film come off the phone screen, so "Pick a date" clears the fold at 360x780
      (the figcaption was two lines there). The figcaption stays for screen readers (the .bmn-sr pattern), and the
      link's own name says the same; "Play video" stays on the frame. */
@@ -493,9 +495,10 @@
       <p class="bmn-lead">Chesterfield air-lounges for ten, fairy lights, child-safe lanterns and a popcorn machine, with premium speakers and a technician on site for the night. Our most styled cinema party at home.</p>
       <!-- pass 67: keeps pack-down whole beside the price -->
       <div class="pd-price"><strong>$650</strong><span>Delivery, set-up and <span class="bmn-nowrap">pack-down</span> included.</span></div>
+      <!-- pass 67: keeps "48 hours" together, as on the ticket tears -->
       <div class="stubline" aria-label="How the price is paid">
         <span>Deposit</span><span><b>$100</b> today, holds the date</span>
-        <span>Balance</span><span><b>$550</b> due 48 hours before the event</span>
+        <span>Balance</span><span><b>$550</b> due 48&nbsp;hours before the event</span>
       </div>
       <div class="bmn-btn-row">
         <a class="bmn-btn bmn-btn--primary bmn-btn--lg" href="#book">Pick a date &amp; pay $100</a>
@@ -1056,8 +1059,9 @@
     // pass 47: in a row you swipe on a phone, the cards off to the side load with the first one, so a swipe never
     // lands on an empty card
     // pass 67: and home's package row (.pkg-grid), so cards 3 and 4 have their photos before they are swiped in
+    // pass 67: only while the row really scrolls sideways (phones). Where the same cards wrap into a grid (tablets and up) or stack (very large text), each card loads as it nears the screen, like any other lazy photo
     var row = el.closest && el.closest('.events, .addons, .pd-xsell, .bmn-gal--2, .bmn-gal--3, .bmn-gal--4, .bmn-vidgrid, .pkg-grid');
-    if (row) Array.prototype.forEach.call(row.querySelectorAll('.bmn-lazybg:not(.is-in)'), function (x) { x.classList.add('is-in'); });
+    if (row && row.scrollWidth > row.clientWidth + 1) Array.prototype.forEach.call(row.querySelectorAll('.bmn-lazybg:not(.is-in)'), function (x) { x.classList.add('is-in'); });
   }
   if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
   var io = new IntersectionObserver(function (entries) {

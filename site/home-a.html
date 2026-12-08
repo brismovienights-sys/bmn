@@ -576,11 +576,12 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 @media (max-width: 56.1875em) { .feature__media { min-height: 0; } }
 /* pass 67: below 900px the card's overflow:hidden clips the film link's own ring on three sides, and the strip left under
    the frame is navy on the navy caption panel (1.9:1), so the whole card shows the ring while the film has focus, as the
-   .pd-xsell cards do. Browsers without :has() keep the link's own ring. */
+   .pd-xsell cards do. The same goes for the player that replaces the link after click-to-play (assets/js/bmn.js part 5
+   moves focus to it). Browsers without :has() keep the link's own ring. */
 @media (max-width: 56.1875em) {
   @supports selector(:has(a)) {
-    .feature:has(.bmn-vid__link:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
-    .feature__media .bmn-vid__link:focus-visible { outline: none; }
+    .feature:has(.bmn-vid__link:focus-visible), .feature:has(.bmn-vid__link > iframe:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .feature__media .bmn-vid__link:focus-visible, .feature__media .bmn-vid__link:has(> iframe:focus-visible) { outline: none; }
   }
 }
 .feature__body { padding: var(--sp-5); display: flex; flex-direction: column; }
@@ -598,6 +599,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 
 .pkg-grid { display: grid; gap: var(--sp-5); grid-template-columns: 1fr; }
 .pkg-grid .bmn-pkg__foot .bmn-btn { min-height: 56px; text-wrap: balance; }
+.pkg-byo { display: none; }   /* pass 67: phone-only copy of the Picnic's BYO-food line, see below */
 @media (min-width: 37.5em) { .pkg-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 68.75em) { .pkg-grid { grid-template-columns: repeat(4, 1fr); gap: var(--sp-4); } .pkg-grid .bmn-pkg__foot .bmn-btn { padding-inline: var(--sp-3); } }   /* pass 30: all four buttons on one line */
 @media (min-width: 68.75em) and (max-width: 74.9375em) { .pkg-grid .bmn-pkg__foot .bmn-btn { font-size: .9375rem; padding-inline: var(--sp-2); } }   /* pass 32: and from 1,100 px */
@@ -606,7 +608,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
    the cross-sell (snap to each card, 84% wide, the row's own 6px of room for the focus ring as in v3.28 §4); a card
    that gets keyboard focus scrolls into view (assets/js/bmn.js part 7) and the row is a Tab stop only while it
    scrolls (part 10, data-scroll-region; without JavaScript it keeps its tabindex). The inclusion lists are left out of the row so a whole card fits between the
-   header and the booking bar; every list is on packages.html and its package page, behind "What's included".
+   header and the booking bar; every inclusion is on packages.html and the package page, behind "What's included"; the one exclusion, the Picnic's "You bring the food and drinks", is in neither card list there, so on phones it moves into the Picnic tagline (.pkg-byo).
    From 600px the two- and four-column grids are unchanged. */
 @media (max-width: 37.4375em) {
   .pkg-grid {
@@ -616,6 +618,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
   }
   .pkg-grid > .bmn-pkg { scroll-snap-align: start; }
   .pkg-grid .bmn-pkg__incl { display: none; }
+  .pkg-grid .pkg-byo { display: inline; }   /* pass 67: the one exclusion in the hidden lists (food and drinks are BYO) stays on phones, in the tagline */
 }
 /* pass 67: at very large text (under 22em across) and in print the row is a list again: div.pkg-grid is in the v3.20
    stack-back and print lists in design-system.css with the other swipe rows; here only the focus-room padding goes */
@@ -672,7 +675,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
    HOW A NIGHT RUNS — a narrow column, plain list with clock times
    ========================================================================== */
 #how { background: var(--surface-inverse); color: var(--ink-on-dark); }
-#how .bmn-eyebrow { color: var(--accent-on-dark); }
+/* pass 67: the eyebrow takes design-system.css's one eyebrow-on-navy colour (--red-250, v3.23); the page's own --accent-on-dark copy is gone */
 #how h2 { color: #fff; }
 .run { margin: var(--sp-6) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--border-on-dark); }
 .run li { display: grid; grid-template-columns: 6em 1fr; gap: var(--sp-4); padding: var(--sp-4) 0; border-bottom: 1px solid var(--border-on-dark); }
@@ -1169,9 +1172,10 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
         <p class="feature__tag">Chesterfield air-lounges for ten, fairy lights and a popcorn machine, with a technician on site for the night.</p>
         <div class="bmn-pkg__price"><span class="bmn-price"><span class="bmn-price__cur">$</span>650</span> <small>delivered &amp; set up</small></div>
         <!-- pass 67: "Deposit", the word a parent uses ("Stub" was the design system's name for it; the class stays) -->
+        <!-- pass 67: keeps "48 hours" together, as on the ticket tears -->
         <div class="stubline" aria-label="How the price is paid">
           <span>Deposit</span><span><b>$100</b> today, holds the date</span>
-          <span>Balance</span><span><b>$550</b> due 48 hours before the event</span>
+          <span>Balance</span><span><b>$550</b> due 48&nbsp;hours before the event</span>
         </div>
         <ul class="bmn-pkg__incl">
           <li>Lux chesterfield air-lounges, seating for 10</li>
@@ -1196,6 +1200,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
          package name for screen readers, "What's included", the deposit line. On phones this is a row you swipe; with
          JavaScript it is a Tab stop only while it scrolls (assets/js/bmn.js part 10), without it it keeps the Tab stop, as the
          other scroll boxes do. A group, not a region, so it adds no landmark. -->
+    <!-- pass 67: the four card stublines keep "48 hours" together, as on the ticket tears -->
     <div class="pkg-grid" role="group" aria-label="Party packages" tabindex="0" data-scroll-region="Party packages">
 
       <article class="bmn-pkg">
@@ -1204,7 +1209,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
           <h3 class="bmn-pkg__name"><a href="package-cushioned-comfort.html">Cushioned Comfort</a></h3>
           <p class="bmn-pkg__tag">The classic birthday at home.</p>
           <div class="bmn-pkg__price"><span class="bmn-price"><span class="bmn-price__cur">$</span>350</span></div>
-          <div class="stubline"><span>Deposit</span><span><b>$100</b> now</span><span>Balance</span><span><b>$250</b> due 48 hours before</span></div>
+          <div class="stubline"><span>Deposit</span><span><b>$100</b> now</span><span>Balance</span><span><b>$250</b> due 48&nbsp;hours before</span></div>
           <ul class="bmn-pkg__incl">
             <li>10 large soft cushions on 3 m &times; 6 m ground covers</li>
             <li>Fairy lights and child-safe lanterns</li>
@@ -1225,7 +1230,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
           <h3 class="bmn-pkg__name"><a href="package-dive-in.html">Dive-In</a></h3>
           <p class="bmn-pkg__tag">Movie night, in the pool.</p>
           <div class="bmn-pkg__price"><span class="bmn-price"><span class="bmn-price__cur">$</span>450</span></div>
-          <div class="stubline"><span>Deposit</span><span><b>$100</b> now</span><span>Balance</span><span><b>$350</b> due 48 hours before</span></div>
+          <div class="stubline"><span>Deposit</span><span><b>$100</b> now</span><span>Balance</span><span><b>$350</b> due 48&nbsp;hours before</span></div>
           <ul class="bmn-pkg__incl">
             <li>The screen goes up at the end of your pool</li>
             <li>Projector and 2 speakers, set back from the water</li>
@@ -1246,7 +1251,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
           <h3 class="bmn-pkg__name"><a href="package-detail.html">Luxury Big Bed</a></h3>
           <p class="bmn-pkg__tag">Sleepover energy, cinema scale.</p>
           <div class="bmn-pkg__price"><span class="bmn-price"><span class="bmn-price__cur">$</span>550</span></div>
-          <div class="stubline"><span>Deposit</span><span><b>$100</b> now</span><span>Balance</span><span><b>$450</b> due 48 hours before</span></div>
+          <div class="stubline"><span>Deposit</span><span><b>$100</b> now</span><span>Balance</span><span><b>$450</b> due 48&nbsp;hours before</span></div>
           <ul class="bmn-pkg__incl">
             <li>5 queen electric airbeds</li>
             <li>Matching sheets and quilts on every bed</li>
@@ -1265,9 +1270,9 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
         <div class="bmn-ph bmn-ph--4x3 bmn-pkg__media has-photo bmn-lazybg" role="img" aria-label="Luxury Picnic set-up" style="--bg:url('assets/photos/picnic-night-sm.jpg'), url('assets/art/pkg-picnic.svg');background-size:cover;background-position:center"><span>Luxury Picnic set-up</span></div>
         <div class="bmn-pkg__body">
           <h3 class="bmn-pkg__name"><a href="package-luxury-picnic.html">Luxury Picnic</a></h3>
-          <p class="bmn-pkg__tag">Eat together, then the film.</p>
+          <p class="bmn-pkg__tag">Eat together, then the film.<span class="pkg-byo"> You bring the food and drinks.</span></p>
           <div class="bmn-pkg__price"><span class="bmn-price"><span class="bmn-price__cur">$</span>650</span></div>
-          <div class="stubline"><span>Deposit</span><span><b>$100</b> now</span><span>Balance</span><span><b>$550</b> due 48 hours before</span></div>
+          <div class="stubline"><span>Deposit</span><span><b>$100</b> now</span><span>Balance</span><span><b>$550</b> due 48&nbsp;hours before</span></div>
           <ul class="bmn-pkg__incl">
             <li>A long, low styled picnic table</li>
             <li>10 large soft cushions on ground covers</li>
@@ -1874,8 +1879,9 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
     // pass 47: in a row you swipe on a phone, the cards off to the side load with the first one, so a swipe never
     // lands on an empty card
     // pass 67: and home's package row (.pkg-grid), so cards 3 and 4 have their photos before they are swiped in
+    // pass 67: only while the row really scrolls sideways (phones). Where the same cards wrap into a grid (tablets and up) or stack (very large text), each card loads as it nears the screen, like any other lazy photo
     var row = el.closest && el.closest('.events, .addons, .pd-xsell, .bmn-gal--2, .bmn-gal--3, .bmn-gal--4, .bmn-vidgrid, .pkg-grid');
-    if (row) Array.prototype.forEach.call(row.querySelectorAll('.bmn-lazybg:not(.is-in)'), function (x) { x.classList.add('is-in'); });
+    if (row && row.scrollWidth > row.clientWidth + 1) Array.prototype.forEach.call(row.querySelectorAll('.bmn-lazybg:not(.is-in)'), function (x) { x.classList.add('is-in'); });
   }
   if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
   var io = new IntersectionObserver(function (entries) {

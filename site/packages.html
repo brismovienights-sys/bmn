@@ -204,7 +204,6 @@
   .pk-hero__from strong { white-space: nowrap; }   /* pass 25 */
   @media (max-width: 37.5em) { .pk-hero__from { flex-wrap: wrap; row-gap: var(--sp-1); } .pk-hero__from span { flex-basis: 100%; } }
   @media (min-width: 37.5625em) { .pk-hero__from span::before { content: "\00B7\00A0"; } }
-  .pk-hero .bmn-eyebrow { color: var(--red-250); } /* red-250 on navy-700: 5.2:1 */
 
   /* Quick picker */
   .pk-picker { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
@@ -289,7 +288,6 @@
   .pk-incl__item svg { flex: none; color: var(--ink-on-dark); margin-top: .15em; }
   .pk-incl__item strong { display: block; color: var(--ink-on-dark); }
   .pk-incl__item span { font-size: var(--fs-sm); color: var(--ink-on-dark-muted); }
-  .bmn-section--dark .bmn-eyebrow { color: var(--red-250); }
 
   /* Booking section */
   .pk-book-grid { display: grid; gap: var(--sp-6); }
@@ -334,6 +332,8 @@
   .pk-lane h2 { font-size: var(--fs-h3); margin-bottom: var(--sp-2); }
   .pk-lane p { margin: 0; }
   .pk-lane .bmn-btn { min-height: 52px; white-space: nowrap; }
+  /* pass 67: at large text or zoom (under 19.9375em) the one-line labels ran past both ends of the pill: "See school packages" lost its end letters on the white lane and "Get a corporate quote" ran through its border. They wrap inside the pill instead, as every other button does under 22em (this page rule was overriding design-system.css). */
+  @media (max-width: 19.9375em) { .pk-lane .bmn-btn { white-space: normal; text-wrap: balance; } }
   .pk-lane--quiet { border: 1px solid var(--border); box-shadow: none; background: transparent; padding: var(--sp-4) var(--sp-5); }
   .pk-lane--quiet p { font-size: var(--fs-sm); color: var(--ink-muted); }
   .pk-lane--quiet .bmn-btn { min-height: 44px; }
@@ -900,10 +900,11 @@
       <span class="bmn-eyebrow">Book now</span>
       <h2>Pick a date. Pay $100. That’s the date held.</h2>
       <p class="bmn-lead">No quote to wait on, no back-and-forth. Choose your package and date below and pay the deposit online, and the date is yours.</p>
+      <!-- pass 67: keeps "48 hours" together, as on the ticket tears -->
       <ol class="pk-book-steps">
         <li><strong>Choose your package and date</strong>If your date’s still showing, it’s yours.</li>
         <li><strong>Pay the $100 deposit online</strong>Secure card payment through our booking system. That locks the date.</li>
-        <li><strong>Pay the balance 48 hours before</strong>We’ll email a reminder with a link. Nothing to remember.</li>
+        <li><strong>Pay the balance 48&nbsp;hours before</strong>We’ll email a reminder with a link. Nothing to remember.</li>
         <li><strong>We turn up and do the lot</strong>Delivery, set-up, the movie, pack-down. You host.</li>
       </ol>
       <p class="bmn-muted">Prefer to talk it through first? Call <a href="tel:1800560823">1800 560 823</a>.</p>
@@ -923,9 +924,10 @@
              pass 67: data-integration="amelia", as on the other six Amelia slots, is what the measurement script's booking_view reads once the shortcode replaces the placeholder text; keep it on the element that holds the shortcode. -->
         <div class="bmn-slot" id="ameliaSlot" data-integration="amelia">[AMELIA BOOKING WIDGET]<small>Pick a date and a package, then pay the deposit by card.</small></div>
       </div>
+      <!-- pass 67: keeps "48 hours" together, as on the ticket tears -->
       <div class="bmn-booking__reassure">
         <span>✔ $100 deposit holds your date</span>
-        <span>✔ Balance due 48 hours before the event</span>
+        <span>✔ Balance due 48&nbsp;hours before the event</span>
         <span>✔ Delivery, set-up and pack-down included</span>
         <span>✔ No travel fee within a 20-minute drive of the Brisbane CBD</span>
       </div>
@@ -1029,6 +1031,7 @@
 /* pass 67: about 190% text or more (under 12.5em, as design-system.css v3.28 section 6): the two lane boxes' 24px sides
    broke "Organising" inside the word; one step less */
 @media (max-width: 12.5em) { .pk-lane { padding: var(--sp-4); }
+  .pk-lane .bmn-btn { padding-inline: var(--sp-2); }   /* pass 67: one more step, so "corporate" and "packages" fit whole at 320px with 200% text */
   .planner { padding-inline: var(--sp-3); }   /* pass 67: one more step under 12.5em, as .bmn-card: the checklist's fold row read "Show / the / checklist" at 360px with 200% text */
 }
 /* pass 67: on phones the checklist's fold row sits right under the heading block, and each tick-box line is a 44px
@@ -1125,7 +1128,8 @@
     </div>
     <div class="pk-lane pk-lane--quiet">
       <p>Workplace, council or community event? <a href="corporate.html">Corporate events</a> are also quoted to size.</p>
-      <a class="bmn-btn bmn-btn--ghost" href="contact.html?type=corporate">Get a corporate quote</a>
+      <!-- pass 67: straight to the quote form, like book-now, areas and faq (contact.html?type=corporate landed on a route card with this same button) -->
+      <a class="bmn-btn bmn-btn--ghost" href="corporate.html#quote">Get a corporate quote</a>
     </div>
   </div>
 </section>
@@ -1372,8 +1376,9 @@
     // pass 47: in a row you swipe on a phone, the cards off to the side load with the first one, so a swipe never
     // lands on an empty card
     // pass 67: and home's package row (.pkg-grid), so cards 3 and 4 have their photos before they are swiped in
+    // pass 67: only while the row really scrolls sideways (phones). Where the same cards wrap into a grid (tablets and up) or stack (very large text), each card loads as it nears the screen, like any other lazy photo
     var row = el.closest && el.closest('.events, .addons, .pd-xsell, .bmn-gal--2, .bmn-gal--3, .bmn-gal--4, .bmn-vidgrid, .pkg-grid');
-    if (row) Array.prototype.forEach.call(row.querySelectorAll('.bmn-lazybg:not(.is-in)'), function (x) { x.classList.add('is-in'); });
+    if (row && row.scrollWidth > row.clientWidth + 1) Array.prototype.forEach.call(row.querySelectorAll('.bmn-lazybg:not(.is-in)'), function (x) { x.classList.add('is-in'); });
   }
   if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
   var io = new IntersectionObserver(function (entries) {

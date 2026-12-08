@@ -436,10 +436,9 @@
   .faq-side[data-searching] .faq-topics { display: none; }
 }
 
-.faq-group { scroll-margin-top: 88px; }
+/* pass 67: no scroll-margin on the topic groups or questions: html's scroll-padding-top (design-system.css v3.9) already clears the header and grows with text size; the two together landed every jump 176px down */
 .faq-group + .faq-group { margin-top: var(--sp-7); }
 .faq-group h2 { font-size: var(--fs-h3); margin-bottom: var(--sp-2); }
-.bmn-faq__item { scroll-margin-top: 88px; }
 .bmn-faq__a a { font-weight: var(--fw-med); }
 
 .faq-none { border: 2px dashed var(--border-strong); border-radius: var(--r-lg); padding: var(--sp-6) var(--sp-5); text-align: center; }

@@ -225,8 +225,6 @@
    a real review -> the booking ticket (stub = deposit) -> FAQ -> the other four.
    Type: Fraunces + Source Sans 3, as on the homepage. Tokens from design-system.css. */
 /* Type: Fraunces + Source Sans 3 come from design-system.css. pass 67: they are self-hosted there (v3.29 @font-face) and the head only preloads the two upright files; there is no font stylesheet link to add. */
-.bmn-section--dark { --focus: var(--navy-100); }
-.bmn-section--dark .bmn-eyebrow { color: var(--red-250); }
 
 /* Hero */
 .pd-hero { overflow: hidden; }
@@ -481,9 +479,10 @@
       <p class="bmn-lead">Five queen electric airbeds made up with matching sheets and quilts, child-safe lanterns, and a popcorn machine thrown in free. Screen, projector and crisp sound, delivered and set up for you.</p>
       <!-- pass 67: keeps pack-down whole beside the price -->
       <div class="pd-price"><strong>$550</strong><span>Delivery, set-up and <span class="bmn-nowrap">pack-down</span> included.</span></div>
+      <!-- pass 67: keeps "48 hours" together, as on the ticket tears -->
       <div class="stubline" aria-label="How the price is paid">
         <span>Deposit</span><span><b>$100</b> today, holds the date</span>
-        <span>Balance</span><span><b>$450</b> due 48 hours before the event</span>
+        <span>Balance</span><span><b>$450</b> due 48&nbsp;hours before the event</span>
       </div>
       <div class="bmn-btn-row">
         <a class="bmn-btn bmn-btn--primary bmn-btn--lg" href="#book">Pick a date &amp; pay $100</a>
@@ -1019,8 +1018,9 @@
     // pass 47: in a row you swipe on a phone, the cards off to the side load with the first one, so a swipe never
     // lands on an empty card
     // pass 67: and home's package row (.pkg-grid), so cards 3 and 4 have their photos before they are swiped in
+    // pass 67: only while the row really scrolls sideways (phones). Where the same cards wrap into a grid (tablets and up) or stack (very large text), each card loads as it nears the screen, like any other lazy photo
     var row = el.closest && el.closest('.events, .addons, .pd-xsell, .bmn-gal--2, .bmn-gal--3, .bmn-gal--4, .bmn-vidgrid, .pkg-grid');
-    if (row) Array.prototype.forEach.call(row.querySelectorAll('.bmn-lazybg:not(.is-in)'), function (x) { x.classList.add('is-in'); });
+    if (row && row.scrollWidth > row.clientWidth + 1) Array.prototype.forEach.call(row.querySelectorAll('.bmn-lazybg:not(.is-in)'), function (x) { x.classList.add('is-in'); });
   }
   if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
   var io = new IntersectionObserver(function (entries) {

@@ -58,7 +58,7 @@
      --focus-on-dark #D6DBF0 on beam peak #212C69 ....  9.40  (navy-700 + navy-200 light @ .10)
      --border-strong #878B98 on --surface #FFFFFF ....  3.40  (non-text: input borders)
      --border-strong #878B98 on --page    #F5F5F5 ....  3.12
-     --accent-on-dark #FF7A7A on --navy-700 #111C5C ..  6.19  AA   (eyebrows / ticks on navy; v2 gold-500 was 8.84)
+     --accent-on-dark #FF7A7A on --navy-700 #111C5C ..  6.19  AA   (ticks on navy; eyebrows use --red-250, see v3.23; v2 gold-500 was 8.84)
      --accent-on-dark #FF7A7A on --navy-600 #1B2878 ..  5.13  AA
      --accent-on-dark #FF7A7A on beam peak #212C69 ...  5.12  AA   (worst case inside the hero)
      --accent-on-dark #FF7A7A on --navy-950 #070B22 ..  7.70  AAA
@@ -120,7 +120,7 @@
        This was also true in v2 (the gold light made the spot lighter still).
      - --red-250 #FF5A5A (dark-theme link colour) is 4.23 on --navy-600.
        Emphasis inside beam-lit heroes uses --accent-on-dark (#FF7A7A)
-       instead, which is what .bmn-section--dark does for eyebrows and ticks.
+       instead, which is what .bmn-section--dark does for ticks (eyebrows use --red-250 since v3.23).
    ========================================================================== */
 
 /* ==========================================================================
@@ -589,7 +589,7 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
   color: var(--cta-ink);
   margin-bottom: var(--sp-3);
 }
-.bmn-section--dark .bmn-eyebrow { color: var(--accent-on-dark); }   /* red-200: 6.19:1 on navy-700 */
+.bmn-section--dark .bmn-eyebrow { color: var(--red-250); }   /* pass 67: the v3.23 eyebrow red on navy, one rule for every page (the page copies are gone): 7.12:1 on navy-700, 8.47:1 on navy-900, 5.88:1 at the beam peak; --accent-on-dark was 6.19 / 7.35 / 5.11 */
 .bmn-eyebrow--gold { color: var(--ink-accent); }   /* navy eyebrow for the quieter lanes (schools / corporate). v2 name kept. */
 .bmn-eyebrow--accent { color: var(--ink-accent); }  /* v3 — preferred name for the same thing */
 .bmn-display {
@@ -756,7 +756,7 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
          <h3 class="bmn-pkg__name"><a href="package-dive-in.html">Dive-In</a></h3>
          <p class="bmn-pkg__tag">Movie night, in the pool.</p>
          <div class="bmn-pkg__price"><span class="bmn-price"><span class="bmn-price__cur">$</span>450</span></div>
-         <div class="stubline"><span>Deposit</span><span><b>$100</b> now</span><span>Balance</span><span><b>$350</b> due 48 hours before</span></div>
+         <div class="stubline"><span>Deposit</span><span><b>$100</b> now</span><span>Balance</span><span><b>$350</b> due 48&nbsp;hours before</span></div>
          <ul class="bmn-pkg__incl"><li>...</li></ul>
          <div class="bmn-pkg__foot">
            <a class="bmn-btn bmn-btn--secondary bmn-btn--block" href="...">Pick a date<span class="bmn-sr"> for Dive-In</span></a>
@@ -915,7 +915,7 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
   position: relative;
 }
 @media (min-width: 48em) { .bmn-booking__head { padding: var(--sp-6); } }
-.bmn-booking__head .bmn-eyebrow { color: var(--accent-on-dark); }
+.bmn-booking__head .bmn-eyebrow { color: var(--red-250); }   /* pass 67: as on the navy bands (v3.23) */
 /* pass 67: h2 as well as h3 (book-now's "Reserve your date" is an h2 and was navy on navy, 1.0:1), and the
    on-dark token rather than #fff, so the heading prints black on the white print head instead of vanishing. */
 .bmn-booking__head :is(h2, h3) { color: var(--ink-on-dark); margin-bottom: var(--sp-2); }
@@ -1861,6 +1861,11 @@ html { scroll-padding-top: max(88px, 3.5rem); }   /* pass 67: grows with the tex
    below on purpose: they zero both values where the bar steps aside. */
 @media (max-width: 62.4375em) { html:has(.bmn-stickybar) { scroll-padding-bottom: calc(var(--stickybar-h, max(88px, 5.5rem)) + 16px); } }
 @media screen and (max-width: 62.4375em) { body:has(.bmn-stickybar) { padding-bottom: var(--stickybar-h, max(71px, 4.4375rem)); } }
+/* pass 67: while the bar is hidden, its room under the footer is painted footer navy, not left as a grey strip. On upright
+   tablets the closing band keeps the bar hidden at the page end, and with no script the bar never shows. A shadow, not a
+   padding change: the page height never changes, so jumping to the end or scrolling back up never snaps the page. Same
+   offset as the padding above, so it fills the room at every text size. */
+@media screen and (max-width: 62.4375em) { body:has(.bmn-stickybar[data-hidden="true"]) .bmn-footer { box-shadow: 0 var(--stickybar-h, max(71px, 4.4375rem)) 0 var(--navy-950); } }
 
 /* v3.9: photos whose screen we blurred (a commercial film or a studio logo was showing) carry a small
    "Screen blurred" tag; gallery captions and labels say the same. The tag is written in the page markup as the photo
@@ -2083,6 +2088,8 @@ h1, h2, h3, .bmn-display { overflow-wrap: break-word; }
 .bmn-vid__link img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s var(--ease, ease); }
 .bmn-vid__link:hover img, .bmn-vid__link:focus-visible img { transform: scale(1.03); }
 .bmn-vid__link iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* pass 67: bmn.js part 5 moves focus to the player, which fills this clipped frame, so its own ring never showed; ring the frame instead (keyboard only: a click or tap does not match :focus-visible) */
+.bmn-vid__link:has(> iframe:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
 .bmn-vid__tag { position: absolute; left: 12px; top: 12px; display: inline-flex; align-items: center; gap: .5rem;
   padding: 6px 14px 6px 6px; border-radius: 999px; background: rgba(7, 11, 34, .82); color: #fff;
   font-family: var(--font-body); font-size: .875rem; font-weight: 700; line-height: 1; }
@@ -2382,6 +2389,9 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
   :root .bmn-vid__play::after { border-color: transparent transparent transparent ButtonFace !important; }
   :root a.bmn-vid__link:is(:hover, :focus-visible) .bmn-vid__play { background: Highlight !important; }
   :root a.bmn-vid__link:is(:hover, :focus-visible) .bmn-vid__play::after { border-left-color: HighlightText !important; }
+  /* pass 67: the FAQ plus/cross is drawn with gradients and its open state with a navy fill, both removed here, so every question showed the same empty circle; draw it in system colours */
+  :root .bmn-faq__q::after { forced-color-adjust: none; border-color: CanvasText !important; background: linear-gradient(CanvasText, CanvasText) center / 10px 2px no-repeat, linear-gradient(CanvasText, CanvasText) center / 2px 10px no-repeat, Canvas !important; }
+  :root .bmn-faq__item[open] .bmn-faq__q::after { background: linear-gradient(Canvas, Canvas) center / 10px 2px no-repeat, linear-gradient(Canvas, Canvas) center / 2px 10px no-repeat, CanvasText !important; }
   /* The skip link is a filled pill; give it an edge */
   .bmn-skip { border: 2px solid CanvasText; }
 }

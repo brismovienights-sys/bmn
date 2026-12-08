@@ -67,7 +67,7 @@
 .tc-toc a::before { content: counter(toc); font-variant-numeric: tabular-nums; color: var(--ink-muted); font-weight: var(--fw-bold); font-size: var(--fs-xs); }
 .tc-toc a:hover { color: var(--ink); }
 
-.tc-clause { counter-increment: clause; padding-block: var(--sp-5); border-top: 1px solid var(--border); scroll-margin-top: 88px; }
+.tc-clause { counter-increment: clause; padding-block: var(--sp-5); border-top: 1px solid var(--border); }   /* pass 67: no scroll-margin: html's scroll-padding-top clears the header (with both, clauses landed 176px down) */
 .tc-clause:first-of-type { border-top: 0; padding-top: 0; }
 .tc-clause h2 { font-size: var(--fs-h4); display: flex; gap: var(--sp-3); align-items: baseline; }
 .tc-clause h2::before { content: counter(clause); font-family: var(--font-display); color: var(--ink-muted); font-size: 1rem; font-variant-numeric: tabular-nums; }

@@ -4,7 +4,7 @@
 <html lang="en-AU">
 <title>Cushioned Comfort Party Package $350 | Brisbane Movie Nights</title>
 <!-- pass 67: on a phone the hero photo now comes first and is the largest thing on the first screen; fetch it early. An upright
-     phone gets the strip (a lossless crop of the band its 16:9 frame shows); phones on their side and wider screens get the
+     phone gets the strip (a lossless crop of the poster: the lower half of the screen above the cushions); phones on their side and wider screens get the
      film's poster frame, the hero's background there (the video has no poster attribute: it ignores media queries). -->
 <link rel="preload" as="image" href="assets/photos/cushioned-pan-strip.jpg" media="screen and (max-width: 47.4375em) and (orientation: portrait)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/photos/cushioned-pan-poster.jpg" media="(min-width: 47.5em), (orientation: landscape)" fetchpriority="high">
@@ -225,8 +225,6 @@
    a real review -> the booking ticket (stub = deposit) -> FAQ -> the other four.
    Type: Fraunces + Source Sans 3, as on the homepage. Tokens from design-system.css. */
 /* Type: Fraunces + Source Sans 3 come from design-system.css. pass 67: they are self-hosted there (v3.29 @font-face) and the head only preloads the two upright files; there is no font stylesheet link to add. */
-.bmn-section--dark { --focus: var(--navy-100); }
-.bmn-section--dark .bmn-eyebrow { color: var(--red-250); }
 
 /* Hero */
 .pd-hero { overflow: hidden; }
@@ -371,13 +369,14 @@
   .pd-hero .pd-hero__grid { gap: var(--sp-4); }
   .pd-hero .pd-hero__grid > :last-child { order: -1; margin: calc(-1 * var(--sp-7)) calc(-1 * var(--gutter)) 0; }
   .pd-hero .pd-hero__grid .bmn-ph { width: 100%; max-width: none; margin-inline: 0; aspect-ratio: 16 / 9; border-radius: 0; box-shadow: none; }
-  .pd-hero .pd-hero__grid .bmn-ph[style*="--bg-strip"] { background-image: var(--bg-strip) !important; }   /* pass 67: the 16:9 frame shows only the middle band of the portrait poster, so upright phones get just that band, a lossless crop (416 rows tall, so it also fills the 4:3 frame this .hero-film gets under 12.5em) */
+  .pd-hero .pd-hero__grid .bmn-ph[style*="--bg-strip"] { background-image: var(--bg-strip) !important; }   /* pass 67: upright phones get a band of the portrait poster cut to show the lower half of the screen above the cushions (poster rows 192-608, a lossless crop, 416 rows tall so it also fills the 4:3 frame this .hero-film gets under 12.5em); the middle band it replaced showed only a sliver of the screen */
   .pd-hero .bmn-vid__link { border-radius: 0; box-shadow: none; }
   /* Platinum: both captions under the film come off the phone screen, so "Pick a date" clears the fold at 360x780
      (the figcaption was two lines there). The figcaption stays for screen readers (the .bmn-sr pattern), and the
      link's own name says the same; "Play video" stays on the frame. */
   .pd-hero .bmn-vid figcaption { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .pd-hero .pd-hero__caption { display: none; }
+  .pd-hero .hero-film > span.hero-film__cap { display: none; }   /* pass 67: in the phone's 16:9 frame (4:3 under 12.5em) the film caption covered the cushions, a third of the frame and over half at 200% text; the box's role=img aria-label still describes the picture. Landscape phones and wider screens keep it. */
   .pd-hero .pd-hero__grid > :first-child { display: flex; flex-direction: column; }
   .pd-hero .pd-breadcrumb { margin-bottom: var(--sp-2); }   /* 8px, was 16px: its links' 44px boxes already leave room under the words */
   .pd-hero .pd-price { margin-top: 0; }   /* flex items keep both margins; the h1's 16px is the gap */
@@ -481,9 +480,10 @@
       <p class="bmn-lead">Ten big, soft cushions on ground covers, fairy lights down the side of the screen and child-safe lanterns, with the screen, projector and sound. Popular with kids, tweens and teens.</p>
       <!-- pass 67: keeps pack-down whole beside the price -->
       <div class="pd-price"><strong>$350</strong><span>Delivery, set-up and <span class="bmn-nowrap">pack-down</span> included.</span></div>
+      <!-- pass 67: keeps "48 hours" together, as on the ticket tears -->
       <div class="stubline" aria-label="How the price is paid">
         <span>Deposit</span><span><b>$100</b> today, holds the date</span>
-        <span>Balance</span><span><b>$250</b> due 48 hours before the event</span>
+        <span>Balance</span><span><b>$250</b> due 48&nbsp;hours before the event</span>
       </div>
       <div class="bmn-btn-row">
         <a class="bmn-btn bmn-btn--primary bmn-btn--lg" href="#book">Pick a date &amp; pay $100</a>
@@ -1026,8 +1026,9 @@
     // pass 47: in a row you swipe on a phone, the cards off to the side load with the first one, so a swipe never
     // lands on an empty card
     // pass 67: and home's package row (.pkg-grid), so cards 3 and 4 have their photos before they are swiped in
+    // pass 67: only while the row really scrolls sideways (phones). Where the same cards wrap into a grid (tablets and up) or stack (very large text), each card loads as it nears the screen, like any other lazy photo
     var row = el.closest && el.closest('.events, .addons, .pd-xsell, .bmn-gal--2, .bmn-gal--3, .bmn-gal--4, .bmn-vidgrid, .pkg-grid');
-    if (row) Array.prototype.forEach.call(row.querySelectorAll('.bmn-lazybg:not(.is-in)'), function (x) { x.classList.add('is-in'); });
+    if (row && row.scrollWidth > row.clientWidth + 1) Array.prototype.forEach.call(row.querySelectorAll('.bmn-lazybg:not(.is-in)'), function (x) { x.classList.add('is-in'); });
   }
   if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
   var io = new IntersectionObserver(function (entries) {
