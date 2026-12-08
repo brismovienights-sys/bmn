@@ -13,6 +13,7 @@
     "facts": "node tools/facts.mjs",
     "build": "node tools/build.mjs",
     "stickybar": "node tools/probe-stickybar.mjs",
+    "largetext": "node tools/largetext.mjs",
     "fonts-android": "node tools/fonts-android.mjs"
   },
   "devDependencies": {

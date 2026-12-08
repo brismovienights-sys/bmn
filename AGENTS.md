@@ -34,13 +34,16 @@ npm run loop          all of the above, plus .loop/report.md compared with the s
 npm run vdiff         before/after screenshot diff: -- --a before --b after --width 1440
 npm run build         dist/: site/ with minified CSS and no HTML comments, checked in Chrome. Deploy and measure dist/.
 npm run stickybar     phone booking bar: hidden on load beside a hero button and while #book/#quote/.ticket shows?
+npm run largetext     large text and zoom sweep, about 15 min: every page at 320-430 px with browser text at 100-200%
+                      and 150/200% zoom, menus and folds open (words split mid-word, clipped text, overlaps,
+                      sideways scroll). -- --compare before marks each defect new or pre-existing
 npm run fonts-android Android fallback fonts for the audit, then: npm run audit -- --fontconfig .loop/fonts/android.conf
                       (the same as FONTCONFIG_FILE=.loop/fonts/android.conf npm run audit; Linux only)
 ```
 
-`audit`, `lighthouse`, `shots`, `loop`, `vdiff` and `stickybar` take `--pages home-a,faq`
+`audit`, `lighthouse`, `shots`, `loop`, `vdiff`, `stickybar` and `largetext` take `--pages home-a,faq`
 to narrow the run. `audit` and `shots` take `--widths 360,390,412,1440`. `audit`,
-`lighthouse`, `shots`, `loop` and `stickybar` take `--root dist` to measure the build
+`lighthouse`, `shots`, `loop`, `stickybar` and `largetext` take `--root dist` to measure the build
 instead of site/. Set `CHROME_PATH` if Chrome is not found.
 
 ## Rules
