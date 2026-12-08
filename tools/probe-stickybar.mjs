@@ -1,15 +1,20 @@
 // Sticky booking bar probe (pass 67): on each page at a phone width, is the bar
 // out of the way where it should be, and back where it should be?
 //
-//   node tools/probe-stickybar.mjs                          # every page at 390
+//   node tools/probe-stickybar.mjs                          # every page at 390 and 390x664
 //   node tools/probe-stickybar.mjs --pages packages,package-dive-in --widths 360,390
+//   node tools/probe-stickybar.mjs --widths 360x640,375x667,393x659   # width x height
 //   node tools/probe-stickybar.mjs --root dist --json       # the npm run build output
 //
 // Per page:
 //   load    Is the bar on screen right after load? It should be hidden when the
 //           hero has its own button (two identical red buttons on one screen,
 //           and at 360 px the bar covers the hero's) or when another element
-//           below is already on screen; shown otherwise.
+//           below is already on screen; shown otherwise. When it is hidden for
+//           the hero's button, that button has to be on the first screen, or the
+//           page opens with no button at all (pass 67: checked at 390x664, the
+//           part of an iPhone 12-14 screen Safari shows with its bars, because
+//           the full device heights in tools/lib.mjs hide this).
 //   targets Is it hidden while #book, #quote, a .ticket, the .bmn-booking box or
 //           any [data-stickybar-hide] element is on screen? Each is checked with
 //           its top, its middle and its bottom at mid-screen.
@@ -26,7 +31,8 @@ import { serve, siteRoot, launch, newMobileContext, pickPages, parseArgs, OUT, e
 
 const args = parseArgs();
 const pages = pickPages(args.pages || args._[0]);
-const widths = String(args.widths || args.width || '390').split(',').map(Number);
+// a width (its height from VIEWPORTS in lib.mjs) or width x height, e.g. 390x664
+const widths = String(args.widths || args.width || '390,390x664').split(',').map(t => t.trim()).filter(Boolean);
 const root = siteRoot(args);
 const WAIT = Number(args.wait || 500); // after each scroll: observer callbacks plus the bar's 220ms slide
 
@@ -87,7 +93,8 @@ function barState() {
 }
 
 async function probe(browser, url, file, width) {
-  const ctx = await newMobileContext(browser, width);
+  const [w, h] = String(width).split('x').map(Number);
+  const ctx = await newMobileContext(browser, w, h ? { viewport: { width: w, height: h } } : {});
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message.slice(0, 160)));
@@ -123,6 +130,11 @@ async function probe(browser, url, file, width) {
       const covers = heroCta && heroCta.bottom > load.top && heroCta.top < f.vh;
       out.fails.push(`load: bar shown (top ${load.top}) with ${why}${covers ? ', and it covers that button' : ''}`);
     } else if (!load.shown && !expectHidden) out.warns.push(`load: bar hidden with ${why}`);
+    // pass 67: hidden for the hero's button, so that button must be on the first screen (else no button at all)
+    const others = firstScreen.filter(t => !(f.hero && t.name === f.hero.name && t.top === f.hero.top));   // the hero is a target too
+    if (!load.shown && heroCta && !others.length && heroCta.bottom > f.vh) {
+      out.fails.push(`first screen: the bar is hidden for the hero button "${heroCta.text}", which ends at y ${heroCta.bottom}, below the ${f.vh}px screen, so the page opens with no button`);
+    }
     noteFocus(load, 'load');
 
     // 2. while each target is on screen
@@ -184,7 +196,7 @@ for (const w of widths) {
   ensureDir(path.join(OUT, 'probe-stickybar'));
   fs.writeFileSync(path.join(OUT, 'probe-stickybar', `${w}${root === SITE ? '' : `-${path.basename(root)}`}.json`), JSON.stringify(results, null, 2));
   if (args.json) continue;
-  console.log(`\nsticky bar @ ${w}px`);
+  console.log(`\nsticky bar @ ${String(w).includes('x') ? w : `${w}px`}`);
   for (const r of results) {
     if (r.noBar) { console.log(`  · ${r.page.padEnd(32)} no bar`); continue; }
     const mark = r.fails.length ? '✗' : '✓';
