@@ -877,8 +877,11 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
   position: absolute; top: var(--sp-4); right: var(--sp-4); z-index: 2;
 }
 /* v3.21: a card with two flags (Luxury Big Bed: "Most popular" and "Free popcorn machine") stacked them on the same
-   spot, so the second hid the first. The second now sits under the first. */
-.bmn-pkg__flag + .bmn-pkg__flag { top: calc(var(--sp-4) + 2rem); }
+   spot, so the second hid the first. The second now sits under the first.
+   pass 67: a wrapped second flag (large text) kept its right inset but grew to the card's left edge; the cap gives it
+   the same inset on both sides. Second flag only: a wrapped first flag would run under the second, whose top assumes
+   one line. */
+.bmn-pkg__flag + .bmn-pkg__flag { top: calc(var(--sp-4) + 2rem); max-width: calc(100% - 2 * var(--sp-4)); }
 
 /* Quoted (schools / corporate) variant — new. Same card, no number. */
 .bmn-pkg--quote .bmn-pkg__price { font-size: var(--fs-h2); letter-spacing: var(--tracking-h2); }
@@ -1860,7 +1863,10 @@ html { scroll-padding-top: max(88px, 3.5rem); }   /* pass 67: grows with the tex
 @media screen and (max-width: 62.4375em) { body:has(.bmn-stickybar) { padding-bottom: var(--stickybar-h, max(71px, 4.4375rem)); } }
 
 /* v3.9: photos whose screen we blurred (a commercial film or a studio logo was showing) carry a small
-   "Screen blurred" tag; gallery captions and labels say the same. Added by the build, never by hand. */
+   "Screen blurred" tag; gallery captions and labels say the same. The tag is written in the page markup as the photo
+   box's first child, <span class="bmn-blurnote" aria-hidden="true">Screen blurred</span>, and the box's aria-label
+   names the blur too (for example "(screen blurred)"). npm run build does not add it; in WordPress add it with each
+   blurred photo (for example from a "screen blurred" field). */
 .bmn-blurnote {
   position: absolute !important; top: .5rem; left: .5rem; right: auto; bottom: auto; z-index: 2 !important;
   width: auto !important; height: auto !important; transform: none !important;   /* card photos size and zoom their children */
@@ -1958,15 +1964,21 @@ html { scroll-padding-top: max(88px, 3.5rem); }   /* pass 67: grows with the tex
 /* v3.14: large text on phones. With the browser's text size raised (24px) on a 390px phone, every page asked for
    409 to 455px, so the phone zoomed the whole page out. The cause each time was a word that cannot break: the
    email address (hello@brisbanemovienights.com.au) in the footer and in contact lines. Email addresses may now
-   break anywhere (every visible copy is wrapped in .bmn-email by the build), and the footer's single column can
-   shrink below its longest word. */
+   break anywhere (every visible copy is wrapped in .bmn-email in the markup; npm run build does not add it), and the
+   footer's single column can shrink below its longest word. */
 a[href^="mailto:"], .bmn-email { overflow-wrap: anywhere; }
 /* pass 67: on its own, overflow-wrap broke the address at whatever letter met the edge ("...com.a / u",
    "...movieni / ghts.com.au"). It now breaks after the @, between brisbane and movienights, and before .com.au:
-     <span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span>
-   (the package tickets keep a plain <wbr> after the @, which 430px phones use at standard size). These break points
-   apply only on a phone with large text or zoom (under 19.9375em, never at the standard 16px), so wrapping at standard
-   size is unchanged. WordPress: print the address from one helper so every copy carries them. */
+     <span class="bmn-email">hello@<wbr class="bmn-wbr" aria-hidden="true">brisbane<wbr class="bmn-wbr" aria-hidden="true">movienights<wbr class="bmn-wbr" aria-hidden="true">.com.au</span>
+   (the package tickets keep a <wbr aria-hidden="true"> without the class after the @, which 430px phones use at
+   standard size). These break points apply only on a phone with large text or zoom (under 19.9375em, never at the
+   standard 16px), so wrapping at standard size is unchanged. WordPress: print the address from one helper so every
+   copy carries them.
+   pass 67: every <wbr> carries aria-hidden="true". Without it, Chrome puts a space in a link's accessible name at each
+   <wbr> that renders, so screen readers and braille got "hello@ brisbane movienights .com.au" (contact's tile and the
+   package tickets at every size, every email link with large text). Hidden from the accessibility tree, they still
+   break the line, and aria-hidden is the only ARIA attribute <wbr> allows. WordPress: the address helper prints them
+   this way. */
 .bmn-email .bmn-wbr { display: none; }
 @media (max-width: 19.9375em) { .bmn-email .bmn-wbr { display: inline; } }
 @media (max-width: 43.6875em) { .bmn-footer__grid { grid-template-columns: minmax(0, 1fr); } }
@@ -2442,7 +2454,7 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
          <div class="ticket__amount"><span class="bmn-price"><span class="bmn-price__cur">$</span>100</span><small>holds the date</small></div>
        </div>
        <div class="ticket__main">
-         <div class="ticket__tear" aria-hidden="true"><span>Balance $350 due 48 hours before the event</span></div>
+         <div class="ticket__tear" aria-hidden="true"><span>Balance $350 due 48&nbsp;hours before the event</span></div>
          <div class="ticket__body">
            <span class="ticket__selected" hidden>...</span>                                  (optional, home)
            <ol class="ticket__steps" aria-label="How booking works"><li>Pick a date</li><li>Add extras</li><li>Pay $100</li></ol>
@@ -2454,7 +2466,10 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
      </div>
    Three steps (the phone layout draws them as three stops on a line). .ticket--light: the ticket on the dark photo
    hero (home), with a deeper shadow. The notches: the stub bites its bottom corners and the body its top corners,
-   so the cut tracks the stub height on any screen; engines without mask support get a straight tear line. */
+   so the cut tracks the stub height on any screen; engines without mask support get a straight tear line.
+   pass 67: the tear writes "48&nbsp;hours", so the figure never ends a line without its unit ("48 / hours" on 360-375px
+   phones). Not a .bmn-nowrap span: ".ticket__tear span" also matches a nested span, and its text-wrap: balance undoes
+   the nowrap (the nested span would take the pill's padding and background too). */
 .ticket { position: relative; color: var(--ink-body); border-radius: var(--r-md); box-shadow: 0 30px 80px rgba(0,0,0,.25), var(--glow-screen); --notch: 14px; }
 .ticket--light { box-shadow: 0 30px 80px rgba(0,0,0,.55), var(--glow-screen); }
 .ticket__stub {
@@ -2509,6 +2524,13 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
 @media (max-width: 30em) {
   .ticket__label { letter-spacing: .08em; }
   .ticket__tear span { letter-spacing: .03em; padding: 4px 12px; }
+  /* pass 67: beside the $100 the label had a 160-215px column, so with the package name kept whole it stair-stepped
+     ("ADMIT · / CUSHIONED COMFORT · / $350" at 360px). It now runs as one line across the top of the stub, over the
+     title and the $100, which stay side by side and bottom-aligned; the stub stays 128px. The negative margin takes
+     back most of the 12px row gap, so the 22em stacked tier keeps its 4px from label to title. */
+  .ticket__stub { align-content: end; }
+  .ticket__stub > div:first-child { display: contents; }
+  .ticket__label { grid-column: 1 / -1; margin-bottom: calc(var(--sp-1) - var(--sp-3)); }
   .ticket__steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; text-align: center; }
   .ticket__steps::before { content: ""; position: absolute; top: 11px; left: 16.6%; right: 16.6%; height: 2px; background: var(--navy-100); }
   .ticket__steps li { position: relative; flex-direction: column; gap: 6px; line-height: 1.25; }
@@ -2551,6 +2573,10 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
    The shared script (assets/js/bmn.js, part 9; it was bmn-mfold-js) closes every .mfold below 44em, opens them
    when the screen widens and before printing, and opens the fold that holds a link's target (#checklist) on load,
    on hashchange and on same-page link clicks. Write the summary in plain words that say what opens.
+   pass 67: on a phone connection bmn.js closes folds after the first paint, so a fold that can sit on a phone's first
+   screen also needs the parse-time close in the page head (see terms.html), or the open block paints first and then
+   collapses. In WordPress that snippet must print before the theme's stylesheet (hook wp_head below priority 8, where
+   wp_print_styles runs).
    pass 67: the +/− is drawn with empty alternative text (content: "+" / "") so screen readers do not add "plus" or
    "minus" to the summary's name (it already says collapsed or expanded); keep the plain content: "+" first as the
    fallback for browsers without alt-text support. */
@@ -2717,6 +2743,14 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
    turned the pill into a circle or an oval. A 2em radius still rounds a one-line button fully and a two-line one almost
    fully, so mainly the three-line buttons change: rounded rectangles. */
 @media (max-width: 19.9375em) { .bmn-btn { border-radius: 2em; } }
+/* pass 67: as .bmn-btn above: the ticket's and the stub's balance pills and the rating chip wrap to 3-5 lines at large
+   text and became ovals or circles with text against or past the curve; 2em keeps one- and two-line pills round and
+   makes taller ones rounded rectangles. (contact.html does the same for its .area__pill in its own CSS.) */
+@media (max-width: 19.9375em) { .ticket__tear span, .stub__tear span, .bmn-grating { border-radius: 2em; } }
+/* pass 67: a wrapped trust item put its tick beside its middle line; at large text the tick marks the first line, like
+   every other tick list (.pd-incl, .g-list, .quote-points). 1lh is the item's line height, so the 20px tick centres on
+   line one; a browser without lh drops the margin and the tick sits at the top of the item, still on line one. */
+@media (max-width: 19.9375em) { .bmn-trust li { align-items: flex-start; } .bmn-trust svg { margin-top: calc((1lh - 20px) / 2); } }
 /* pass 67: strips take the same padding step as the card body they close, so text edges line up at large text: the
    booking card's reassure strip here (the body is 1rem from the 22em rules), the ticket's fine print and secure line
    and the reassure strip again under 12.5em, below */

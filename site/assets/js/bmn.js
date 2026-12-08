@@ -6,9 +6,14 @@
    these parts are no longer pasted into every page. Each part below is independent and guarded: a page without
    that feature (no sticky bar, no video, no fold) is untouched, and an error in one part cannot stop the others.
 
-   Still inline in the pages, on purpose: the Sophiie loader (bmn-sophiie-js, a WordPress mount point), the lazy
-   backgrounds (bmn-lazybg-js, which must start before first paint), the planner print button (bmn-planner-js) and
-   each page's own script (menu button, lane picker, package picker, FAQ search, footer year, measurement).
+   Still inline in the pages, on purpose: the Sophiie loader (bmn-sophiie-js, a WordPress mount point); the lazy
+   backgrounds (bmn-lazybg-js with <style id="bmn-lazybg-css"> and its <noscript>): keep them at the end of <body>,
+   after the last .bmn-lazybg box (WordPress: wp_footer, or Elementor Custom Code with the location "</body> - End").
+   The script looks for the boxes once, when it runs, so in <head> or at the start of <body> it finds none and no
+   lazy photo ever loads; the photo swaps <style id="bmn-phone-sm-css"> (--bg-sm, the phone crop, below 47.5em) and
+   <style id="bmn-hd-css"> (--bg-2x on wide high-density screens, packages only); the planner print button
+   (bmn-planner-js); and each page's own script (menu button, lane picker, package picker, FAQ search, footer year,
+   measurement).
 
    WordPress / Elementor: enqueue this file once from the theme, for example
      wp_enqueue_script( 'bmn', get_stylesheet_directory_uri() . '/assets/js/bmn.js', array(), '67',

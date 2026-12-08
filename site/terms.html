@@ -29,6 +29,8 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<!-- pass 67: on a phone the contents list sits behind one row (bmn.js part 9), but on a phone connection bmn.js runs after the first paint, so the open 17-link list showed first and the terms then jumped up about 800px (layout shift 0.24 at 390, 0.27 at 412). This closes the fold the moment it is parsed, before anything is painted. bmn.js still reopens it from 44em and for print; without JavaScript it stays open. -->
+<script>if (window.matchMedia && window.MutationObserver && matchMedia('(max-width: 43.6875em)').matches) (function () { var o = new MutationObserver(function () { var d = document.querySelector('.tc-toc details.mfold'); if (d) { d.removeAttribute('open'); o.disconnect(); } }); o.observe(document.documentElement, { childList: true, subtree: true }); document.addEventListener('DOMContentLoaded', function () { o.disconnect(); }); })();</script>
 <link rel="stylesheet" href="design-system.css">
 <!-- pass 67: the shared behaviour (menu keys, sticky bar, folds, lightbox, films, print) is one cached file,
      run after the page is parsed; see the parts list at the top of assets/js/bmn.js -->
@@ -323,7 +325,7 @@
 
       <section class="tc-clause" id="who">
         <h2>Who you are contracting with</h2>
-        <p><strong>Australian Movie Nights Pty Ltd</strong>, trading as Brisbane Movie Nights, of Brisbane, Queensland. Phone <a href="tel:1800560823">1800 560 823</a>, email <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a>. All prices are in Australian dollars.</p>
+        <p><strong>Australian Movie Nights Pty Ltd</strong>, trading as Brisbane Movie Nights, of Brisbane, Queensland. Phone <a href="tel:1800560823">1800 560 823</a>, email <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr" aria-hidden="true">brisbane<wbr class="bmn-wbr" aria-hidden="true">movienights<wbr class="bmn-wbr" aria-hidden="true">.com.au</span></a>. All prices are in Australian dollars.</p>
         <!-- OWNER TO CONFIRM: ABN, and a registered or postal address, if they should appear here.
              Trading name CONFIRMED by the owner (4 Oct 2026): Australian Movie Nights Pty Ltd t/a
              Brisbane Movie Nights. The live T&Cs still say "Sofi & Andrew Douglas"; update them at go-live. -->
@@ -347,7 +349,7 @@
         <span class="bmn-logo-full" aria-hidden="true"></span>
         <h2 class="bmn-footer__h">Brisbane Movie Nights</h2>
         <p>Brisbane’s Popup Cinema Experts. Outdoor and indoor pop-up cinema hire for parties at home, schools and OSHC, and corporate events. We do all the work, including delivery, set-up and pack-down.</p>
-        <p><a href="tel:1800560823">1800 560 823</a><br><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a></p>
+        <p><a href="tel:1800560823">1800 560 823</a><br><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr" aria-hidden="true">brisbane<wbr class="bmn-wbr" aria-hidden="true">movienights<wbr class="bmn-wbr" aria-hidden="true">.com.au</span></a></p>
         <ul class="bmn-social" aria-label="Brisbane Movie Nights on social media"><li><a href="https://www.instagram.com/brisbane_movie_nights/" target="_blank" rel="noopener">Instagram<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.facebook.com/brisbanemovienights/" target="_blank" rel="noopener">Facebook<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.youtube.com/channel/UC9vPgnKaU8J4iyx1QvZbd3A/videos" target="_blank" rel="noopener">YouTube<span class="bmn-sr"> (opens in a new tab)</span></a></li></ul>
       </div>
       <div>

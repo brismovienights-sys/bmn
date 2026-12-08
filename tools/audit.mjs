@@ -20,6 +20,11 @@
 // layout shift, the LCP element, fixed bars (share of the screen, covering the
 // footer), headings, and what is visible on the first screen.
 //
+// Load timing (pass 67): web fonts are held back 900 ms (--font-delay) and the
+// deferred assets/js/bmn.js 400 ms (--js-delay), as on a phone connection, so
+// font-swap and script-made layout shifts land after the first paint; 0 turns
+// either off.
+//
 // Output: .loop/audit/<width>/<page>.json, .loop/audit/summary.json and a
 // table on stdout. Exit code 1 when any page has errors (use --no-fail to skip).
 import fs from 'node:fs';
@@ -320,7 +325,8 @@ async function auditOne(browser, url, file, width) {
     try {
       new PerformanceObserver(l => {
         for (const e of l.getEntries()) {
-          if (e.hadRecentInput) continue;
+          // pass 67: under phone emulation Chrome treats its own viewport change after navigation as input and flags the shifts in the next 500 ms (crbug 1094974, 1302667); the audit sends no input before clsLoad, so count them, as Lighthouse does
+          if (e.hadRecentInput && window.__auditInput) continue;
           window.__cls += e.value;
           window.__shifts.push({ v: +e.value.toFixed(4), t: Math.round(e.startTime), src: (e.sources || []).map(s => s.node ? (s.node.nodeType === 1 ? `${s.node.tagName.toLowerCase()}.${[...s.node.classList].slice(0, 2).join('.')}` : '#text') : '?').slice(0, 3) });
         }
@@ -337,6 +343,9 @@ async function auditOne(browser, url, file, width) {
   const fontDelay = Number(args['font-delay'] ?? 900);
   // pass 67: the fonts are self-hosted in site/assets/fonts/ now; still match Google's hosts for old copies.
   if (fontDelay > 0) await page.route(/\/assets\/fonts\/|fonts\.(gstatic|googleapis)\.com/, async route => { await new Promise(r => setTimeout(r, fontDelay)); await route.continue().catch(() => {}); });
+  // pass 67: on a phone connection the deferred bmn.js runs after the first paint, so the layout changes it makes (closing phone folds) must land after it here too
+  const jsDelay = Number(args['js-delay'] ?? 400);
+  if (jsDelay > 0) await page.route(/\/assets\/js\/bmn\.js/, async route => { await new Promise(r => setTimeout(r, jsDelay)); await route.continue().catch(() => {}); });
   const origin = url;
   const consoleErr = [], thirdConsole = [], failed = [], thirdFailed = [], pageErrors = [];
   page.on('console', m => {
@@ -351,6 +360,7 @@ async function auditOne(browser, url, file, width) {
   await page.goto(`${url}/${file}`, { waitUntil: 'networkidle', timeout: 45000 }).catch(e => pageErrors.push(`navigation: ${e.message.slice(0, 120)}`));
   await page.waitForTimeout(800 + fontDelay);
   const clsLoad = await page.evaluate(() => window.__cls);
+  await page.evaluate(() => { window.__auditInput = true; });
   const lcp = await page.evaluate(() => window.__lcp);
   // axe at the top of the page, before scrolling changes sticky states
   await page.evaluate(AXE);

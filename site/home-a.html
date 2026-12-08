@@ -320,14 +320,6 @@ main > #trust-strip { order: 1; }   /* pass 29: straight under the hero */
    item (li + li::before) it wrapped onto the next line and sat there stranded,
    which is exactly how it rendered on a phone. */
 .hero__kicker li:not(:last-child)::after { content: "·"; margin-left: var(--sp-3); color: var(--accent-on-dark); }
-/* The nav button wrapped to two lines and swamped the bar below ~480px. */
-@media (max-width: 32.5em) {
-  .bmn-nav .bmn-btn--primary {
-    min-height: 40px; padding: 6px 14px; font-size: .8125rem; white-space: nowrap;
-  }
-  .bmn-nav__brand { font-size: .9375rem; }
-  .bmn-nav__brand span { display: none; }
-}
 .hero .bmn-display { color: #fff; margin-bottom: var(--sp-5); max-width: 12.2em; }   /* pass 67: em, not 17ch (ch follows the font's "0", narrower in the fallback serif) */
 
 /* ---- The headline word and the option cards (pass 45) ----------------------
@@ -805,8 +797,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 @media (max-width: 39.99em) { #proof .bmn-container { text-align: left; } }
 [hidden] { display: none !important; }
 
-/* Nav */
-.bmn-nav .bmn-btn { min-height: 44px; padding-inline: var(--sp-5); font-size: var(--fs-sm); }
+/* pass 67: the header button and the phone menu's button are styled in design-system.css (.bmn-nav .bmn-btn), as on every page */
 /* pass 35: 200% text on a phone */
 @media (max-width: 22em) {
   .run li { grid-template-columns: 1fr; gap: var(--sp-1); }
@@ -1040,7 +1031,8 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
           </div>
         </div>
         <div class="ticket__main">
-        <div class="ticket__tear" aria-hidden="true"><span>Balance due 48 hours before the event</span></div>
+        <!-- pass 67: keeps "48 hours" together -->
+        <div class="ticket__tear" aria-hidden="true"><span>Balance due 48&nbsp;hours before the event</span></div>
         <div class="ticket__body">
           <span class="ticket__selected" id="selectedPkg" hidden>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
@@ -1490,7 +1482,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
       </details>
       <details class="bmn-faq__item" data-for="home">
         <summary class="bmn-faq__q">How much space do I need at home?</summary>
-        <div class="bmn-faq__a"><p>You don’t need a big lawn, and lounge rooms work too. As a guide, the cushion packages lay 3 m &times; 6 m ground covers in front of the screen. You also need a standard power point within about 20 metres. Not sure? Send a photo of the space to <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a> and we’ll tell you straight.</p></div>
+        <div class="bmn-faq__a"><p>You don’t need a big lawn, and lounge rooms work too. As a guide, the cushion packages lay 3 m &times; 6 m ground covers in front of the screen. You also need a standard power point within about 20 metres. Not sure? Send a photo of the space to <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr" aria-hidden="true">brisbane<wbr class="bmn-wbr" aria-hidden="true">movienights<wbr class="bmn-wbr" aria-hidden="true">.com.au</span></a> and we’ll tell you straight.</p></div>
         <!-- OWNER TO CONFIRM: power distance (20 m is used on every page). -->
       </details>
       <details class="bmn-faq__item" data-for="all">
@@ -1547,7 +1539,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
       <p class="bmn-lead">Tell us where, when and how many. We’ll quote it in writing and run the night.</p>
       <div class="bmn-btn-row"><a class="bmn-btn bmn-btn--primary bmn-btn--lg" href="#panel-office" data-lane-to="office">Get a corporate quote</a></div>
     </div>
-    <p class="encore__contact">Rather talk? <a href="tel:1800560823">1800 560 823</a> · <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a></p>
+    <p class="encore__contact">Rather talk? <a href="tel:1800560823">1800 560 823</a> · <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr" aria-hidden="true">brisbane<wbr class="bmn-wbr" aria-hidden="true">movienights<wbr class="bmn-wbr" aria-hidden="true">.com.au</span></a></p>
     <div class="bmn-callus" id="sophiie-call" data-integration="sophiie-call"></div>
   </div>
 </section>
@@ -1564,7 +1556,7 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
         <span class="bmn-logo-full" aria-hidden="true"></span>
         <h2 class="bmn-footer__h">Brisbane Movie Nights</h2>
         <p>Brisbane’s Popup Cinema Experts. Outdoor and indoor pop-up cinema hire for parties at home, schools and OSHC, and corporate events. We do all the work, including delivery, set-up and pack-down.</p>
-        <p><a href="tel:1800560823">1800 560 823</a><br><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a></p>
+        <p><a href="tel:1800560823">1800 560 823</a><br><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr" aria-hidden="true">brisbane<wbr class="bmn-wbr" aria-hidden="true">movienights<wbr class="bmn-wbr" aria-hidden="true">.com.au</span></a></p>
         <ul class="bmn-social" aria-label="Brisbane Movie Nights on social media"><li><a href="https://www.instagram.com/brisbane_movie_nights/" target="_blank" rel="noopener">Instagram<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.facebook.com/brisbanemovienights/" target="_blank" rel="noopener">Facebook<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.youtube.com/channel/UC9vPgnKaU8J4iyx1QvZbd3A/videos" target="_blank" rel="noopener">YouTube<span class="bmn-sr"> (opens in a new tab)</span></a></li></ul>
       </div>
       <div>

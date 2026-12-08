@@ -298,7 +298,8 @@
 /* How the day runs */
 .pd-day { list-style: none; margin: 0; padding: 0; position: relative; }
 .pd-day::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: var(--border-on-dark); }
-.pd-day li { position: relative; padding-left: 2.5rem; padding-bottom: var(--sp-5); }
+/* pass 67: the dot is px, so only the gap follows the text size; a rem indent put the time 60px from its dot at 200% text, against 20px at the standard size. The padding is still 40px at 16px (the dot spans 4-20px). */
+.pd-day li { position: relative; padding-left: calc(20px + 1.25rem); padding-bottom: var(--sp-5); }
 .pd-day li:last-child { padding-bottom: 0; }
 .pd-day li::before { content: ""; position: absolute; left: 4px; top: .35em; width: 16px; height: 16px; border-radius: var(--r-pill); background: var(--cta); border: 3px solid var(--surface-inverse); box-shadow: 0 0 0 2px var(--red-250); }
 .pd-day time { display: block; font-family: var(--font-display); font-size: var(--fs-h4); font-weight: var(--fw-bold); color: #fff; margin-bottom: var(--sp-1); }
@@ -483,7 +484,8 @@
       <div class="pd-flag"><span class="bmn-eyebrow" style="margin:0">Party package &middot; Indoors or outdoors</span><span class="bmn-badge">Featured</span></div>
       <h1>Platinum <span class="pd-h1-sub">Movie night party at home in Brisbane</span></h1>
       <p class="bmn-lead">Chesterfield air-lounges for ten, fairy lights, child-safe lanterns and a popcorn machine, with premium speakers and a technician on site for the night. Our most styled cinema party at home.</p>
-      <div class="pd-price"><strong>$650</strong><span>Delivery, set-up and pack-down included.</span></div>
+      <!-- pass 67: keeps pack-down whole beside the price -->
+      <div class="pd-price"><strong>$650</strong><span>Delivery, set-up and <span class="bmn-nowrap">pack-down</span> included.</span></div>
       <div class="stubline" aria-label="How the price is paid">
         <span>Deposit</span><span><b>$100</b> today, holds the date</span>
         <span>Balance</span><span><b>$550</b> due 48 hours before the event</span>
@@ -572,7 +574,7 @@
           <li>The movie: a streaming login, a Blu-ray or a USB</li>
           
         </ul>
-        <p>Not sure it will fit? Send a photo of the space to <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a> and we will tell you whether it fits. <a href="packages.html#checklist">The host checklist</a> has it all on one page.</p>
+        <p>Not sure it will fit? Send a photo of the space to <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr" aria-hidden="true">brisbane<wbr class="bmn-wbr" aria-hidden="true">movienights<wbr class="bmn-wbr" aria-hidden="true">.com.au</span></a> and we will tell you whether it fits. <a href="packages.html#checklist">The host checklist</a> has it all on one page.</p>
       </div>
     </div>
   </div>
@@ -689,7 +691,8 @@
         <div class="ticket__amount"><span class="bmn-price"><span class="bmn-price__cur">$</span>100</span><small>holds the date</small></div>
       </div>
       <div class="ticket__main">
-        <div class="ticket__tear" aria-hidden="true"><span>Balance $550 due 48 hours before the event</span></div>
+        <!-- pass 67: keeps "48 hours" together -->
+        <div class="ticket__tear" aria-hidden="true"><span>Balance $550 due 48&nbsp;hours before the event</span></div>
         <div class="ticket__body">
           <ol class="ticket__steps" aria-label="How booking works"><li>Pick a date</li><li>Add extras</li><li>Pay $100</li></ol>
           <!-- AMELIA: the shortcode for THIS package's service only, e.g. [ameliabooking service=ID].
@@ -702,7 +705,7 @@
           <div><dt>Deposit</dt><dd>$100 holds the date. Balance due 48 hours before the event.</dd></div>
           <div><dt>Included</dt><dd>Delivery, set-up and pack-down, with a technician on site.</dd></div>
           <div><dt>Travel</dt><dd>No travel fee within a 20-minute drive of the Brisbane CBD.</dd></div>
-          <div><dt>Questions</dt><dd class="pd-reach"><a href="tel:1800560823">1800 560 823</a><span class="pd-reach__sep" aria-hidden="true"> &middot; </span><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr>brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a></dd></div>
+          <div><dt>Questions</dt><dd class="pd-reach"><a href="tel:1800560823">1800 560 823</a><span class="pd-reach__sep" aria-hidden="true"> &middot; </span><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr aria-hidden="true">brisbane<wbr class="bmn-wbr" aria-hidden="true">movienights<wbr class="bmn-wbr" aria-hidden="true">.com.au</span></a></dd></div>
         </dl>
       </div>
     </div>
@@ -815,7 +818,7 @@
         <span class="bmn-logo-full" aria-hidden="true"></span>
         <h2 class="bmn-footer__h">Brisbane Movie Nights</h2>
         <p>Brisbane’s Popup Cinema Experts. Outdoor and indoor pop-up cinema hire for parties at home, schools and OSHC, and corporate events. We do all the work, including delivery, set-up and pack-down.</p>
-        <p><a href="tel:1800560823">1800 560 823</a><br><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a></p>
+        <p><a href="tel:1800560823">1800 560 823</a><br><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr" aria-hidden="true">brisbane<wbr class="bmn-wbr" aria-hidden="true">movienights<wbr class="bmn-wbr" aria-hidden="true">.com.au</span></a></p>
         <ul class="bmn-social" aria-label="Brisbane Movie Nights on social media"><li><a href="https://www.instagram.com/brisbane_movie_nights/" target="_blank" rel="noopener">Instagram<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.facebook.com/brisbanemovienights/" target="_blank" rel="noopener">Facebook<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.youtube.com/channel/UC9vPgnKaU8J4iyx1QvZbd3A/videos" target="_blank" rel="noopener">YouTube<span class="bmn-sr"> (opens in a new tab)</span></a></li></ul>
       </div>
       <div>

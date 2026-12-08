@@ -472,6 +472,8 @@
   .bmn-stickybar .faq-call + .bmn-btn { margin-left: auto; }
 }
 </style>
+<!-- pass 67: the search box is in the first frame, so the topics never jump down when the script below runs; without JavaScript it stays hidden -->
+<noscript><style>#faq-search { display: none; }</style></noscript>
 
 <a class="bmn-skip" href="#main">Skip to content</a>
 
@@ -544,7 +546,7 @@
     <!-- pass 67: the lead was 214 characters (six lines on a phone). Its other two sentences follow word for word, and the
          number and address are now one tap -->
     <p class="bmn-lead">What families, schools and workplaces ask us most, all in one place.</p>
-    <p>If yours is not here, call <a href="tel:1800560823">1800 560 823</a> or email <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a>. Planning a party at home? The <a href="guide.html">planning guide</a> puts it in order.</p>
+    <p>If yours is not here, call <a href="tel:1800560823">1800 560 823</a> or email <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr" aria-hidden="true">brisbane<wbr class="bmn-wbr" aria-hidden="true">movienights<wbr class="bmn-wbr" aria-hidden="true">.com.au</span></a>. Planning a party at home? The <a href="guide.html">planning guide</a> puts it in order.</p>
   </div>
 </section>
 
@@ -552,7 +554,7 @@
   <div class="bmn-container faq-wrap">
 
     <aside class="faq-side" aria-label="Find a question">
-      <div class="faq-search" id="faq-search" hidden>
+      <div class="faq-search" id="faq-search">
         <label class="bmn-label" for="faq-q">Search the questions</label>
         <input class="bmn-input" type="search" id="faq-q" placeholder="Try &ldquo;power&rdquo; or &ldquo;licence&rdquo;" autocomplete="off">
         <p class="bmn-help" id="faq-count" aria-live="polite">36 questions</p>
@@ -748,7 +750,7 @@
         </details>
         <details class="bmn-faq__item" id="who-am-i-booking-with">
           <summary class="bmn-faq__q">Who am I booking with?</summary>
-          <div class="bmn-faq__a"><p>Australian Movie Nights Pty Ltd, trading as Brisbane Movie Nights, based in Brisbane. Call <a href="tel:1800560823">1800 560 823</a> or email <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a>. <a href="about.html">More about us</a>.</p></div>
+          <div class="bmn-faq__a"><p>Australian Movie Nights Pty Ltd, trading as Brisbane Movie Nights, based in Brisbane. Call <a href="tel:1800560823">1800 560 823</a> or email <a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr" aria-hidden="true">brisbane<wbr class="bmn-wbr" aria-hidden="true">movienights<wbr class="bmn-wbr" aria-hidden="true">.com.au</span></a>. <a href="about.html">More about us</a>.</p></div>
         </details>
         </div>
       </section>
@@ -769,7 +771,7 @@
       <a class="bmn-btn bmn-btn--primary bmn-btn--lg" href="contact.html">Contact us</a>
       <a class="bmn-btn bmn-btn--ghost bmn-btn--lg" href="tel:1800560823">Call 1800 560 823</a>
     </div>
-    <p class="bmn-muted" style="margin-top: var(--sp-4);"><a class="bmn-tap faq-mail" href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a></p>
+    <p class="bmn-muted" style="margin-top: var(--sp-4);"><a class="bmn-tap faq-mail" href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr" aria-hidden="true">brisbane<wbr class="bmn-wbr" aria-hidden="true">movienights<wbr class="bmn-wbr" aria-hidden="true">.com.au</span></a></p>
   </div>
 </section>
 
@@ -786,7 +788,7 @@
         <span class="bmn-logo-full" aria-hidden="true"></span>
         <h2 class="bmn-footer__h">Brisbane Movie Nights</h2>
         <p>Brisbane’s Popup Cinema Experts. Outdoor and indoor pop-up cinema hire for parties at home, schools and OSHC, and corporate events. We do all the work, including delivery, set-up and pack-down.</p>
-        <p><a href="tel:1800560823">1800 560 823</a><br><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr">brisbane<wbr class="bmn-wbr">movienights<wbr class="bmn-wbr">.com.au</span></a></p>
+        <p><a href="tel:1800560823">1800 560 823</a><br><a href="mailto:hello@brisbanemovienights.com.au"><span class="bmn-email">hello@<wbr class="bmn-wbr" aria-hidden="true">brisbane<wbr class="bmn-wbr" aria-hidden="true">movienights<wbr class="bmn-wbr" aria-hidden="true">.com.au</span></a></p>
         <ul class="bmn-social" aria-label="Brisbane Movie Nights on social media"><li><a href="https://www.instagram.com/brisbane_movie_nights/" target="_blank" rel="noopener">Instagram<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.facebook.com/brisbanemovienights/" target="_blank" rel="noopener">Facebook<span class="bmn-sr"> (opens in a new tab)</span></a></li><li><a href="https://www.youtube.com/channel/UC9vPgnKaU8J4iyx1QvZbd3A/videos" target="_blank" rel="noopener">YouTube<span class="bmn-sr"> (opens in a new tab)</span></a></li></ul>
       </div>
       <div>
