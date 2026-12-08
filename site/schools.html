@@ -335,6 +335,21 @@
 .ledger .sub { color: var(--ink-muted); display: block; font-size: var(--fs-xs); margin-top: 2px; }
 .ledger .tot td { font-weight: var(--fw-bold); color: var(--ink); border-top: 2px solid var(--navy-700); border-bottom: none; }
 .ledger .neg td:last-child { color: var(--cta-ink); }
+/* pass 67: large text and zoom (under 19.9375em, so never at the standard 16px): the table needs about 19em, so from 125% text
+   its figures column sat outside the sideways-scrolling box, out of view from 150% (the figures are right-aligned, so the
+   visible part of the column was empty), with nothing on screen to say it was there and no keyboard focus to scroll it.
+   Each row stacks instead: the line and its note across the full width, then the working and the figure (right-aligned,
+   on the next line when they do not fit side by side). The column headings stay for screen readers. */
+@media (max-width: 19.9375em) {
+  .ledger, .ledger tbody, .ledger tr, .ledger td { display: block; }
+  .ledger thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .ledger tr { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-1) var(--sp-3); padding: var(--sp-3) 0; border-bottom: 1px solid var(--border); }
+  .ledger td, .ledger .tot td { padding: 0; border: 0; }
+  .ledger td:first-child { flex: 1 0 100%; }
+  .ledger tr.tot { border-top: 2px solid var(--navy-700); border-bottom: 0; }
+  .ledger .tot td:first-child { flex: 1 1 auto; }   /* a total sits beside its label when both fit */
+  .ledger td:last-child { margin-left: auto; white-space: normal; text-wrap: balance; }
+}
 .calc { background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; }
 .calc__head { padding: var(--sp-5); border-bottom: 1px solid var(--border); }
 .calc__head h3 { margin: 0 0 var(--sp-1); }
@@ -473,17 +488,10 @@
 .quote-points svg { flex: none; width: 22px; height: 22px; color: #fff; margin-top: 2px; }
 .quote-points strong { color: var(--ink-on-dark); }
 
-  .ledger-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  /* The example ledger scrolls sideways. Its grid ancestors could grow, so the cap is against the viewport as well
+     as the parent. */
+  .ledger-wrap { max-width: min(100%, calc(100vw - 2 * var(--gutter))); overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .ledger { min-width: 0; }
-
-  /* These scroll containers sat inside grid ancestors that could themselves
-     grow, so max-width:100% resolved against a box that was already too wide.
-     Constraining against the viewport instead makes it independent of the
-     parent chain. */
-  .pk-compare-wrap, .ledger-wrap, .b-pkgs__track {
-    max-width: min(100%, calc(100vw - 2 * var(--gutter)));
-    overflow-x: auto; -webkit-overflow-scrolling: touch;
-  }
 
   .money > *, .money > * > * { min-width: 0; }   /* grid children were min-content sized */
   .hero-film { position: relative; overflow: hidden; }
@@ -825,6 +833,7 @@
       <h2 id="screens-title">Three screens for school nights</h2>
       <p class="bmn-lead">School and OSHC events use one of these three screens, not the party-at-home packages. Which one depends on your hall or oval and your numbers, and your quote names it.</p>
     </div>
+    <!-- pass 67: keep figures with their units in the narrow card column -->
     <div class="screens">
       <article class="bmn-card screen-card">
         <div class="screen-card__fig"><svg class="glyph" viewBox="0 0 114 88" role="img" aria-label="The Yard Master 200-inch screen beside a 1.7 metre person, to scale"><line class="glyph__ground" x1="0" y1="84" x2="114" y2="84"/><rect class="glyph__screen" x="11" y="59.1" width="44.2" height="24.9" rx="0.6"/><g class="glyph__person"><circle cx="4.5" cy="68.2" r="1.3"/><rect x="3" y="70" width="3" height="14" rx="1.2"/></g></svg></div>
@@ -834,12 +843,12 @@
       <article class="bmn-card screen-card">
         <div class="screen-card__fig"><svg class="glyph" viewBox="0 0 114 88" role="img" aria-label="The 6 by 4 metre inflatable screen beside a 1.7 metre person, to scale"><line class="glyph__ground" x1="0" y1="84" x2="114" y2="84"/><rect class="glyph__screen" x="11" y="44.0" width="60.0" height="40.0" rx="0.6"/><g class="glyph__person"><circle cx="4.5" cy="68.2" r="1.3"/><rect x="3" y="70" width="3" height="14" rx="1.2"/></g></svg></div>
         <h3><span class="bmn-nowrap">6&nbsp;m &times; 4&nbsp;m</span> inflatable screen</h3>
-        <p>6 metres wide and 4 metres high overall.</p>
+        <p>6&nbsp;metres wide and 4&nbsp;metres high overall.</p>
       </article>
       <article class="bmn-card screen-card screen-card--big">
         <div class="screen-card__fig"><svg class="glyph" viewBox="0 0 114 88" role="img" aria-label="The 10 by 8 metre screen beside a 1.7 metre person, to scale"><line class="glyph__ground" x1="0" y1="84" x2="114" y2="84"/><rect class="glyph__screen" x="11" y="4.0" width="100.0" height="80.0" rx="0.6"/><g class="glyph__person"><circle cx="4.5" cy="68.2" r="1.3"/><rect x="3" y="70" width="3" height="14" rx="1.2"/></g></svg></div>
         <h3><span class="bmn-nowrap">10&nbsp;m &times; 8&nbsp;m</span> screen</h3>
-        <p>Our largest screen: 10 metres wide and 8 metres high overall.</p>
+        <p>Our largest screen: 10&nbsp;metres wide and 8&nbsp;metres high overall.</p>
       </article>
     </div>
     <p class="bmn-muted screens-note">Drawn to one scale beside a 1.7&nbsp;m person. The 200-inch screen is shown at its picture size; the other two at their overall size.</p>
@@ -1111,7 +1120,9 @@
 /* pass 67: about 190% text or more (under 12.5em, as design-system.css v3.28 section 6): the figures panel's 24px
    sides, the tick lists' 1.75em indent and the 17px fork labels broke words inside ("$4,900", "programming",
    "Programming"); one step less of each */
-@media (max-width: 12.5em) { .calc__out { padding: var(--sp-4); } .incl-list li { padding-left: 1.25em; } .fork strong { font-size: 1rem; } }
+@media (max-width: 12.5em) { .calc__out { padding: var(--sp-4); } .incl-list li { padding-left: 1.25em; } .fork strong { font-size: 1rem; }
+  .planner { padding-inline: var(--sp-3); }   /* pass 67: one more step under 12.5em, as .bmn-card: the planner's fold row read "Show / the / planner" at 360px with 200% text */
+}
 </style>
 <!-- ===================== PLANNER (pass 26; research idea 8: a school fundraiser kit) =====================
      Every line is from this page. The write-in lines are blanks for the committee. -->

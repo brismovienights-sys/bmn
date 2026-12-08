@@ -2177,7 +2177,7 @@ h1, h2, h3, .bmn-display { overflow-wrap: break-word; }
 .bmn-nav__links .bmn-nav__sub .bmn-nav__sub-all .bmn-nav__pk-n { font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; }
 .bmn-nav__links .bmn-nav__sub .bmn-nav__sub-all .bmn-nav__pk-d { white-space: normal; }
 .bmn-nav__links .bmn-nav__sub .bmn-nav__sub-all b { margin-top: auto; font-size: .875rem; color: var(--cta-ink); }
-.bmn-nav__links .bmn-nav__sub .bmn-nav__sub-all b::after { content: " \2192"; }
+.bmn-nav__links .bmn-nav__sub .bmn-nav__sub-all b::after { content: " \2192"; content: " \2192" / ""; }   /* pass 67: empty alternative text, as .mfold's +/−, so the link's name does not end "right arrow"; the plain content first is the fallback */
 
 /* menu button panel (below 1,240px) */
 .bmn-nav__menu .bmn-nav__sub { padding: var(--sp-1) var(--gutter) var(--sp-3); background: transparent; }
@@ -2446,7 +2446,8 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
 /* The booking ticket, the site's one cinema device: the stub is the $100 deposit, the body is the Amelia booking
    widget, and the perforation carries the balance date. It was copied into home and the five package pages (the
    copies had drifted: shadow, tear colour, slot height, fine-print columns) with a seventh variant, the torn .stub,
-   on booking-confirmed, quote-received and 404. Keep every word and amount as the page has them. Markup:
+   on booking-confirmed (quote-received and 404 carried its CSS but show no stub). Keep every word and amount as the
+   page has them. Markup:
      <div class="ticket" id="book">                     home: <div class="panel ticket ticket--light" id="panel-home">
        <div class="ticket__stub">
          <div><span class="ticket__label">Admit &middot; <span class="bmn-nowrap">Dive-In</span> &middot; $450</span>
@@ -2559,7 +2560,8 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
 .stub__amt { text-align: right; font-family: var(--font-display); font-weight: var(--fw-max); font-size: 2.25rem; line-height: 1; color: #fff; }
 .stub__amt small { display: block; font-family: var(--font-body); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .08em; text-transform: uppercase; color: var(--navy-100); margin-top: 4px; }
 .stub__tear { border-top: 2px dashed var(--border-strong); margin: 0 var(--sp-4); padding-top: var(--sp-3); text-align: center; }
-.stub__tear span { display: inline-block; padding: 2px var(--sp-3); border-radius: var(--r-pill); background: var(--surface-sunken); color: var(--ink-accent); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .08em; text-transform: uppercase; }
+/* pass 67: balanced and "48&nbsp;hours", like .ticket__tear span, so a two-line pill never leaves "EVENT" alone or splits "48 / hours" */
+.stub__tear span { display: inline-block; padding: 2px var(--sp-3); border-radius: var(--r-pill); background: var(--surface-sunken); color: var(--ink-accent); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .08em; text-transform: uppercase; text-wrap: balance; }
 .stub__body { padding: var(--sp-4) var(--sp-5) var(--sp-5); font-size: var(--fs-sm); }
 /* pass 67: the stub's body takes the same padding step as its top, so their text edges line up at large text
    (under 19.9375em, never at the standard 16px; between 19.9375em and 22em it stays 0.5rem further in, as before) */
@@ -2751,6 +2753,8 @@ html:has(#mobile-menu[data-open="true"]) .bmn-stickybar { display: none; }
    every other tick list (.pd-incl, .g-list, .quote-points). 1lh is the item's line height, so the 20px tick centres on
    line one; a browser without lh drops the margin and the tick sits at the top of the item, still on line one. */
 @media (max-width: 19.9375em) { .bmn-trust li { align-items: flex-start; } .bmn-trust svg { margin-top: calc((1lh - 20px) / 2); } }
+/* pass 67: the same for the ticket's secure line (home): its 14px lock sat beside the middle of 3-5 lines */
+@media (max-width: 19.9375em) { .ticket__secure { align-items: flex-start; } .ticket__secure svg { margin-top: calc((1lh - 14px) / 2); } }
 /* pass 67: strips take the same padding step as the card body they close, so text edges line up at large text: the
    booking card's reassure strip here (the body is 1rem from the 22em rules), the ticket's fine print and secure line
    and the reassure strip again under 12.5em, below */

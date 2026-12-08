@@ -233,13 +233,27 @@
 .sc-label { fill: var(--ink); font-family: var(--font-body); font-size: 18px; font-weight: 700; }
 .sc-label--muted { fill: var(--ink-muted); font-size: 15px; font-weight: 600; }
 .scale-cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-4); font-size: var(--fs-sm); color: var(--ink-muted); }
-.scale-cap .swipe { display: none; }
-@media (max-width: 47.4375em) { .scale-cap .swipe { display: inline; } }
 .fits { list-style: none; margin: var(--sp-5) 0 0; padding: var(--sp-5) 0 0; border-top: 1px solid var(--border); display: grid; gap: var(--sp-4); }
 @media (min-width: 47.5em) { .fits { grid-template-columns: repeat(3, 1fr); } }
 .fits li { display: grid; gap: var(--sp-1); min-width: 0; }
 .fits b { color: var(--ink); font-weight: var(--fw-bold); }
 .fits li > span { font-size: var(--fs-sm); color: var(--ink-body); }   /* pass 67: child only, so the nowrap span inside <b> keeps the bold label's look */
+/* pass 67: phones get the three to-scale glyph cards (as on About and Schools) in place of the 720px drawing, which scrolled
+   sideways with the 10 m × 8 m screen off screen and a blank band above the small ones. The drawing and the list under it
+   stay for 760px and up; design-system.css lays article.screen-card out drawing-left, words-right on phones. */
+.scale-screens { display: none; }
+@media (max-width: 47.4375em) {
+  .scale-wrap, .scale-card .fits { display: none; }
+  .scale-screens { display: grid; gap: var(--sp-4); }
+  .scale-screens .screen-card__fig { background: var(--surface-sunken); border-radius: var(--r-md); }
+  .scale-screens .glyph { width: 100%; height: auto; display: block; }
+  .scale-screens .glyph__ground { stroke: var(--border-strong); stroke-width: .6; }
+  .scale-screens .glyph__screen { fill: var(--surface-raised); stroke: var(--ink); stroke-width: .8; }
+  .scale-screens .screen-card--big .glyph__screen { stroke: var(--cta); }
+  .scale-screens .glyph__person { fill: var(--ink-muted); }
+  .scale-screens h3 { font-size: 1.125rem; margin: 0; }
+  .scale-screens p { font-size: var(--fs-sm); margin: 0; }
+}
 
 /* Steps */
 .steps { display: grid; gap: var(--sp-5); }
@@ -468,13 +482,32 @@
       <div class="scale-wrap" tabindex="0" role="region" aria-label="Scale drawing of the three screens; scrolls sideways on small screens" data-scroll-region="Scale drawing of the three screens">
         <svg class="scale-chart" viewBox="0 0 992 444" role="img" aria-label="Scale drawing: a 1.7 metre person, a 135-inch screen about 3 by 1.7 metres, a 6 by 4 metre inflatable screen and a 10 by 8 metre screen, with a 5 metre scale bar"><line class="sc-ground" x1="0" y1="380" x2="992" y2="380"/><g class="sc-person"><circle cx="34.0" cy="317.0" r="5.2"/><rect x="28.0" y="324.0" width="12" height="56" rx="5"/></g><text class="sc-label sc-label--muted" x="34.0" y="302.0" text-anchor="middle">1.7 m</text><rect class="sc-screen" x="84.0" y="312.8" width="119.6" height="67.2" rx="3"/><text class="sc-label" x="143.8" y="298.8" text-anchor="middle">135-inch</text><rect class="sc-screen" x="243.6" y="220.0" width="240.0" height="160.0" rx="3"/><text class="sc-label" x="363.6" y="206.0" text-anchor="middle">6 m × 4 m</text><rect class="sc-screen sc-screen--big" x="523.6" y="60.0" width="400.0" height="320.0" rx="3"/><text class="sc-label" x="723.6" y="46.0" text-anchor="middle">10 m × 8 m</text><g class="sc-person"><circle cx="957.6" cy="317.0" r="5.2"/><rect x="951.6" y="324.0" width="12" height="56" rx="5"/></g><line class="sc-bar" x1="24" y1="424" x2="224" y2="424"/><line class="sc-bar" x1="24" y1="416" x2="24" y2="424"/><line class="sc-bar" x1="64" y1="420" x2="64" y2="424"/><line class="sc-bar" x1="104" y1="420" x2="104" y2="424"/><line class="sc-bar" x1="144" y1="420" x2="144" y2="424"/><line class="sc-bar" x1="184" y1="420" x2="184" y2="424"/><line class="sc-bar" x1="224" y1="416" x2="224" y2="424"/><text class="sc-label sc-label--muted" x="234" y="429">5 m</text></svg>
       </div>
-      <figcaption class="scale-cap"><span>Drawn to scale beside a 1.7&nbsp;m person. Overall sizes; the 135-inch screen is measured on the diagonal.</span><span class="swipe">Swipe sideways to see all three.</span></figcaption>
+      <!-- pass 67: phones get stacked to-scale screen cards; the 720px chart scrolled with the 10 m × 8 m screen off screen -->
+      <div class="scale-screens">
+        <article class="screen-card">
+          <div class="screen-card__fig"><svg class="glyph" viewBox="0 0 114 88" role="img" aria-label="A 135-inch screen beside a 1.7 metre person, to scale"><line class="glyph__ground" x1="0" y1="84" x2="114" y2="84"/><rect class="glyph__screen" x="11" y="67.2" width="29.9" height="16.8" rx="0.6"/><g class="glyph__person"><circle cx="4.5" cy="68.2" r="1.3"/><rect x="3" y="70" width="3" height="14" rx="1.2"/></g></svg></div>
+          <h3>135-inch screen</h3>
+          <p>Smaller indoor groups.</p>
+        </article>
+        <article class="screen-card">
+          <div class="screen-card__fig"><svg class="glyph" viewBox="0 0 114 88" role="img" aria-label="A 6 by 4 metre inflatable screen beside a 1.7 metre person, to scale"><line class="glyph__ground" x1="0" y1="84" x2="114" y2="84"/><rect class="glyph__screen" x="11" y="44.0" width="60.0" height="40.0" rx="0.6"/><g class="glyph__person"><circle cx="4.5" cy="68.2" r="1.3"/><rect x="3" y="70" width="3" height="14" rx="1.2"/></g></svg></div>
+          <h3><span class="bmn-nowrap">6&nbsp;m &times; 4&nbsp;m</span> inflatable</h3>
+          <p>Community nights and school events.</p>
+        </article>
+        <article class="screen-card screen-card--big">
+          <div class="screen-card__fig"><svg class="glyph" viewBox="0 0 114 88" role="img" aria-label="A 10 by 8 metre screen beside a 1.7 metre person, to scale"><line class="glyph__ground" x1="0" y1="84" x2="114" y2="84"/><rect class="glyph__screen" x="11" y="4.0" width="100.0" height="80.0" rx="0.6"/><g class="glyph__person"><circle cx="4.5" cy="68.2" r="1.3"/><rect x="3" y="70" width="3" height="14" rx="1.2"/></g></svg></div>
+          <h3><span class="bmn-nowrap">10&nbsp;m &times; 8&nbsp;m</span> screen</h3>
+          <p>Ovals, parks and big crowds.</p>
+        </article>
+      </div>
+      <figcaption class="scale-cap"><span>Drawn to scale beside a 1.7&nbsp;m person. Overall sizes; the 135-inch screen is measured on the diagonal.</span></figcaption>
       <ul class="fits">
         <li><b>135-inch screen</b><span>Smaller indoor groups.</span></li>
         <li><b><span class="bmn-nowrap">6&nbsp;m &times; 4&nbsp;m</span> inflatable</b><span>Community nights and school events.</span></li>
         <li><b><span class="bmn-nowrap">10&nbsp;m &times; 8&nbsp;m</span> screen</b><span>Ovals, parks and big crowds.</span></li>
       </ul>
-      <p class="bmn-muted" style="margin: var(--sp-4) 0 0;">School events use the 200-inch Yard Master, the 6&nbsp;m &times; 4&nbsp;m or the 10&nbsp;m &times; 8&nbsp;m: see <a href="schools.html#screens">screens for schools</a>.</p>
+      <!-- pass 67: the sizes stay whole (the note split "6 m × / 4 m" at 430px and "10 m × / 8 m" at 1440px), as in the cards and list above -->
+      <p class="bmn-muted" style="margin: var(--sp-4) 0 0;">School events use the 200-inch Yard Master, the <span class="bmn-nowrap">6&nbsp;m &times; 4&nbsp;m</span> or the <span class="bmn-nowrap">10&nbsp;m &times; 8&nbsp;m</span>: see <a href="schools.html#screens">screens for schools</a>.</p>
     </figure>
     <!-- OWNER TO CONFIRM: the "best for" line under each screen. Sizes are yours (Sep 2026);
          the 135-inch screen is drawn 16:9. The old Wix site claimed "15 screen sizes" and

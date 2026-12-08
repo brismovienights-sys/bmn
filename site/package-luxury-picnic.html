@@ -3,8 +3,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <html lang="en-AU">
 <title>Luxury Picnic Party Package $650 | Brisbane Movie Nights</title>
-<!-- pass 67: on a phone the hero photo now comes first and is the largest thing on the first screen; fetch it early (the same file the bmn-phone-sm swap paints below 47.5em) -->
-<link rel="preload" as="image" href="assets/photos/picnic-night-sm.jpg" media="(max-width: 47.5em)" fetchpriority="high">
+<!-- pass 67: on a phone the hero photo now comes first and is the largest thing on the first screen; fetch it early. An upright
+     phone gets the strip (a lossless crop of the band its 16:9 frame shows); a phone on its side gets the -sm photo the
+     bmn-phone-sm swap paints below 47.5em. Wider screens fetch the full photo when the hero is laid out, as before. -->
+<link rel="preload" as="image" href="assets/photos/picnic-night-strip-sm.jpg" media="screen and (max-width: 47.4375em) and (orientation: portrait)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/photos/picnic-night-sm.jpg" media="(max-width: 47.5em) and (orientation: landscape)" fetchpriority="high">
 <link rel="canonical" href="https://brisbanemovienights.com.au/luxury-picnic-cinema-party/">
 <meta name="description" content="Luxury Picnic, $650: a long, low styled picnic table with ten soft cushions, fairy lights and a big screen. A cinema party at home in Brisbane.">
 <meta property="og:type" content="website">
@@ -376,6 +379,7 @@
   .pd-hero .pd-hero__grid { gap: var(--sp-4); }
   .pd-hero .pd-hero__grid > :last-child { order: -1; margin: calc(-1 * var(--sp-7)) calc(-1 * var(--gutter)) 0; }
   .pd-hero .pd-hero__grid .bmn-ph { width: 100%; max-width: none; margin-inline: 0; aspect-ratio: 16 / 9; border-radius: 0; box-shadow: none; }
+  .pd-hero .pd-hero__grid .bmn-ph[style*="--bg-strip"] { background-image: var(--bg-strip) !important; }   /* pass 67: the 16:9 frame shows only the middle band of the 4:3 photo, so upright phones get just that band, a lossless crop (its specificity beats the !important .bmn-phone-sm swap) */
   .pd-hero .bmn-vid__link { border-radius: 0; box-shadow: none; }
   /* Platinum: both captions under the film come off the phone screen, so "Pick a date" clears the fold at 360x780
      (the figcaption was two lines there). The figcaption stays for screen readers (the .bmn-sr pattern), and the
@@ -502,8 +506,8 @@
       </ul>
     </div>
     <div>
-      <!-- Two layers: the live-site photo on top and the illustration underneath. Inside the artifact preview the live photo is blocked, so the illustration shows; on the real site the photo covers it. -->
-      <div class="bmn-ph bmn-ph--4x3 has-photo bmn-phone-sm" style="background-image:url('assets/photos/picnic-night.jpg'), url('assets/art/pkg-picnic.svg');background-size:cover;background-position:center;--bg-sm:url('assets/photos/picnic-night-sm.jpg'), url('assets/art/pkg-picnic.svg')" role="img" aria-label="Luxury Picnic set-up: a fairy-lit screen above a long, low table with cushions and lanterns"><span>Luxury Picnic set-up: a fairy-lit screen above a long, low table with cushions and lanterns</span></div>
+      <!-- pass 67: photo only. An illustration layer under the photo loaded first, took the LCP credit and showed a cartoon until the photo arrived (on desktop, for the whole photo download). The photos ship with the site, so no fallback layer is needed. Elementor: one background image per breakpoint, nothing under it. -->
+      <div class="bmn-ph bmn-ph--4x3 has-photo bmn-phone-sm" style="background-image:url('assets/photos/picnic-night.jpg');background-size:cover;background-position:center;--bg-sm:url('assets/photos/picnic-night-sm.jpg');--bg-strip:url('assets/photos/picnic-night-strip-sm.jpg')" role="img" aria-label="Luxury Picnic set-up: a fairy-lit screen above a long, low table with cushions and lanterns"><span>Luxury Picnic set-up: a fairy-lit screen above a long, low table with cushions and lanterns</span></div>
     </div>
   </div>
 </section>

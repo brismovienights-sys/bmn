@@ -276,11 +276,6 @@ main > #trust-strip { order: 1; }   /* pass 29: straight under the hero */
   content: ""; position: absolute; left: -10%; right: -10%; top: 58%; height: 42%;
   background: radial-gradient(70% 100% at 50% 0%, rgba(174,184,224,.22), transparent 70%);
 }
-.hero__video-tag {
-  position: absolute; left: var(--gutter); bottom: var(--sp-3); z-index: 1;
-  font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase;
-  color: rgba(255,255,255,.55); max-width: 40ch;
-}
 .hero__veil {
   position: absolute; inset: 0; z-index: -2; pointer-events: none;
   background:
@@ -316,10 +311,6 @@ main > #trust-strip { order: 1; }   /* pass 29: straight under the hero */
   font-size: var(--fs-xs); font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
   color: var(--navy-100);
 }
-/* The separator must belong to the item BEFORE it. Attached to the following
-   item (li + li::before) it wrapped onto the next line and sat there stranded,
-   which is exactly how it rendered on a phone. */
-.hero__kicker li:not(:last-child)::after { content: "·"; margin-left: var(--sp-3); color: var(--accent-on-dark); }
 .hero .bmn-display { color: #fff; margin-bottom: var(--sp-5); max-width: 12.2em; }   /* pass 67: em, not 17ch (ch follows the font's "0", narrower in the fallback serif) */
 
 /* ---- The headline word and the option cards (pass 45) ----------------------
@@ -688,16 +679,9 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 .run time { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h4); color: #fff; font-variant-numeric: tabular-nums; }
 .run b { display: block; color: #fff; font-weight: 600; }
 .run span { font-size: var(--fs-sm); color: var(--ink-on-dark-muted); }
-.run + p { margin-top: var(--sp-5); font-size: var(--fs-sm); color: var(--ink-on-dark-muted); }
 /* pass 67: phones: the time sits above its step, as the package pages and booking-confirmed's steps do; beside a 6em
    time column the descriptions had 210-240px a line */
 @media (max-width: 32.5em) { .run li { grid-template-columns: 1fr; gap: var(--sp-1); } }
-
-/* ==========================================================================
-   PROOF — one qualitative slot per lane
-   ========================================================================== */
-#proof .bmn-slot { min-height: 150px; }
-#proof .bmn-grid { margin-top: var(--sp-4); }
 
 /* ==========================================================================
    CORPORATE — compact by default; opens out when the office lane is chosen
@@ -774,24 +758,12 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 :is(html[data-lane="office"], html:has(#lane-pick input[value="office"]:checked)) .bmn-stickybar div[data-lane-only="office"] { display: block; }
 :is(html[data-lane="office"], html:has(#lane-pick input[value="office"]:checked)) .bmn-stickybar a[data-lane-only="office"] { display: inline-flex; margin-left: auto; }
 
-/* ---- Proof band: three verified facts, set as figures rather than claims ---- */
-.proof-band { display: grid; gap: var(--sp-5); margin: var(--sp-5) 0 0; padding: 0; }
-@media (min-width: 47.5em) { .proof-band { grid-template-columns: repeat(3, 1fr); gap: var(--sp-6); } }
-.proof-band li { display: grid; gap: var(--sp-2); align-content: start; padding-top: var(--sp-4); border-top: 2px solid var(--navy-700); }
-.proof-band b {
-  font-family: var(--font-display);
-  font-weight: var(--fw-max); font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
-  line-height: 1; letter-spacing: -.02em; color: var(--ink);
-}
-.proof-band span { font-size: var(--fs-sm); color: var(--ink-body); max-width: 34ch; }
-.proof-note { margin: var(--sp-6) 0 0; font-size: var(--fs-sm); max-width: 70ch; }
-
-/* Review above the proof band */
+/* The review in #proof */
 .home-review { margin: var(--sp-4) 0 var(--sp-6); max-width: 62ch; }
 .home-review blockquote { margin: 0 0 var(--sp-3); font-family: var(--font-display); font-size: clamp(1.2rem, 1rem + .6vw, 1.5rem); line-height: 1.45; color: var(--ink); }
 .home-review figcaption { font-size: var(--fs-sm); color: var(--ink-muted); }
 #proof .bmn-container { text-align: center; }   /* pass 28: a centred pull quote now the fact list has moved */
-#proof .home-review, #proof .proof-note { margin-inline: auto; }
+#proof .home-review { margin-inline: auto; }
 #proof .home-review blockquote::before { content: "\201C"; display: block; font-size: 3rem; line-height: .5; margin-bottom: var(--sp-3); color: var(--red-400); }
 /* pass 67: phones read the quote from the left (design-system.css v3.28 §3); the eyebrow above it goes left with it */
 @media (max-width: 39.99em) { #proof .bmn-container { text-align: left; } }
@@ -1359,7 +1331,8 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
 <!-- =====================================================================
      PROOF — qualitative only. One real quote per lane, or nothing.
      ===================================================================== -->
-<section class="bmn-section bmn-section--sunken" id="proof">
+<!-- pass 67: on the page colour, so it no longer runs into the sunken schools band below it (home and office lanes) or above it (school lane) -->
+<section class="bmn-section" id="proof">
   <div class="bmn-container">
     <span class="bmn-eyebrow">Before you hand over a date</span>
     <figure class="home-review">

@@ -298,6 +298,8 @@
   .pk-book-steps li { position: relative; padding-left: 3rem; margin-bottom: var(--sp-4); counter-increment: step; }
   .pk-book-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 2.25rem; height: 2.25rem; display: grid; place-content: center; border-radius: var(--r-pill); background: var(--navy-700); color: #fff; font-family: var(--font-display); font-weight: var(--fw-max); }
   .pk-book-steps strong { display: block; color: var(--ink); }
+  /* pass 67: under 12.5em the disc goes above the words (as book-now's .bk-steps): the growing 3rem indent left them a 200px column */
+  @media (max-width: 12.5em) { .pk-book-steps li { padding-left: 0; padding-top: calc(2.25rem + var(--sp-2)); } }
 
   /* FAQ */
   .pk-faq details { border-bottom: 1px solid var(--border); }
@@ -532,11 +534,11 @@
     <h2>What sort of party is it?</h2>
     <p>Tap one and we’ll point you at a package that suits it. You can still choose any of the five below.</p>
     <div class="pk-picker" role="group" aria-label="Pick a party type">
-      <button type="button" data-pkg="cushioned" data-say="Cushioned Comfort ($350): ten big soft cushions, fairy lights and lanterns, indoors or out. The easy one for kids, tweens and teens.">Kids' birthday, keep it simple</button>
-      <button type="button" data-pkg="divein" data-say="Dive-In ($450): the screen goes up at the end of your pool so you can watch from the water, with our technician on site for the film.">We’ve got a pool</button>
-      <button type="button" data-pkg="bigbed" data-say="Luxury Big Bed ($550): five queen airbeds made up with sheets and quilts, and the popcorn machine is free.">Sleepover vibes</button>
-      <button type="button" data-pkg="picnic" data-say="Luxury Picnic ($650): a long, low styled table with ten cushions around it, so everyone can eat and then watch. You bring the food.">Dinner and a movie</button>
-      <button type="button" data-pkg="platinum" data-say="Platinum ($650): chesterfield air-lounges for ten, premium speakers, fairy lights, a popcorn machine and a technician for the night.">Make it the fanciest</button>
+      <button type="button" data-pkg="cushioned" aria-pressed="false" data-say="Cushioned Comfort ($350): ten big soft cushions, fairy lights and lanterns, indoors or out. The easy one for kids, tweens and teens.">Kids' birthday, keep it simple</button>
+      <button type="button" data-pkg="divein" aria-pressed="false" data-say="Dive-In ($450): the screen goes up at the end of your pool so you can watch from the water, with our technician on site for the film.">We’ve got a pool</button>
+      <button type="button" data-pkg="bigbed" aria-pressed="false" data-say="Luxury Big Bed ($550): five queen airbeds made up with sheets and quilts, and the popcorn machine is free.">Sleepover vibes</button>
+      <button type="button" data-pkg="picnic" aria-pressed="false" data-say="Luxury Picnic ($650): a long, low styled table with ten cushions around it, so everyone can eat and then watch. You bring the food.">Dinner and a movie</button>
+      <button type="button" data-pkg="platinum" aria-pressed="false" data-say="Platinum ($650): chesterfield air-lounges for ten, premium speakers, fairy lights, a popcorn machine and a technician for the night.">Make it the fanciest</button>
     </div>
     <p class="pk-picker__answer" id="pickerAnswer" aria-live="polite"></p>
   </div>
@@ -1026,7 +1028,9 @@
 }
 /* pass 67: about 190% text or more (under 12.5em, as design-system.css v3.28 section 6): the two lane boxes' 24px sides
    broke "Organising" inside the word; one step less */
-@media (max-width: 12.5em) { .pk-lane { padding: var(--sp-4); } }
+@media (max-width: 12.5em) { .pk-lane { padding: var(--sp-4); }
+  .planner { padding-inline: var(--sp-3); }   /* pass 67: one more step under 12.5em, as .bmn-card: the checklist's fold row read "Show / the / checklist" at 360px with 200% text */
+}
 /* pass 67: on phones the checklist's fold row sits right under the heading block, and each tick-box line is a 44px
    tall target (a one-line label was 24px at 430px): the padding is cancelled by the negative margin, and the wider
    gap keeps neighbouring targets apart. Screen only: print keeps its own spacing. */

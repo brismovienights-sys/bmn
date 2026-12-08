@@ -534,7 +534,8 @@
      10. Scroll regions
      Markup: <div class="..." data-scroll-region="Package comparison table"> around a wide table.
      A scroll box is a Tab stop (tabindex="0", "..., scrolls sideways") only while it really scrolls. On phones
-     the comparison becomes stacked cards, and a Tab stop there would land on a 2,500px box with nothing to scroll.
+     the package comparison is a table you swipe, so it keeps its Tab stop; from 700 to 1,099px (and at very large
+     text) it becomes cards, and a Tab stop there would land on a 1,700px box with nothing to scroll.
      Without JavaScript every box keeps its Tab stop.
      Elementor: an HTML widget with the same attribute and this snippet.
      ------------------------------------------------------------------------ */

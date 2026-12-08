@@ -253,6 +253,8 @@
   font-family: var(--font-display); font-weight: var(--fw-max);
 }
 .bk-steps strong { display: block; color: var(--ink); }
+/* pass 67: under 12.5em (about 190% text) the 2.25rem disc and 3rem indent grow with the text, leaving the words a 200px column at 360px; the disc goes above the words instead, as contact's .direct icons do */
+@media (max-width: 12.5em) { .bk-steps li { padding-left: 0; padding-top: calc(2.25rem + var(--sp-2)); } }
 #amelia-slot small { font-size: var(--fs-sm); }   /* pass 67: the calendar hint lives here now: 14px from 768px (15px on phones), not the default small size (11.67px) */
 
 .bk-sum { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--border); font-size: var(--fs-sm); }
@@ -670,7 +672,9 @@
   function show(el) {
     var price = el.getAttribute('data-price');
     var total = parseInt(price.replace(/[^0-9]/g, ''), 10);
-    var split = '$100 today, $' + (total - 100) + ' 48 hours before';
+    // pass 67: 'due' between the two amounts and a no-break 48 hours, so '$350 48' never reads as one figure or splits from 'hours'
+    var bal = '$' + (total - 100);
+    var split = '$100 today, ' + bal + ' due 48\u00a0hours before';
     head.textContent = 'Booking ' + el.value + ' \u2014 ' + price + ', all inclusive. Pick your date below.';
     if (slot) slot.setAttribute('data-package', el.value);
     document.getElementById('sum-pkg').textContent = el.value;
@@ -684,9 +688,10 @@
       nx.hidden = false;
     }
     // "Cushioned Comfort \u00b7 $350" over "$100 today, $250 48 hours before" | "Pick a date" (to #book)
+    // pass 67: the bar keeps the shorter words (with 'due' its line wrapped at 360-375px) and only takes the no-break space
     if (barPrice) {
       var small = document.createElement('small');
-      small.textContent = split;
+      small.textContent = '$100 today, ' + bal + ' 48\u00a0hours before';
       barPrice.textContent = el.value + ' \u00b7 ' + price;
       barPrice.appendChild(small);
     }
