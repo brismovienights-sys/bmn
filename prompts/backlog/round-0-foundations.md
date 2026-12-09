@@ -94,7 +94,7 @@ Then show the sheet's first ten questions in your message and go straight on to 
   - Scorecard row, booking placeholders left: 8, to 8. Amelia exists only in WordPress, so the count is a reminder for go-live and no round targets it.
   - Scorecard row, width offered to the calendar at a 360px screen: 212-280px, to at least 320px (the target set in PAY-4; built in round 1).
   - Scorecard row, distinct open owner questions: 41 distinct openings in `site/` before the Ask lines are merged in; record the sheet's own count as the "before". Reported, never targeted: it falls only when the owner answers.
-  - Scorecard row, mutation score: 0 of 12 stopped, to 10 of 12 (GUARD-1 lists the twelve; built in round 4).
+  - Scorecard row, mutation score: 0 of 12 stopped, to 5 of 12 (GUARD-1 lists the twelve; built in round 4).
 - **Do not:**
   - Do not build a tool before the round that first needs it. Build it before that round's first edit, so that it records a "before".
   - Add each new event with the control that fires it (PICK-1's chips and photo control, PAY-4's missing-date line). `package_select` from the home and packages pickers is also in HAND-2: build it once.

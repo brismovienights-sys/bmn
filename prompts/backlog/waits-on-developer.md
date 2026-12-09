@@ -75,7 +75,7 @@ At the scan the sandbox could not reach the live site: the proxy answered 403 fo
 - Ask for the share of visits by width (700-1,099px tablets, 1,000-1,239px small laptops, phones on their side), the share of bookings made on desktop, and which device quote buyers use.
 - Ask for the share of visitors in dark mode, and for video plays per page view.
 - After launch, read the clicks on the "On this page" row (DESK-5) and the FAQ search terms that return nothing.
-- Ask the owner which questions customers really ask most: the inbox, the phone log and the Sophiie transcripts hold the answer. The 73-word probe list is a guess.
+- Ask the owner which questions customers really ask most: the inbox, the phone log and the Sophiie transcripts hold the answer. The 72-word probe list (`tools/scratch/faqprobe.mjs`) is a guess.
 - Ask whether committees use the copyable summary, the planner or the calculator: usage data, or the owner's talks with past school customers.
 - Ask whether the repeated deposit and delivery lines reassure visitors or get skipped: live scroll and click data, or five short tests with parents on a phone.
 - Ask for the mix and value of enquiries: the share from P&Cs, OSHC services, companies and councils, which is most profitable and which recurs.

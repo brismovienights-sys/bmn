@@ -8,17 +8,19 @@ The checks in this round change no page, so no screenshot skeptics run for them 
 - 4b. Check 1, keep-together.
 - 4c. Check 2, structured-data prices.
 - 4d. Check 3, same copy.
-- 4e. Run `npm run mutate` again and record the score.
+- 4e. Check 4, mount markers.
+- 4f. Run `npm run mutate` again and record the score.
 
 ## GUARD-1. Checks for the classes that keep coming back
 *Waits on: nothing. Impact: high. Effort: medium. Status: open.*
 
 - **Today:** Ten rounds confirmed 128 of 140 findings, each proved by a throwaway script. `npm run check` covers facts, links, sideways scroll and console errors at 360 and 1440. Nothing watches the classes that return. "48 hours" breaking across lines was fixed in round 8, in three more places in round 9 and 15 more strings in round 10. The phone-menu script has 6 versions (8 raw). JSON-LD prices are unchecked. Replayed today, none of the twelve defects below is stopped by the gate.
-- **Change:** Three checks and the replay. No more in this round.
+- **Change:** Four checks and the replay. No more in this round.
   1. Keep-together, in the audit's in-page pass at 360, 390 and 430: a number and its unit, the phone number and a "$" amount never split across lines. It is an error from its first day, because a warning does not stop the gate. So that it can be: save the list of splits the site has today, each with a reason, and fail only on a new one.
   2. Structured-data prices, in `facts.mjs` with no browser: every JSON-LD price equals `tools/facts.json`. `facts.mjs` accepts `--root`, because the replay runs on a copy.
   3. Same copy: each named inline block (start with the phone-menu script) hashes the same on every page, or the page is listed as carrying its own version. A copy that changes without the list changing fails.
-  4. The mutation replay, `npm run mutate`: it copies `site/`, `tools/` and `package.json` to a scratch folder, applies one replay, runs the gate there and counts how many replays the gate stops. It never edits `site/`.
+  4. Mount markers, in `facts.mjs` with no browser: on each page the counts of `data-integration="amelia"`, `[AMELIA BOOKING WIDGET]`, `id="sophiie-call"` and `bmn-sophiie-js` equal the counts saved beside the facts baseline. This is the marker rule in `AGENTS.md`, which no check holds today. A count changes only with `--update-baseline`, after an owner's or a developer's answer.
+  5. The mutation replay, `npm run mutate`: it copies `site/`, `tools/` and `package.json` to a scratch folder, applies one replay, runs the gate there and counts how many replays the gate stops. It never edits `site/`.
 - **The gate, for this score:** `npm run check`, then `npm run audit` on the pages the edit touches. A replay is stopped when either exits with an error.
 - **The twelve replays.** Each is one scripted edit to a copy of the site. "Replace" means the text occurs once in the file. "Delete the line" means the one line that holds the text. If a later round changes a page so that the text is gone, write the edit again so that it brings back the same defect, and say so in the ledger.
 
@@ -37,9 +39,9 @@ The checks in this round change no page, so no screenshot skeptics run for them 
   | 11 | A mount point loses its marker | `site/packages.html` | Replace `<div class="bmn-slot" id="ameliaSlot" data-integration="amelia">` with `<div class="bmn-slot" id="ameliaSlot">` | Nothing today; the developer's build finds no place for the calendar |
   | 12 | A chosen state vanishes in the dark theme | `site/packages.html` | Delete the line that holds `:root:not([data-theme="light"]) .pk-picker button[aria-pressed="true"] {` | On a phone in dark mode the chosen chip looks like the others |
 
-  Replays 1 to 6 are the ones the scan named. Replays 7 to 12 were chosen from pass 67's confirmed findings (review rounds 2, 10, 1, 10, 4 and 4), one from each of six classes that no tool watches. This round's checks aim at replays 1 and 7 (check 1), 2 (check 2) and 3 (check 3).
+  Replays 1 to 6 are the ones the scan named. Replays 7 to 12 were chosen from pass 67's confirmed findings (review rounds 2, 10, 1, 10, 4 and 4), one from each of six classes that no tool watches. This round's checks aim at replays 1 and 7 (check 1), 2 (check 2), 3 (check 3) and 11 (check 4).
 - **Number:**
-  - Mutation score, past defects the gate stops when replayed on a scratch copy: 0 of 12 stopped (measured 9 Dec 2026 with `tools/scratch/replay.mjs`), to 10 of 12. This round's three checks can stop about 4. Record the score after the round as "kept, part way" with both numbers. The rest of the way comes only from checks the ratchet rule adds (see Do not), and the final score is taken once more before the pass's defect review.
+  - Mutation score, past defects the gate stops when replayed on a scratch copy: 0 of 12 stopped (measured 9 Dec 2026 with `tools/scratch/replay.mjs`), to 5 of 12: replays 1, 2, 3, 7 and 11. The other seven stay "not stopped" on purpose and the scorecard lists them by name, so that the gaps are known. Each gets a check only under the ratchet rule (see Do not). The final score is taken once more before the pass's defect review.
   - Splits of a number from its unit, of the phone number or inside a "$" amount at 360, 390 and 430: not counted by the scan, to counted by check 1, each either fixed or on the saved list with its reason. Fix one in this round only if a visitor meets it at normal text size.
   - JSON-LD prices held by a check: none (`facts.mjs` reads "$" amounts in visible text only), to every JSON-LD price equals `tools/facts.json`.
   - Versions of the phone-menu script across the 21 pages: 6 once comments and spacing are stripped (8 raw; four pages carry page-specific code in the same block), target: set in the round's Predict step; each copy matches or is listed as page-specific.
