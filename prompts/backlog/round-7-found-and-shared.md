@@ -56,10 +56,10 @@
 *Waits on: the owner, in part (the checks, the Product images, the logo and the WebSite node need only FIND-1's tool; the Google profile link and the YouTube link wait on the owner; phone hours are asked for in OWNER-5). Impact: medium. Effort: medium. Status: open.*
 
 - **Today:** The JSON-LD is honest but kept by hand. 126 question-and-answer pairs on 13 pages (36 on the FAQ page) are each written twice, visible and as FAQPage JSON-LD: 252 hand-kept texts with no parity check. 3 of 126 answers differ from the visible text. All five Product nodes use the missing `bmn-share-card.jpg`. Product price ("450") escapes the facts check: the package-price pattern in `tools/facts.mjs` (`// packages:`) needs a dollar sign.
-- **Change:** Checks first, in `npm run check`: every JSON-LD block parses; Product and Offer price equal `tools/facts.json` on the five package pages (built in GUARD-1); LocalBusiness priceRange matches the lowest and highest package price; every FAQ question and answer in JSON-LD equals the visible text once whitespace and quote marks are normalised; every image address maps to a local file; aggregateRating and review stay absent. Then: each Product image becomes that package's own photos from `site/assets/photos`, with crops made by the share-card tool; add the logo and a WebSite node; add a comment tying areaServed to the open Ipswich and coasts question, so it changes with the owner's answer. Last and optional: mark each repeated question up once, on `faq.html`, keeping every visible answer where it is. Add hours and the public Google profile link only when the owner supplies them.
+- **Change:** Checks first, in `npm run check`: every JSON-LD block parses; Product and Offer price equal `tools/facts.json` on the five package pages (built in GUARD-1, round 4); LocalBusiness priceRange matches the lowest and highest package price; every FAQ question and answer in JSON-LD equals the visible text once whitespace and quote marks are normalised; every image address maps to a local file; aggregateRating and review stay absent. Then: each Product image becomes that package's own photos from `site/assets/photos`, with crops made by the share-card tool; add the logo and a WebSite node; add a comment tying areaServed to the open Ipswich and coasts question, so it changes with the owner's answer. Last and optional: mark each repeated question up once, on `faq.html`, keeping every visible answer where it is. Add hours and the public Google profile link only when the owner supplies them.
 - **Number:**
   - FAQ answers in JSON-LD that differ from the visible text: 3 of 126, all on `faq.html` ("setup" against "set-up", plus two link sentences); the pair counts agree on every page, to 0. That count treats a no-break space as a space and keeps the screen-reader words "(opens in a new tab)" in the visible text. If no-break spaces are not treated as spaces, 24 differ.
-  - Visible FAQ pairs that `npm run check` compares with their JSON-LD twin: 0 of 126 (no check), to 126 of 126.
+  - Visible FAQ pairs that `npm run check` compares with their JSON-LD twin: 0 of 126 (no check), to 126 of 126 from round 1, with the three known differences listed as exceptions until this item clears them.
   - Package pages whose Product and Offer price is checked against `facts.json`: 0 of 5, to 5 of 5.
   - Product nodes that use the missing generic share card as their image: 5 of 5, to 0; each uses its own package photos.
   - JSON-LD image addresses that map to a local file: 0 of 25 (every one is the missing `bmn-share-card.jpg`), to every one.
@@ -70,13 +70,14 @@
   - `npm run check` run time: about 8 seconds in this sandbox (three runs, 7.7 to 8.2 seconds; `AGENTS.md` says about 15), to no more than about 15 seconds.
 - **Do not:**
   - Keep ratings and review markup out.
-  - Do not move or remove a visible FAQ answer when tidying the markup.
+  - Do not move or remove a visible FAQ answer when tidying the markup. The check counts the pairs (126 today): the number may rise and may not fall, so that deleting a pair cannot pass as agreement.
   - No page generator and no hand-kept bank of answers. The HTML stays plain written text.
   - Do not add hours or the Google profile link until the owner supplies them.
   - Do not decide the Ipswich and coasts "on request" question here: it is already asked in the `OWNER TO CONFIRM: Ipswich, Gold Coast and Sunshine Coast` comments in `about.html` and `contact.html`.
   - Do the FAQ markup tidy last, if at all: FAQ results no longer show for a site like this, so it brings no visible gain.
   - Do not change the YouTube link until the owner answers.
-  - Build the FAQ parity check before PAY-1's first edit in round 1: PAY-1 adds questions with JSON-LD twins. Build the price check once, in GUARD-1.
+  - Build the FAQ twin check before PAY-1's first edit in round 1 (step 1a): PAY-1 adds questions with JSON-LD twins. It reads curly and straight apostrophes as equal and a no-break space as a space, and keeps the "(opens in a new tab)" words, as the first Number row describes. It starts with today's three differences on `faq.html` listed as exceptions and fails only on a new difference, so `npm run check` passes from its first day. The three are: "What do the party packages cost?" (visible "set-up", JSON-LD "setup"); "How much does a school movie night cost?" (visible "Get a school quote.", JSON-LD "Request a school quote."); "Which areas do you cover?" (visible "See the areas we cover.", JSON-LD "See where we go."). This item clears the three in round 7 by changing the JSON-LD to equal the visible answer, then empties the list of exceptions. `tools/scratch/faqparity.mjs` is a raw copy of the scan's probe.
+  - Build the price check once, in GUARD-1 (round 4).
 - **Check:** The checks pass in `npm run check`: blocks parse, prices equal `facts.json`, FAQ mismatches 0 of 126, every image maps to a local file, no aggregateRating or review. After deploy, outside the sandbox: Google's Rich Results Test on one package page shows a product result with no errors.
 - **Ask:**
   - Owner: What is the public link to your Google Business Profile?
@@ -93,7 +94,7 @@
   - Names per package across title, Product name and breadcrumb: 3, to 1, as a draft for the owner; nothing ships in the title until Search Console data exists.
   - Longest title as a Google result line: 574 px (package-cushioned-comfort), to 580 px or less at Arial 20 px, titles unique.
   - Description length: 126 to 155 characters, to 120 to 158 characters, unique.
-  - Search Console impressions and click-through for the six party pages: no data, target: set in the round's Predict step; compare 28 days before with 28 days after launch.
+  - Search Console impressions and click-through for the six party pages: no data. No target in this pass: it is on the list "What to measure after launch" in `prompts/backlog/waits-on-developer.md` (28 days before against 28 days after launch).
 - **Do not:**
   - Do not change the home, schools, corporate or large-events titles.
   - Do not ship any title change until the owner has supplied Search Console queries per page: title options stay drafts.
@@ -101,6 +102,7 @@
   - Keep package names as they are in `facts.json`.
   - Keep the pass-67 packages hero: the shorter lead and the button on the first screen.
   - Use "backyard" and "birthday party" only where plainly true (lawn, deck, paving).
+  - A search phrase counts once per page, in the title or the H1, and only where it is plainly true. Saying it again does not raise the row, so do not repeat it to score.
   - Do not treat demand for "backyard" or "birthday party" as measured: no Search Console data is in the repo.
   - Desktop stays intact: check the shots at 1440.
 - **Check:** Each indexable page's title and H1 carry a phrase from its `pages.json` row. Titles unique, 580 px or less at Arial 20 px. Descriptions unique, 120-158 characters. `npm run stickybar` at 390 and 390x664: packages hero button on the first screen. Shots at 390 and 1440. A Google phone-result sheet.

@@ -1,4 +1,14 @@
-# Round 4. Pictures
+# Round 2. Pictures
+
+**Order of work.** Each step is one commit.
+
+- 2a. The round's tools, before any edit to `site/`: the two Pictures rows the round 0 scorecard left out (the photo's share of the first phone screen, and the longest run of screens with no photo), and PHOTO-1's lead-slot script. `tools/scratch/photo_screens.py` is a raw copy of the scan's probe; it needs numpy and PIL and reads 390 px screenshots. Promote it, or write a DOM measure in its place, once it reproduces the 1-8% below.
+- 2b. PHOTO-1.
+- 2c. PHOTO-2.
+- 2d. PHOTO-3.
+- 2e. PHOTO-4.
+
+This round comes before Choosing a package (round 3) and The quote lane (round 6). What ships here stands, and the later items adapt (loop prompt, section 6).
 
 ## PHOTO-1. Lead photos where the screen looks like a screen
 *Waits on: the owner, in part (step a can be built now from photos on the site, and the owner approves the before and after strips; step b, consent and the title-slide answer wait). Impact: high. Effort: medium. Status: open.*
@@ -16,10 +26,11 @@
   - Do not publish the unblurred originals: the "photos whose screen we blurred" comment above `.bmn-blurnote` in `site/design-system.css` records that a commercial film or a studio logo was showing.
   - Do not use `lounge-river` or `lounge-gazebo` for Platinum: they are captioned as the "Luxury Lounge" chesterfield picnic and show no screen.
   - Do not use `cushioned-lawn` as a lead without the owner's consent: it shows children. A recognisable child never goes in a share picture without the owner's yes.
-  - `uni-courtyard` must not be the hero on both Large Events and Corporate. It is Corporate's hero today (QUOTE-4), so settle the two together.
+  - `uni-courtyard` must not be the hero on both Large Events and Corporate. It is Corporate's hero today. Settle both heroes in this item and record the choice in the ledger: if Large Events takes it, Corporate gets another clean photo in the same commit. QUOTE-4 comes later and works with what shipped here.
   - A film's poster must stay a picture of that film's own set-up.
   - Each photo stays with its own package or audience.
   - Blurred photos in the galleries keep their pill.
+  - A photo is blurred by its file, not by its label. The count is of lead slots that show a file on the list of blurred photos (FOUND-3 keeps the list). Taking a pill off, or cropping it out while the blurred screen still shows, does not move the row and is not allowed.
   - Photo swaps change desktop too. Do not treat this as a phone-only change.
 - **Check:** A script lists lead slots that use a file labelled "screen blurred": 0. A 390 probe finds no `.bmn-blurnote` in any page's first two screens. `npm run check` passes. Lighthouse mobile performance 99+ and layout shift no higher than before on changed pages. Read the 1440 vdiff frame by frame.
 - **Ask:**
@@ -30,12 +41,12 @@
   - Owner: Can BMN's own title slide be on the screen when you photograph a set-up?
 
 ## PHOTO-2. Pages that open on a picture
-*Waits on: nothing to start (PHOTO-1 lands first; more school, OSHC and workplace photos would help later). Impact: medium. Effort: medium. Status: open.*
+*Waits on: nothing to start (PHOTO-1 lands first; more school, OSHC and workplace photos would help later). Explore: yes. Impact: medium. Effort: medium. Status: open.*
 
 - **Today:** At 390 the first screens of schools, book-now and contact carry no photo; corporate shows the top 90px of one, large-events 164px. First-screen photo share is 1-8% on schools, corporate, large-events and packages. By pixel estimate, 35 of 221 phone screens (16%) show a photograph. Book Now's five packages are text-only radio cards. Only home and the five package pages open on a picture. Schools' hero buttons sit at 412-544px.
 - **Change:** Phones only, at the package hero's breakpoint (47.4375em and below). (1) Schools, Corporate, Large Events and Packages take the package-page hero: a full-bleed 16:9 strip under the header, then the capitals line, the headline and both buttons, with the lead paragraph moved below the buttons. Preload the -sm strip for phones as the largest-paint image. (2) Book Now: a small photo in each of the five pick cards, cropped so no blurred screen shows, so the five names can be told apart. (3) Add another photo only where the copy describes something an existing photo truthfully shows. Add more when owner photos arrive.
 - **Number:**
-  - First-screen photo share at 390 on schools, corporate, large-events and packages (`photo_screens.py`, a scratch script at `/tmp/claude-0/s/025426619972/scratchpad/opp-visual/photo_screens.py`, not in `tools/`): 1-8%, to 15% or more.
+  - First-screen photo share at 390 on schools, corporate, large-events and packages (the scan's probe; raw copy at `tools/scratch/photo_screens.py`, promoted in step 2a): 1-8%, to 15% or more.
   - Hero buttons on the first screen at 390 and 390x664 (`npm run stickybar`): pass today (schools' buttons sit at 412-544px, and a 219px strip pushes both past 664px unless the lead paragraph moves below them), to pass.
   - Largest-paint (LCP) element on the four pages: not recorded in the scan, to the photo strip.
   - Book Now pick cards with a photo: 0 of 5, to 5 of 5.
@@ -49,7 +60,8 @@
   - No decorative photo on booking-confirmed.
   - Leave About's opening as it is: it already shows photos on its first two screens.
   - Both hero buttons stay on the first screen at 390x664.
-- **Check:** Rerun `photo_screens.py` on fresh 390 shots. `npm run stickybar` passes at 390 and 390x664. The strip is the LCP element; Lighthouse mobile performance 99+ and layout shift no higher than before. `npm run largetext` clean on the four heroes and the Book Now cards. The 1440 vdiff shows no change.
+  - PICK-2 (round 3) measures the packages page after this strip is in place. Do not shorten Packages here to make room for it.
+- **Check:** Rerun the step 2a measure on fresh 390 shots. `npm run stickybar` passes at 390 and 390x664. The strip is the LCP element; Lighthouse mobile performance 99+ and layout shift no higher than before. `npm run largetext` clean on the four heroes and the Book Now cards. The 1440 vdiff shows no change.
 - **Ask:**
   - Owner: Do you have more photos of school, OSHC and workplace nights that we may use?
 
@@ -91,4 +103,5 @@
   - Keep one line of "Good to know": some visitors read the deposit and travel facts only here.
   - Call and Email rows stay at least 44px.
   - The footer has had forced-colours and large-text fixes before. Re-run both.
-- **Check:** A probe at 390 and 360 gives a footer of 700px or less and reports its share of 404, quote-received and booking-confirmed. Link count unchanged. `npm run check` and `npm run audit` clean (links, tap targets, axe). Forced-colours and large-text checks pass on the footer. 1440 vdiff: no change.
+  - Hide no fact at phone widths (loop prompt, section 6). The four "Good to know" facts and what the blurb says stay in the phone footer, said in fewer words or laid out in less space. The saving comes from layout, not from dropping a fact. If 700px cannot be reached without hiding one, keep the fact and record the footer as "kept, part way".
+- **Check:** A probe at 390 and 360 gives a footer of 700px or less and reports its share of 404, quote-received and booking-confirmed. Link count unchanged. Every fact in today's phone footer is still in it. `npm run check` and `npm run audit` clean (links, tap targets, axe). `npm run largetext` passes on the footer. No tool emulates forced colours: take one screenshot at 390 with forced colours emulated and read it by eye. 1440 vdiff: no change.

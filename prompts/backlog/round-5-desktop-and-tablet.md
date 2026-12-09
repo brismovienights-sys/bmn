@@ -1,12 +1,21 @@
 # Round 5. Desktop and tablet
 
-DESK-1 is listed here, but PICK-3 needs it in round 3: build it before PICK-3's first edit.
+DESK-1 is listed here, but PICK-3 needs its two tools in round 3: `npm run compose` and the phone lock are built there (step 3e), before PICK-3's first edit.
+
+**Order of work.** Each step is one commit.
+
+- 5a. The rest of DESK-1: parts (d), (e) and (f), and the extra windows the items below name.
+- 5b. DESK-2.
+- 5c. DESK-3.
+- 5d. DESK-4.
+- 5e. DESK-5.
+- 5f. DESK-6.
 
 ## DESK-1. A measure for desktop and tablet, and a phone lock
-*Waits on: nothing. Impact: high. Effort: medium. Status: open.*
+*Waits on: nothing. Built in parts. Impact: high. Effort: medium. Status: round 3 part (compose and the phone lock: parts a, b and c) open; round 5 part (parts d, e and f) open.*
 
 - **Today:** The loop can only see phones. `tools/audit.mjs` runs at 360 and 390, Lighthouse is mobile, `npm run largetext` covers 320-430 and `tools/loop.mjs` shoots at 390. Desktop gets one test at 1440 (`widths` in `tools/check.mjs`: sideways scroll and console errors) plus a by-eye screenshot diff. `newMobileContext` in `tools/lib.mjs` turns touch on only below 768, so tablets are never checked for tap targets. "Phone layouts must not change" is checked by looking.
-- **Change:** Add `npm run compose` (`tools/compose.mjs`), called from `npm run loop`. (a) It runs in the windows listed under Number. (b) Per page and window it records screens, sideways scroll, one-line header, section heights and a first-screen target. (c) Phone lock: a layout fingerprint per page at 360/390/430 (box, text and font size of every visible element; home per lane; menu open), compared exactly; `npm run vdiff` second. (d) Tap targets (44px) and axe at 768 and 1024, touch on. (e) Contact sheets at 1024x768 and 1366x657; deltas in `.loop/report.md`. (f) `npm run check` sideways-scroll widths: 360,768,1000,1024,1239,1240,1440.
+- **Change:** Add `npm run compose` (`tools/compose.mjs`), called from `npm run loop`. (a) It always runs in the four windows that decide a layout question (1366x657, 1440x789, 768x1024 and 1024x768, the last two with touch on) and on a phone on its side (844x390). The other windows under Number (1536x730, 1920x953, 1280x593, 820x1180 and 1180x820) run only for the DESK item that names them. (b) Per page and window it records screens, sideways scroll, one-line header, section heights and a first-screen target. (c) Phone lock: a layout fingerprint per page at 360/390/430 (box, text and font size of every visible element; home per lane; menu open), compared exactly; `npm run vdiff` second. (d) Tap targets (44px) and axe at 768 and 1024, touch on. (e) Contact sheets at 1024x768 and 1366x657; deltas in `.loop/report.md`. (f) `npm run check` sideways-scroll widths: 360,768,1000,1024,1239,1240,1440. If seven widths take `npm run check` past about 15 seconds, the five new widths go in `npm run audit` and `npm run check` keeps 360 and 1440.
 - **Number:**
   - Windows the loop measures above phone width: one (1440: sideways scroll and console errors only), to five laptop windows (1366x657, 1536x730, 1440x789, 1920x953, 1280x593), four touch tablets (768x1024, 820x1180, 1024x768, 1180x820) and a phone on its side (844x390).
   - First-screen targets measured: none, to home in all three lanes (lead, hero button); packages ("From $350", hero button, y of first package name and price); package pages (price, hero button); book-now (package list and `#book` slot top); quote pages (hero quote button); faq (search field).
@@ -22,10 +31,10 @@ DESK-1 is listed here, but PICK-3 needs it in round 3: build it before PICK-3's 
   - Any phone-lock difference fails unless the change lists the page.
   - Keep a screenshot review beside every number.
   - The scan shot nothing wider than 1,440px. Read the 1920x953 frames for the hero photo and the full-bleed bands: the container caps at 1,200px.
-- **Check:** On commit e82e52d it reproduces book-now calendar slot y=853, packages first package name y=1993 and home hero buttons y=805. A one-line phone CSS change fails the lock. A change inside (min-width:62.5em) passes it. `npm run check` still passes.
+- **Check:** On commit e82e52d (checked out into a scratch worktree and measured there with `--root`, because rounds 1 and 2 have changed these pages) it reproduces book-now calendar slot y=853, packages first package name y=1993 and home hero buttons y=805. A one-line phone CSS change fails the lock. A change inside (min-width:62.5em) passes it. `npm run check` still passes.
 
 ## DESK-2. Book Now's first screen
-*Waits on: the developer, in part (the compact head can be built now, after DESK-1; a sticky calendar column waits on the real Amelia height). Impact: high. Effort: small. Status: open.*
+*Waits on: the developer, in part (the compact head can be built now, after DESK-1; a sticky calendar column waits on the real Amelia height). Explore: yes (the two heads named under Change are two of the three proposals). Impact: high. Effort: small. Status: open.*
 
 - **Today:** On a laptop Book Now opens on a 519px navy heading block (`.bk-hero` in `site/book-now.html`). In a real 1366x657 window the whole first screen is the heading. "1. Choose a package" sits at y=684 and the calendar slot (`#amelia-slot`) at y=853. FAQ (487px), Terms (519px) and Testimonials (532px) open the same way, with head text starting at x=372 over content at x=152 at 1,440 wide.
 - **Change:** From 62.5em on book-now: replace the 519px heading block with a compact page head (about 200px, same words: eyebrow, the h1 on one line at h2 size, the lead including "schools and workplaces get a quote") with its left edge on the container (x=152, not 372). Or fold the heading into the left column above "1. Choose a package" so "2. Reserve your date" starts level with it. Build both and keep the one that measures better. Use the same compact head (at most about 240px) on faq, terms and testimonials. Nothing below 62.5em changes.
@@ -78,7 +87,7 @@ DESK-1 is listed here, but PICK-3 needs it in round 3: build it before PICK-3's 
   - `#compare` height at 1024x768: 2,128px, to 1,000px or less.
   - `#compare` height at 768x1024: 2,319px, to 1,000px or less.
   - Home `#parties` height at 1024: 3,303px, to 2,800px or less.
-  - Share of visits at 700-1,099px: unknown (needs the live site's analytics), target: set in the round's Predict step.
+  - Share of visits at 700-1,099px: unknown (needs the live site's analytics). No target in this pass: it is on the list "What to measure after launch" in `prompts/backlog/waits-on-developer.md`.
 - **Do not:**
   - Nothing at or below 43.6875em upright changes.
   - The scan names 37.5em as the lower edge of the home-card change and also says nothing at or below 43.6875em upright changes. The two overlap between 600 and 699px. Treat the 43.6875em limit as binding.
@@ -100,7 +109,7 @@ DESK-1 is listed here, but PICK-3 needs it in round 3: build it before PICK-3's 
   - "On this page" links under the hero on schools, corporate and large-events: none (main has 10 in-page links on schools, four of them in the hero's `.bmn-btn-row` and `.fork`, five on corporate and three on large-events; half of the 18 go to `#quote`), to a row of at most eight on each page.
   - Links whose target id exists: no row yet, to all.
   - Section heading position after a jump at 1366x657: no row yet, to between the header and 40% of the window height.
-  - Clicks on the row: not measured (needs real traffic), target: set in the round's Predict step.
+  - Clicks on the row: not measured (needs real traffic). No target in this pass: it is on the list "What to measure after launch" in `prompts/backlog/waits-on-developer.md`.
 - **Do not:**
   - Quote pages only. Not on Packages.
   - No script in this step, and no marking of the current section until clicks justify it.

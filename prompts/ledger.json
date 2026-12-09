@@ -235,6 +235,8 @@
   }
  ],
  "reverted": [],
+ "pass68branch": "claude/modest-rubin-fivsqk",
+ "pass68": [],
  "leftAsIs": [
   "The package price note's 26ch cap is measured in the fallback font, so 'pack-down' can drop a line when the web font arrives (load shift 0.008 to 0.011).",
   "About 32 elements other than the navy bands print pale.",
@@ -406,6 +408,7 @@
   "decisions": "{ \"id\", \"decision\", plus \"pass\" and \"round\" for anything decided after pass 67 }",
   "refuted": "{ \"id\", \"claim\", \"why\", plus \"pass\" and \"round\" }",
   "reverted": "{ \"item\": backlog id, \"what\": the change tried, \"why\": the row that did not move or the skeptic that refuted it, \"pass\", \"round\", \"commit\" }",
-  "seen": "one short signature per handled defect: page | selector or component | what was wrong"
+  "seen": "one short signature per handled defect: page | selector or component | what was wrong",
+  "pass68": "one entry per commit, added in step 8 of the loop prompt: { \"round\", \"item\", \"part\", \"prediction\": the target written before the edit, \"result\": predicted | kept | kept, part way | reverted | judged low | waiting, \"rows\": [[row, before, after, target]], \"commit\" }. A commit cannot hold its own hash, so the next commit fills in \"commit\" for the entry before it. \"pass68branch\" names the branch that has the latest pass 68 commit: change it when a session moves to another branch."
  }
 }

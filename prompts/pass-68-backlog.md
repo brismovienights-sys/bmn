@@ -10,7 +10,9 @@ To see where every item stands, run:
 grep -h "^## [A-Z]*-[0-9]\|Status:" prompts/backlog/*.md
 ```
 
-The status lives in one place only: the line in italics under each item's heading in its round file.
+The status lives in one place only: the line in italics under each item's heading in its round file. An item built in parts carries one status per part on that line, each with its round.
+
+Rounds 0 to 6 each open with an order of work. Follow it: each step is one commit. In rounds 7 to 9, take the items in the order the file lists them, one commit per item.
 
 ## The items
 
@@ -33,12 +35,17 @@ The status lives in one place only: the line in italics under each item's headin
 | PAY-3 | One ticket for bookings | medium | medium | the developer, in part |
 | PAY-4 | A calendar box that fits a calendar | high | large | the developer, in part |
 
-### Round 2. The ratchet
-`prompts/backlog/round-2-the-ratchet.md`
+PAY-3 and PAY-4 are built in parts. Round 1 builds PAY-3 part 1 and PAY-4 parts 1 and 2. PAY-4 part 4 is built in round 3. PAY-3 parts 2 and 3 are built in round 6. PAY-4 parts 3, 5 and 6 are built in round 9, beside HAND-1.
+
+### Round 2. Pictures
+`prompts/backlog/round-2-pictures.md`
 
 | Id | Item | Impact | Effort | Waits on |
 |---|---|---|---|---|
-| GUARD-1 | Checks for the classes that keep coming back | high | medium | nothing |
+| PHOTO-1 | Lead photos where the screen looks like a screen | high | medium | the owner, in part |
+| PHOTO-2 | Pages that open on a picture | medium | medium | nothing to start |
+| PHOTO-3 | A pull-quote for reviews | low | medium | nothing |
+| PHOTO-4 | The phone footer | low | small | nothing |
 
 ### Round 3. Choosing a package
 `prompts/backlog/round-3-choosing-a-package.md`
@@ -49,15 +56,14 @@ The status lives in one place only: the line in italics under each item's headin
 | PICK-2 | Packages on a phone | medium | medium | nothing |
 | PICK-3 | Packages on a laptop: three to a row | high | medium | nothing |
 
-### Round 4. Pictures
-`prompts/backlog/round-4-pictures.md`
+Round 3 also builds DESK-1's two tools (`npm run compose` and the phone lock), before PICK-3.
+
+### Round 4. The ratchet
+`prompts/backlog/round-4-the-ratchet.md`
 
 | Id | Item | Impact | Effort | Waits on |
 |---|---|---|---|---|
-| PHOTO-1 | Lead photos where the screen looks like a screen | high | medium | the owner, in part |
-| PHOTO-2 | Pages that open on a picture | medium | medium | nothing to start |
-| PHOTO-3 | A pull-quote for reviews | low | medium | nothing |
-| PHOTO-4 | The phone footer | low | small | nothing |
+| GUARD-1 | Checks for the classes that keep coming back | high | medium | nothing |
 
 ### Round 5. Desktop and tablet
 `prompts/backlog/round-5-desktop-and-tablet.md`
@@ -126,19 +132,25 @@ The status lives in one place only: the line in italics under each item's headin
 | OWNER-7 | Video tiles that show the night | low | small | the owner |
 | OWNER-8 | The supplier file: what finance or a council asks for | high | medium | the owner |
 
+OWNER-1 to OWNER-8 have no round of their own. The part of each that can go now rides with the round that touches the same block. The rest lands when the answer arrives.
+
 ### Other files
 
-- `prompts/backlog/waits-on-developer.md`: what only the developer, the live site, a real phone or Google can settle, with exactly what to ask for.
-- `prompts/backlog/unverified-ideas.md`: ideas a skeptic raised and nobody checked. Measure before building.
+- `prompts/backlog/waits-on-developer.md`: what only the developer, the live site, a real phone or Google can settle, with exactly what to ask for. Every round adds to it what it could not settle. It also holds the list "What to measure after launch".
+- `prompts/backlog/unverified-ideas.md`: ideas a skeptic raised and nobody checked. They are optional and belong to no round. Measure before building.
 - `prompts/backlog/not-doing.md`: what the scan dropped, with the reason, and what is already strong and should be left alone.
+- `prompts/progress.md`: what the owner reads. The loop updates it after each round. The before-and-after pairs it shows are in `prompts/progress/`.
+- `tools/scratch/`: raw copies of the probes the scan wrote, saved so that a restart cannot lose them. They are not tools. A round promotes one into `tools/` when it first needs it.
 
 ## How to read an item
 
-- The line in italics gives what the item waits on, its impact, its effort and its status.
-- Status is one of five words. **open**: not built yet, and at least part of it can be built now. **shipped**: built, kept and committed. **reverted**: built and taken out again; `prompts/ledger.json` has the reason. **waiting**: nothing more can be built until the owner or the developer answers. **judged low**: looked at closely and set aside; the ledger has the reason.
-- **Today** is what a visitor meets now (for a tool, what the next agent meets). **Change** is what to build. **Number** lists the rows that should move, each as `row: before, to target`. **Do not** holds the limits. **Check** is how the loop proves the change. **Ask** holds questions for the owner or the developer, and never an answer.
-- "target: set in the round's Predict step" means the scan measured the before and set no target. The round writes one before its first edit (loop prompt, section 4, step 1).
+- The line in italics gives what the item waits on, its impact, its effort and its status. "Explore: yes" marks the five items that get three proposals and blind judges (loop prompt, section 4, step 2). Every other item has one builder.
+- Status is one of five words. **open**: not built yet, and at least part of it can be built now. **shipped**: built, kept and committed; add "part way" when it was kept short of its target. **reverted**: built and taken out again; `prompts/ledger.json` has the reason. **waiting**: every part that can be built has been built and kept or reverted, and the rest needs an answer; the line names who it waits on. **judged low**: looked at closely and set aside, with a number: its **Today** line is no longer true, or the change cannot move its main row. The ledger has the reason.
+- An item built in parts has one status per part, for example `Status: part 1 (round 1) shipped; parts 2 and 3 (round 6) open.` The pass is over when no part reads `open`.
+- **Today** is what a visitor meets now (for a tool, what the next agent meets). **Change** is what to build. **Number** lists the rows that should move, each as `row: before, to target`. The first row is the item's main row: the loop's keep rule reads it (loop prompt, section 4, step 6). **Do not** holds the limits. **Check** is how the loop proves the change. **Ask** holds questions for the owner or the developer, and never an answer.
+- "target: set in the round's Predict step" means the scan measured the before and set no target. The round writes the target into that Number row and into the ledger, and commits it before the first edit to `site/`. It is not changed afterwards. It must make at least one sentence of the item's **Today** line false. A row that only real traffic, the owner or the WordPress build can move gets no target: the round writes "after launch" or "waits" (loop prompt, section 4, step 1).
+- One name for one thing. The **questions row** is the scorecard row that says whether each buyer question is answered at the booking or quote block. The **test calendar** is the labelled calendar grid, in `tools/` only, that measures the slot. The **stand-in** is PAY-4's later imitation of the booking form's steps, built only after the developer's screenshots. The **gate** is `npm run check` plus `npm run audit` on the pages a change touches.
 - People and things named throughout. The owner runs Brisbane Movie Nights. The developer is whoever rebuilds the site in WordPress and Elementor. Amelia is the booking plugin whose calendar takes the $100 deposit; it exists only on the WordPress site. The slot is the box on a page where that calendar will mount, marked `[AMELIA BOOKING WIDGET]` today. Sophiie is the hosted quote form, chat bubble and call assistant. The ticket is the booking block drawn as a cinema ticket, with the $100 on its stub. An `OWNER TO CONFIRM` is an HTML comment that marks a fact only the owner can confirm. Home is `site/home-a.html`. "Pick a date" is the booking call to action. A lens is one point of view a review takes, such as content, desktop, code or accessibility. The scan behind this file ran eight: parents, trust and risk, content, quotes, phone design, desktop design, search and sharing, and hand-off and loop.
 - Numbers such as 360, 390 and 1440 are screen widths in px. 390 x 844 and 390x664 are phone screens. 1366x657 is a real laptop browser window.
-- Three files hold approved words and figures. `owner/answers.json` holds the owner's replies, word for word with a date; only the owner fills it. `tools/policies.json` holds each policy sentence the pages repeat, with its source and the spots that show it. `tools/facts.json` holds prices and other figures the owner has approved. When an answer arrives, copy it word for word from `owner/answers.json` into the other two where a check needs it.
+- Three files hold approved words and figures. The first two do not exist yet: FOUND-2 starts `owner/answers.json` in round 0 and PAY-1 starts `tools/policies.json` in round 1. `owner/answers.json` holds the owner's replies: the owner answers in any form (in the chat, in an email pasted in, or in `owner/answers.md`), and an agent copies the words exactly, with the question id, the date and where they came from. An agent never composes, completes or tidies an answer. `tools/policies.json` holds each policy sentence the pages repeat, with its source and the spots that show it. `tools/facts.json` holds prices and other figures the owner has approved. When an answer arrives, copy it word for word from `owner/answers.json` into the other two where a check needs it. That is the one edit an agent makes to them.
 - The scan measured line numbers at commit 2ce3ccd, while review round 10 was still editing `site/`. Check a line number before relying on it.

@@ -1,6 +1,15 @@
 # Waits on the developer or the live site
 
-The sandbox cannot reach the live site: the proxy answers 403 for brisbanemovienights.com.au and forms.sophiie.ai. No number in this backlog was measured on the real widgets. Unless a line names the owner, put its question to the developer. Do not guess at any line below, and do not work around a blocked host.
+This is the one list of what the loop cannot settle by itself. Every round adds to it what it could not settle, under the heading that fits, or under "Added by the loop" at the end. There is no second checklist.
+
+At the scan the sandbox could not reach the live site: the proxy answered 403 for brisbanemovienights.com.au and forms.sophiie.ai. No number in this backlog was measured on the real widgets. Unless a line names the owner, put its question to the developer. Do not guess at any line below, and do not work around a blocked host.
+
+**The three live hosts** (round 0, FOUND-1)
+
+- Test once whether the sandbox can reach brisbanemovienights.com.au, forms.sophiie.ai and cdn.sophiie.ai: one request each, read-only. Write the three results here and in the ledger.
+- If a host answers, look only: load the page and photograph the calendar, the form and the bubble at 360 and 390. Never type into, submit or pay on a live form, and do not go past the first step that asks for a name. Pictures of the calendar's first step are enough to size the slot (PAY-3, PAY-4); the steps after it still wait on the developer.
+- If a host is blocked, say so in `prompts/progress.md` and ask there for it to be allowed. Do not stop.
+- Result: not tested yet.
 
 **Amelia (booking form)**
 
@@ -43,7 +52,7 @@ The sandbox cannot reach the live site: the proxy answers 403 for brisbanemovien
 - Ask the owner for the live site's page list with its addresses (a WordPress Pages export or the sitemap XML) and for any old Wix addresses that still get visits. Nobody has confirmed that the canonical slugs match the live slugs.
 - Ask where `dist/` will be hosted and under which domain, and whether a staging copy could be indexed beside the live site.
 - Ask whether the ten share images under /assets/social/ already exist on the live server.
-- Ask the owner to allow three hosts in the loop's network settings: brisbanemovienights.com.au, forms.sophiie.ai and cdn.sophiie.ai. The loop could then photograph the real calendar, form and bubble at 360 and 390 and measure the live site with the same tools.
+- Ask the owner to allow three hosts in the loop's network settings: brisbanemovienights.com.au, forms.sophiie.ai and cdn.sophiie.ai. The loop could then photograph the real calendar, form and bubble at 360 and 390, looking only. Measuring the live site with the loop's own tools waits for HAND-3, which lets them take an address.
 - Ask the owner or the developer for the oldest iPhone software version the site must work on.
 
 **Real phones**
@@ -72,6 +81,16 @@ The sandbox cannot reach the live site: the proxy answers 403 for brisbanemovien
 - Ask for the mix and value of enquiries: the share from P&Cs, OSHC services, companies and councils, which is most profitable and which recurs.
 - After launch, read speed on real phone networks (field data).
 
+**What to measure after launch** (these are not scorecard rows; never fill one with an estimate)
+
+- Of 100 visits to a package page, how many reach the calendar and how many pay the deposit.
+- Quote forms opened and quote forms sent, by page.
+- Calls.
+- Clicks on the "On this page" row (DESK-5).
+- The share of visits from screens 700 to 1,099px wide (DESK-4).
+- Search Console impressions and click-through for the six party pages, 28 days before against 28 days after (FIND-4).
+- The owner's own monthly figures for deposits, school quotes, corporate quotes and calls (FOUND-3 asks for them). Write them here as the owner's estimate, with the date. An agent never writes an estimate of its own.
+
 **Google**
 
 - Ask the owner for a Search Console export: pages, the queries for each page and the top linked pages for the last 16 months. Search demand is unmeasured today: the phrases named (backyard movie night hire, OSHC incursion ideas, movies in the park hire, wet-weather terms, screen sizes) are informed guesses. Title changes stay drafts until this arrives.
@@ -90,3 +109,7 @@ The sandbox cannot reach the live site: the proxy answers 403 for brisbanemovien
 - Tone: how polished or how homely the brand should feel, and whether "premium" is the right target for a $350 children's party as well as a $650 Platinum night.
 - Facts no item asks for yet: how many parties fit in one night, and what happens when equipment fails.
 - Not to be asked: why insurance came off the site on 4 Oct 2026, and whether schools and councils ask for a certificate by phone. That decision is not reopened.
+
+**Added by the loop**
+
+- Nothing yet. Each round adds here what it could not settle and no heading above fits, with the item's id and exactly what to ask for.

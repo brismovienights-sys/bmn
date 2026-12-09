@@ -1,7 +1,18 @@
 # Round 6. The quote lane
 
+**Order of work.** Each step is one commit.
+
+- 6a. The round's tools, before any edit to `site/`: the journey probe reports the screen at which each of QUOTE-1's six questions is first answered on the quote pages; the questions row gains the quote pages; `tools/reviews.json` and its check (QUOTE-4, FOUND-3).
+- 6b. PAY-3 parts 2 and 3: the six quote mounts share `.bmn-booking`, so home's two `.quote-panel` copies go (`prompts/backlog/round-1-the-pay-moment.md`). It comes before QUOTE-2, which edits the same boxes.
+- 6c. QUOTE-1.
+- 6d. QUOTE-2.
+- 6e. QUOTE-3.
+- 6f. QUOTE-4.
+
+After this round, run the second of the two blind checks in section 3 of the loop prompt, before round 7 starts.
+
 ## QUOTE-1. A schools page for a reader with ten minutes
-*Waits on: the owner, in part (stage 1 needs nothing; stage 2 waits on one decision). Impact: high. Effort: medium. Status: open.*
+*Waits on: the owner, in part (stage 1 needs nothing; stage 2 waits on one decision). Explore: yes. Impact: high. Effort: medium. Status: open.*
 
 - **Today:** `schools.html` is the longest page: 23.1 phone screens (19,505 px at 390 x 844) and 18 sections for four audiences. The four "ways" cards are not links (`.who article`); rewards and incursions have no section. A buyer's answers are spread out: what we bring at screen 5.6, lead time 10.9, paperwork 16.1, form button 19.0. At 390 x 664 the OSHC fork card starts 61 px below the first screen.
 - **Change:** Stage 1, no owner input. (a) A section menu: the buyer's six questions (You get, You provide, Cost, How far ahead, Paperwork, Next step) plus the two lanes (fundraiser, OSHC). Phones: one "On this page" fold under the hero. Desktop: the row DESK-5 builds, with scroll padding raised to match where it sticks. (b) Make the four "ways" cards links, and add one short "During the school day" section for rewards and incursions from wording already on the site (the schools FAQ's "Can it be indoors?" and "start before dark"; home's End of term and Incursion lines). (c) Bring the OSHC fork card onto the first screen at 390 x 664 (fork cards side by side, or above the lead). Stage 2, one owner decision: may the fundraiser handbook move to its own page, "Plan your fundraiser night"?
@@ -14,7 +25,7 @@
   - OSHC fork card at 390 x 664: starts 61 px below the first screen (at 390 x 844 it ends 17 px below), to its bottom is within 664 px.
   - `schools.html` height at 390 px: 23.1 screens (19,505 px), to does not grow in stage 1; measured, not promised, after a split.
   - Section-menu links that land on their heading inside the scroll padding: no menu, to every link.
-  - Any new page, Lighthouse and layout shift: no new page, to 99 or above and layout shift 0.
+  - Any new page, built only after the owner's yes, Lighthouse and layout shift: no new page, to 99 or above and layout shift 0.02 or less in the audit.
 - **Do not:**
   - No rail in the side gutter. The container is 1200 px wide, so there is no gutter at 1200 px or narrower, 32 px a side at 1264 and only 120 px a side at 1440.
   - No separate at-a-glance block. It would repeat the committee summary the hero already links to.
@@ -26,8 +37,8 @@
   - Keep the hero fork, whatever the page becomes.
   - Review the 1440 px sheets as an intended redesign, not as a no-change diff.
   - One row, not two. The quotes lens put the desktop strip "from about 64em"; DESK-5's 62.5em edge, its limit of eight links and its rule on when the row sticks apply.
-  - A new page waits for the owner's yes: build it on the branch and link it from nowhere (loop prompt, section 6).
-  - The check needs a journey probe for the quote lane, which does not exist yet (see Unverified ideas, Round 0). Build it before the first edit.
+  - A new page waits for the owner's yes. Do not build it. Write a half-page outline in `prompts/progress.md` (the sections, and the page each sentence would come from) and put the yes-or-no question on the owner's sheet (loop prompt, section 6).
+  - The check needs the journey probe to cover the quote lane. Step 6a builds that before the first edit.
 - **Check:** A journey probe at 390 and 1440 reports the screen at which each of the six questions is first answered, before and after. The link gate passes four of four cards. Check, audit, axe, stickybar and the large-text sweep stay clean. The 1440 sheets are reviewed frame by frame.
 - **Ask:**
   - Owner: May the fundraiser handbook (money, calculator, attendance tips, timeline, planner) move to its own page, "Plan your fundraiser night"?
@@ -91,36 +102,36 @@
 - **Check:** Playwright: set planner and calculator values, then assert the copied text contains each value and neither old phrase. `page.pdf` is exactly 1 A4 page. A stubbed `navigator.share` gets the same text. Storage is empty after the clear button. Zero network requests. `npm run check`, audit and axe stay clean.
 
 ## QUOTE-4. Proof for quote buyers
-*Waits on: the owner, in part (the rating chip, the registry and the empty slots need no new fact; the case card, lane photos and sample quote wait on the owner and on customers' permission; new reviews are OWNER-6). Impact: medium. Effort: medium. Status: open.*
+*Waits on: the owner, in part (the rating chip, the registry and the four place markers need no new fact; the case card, lane photos and sample quote wait on the owner and on customers' permission; new reviews are OWNER-6). Impact: medium. Effort: medium. Status: open.*
 
 - **Today:** No school, OSHC service, company or council speaks on the site. The four reviews are all "Party at home", all from the old Wix page (`testimonials.html`: `#tm-grid`, the `QUOTES` comment). schools, corporate, large-events and contact have no blockquote or Google rating chip; the verified 5.0 link is on 10 other pages. The testimonials filter ships hidden (`#tm-filter[hidden]`). The corporate hero is a university courtyard. No check stops an invented review.
-- **Change:** Now, no new wording: show the Google rating chip (`.bmn-grating`, same markup, same link) once per ask, within one screen of the quote button on schools, corporate, large-events and contact, and of the home ticket. Tooling: `tools/reviews.json` as the single source (exact text, first name, suburb or organisation, lane, source, date where known). `npm run check` fails on any customer blockquote not in it. Register About's team statement (`blockquote.bmn-quote`) as the business's own words. Then four slots, out of the build until filled: one lane-matched review above each quote box; a case card above the verify band; lane photos, first the corporate hero and a second school or OSHC photo; "See a sample quote" beside the quote box, as an image with a text equivalent. Feed the same reviews to `testimonials.html`; its filter appears once two lanes have entries.
+- **Change:** Now, no new wording: show the Google rating chip (`.bmn-grating`, same markup, same link) once per ask, within one screen of the quote button on schools, corporate, large-events and contact. Home's chip stays where it is (see Do not). Tooling: `tools/reviews.json` as the single source (exact text, first name, suburb or organisation, lane, source, date where known). `npm run check` fails on any customer blockquote not in it. Register About's team statement (`blockquote.bmn-quote`) as the business's own words. Then four places, each marked with one `OWNER TO CONFIRM` comment and built only when its material arrives: one lane-matched review above each quote box; a case card above the verify band; lane photos, first the corporate hero and a second school or OSHC photo; "See a sample quote" beside the quote box, as an image with a text equivalent. Feed the same reviews to `testimonials.html`; its filter appears once two lanes have entries.
 - **Number:**
   - Quote pages (schools, corporate, large-events, contact) with the Google rating chip within one screen of the quote button: 0 of 4 (no chip on these pages), to 4 of 4, each href equal to the home page's.
-  - Home at 390, Google chip distance from the ticket: about five screens below (frame 8; the ticket ends at 1,978 px and the chip starts at 6,290 px), to within one screen, in the fact strip under the ticket.
+  - Home at 390, Google chip distance from the ticket: about five screens below (frame 8; the ticket ends at 1,978 px and the chip starts at 6,290 px). Reported, not targeted: PAY-1 shipped first and keeps the review and the chip where pass 67 put them.
   - Customer blockquotes not in `tools/reviews.json`: no registry and no check, to 0.
   - Distinct reviews by lane: 4, all party at home, to reported, not gated.
   - Empty proof slots or placeholder text in `dist/`: no slots exist, to 0.
   - Published quotes with a source-and-permission comment beside them: no build check, to every one.
   - Case card: none, to the school's name, the term and year, which screen, what the P&C ran and one or two sentences in the organiser's own words, with a permission note in a comment, once a school agrees.
-  - Corporate hero image: `uni-courtyard.jpg`, to no longer `uni-courtyard.jpg`, once a photo arrives.
+  - Corporate hero image: `uni-courtyard.jpg` at the scan (PHOTO-1 settled the Large Events and Corporate heroes in round 2: read the ledger for what shipped), to a photo of a workplace night, once one arrives.
   - Cards under the Schools & OSHC filter on `testimonials.html`: 0 (`#tm-empty`, "Nothing published here yet", is what that filter would show), to at least 1, once a review arrives.
   - Cards under the Corporate filter on `testimonials.html`: 0, target: set in the round's Predict step.
   - Image weight per page and Lighthouse LCP: today's values, to unchanged.
 - **Do not:**
   - No new reviews, no review count (the owner's rule, in the comment under `#where-can-i-read-reviews` in `faq.html`) and no new wording. One chip per ask, with the same markup and link as on the other pages.
   - Place the chip in the quote box's reassure row. Use the verify band (schools, corporate) or the trust strip (large-events) only where that sits within one screen of the quote button.
-  - PHOTO-3 allows one `.bmn-grating` per page on the money pages. Keep that limit on home: to meet this target the chip moves under the ticket; it is not added a second time. The review stays where it is.
+  - PHOTO-3 allows one `.bmn-grating` per page on the money pages. Keep that limit on home, and do not move home's chip: PAY-1 shipped first and says the review and the chip stay where pass 67 put them (loop prompt, section 6: the item that shipped first stands). Moving it needs new evidence, written in the ledger.
   - Leave the review and pill above the package tickets and under Book Now's calendar where pass 67 put them.
   - Do not add month and year to the four existing cards until the owner supplies them.
-  - No slot ships empty or as a visible placeholder. A review slot stays invisible until a real review fills it.
+  - Build no empty slot and no hidden element for material that has not arrived (loop prompt, section 7, step 2). The comment marks the place; the block is built when the review, photo or quote arrives.
   - Do not treat About's team statement (`blockquote.bmn-quote` on `about.html`) as a customer review.
   - Do not gate on the number of reviews. The loop cannot supply them.
   - Write nothing on the owner's or a customer's behalf.
   - Publish no takings figure unless the school offers it.
   - Take care with photos of school and OSHC events: consent where anyone can be recognised.
   - Do not chase a rule of one photo per quote page (`school-oval-poster.jpg` has 6 references across schools, corporate and large-events, and `uni-courtyard.jpg` 3). The targets are the corporate hero and the crew photo used four times.
-- **Check:** `npm run check` finds 0 unregistered customer blockquotes. The chip sits within one screen of the quote button on four pages and of the home ticket, each href equal to home's. No empty slot or placeholder in `dist/`. Audit, axe and layout shift unchanged. Reviews by lane: reported, not gated.
+- **Check:** `npm run check` finds 0 unregistered customer blockquotes. The chip sits within one screen of the quote button on four pages, each href equal to home's. Home's chip has not moved. No empty slot or placeholder in `dist/`. Audit, axe and layout shift unchanged. Reviews by lane: reported, not gated.
 - **Ask:**
   - Owner: Do you want the Google rating shown on the schools, corporate, large-events and contact pages?
   - Owner: Can you send three to five photos (a corporate night, an OSHC day, a council or park night), with consent where people can be recognised?
