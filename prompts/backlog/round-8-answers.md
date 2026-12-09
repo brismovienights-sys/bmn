@@ -8,7 +8,7 @@
 - **Number:**
   - Packages named in the FAQ answer "Do you stay for the film?": 0 of 5 ("it depends on the package"), to 5 of 5, agreeing with the compare table's "Our team" column.
   - FAQ search, finish, pick up, overnight and sleepover return a party answer: 0 of 4 ("pick up" finds only an OSHC answer), to 4 of 4, after the owner's answers.
-  - FAQ search, wifi, noise, neighbours: 0 of 36 each, target: set in the round's Predict step.
+  - FAQ search, wifi, noise, neighbours: 0 of 36 each, waits. No page answers noise or neighbours, so those two words wait on the owner: ANSWER-2 sends them to the owner sheet as candidate questions. Wifi is ANSWER-2's to move, with a synonym to the movie answer.
   - Markers on collection, overnight or an on-the-night contact: 0, to one at the last step of each of the five package pages, until the owner answers.
   - New dollar amounts: 0, to 0.
   - Page height at 390 px: today's height, to grows by less than half a screen.
@@ -18,7 +18,7 @@
   - Do not ask the Wi-Fi question again. The `OWNER TO CONFIRM` under home's FAQ question "Do I choose the movie?" already asks it.
   - Invent no collection routine, overnight rule or contact line. Those spots hold markers until the owner answers.
   - A finishing time, if the owner gives one, goes in the owner's words.
-- **Check:** A string check finds all five packages in the FAQ answer and its twin, matching the "Our team" column. After the owner's answers the probe returns a party answer for finish, pick up, overnight and sleepover. No new dollar amounts (`tools/facts.mjs`). Page height grows by less than half a screen.
+- **Check:** A string check finds all five packages in the FAQ answer and its twin, matching the "Our team" column. After the owner's answers the FAQ search probe (ANSWER-2 names it) returns a party answer for finish, pick up, overnight and sleepover. No new dollar amounts (`tools/facts.mjs`). Page height grows by less than half a screen.
 - **Ask:**
   - Owner: For Cushioned Comfort, Luxury Big Bed and Luxury Picnic: does the crew leave after set-up, and when do they return?
   - Owner: How does the host tell you the film is over?
@@ -36,7 +36,7 @@
 - **Number:**
   - Dive-In answers that offer indoors: 2 (the questions "What do we need to provide?" and "When do you set up?" on `package-dive-in.html`, each with a JSON-LD twin), to 0; "indoors" appears only where the page says it is not offered.
   - Statements of the space guide: 2 (3 m x 6 m ground covers in the "How much space do I need?" answer on home and packages; about 5 m x 5 m in the FAQ answer, the packages compare table and host checklist, the guide and the Cushioned Comfort page), to 1.
-  - Words in the fixed 72-word probe that return nothing: 44 of 72, target: set in the round's Predict step; the words that still return nothing go to the owner sheet as candidate questions.
+  - Words in the fixed 72-word probe (the list is in `tools/scratch/faqprobe.mjs`) that return nothing: 44 of 72, target: set in the round's Predict step; the words that still return nothing go to the owner sheet as candidate questions.
   - Routes offered by the FAQ search's empty state: 1 (the phone number), to 4 (the phone number plus planning guide, terms and contact links).
 - **Do not:**
   - No page generator and no hand-kept bank of the 126 answers.
@@ -48,7 +48,7 @@
   - The search must not record or send what a visitor types.
   - The single space statement uses the owner's figures. Write no new measurement.
   - Keep every changed answer equal to its JSON-LD twin.
-- **Check:** `tools/answers.mjs` lists every question whose answers differ across pages. Dive-In's answers contain "indoors" only where they say it is not offered. The space guide reads the same on home, packages and the FAQ. Re-run the fixed 72-word probe and send the words that still return nothing to the owner sheet.
+- **Check:** `tools/answers.mjs` lists every question whose answers differ across pages. Dive-In's answers contain "indoors" only where they say it is not offered. The space guide reads the same on home, packages and the FAQ. The fixed list of 72 words is in `tools/scratch/faqprobe.mjs`. Before the first edit, promote that probe into `tools/` with the list unchanged; it must reproduce 44 of 72. After the change, run it again and send the words that still return nothing to the owner sheet.
 - **Ask:**
   - Owner: How much space should a host allow for the cinema?
 
@@ -58,12 +58,12 @@
 - **Today:** Three pages carry a "Handy to have ready" paragraph above the form button (`#quote .bmn-booking__head`); contact says it in other words. The Sophiie form asks for name, email and phone, the address, the service and a date, and one free-text box, "How we can help". Head count, indoors or outdoors, event type, a back-up date and add-ons have no field. The pages' copy button serves only the committee summary.
 - **Change:** Replace the "Handy to have ready" paragraph on schools, corporate and large-events, and the matching sentence on contact, with a short list of the same prompts the pages already give and one "Copy these prompts" button. The button puts a five-line template on the clipboard (event, date and a back-up date, indoors or outdoors, rough numbers, add-ons) for the visitor to paste into "How we can help". Reuse the existing copy-summary script. Keep `[data-sophiie-form]`, `#sophiie-call` and the loader untouched. The reply time and the Sophiie field questions sit in QUOTE-2.
 - **Number:**
-  - Pages with the "Handy to have ready" paragraph: 3, to 0.
   - Prompts read from the clipboard after pressing the button (schools, corporate): no button, to 5 of 5.
+  - Pages with the "Handy to have ready" paragraph: 3, to 0.
   - Page height at 390 px: schools 23.1 screens, corporate 14.6, large-events 12.1, to does not rise.
   - Button size and feedback: no button, to at least 44 px, and it announces "Copied".
   - axe violations: 0, to 0.
-  - Share of enquiries that need a call back before quoting: cannot be measured in the prototype, target: set in the round's Predict step; it can be measured after launch only.
+  - Share of enquiries that need a call back before quoting: cannot be measured in the prototype, after launch. No target in this pass. This round adds it to the list "What to measure after launch" in `prompts/backlog/waits-on-developer.md`.
 - **Do not:**
   - Add no input fields. This is a list and one button, not a form before the form.
   - Use only prompts the pages already give.

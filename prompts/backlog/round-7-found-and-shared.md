@@ -139,8 +139,8 @@
 - **Today:** Each page's head is written by hand: title, description, 13 or 15 social tags and the JSON-LD (15 on `home-a.html`). 20 pages repeat the LocalBusiness block. In WordPress an SEO plugin writes these tags from its own fields. Nothing tells the developer which value goes where, and no script in `tools/` reads a deployed address. If the plugin adds its own business schema, each page will describe two businesses.
 - **Change:** After `pages.json` exists: `tools/seo.mjs --export` writes `seo-spec.json` and a CSV with, per page: slug, title, description, robots, share title, share description, share image and alt, JSON-LD by type, breadcrumb. It also writes a table of every content photo with its alt or aria-label, so the Elementor build places photos as image widgets with that text. The same script with `--against <address>` fetches each slug and reports differences field by field, duplicate schema nodes (two LocalBusiness nodes when a plugin adds its own), a missing noindex, a canonical on the wrong host and the sitemap contents. Add a one-page hand-off note: which values the SEO plugin owns and which go in as custom schema.
 - **Number:**
-  - Field differences reported by `--against` on `dist/` served locally: the tool does not exist, to 0.
   - Planted faults the checker reports (changed title, dropped noindex, second LocalBusiness node, canonical on another host): the tool does not exist, to 4 of 4.
+  - Field differences reported by `--against` on `dist/` served locally: the tool does not exist, to 0.
   - LocalBusiness nodes per page on the WordPress build: unknown until a staging site exists, to one per page (the scout's target; it needs staging).
   - Scripts in `tools/` that read a deployed address: 0, to `tools/seo.mjs --against`.
 - **Do not:**

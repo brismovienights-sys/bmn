@@ -26,7 +26,7 @@
 - A dead-CSS lint (classes styled but never used, var() with no definition). Two such findings were refuted as true and harmless: tidiness nobody sees is not a finding.
 - `design-system.css` reordered by component, and `npm run check` failing when `handoff/` is stale. A reorder can change which rule wins on every page for no visitor gain; the pack is generated in the build instead.
 - A `--production` build flag that fails while a booking placeholder remains. It would always fail, because Amelia can exist only in WordPress. A printed and recorded count replaces it.
-- A lens retired after two rounds with nothing medium or higher. Replayed over rounds 1-10 it would have lost 6 medium and 17 low findings that were later confirmed. The lens is rested instead.
+- A lens retired after two rounds with nothing medium or higher. Replayed over rounds 1-10 it would have lost 6 medium and 17 low findings that were later confirmed. The one defect review at the end of pass 68 keeps all seven lenses (loop prompt, section 9).
 - Events for FAQ search, the calculator, the lightbox, folds and video plays. Nobody has asked for them: add only what a scorecard row uses.
 
 ## Leave alone

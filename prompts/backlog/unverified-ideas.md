@@ -1,26 +1,26 @@
 # Unverified ideas
 
-A skeptic raised each of these and nobody checked it. Measure before building.
+A skeptic raised each of these and nobody checked it. Measure before building. The ideas are optional and belong to no round: each heading names the round an idea would sit beside.
 
 **Round 0. Foundations**
 
-- A journey probe for the quote lane. Per lane at 390 and 1440 it would report the screen at which each buyer question is first answered (schools today: what we bring 5.6, lead time 10.9, paperwork 16.1, form 19.0), the taps from home to the Sophiie link, and how many answers say "on your quote" instead of giving a fact. QUOTE-1's check needs it (FOUND-3).
+- A journey probe for the quote lane: now part of round 0. FOUND-3 builds it (`npm run journeys` covers the four quote landings), and step 6a adds the screen at which each of QUOTE-1's six questions is first answered. Two parts of the idea are built nowhere: the taps from home to the quote form, and the count of answers that say "on your quote" instead of giving a fact.
 - `terms.html` is a visible draft: the note at `:207`, four "To be completed" boxes (`:222` unpaid balance, `:247` no workable spot on the day, `:279` date-change limits, `:289` BMN cancelling) and noindex. One owner sheet that closes those four and the weather clause (`:293`) would unblock the plans-change, travel and booking-form items together, and keep the to-do boxes away from parents if `dist/` is deployed as is (FOUND-2).
-- One network approval would remove four "cannot judge" points at once. With brisbanemovienights.com.au, forms.sophiie.ai and cdn.sophiie.ai allowed, the loop could photograph the real Amelia calendar, the chat bubble and the quote form at 360 and 390 and measure the live site with the same tools. It feeds PAY-4, HAND-3 and HAND-4.
+- A test of the three live hosts (brisbanemovienights.com.au, forms.sophiie.ai and cdn.sophiie.ai): now part of round 0. FOUND-1 makes one read-only request to each and records the result.
 
 **Round 1. The pay moment**
 
 - One "Ask about this party" control that carries the package, the date wanted, the suburb and a photo into a pre-filled message, or into the Sophiie form if it can take a party question (the open point at `contact.html:490`), with a reply time the owner gives. Today the tickets' Questions row, the 14 "send a photo" lines and the "my date is not showing" case all end at a phone number with no stated hours and a bare email address. It sits beside PAY-4; the reply time waits on OWNER-5.
 
-**Round 3. Choosing a package**
-
-- The five package pages are half shared text: 52 to 56% of each page's words appear on four or more of the five, Luxury Picnic has 283 words of its own out of 1,152, and Dive-In inherits answers that contradict it (`package-dive-in.html:738`; ANSWER-2 fixes those). Each page could lead with what is true only of that package and fold the shared part under one "Same with every package" block.
-
-**Round 4. Pictures**
+**Round 2. Pictures**
 
 - The picture being sold is never shown sharp: 82 labels across 11 pages say "Screen blurred" or "film blurred", no page says why, and the FAQ answer at `faq.html:735` points to those same photos. Ask the owner for a few photos or clips where the screen shows something the owner owns, and one sentence on why film frames are blurred. It waits on the owner, beside OWNER-7.
 - A day-to-night photo timeline on home. The "We arrive before dark. You press play." section is two text-only navy screens (home-a--06, --07). Pair each stop with a truthfully captioned photo already in the library: the daylight set-up shots (`cushioned-lawn-grey`, `dive-in-4x3`, `cushioned-deck-city`) for "12-6 pm: we arrive and set up" and the night shots (`beds-night`, `picnic-night`, `divein-night`) for "lights down".
-- Dark and 3x frames in the loop. The site switches to dark automatically (`design-system.css:370`, prefers-color-scheme), yet shots, audit and vdiff run light only at 1x (no colour-scheme option in `tools/`, deviceScaleFactor 1 in `tools/lib.mjs`), and only home and Luxury Big Bed have dark frames. The desktop scan also looked at the light theme only (the CSS has 11 dark-scheme blocks). Build it before the first photo change, or in Round 2 if it becomes a standing check.
+- Dark and 3x frames in the loop. The site switches to dark automatically (`design-system.css:370`, prefers-color-scheme), yet shots, audit and vdiff run light only at 1x (no colour-scheme option in `tools/`, deviceScaleFactor 1 in `tools/lib.mjs`), and only home and Luxury Big Bed have dark frames. The desktop scan also looked at the light theme only (the CSS has 11 dark-scheme blocks). If it is built, build it before the first photo change in round 2. A standing dark-theme check is a different thing: it is on GUARD-1's list of checks that wait for the ratchet rule (round 4).
+
+**Round 3. Choosing a package**
+
+- The five package pages are half shared text: 52 to 56% of each page's words appear on four or more of the five, Luxury Picnic has 283 words of its own out of 1,152, and Dive-In inherits answers that contradict it (`package-dive-in.html:738`; ANSWER-2 fixes those). Each page could lead with what is true only of that package and fold the shared part under one "Same with every package" block.
 
 **Round 5. Desktop and tablet**
 
