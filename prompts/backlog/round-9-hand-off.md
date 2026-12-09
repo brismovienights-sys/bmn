@@ -14,12 +14,12 @@ The build-route decision sheet is part of HAND-1.
   - Hooks the tools rely on, named as a contract: 0 of about a dozen (`.bmn-stickybar`, `#book`, `#quote`, `[data-stickybar-hide]`, `.bmn-nav__toggle`, `#mobile-menu`, `.bmn-slot`, `.bmn-booking`, `.bmn-btn`), to all named in the pack.
   - Mount points recorded: nowhere (8 Amelia slots, 6 quote-form links on 5 pages, `#sophiie-call` on 2 pages, the loader on 21), to all listed in the pack.
   - Header main-button variants recorded in the template map: 4, unrecorded ("Pick a date"; "Get a school quote" on schools; "Get a quote" on corporate and large-events; "Call us" on the two thank-you pages), with a footer that differs only by aria-current, to all 4, plus the one footer.
-  - Component inventory: none (the only per-part Elementor notes are in `bmn.js`), to each component with class, pages, cropped screenshot and the existing Elementor note.
-  - Image manifest: none (71 JPEGs, 30 of them "-sm"; 40 img tags, 2 srcsets; photos mostly CSS backgrounds through `--bg`, `--bg-sm`, `--bg-strip` and `--bg-2x`), to each slot with file per breakpoint, shown size at 390 and 1440, eager, lazy or preloaded, and alt.
+  - Component inventory: none (Elementor notes sit per part in `bmn.js` and in scattered page and CSS comments), to each component with class, pages, cropped screenshot and the existing Elementor note.
+  - Image manifest: none (79 JPEGs in `site/assets`: 71 photos, 36 of them "-sm", and 8 video posters; 40 img tags, 2 srcsets; photos mostly CSS backgrounds through `--bg`, `--bg-sm`, `--bg-strip` and `--bg-2x`), to each slot with file per breakpoint, shown size at 390 and 1440, eager, lazy or preloaded, and alt.
   - Changed pixels at 390 and 1440 on all 21 pages after step 3: step 3 not started, to 0, with an unchanged audit.
 - **Do not:**
   - Decide the route before any more hand-off work.
-  - Do not leave the measured facts out of the route record: 49 of 50 breakpoints in em; large-text tiers at 22em, 19.9375em and 12.5em; forced colours, print and the dark theme are hand-written CSS.
+  - Do not leave the measured facts out of the route record: 49 of 50 breakpoints in em or rem; large-text tiers at 22em, 19.9375em and 12.5em; forced colours, print and the dark theme are hand-written CSS.
   - Do not reorder `design-system.css`: it can change which rule wins on every page for no visitor gain. The generated sheet of the values that win does that job.
   - Do not prefix or scope page classes, or merge the package style block, until route A is chosen.
   - Do not fail `npm run check` when `handoff/` is stale: generate it in the build.
@@ -37,13 +37,13 @@ The build-route decision sheet is part of HAND-1.
 ## HAND-2. A tested events table
 *Waits on: the developer, in part (steps 1 to 3 wait on nothing for `site/` and `dist/`; the staging run needs HAND-3's `--url` switch and a staging site). Impact: medium. Effort: medium. Status: open.*
 
-- **Today:** The pages push nine named events to window.dataLayer from a block that is byte-identical on all 21 pages (3,720 bytes each). No tool reads the dataLayer, so the rebuild can drop an event unnoticed. Sticky-bar taps are logged with location "page", because the bar sits after `</footer>`. `package_select` is pushed only at `site/book-now.html:710`. `deposit_paid` carries only the page title. The copies have drifted once before.
+- **Today:** The pages push nine named events to window.dataLayer: six from a block that is byte-identical on all 21 pages (3,724 bytes each), three from page scripts. No tool reads the dataLayer, so the rebuild can drop an event unnoticed. Sticky-bar taps are logged with location "page", because the bar sits after `</footer>`. `package_select` is pushed only by `site/book-now.html`. `deposit_paid` carries only the page title. The copies have drifted once before.
 - **Change:** 1. One copy of the measurement script in `bmn.js` as part 11, driven by a small table (event, trigger, payload, the question it answers). Event names and payloads stay unchanged. 2. A data-track name on the sticky bar, so its taps can be told apart. Push `package_select` from the home and packages pickers as well as book-now. 3. `npm run events`: Playwright performs each trigger on the right page and asserts the push and its payload. It runs on `site/`, `dist/` and, through `--url` (the `lib.mjs` switch from HAND-3), staging. 4. Short notes for the developer: the two conversions are `deposit_paid` and `quote_submitted`; the form's domain and the payment provider must not break the visit's source.
 - **Number:**
   - Events covered by a test: 0 of 9, to every event in the table, on `site/` and `dist/`, before and after the move.
-  - Copies of the measurement script: 21 (3,720 bytes each), to 1, as part 11 of `bmn.js`.
+  - Copies of the measurement script: 21 (3,724 bytes each), to 1, as part 11 of `bmn.js`.
   - Location logged for a sticky-bar tap: "page", to its own location.
-  - Places that push `package_select`: 1 (`site/book-now.html:710`), to book-now plus the home and packages pickers.
+  - Places that push `package_select`: 1 (the package picker script in `site/book-now.html`), to book-now plus the home and packages pickers.
   - Conversions seen in the analytics debug view on staging: no data (no staging site), to both, from one test booking and one test quote.
 - **Do not:**
   - Do not change event names or payloads in the move: prove it with the test before and after.
@@ -89,7 +89,7 @@ The build-route decision sheet is part of HAND-1.
 ## HAND-4. The chat bubble, Safari and two real phones
 *Waits on: the owner, in part (the census and the WebKit install attempt wait on nothing, after GUARD-1; the bubble stand-in waits on the owner's screenshot or on the live host being allowed; the phone test waits on the owner's phones and the OK for a private preview). Impact: high. Effort: medium. Status: open.*
 
-- **Today:** Every screenshot and score came from Chromium in phone emulation; `/opt/pw-browsers` holds nothing else. The loop has never run WebKit, iPhone Safari's engine. The Sophiie chat bubble loads as an overlay on all 21 pages, but only on the live domain (`site/home-a.html:1902`), so no screenshot shows it. The sticky bar's "Pick a date" button sits at x 214-344, y 578-632 on a 360x640 screen, where chat launchers usually sit.
+- **Today:** Every screenshot and score came from Chromium in phone emulation; `/opt/pw-browsers` holds nothing else. The loop has never run WebKit, iPhone Safari's engine. The Sophiie chat bubble loads as an overlay on all 21 pages, but only on the live domain (`bmn-sophiie-js`), so no screenshot shows it. The sticky bar's "Pick a date" button sits at x 214-344, y 578-632 on a 360x640 screen, where chat launchers usually sit.
 - **Change:** 1. Chat bubble: size a stand-in circle from one phone screenshot of the live site; add it to the sticky-bar probe and shots. Measure how much of the bar's button and each first-screen button it covers at 360x640 and 390x664. Write the rule into the design system: lift the bubble by `--stickybar-h`, move it, or hide it while the bar shows. 2. Feature census, no install: a script lists each CSS and script feature the site uses with the oldest Safari that supports it. A layout-carrying feature above the chosen floor gets a fallback or written acceptance. 3. Try installing Playwright's WebKit; add an engine flag to check, audit, shots and the sticky-bar probe. 4. A 15-minute real-phone script of 12 yes-or-no steps: one iPhone in Safari, one Android phone, a private noindex preview of `dist/`, a recording sent back.
 - **Number:**
   - Pixels of the bar's button, and of any first-screen button, covered by the bubble stand-in at 360x640 and 390x664: unknown, because no screenshot shows the bubble (button at x 214-344, y 578-632 at 360x640; x 244-374, y 602-656 at 390x664), to 0px.
