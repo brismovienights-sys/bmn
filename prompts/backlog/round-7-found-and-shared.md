@@ -3,24 +3,24 @@
 ## FIND-1. Share pictures
 *Waits on: the owner, in part (the tool, the link check, the share titles and any card with no faces can go ahead; a card that shows a recognisable child waits for the owner's yes to that card). Impact: high. Effort: medium. Status: open.*
 
-- **Today:** A shared link arrives with a title and no picture. The 21 pages name 10 share images under `/assets/social/`, in 67 og:image, twitter:image and JSON-LD references. None exists in `site/`, `dist/` or git history. The link check missed it: `tools/facts.mjs:139` skips any https: reference. og:title repeats `<title>`, brand suffix included, on all 21 pages. The `large-events.html:20` image alt stops mid-sentence ("on the oval. ").
+- **Today:** A shared link arrives with a title and no picture. The 21 pages name 10 share images under `/assets/social/`, in 67 og:image, twitter:image and JSON-LD references. None exists in `site/`, `dist/` or git history. The link check missed it: `checkRef` in `tools/facts.mjs` skips any https: reference. og:title repeats `<title>`, brand suffix included, on all 21 pages. The `large-events.html` og:image:alt stops mid-sentence ("on the oval. ").
 - **Change:** Add `tools/sharecards.mjs` and a cards table (file, headline of six words or fewer, photo, focal point). It renders one HTML template at 1200x630 to JPEG in `site/assets/social/` for the ten names the pages already use, with the photo each existing og:image:alt describes (all already in `assets/photos`). Any name or price on a card is read from `tools/facts.json`. Where the photo shows a child's face, also render a second candidate from a photo with no faces (set-up only, or seen from behind) and give the owner a contact sheet. Finish the large-events alt once its photo is chosen. Give og:title and twitter:title the page title without "| Brisbane Movie Nights"; og:site_name carries the name. Teach the link check to map https://brisbanemovienights.com.au/... to local files, and make the build fail when an image does not resolve in `dist/`.
 - **Number:**
   - Share image files in `site/assets/social/` and `dist/`, at 1200x630 and under 300 KB: 0 of 10, to 10 of 10.
   - og:image, twitter:image and JSON-LD image references that map to a local 1200x630 JPEG under 300 KB: 0 of 67, to all of them.
   - Check that those images resolve: none (the link check skips absolute addresses), to a missing own-domain file fails `npm run check`, and the build fails on any image that does not resolve to a file of that size in `dist/`.
-  - Share-image alts that stop short: 1 (`large-events.html:20` ends "on the oval. "), to 0; every alt has words after the colon.
-  - Pages where og:title repeats the brand suffix: 21 of 21, to 0 (twitter:title follows the same rule).
+  - Share-image alts that stop short: 1 page (`large-events.html`: og:image:alt and twitter:image:alt both end "on the oval. "), to 0; every alt has words after its headline sentence (all 21 already have words after the colon, so that test alone passes today).
+  - Pages where og:title repeats the brand suffix: 21 of 21, to 0 (twitter:title, on 6 pages today, follows the same rule).
   - Headline on a card shown 300 px wide: no cards exist, to still readable (the scout's measure: letter height 11 px or more).
 - **Do not:**
   - Do not commit a card that shows a recognisable child until the owner has said yes to that card.
   - Do not use a photo the owner has not approved for link previews.
   - Never type or letter a price into a card by hand: a hand-drawn price escapes `npm run check`. Read it from `tools/facts.json`. Whether a price appears in a picture at all is the owner's call.
-  - No photo labelled "screen blurred" on a share card: share cards are lead slots under PHOTO-1's rule.
+  - No photo labelled "screen blurred" on a share card: share cards are lead slots under PHOTO-1's rule. Three of today's alts end "(screen blurred)": `corporate.html`, `package-platinum.html` and `schools.html`.
   - Leave `<title>` alone.
   - Do not judge the cards from the template alone: the scout's draft card shows several children's faces turned to the camera.
   - Do not add reading of `?package=` here. PAY-4 holds that rule.
-- **Check:** In `npm run check`: every og:image, twitter:image and JSON-LD image maps to a local 1200x630 JPEG under 300 KB; every alt has words after the colon; any price in a card equals `facts.json`. A sheet shows each card at 1200, 500 and 300 px wide for a human read.
+- **Check:** In `npm run check`: every og:image, twitter:image and JSON-LD image maps to a local 1200x630 JPEG under 300 KB; every alt has words after its headline sentence; any price in a card equals `facts.json`. A sheet shows each card at 1200, 500 and 300 px wide for a human read.
 - **Ask:**
   - Owner: Do the ten share images the pages name (for example `assets/social/share-dive-in.jpg`) already exist on the live server?
   - Owner: For each of the ten share pictures, is the photo on the contact sheet all right to use for link previews? (Yes or no for each card.)
@@ -55,25 +55,25 @@
 ## FIND-3. Structured data that cannot drift
 *Waits on: the owner, in part (the checks, the Product images, the logo and the WebSite node need only FIND-1's tool; the Google profile link and the YouTube link wait on the owner; phone hours are asked for in OWNER-5). Impact: medium. Effort: medium. Status: open.*
 
-- **Today:** The JSON-LD is honest but kept by hand. 126 question-and-answer pairs on 13 pages (36 on the FAQ page) are each written twice, visible and as FAQPage JSON-LD: 252 hand-kept texts with no parity check. 3 of 126 answers differ from the visible text. All five Product nodes use the missing `bmn-share-card.jpg`. Product price ("450") escapes the facts check: `tools/facts.mjs:58-66` needs a dollar sign.
+- **Today:** The JSON-LD is honest but kept by hand. 126 question-and-answer pairs on 13 pages (36 on the FAQ page) are each written twice, visible and as FAQPage JSON-LD: 252 hand-kept texts with no parity check. 3 of 126 answers differ from the visible text. All five Product nodes use the missing `bmn-share-card.jpg`. Product price ("450") escapes the facts check: the package-price pattern in `tools/facts.mjs` (`// packages:`) needs a dollar sign.
 - **Change:** Checks first, in `npm run check`: every JSON-LD block parses; Product and Offer price equal `tools/facts.json` on the five package pages (built in GUARD-1); LocalBusiness priceRange matches the lowest and highest package price; every FAQ question and answer in JSON-LD equals the visible text once whitespace and quote marks are normalised; every image address maps to a local file; aggregateRating and review stay absent. Then: each Product image becomes that package's own photos from `site/assets/photos`, with crops made by the share-card tool; add the logo and a WebSite node; add a comment tying areaServed to the open Ipswich and coasts question, so it changes with the owner's answer. Last and optional: mark each repeated question up once, on `faq.html`, keeping every visible answer where it is. Add hours and the public Google profile link only when the owner supplies them.
 - **Number:**
-  - FAQ answers in JSON-LD that differ from the visible text: 3 of 126, all on `faq.html` ("setup" against "set-up", plus two link sentences); the pair counts agree on every page, to 0.
+  - FAQ answers in JSON-LD that differ from the visible text: 3 of 126, all on `faq.html` ("setup" against "set-up", plus two link sentences); the pair counts agree on every page, to 0. That count treats a no-break space as a space and keeps the screen-reader words "(opens in a new tab)" in the visible text. If no-break spaces are not treated as spaces, 24 differ.
   - Visible FAQ pairs that `npm run check` compares with their JSON-LD twin: 0 of 126 (no check), to 126 of 126.
   - Package pages whose Product and Offer price is checked against `facts.json`: 0 of 5, to 5 of 5.
   - Product nodes that use the missing generic share card as their image: 5 of 5, to 0; each uses its own package photos.
-  - JSON-LD image addresses that map to a local file: not all (the share-card files do not exist), to every one.
+  - JSON-LD image addresses that map to a local file: 0 of 25 (every one is the missing `bmn-share-card.jpg`), to every one.
   - Questions marked up on more than one page: 19 ("Is there a travel fee?" is on 10 pages with 5 different answer texts), target: set in the round's Predict step; the step is optional and the scout's target was 0.
   - LocalBusiness logo and hours: none, to the logo now and the hours when the owner supplies them.
   - areaServed: lists Ipswich and the coasts on 20 pages while that owner question is open, to tied by a comment to the question, so it changes with the answer.
   - aggregateRating and review keys: 0, to stays 0.
-  - `npm run check` run time: about 15 seconds, to about 15 seconds.
+  - `npm run check` run time: about 8 seconds in this sandbox (three runs, 7.7 to 8.2 seconds; `AGENTS.md` says about 15), to no more than about 15 seconds.
 - **Do not:**
   - Keep ratings and review markup out.
   - Do not move or remove a visible FAQ answer when tidying the markup.
   - No page generator and no hand-kept bank of answers. The HTML stays plain written text.
   - Do not add hours or the Google profile link until the owner supplies them.
-  - Do not decide the Ipswich and coasts "on request" question here: it is already asked at `about.html:487` and `contact.html:455`.
+  - Do not decide the Ipswich and coasts "on request" question here: it is already asked in the `OWNER TO CONFIRM: Ipswich, Gold Coast and Sunshine Coast` comments in `about.html` and `contact.html`.
   - Do the FAQ markup tidy last, if at all: FAQ results no longer show for a site like this, so it brings no visible gain.
   - Do not change the YouTube link until the owner answers.
   - Build the FAQ parity check before PAY-1's first edit in round 1: PAY-1 adds questions with JSON-LD twins. Build the price check once, in GUARD-1.
@@ -85,8 +85,8 @@
 ## FIND-4. The words parents search for
 *Waits on: the owner, in part (the H1 kicker waits on nothing; the two new words wait on the owner's yes; every title change waits on the Search Console export asked for in FIND-2). Build after FIND-2. Impact: medium. Effort: small. Status: open.*
 
-- **Today:** Only `packages.html` lacks a search phrase in its H1: line 509 reads "The cinema comes to your place. We bring the lot, you bring the kids." with the eyebrow "Parties at home" outside it. "Backyard" is on none of the 21 pages. Package titles ("Platinum Party Package $650") say neither cinema nor movie. Title, Product name and breadcrumb name each package three ways. No Search Console data exists.
-- **Change:** Ship now: on `packages.html` move the eyebrow inside the H1 as a kicker carrying the search phrase, the way `schools.html:623` does, and keep today's display line. The scan does not fix the kicker's words; write it from words the site already uses. After the owner's yes to "backyard" and "birthday party": add them where they are plainly true (the packages lead or intro, `guide.html`, and one FAQ answer about lawn, deck or paving). Draft only, for the owner to choose from: two title options per package page in the pattern "<Name> <what it is>, $<price> | Brisbane Movie Nights", with the price read from `facts.json`; and one descriptor per package for title, Product name and breadcrumb. The check reads a phrase from each `pages.json` row. FIND-2's row list has no phrase field, so add one here.
+- **Today:** Of the six party pages, only `packages.html` lacks a search phrase in its H1: `.pk-hero h1` reads "The cinema comes to your place. We bring the lot, you bring the kids." with the eyebrow "Parties at home" outside it. "Backyard" is on no page. Package titles ("Platinum Party Package $650") say neither cinema nor movie. Title, Product name and breadcrumb name each package three ways. No Search Console data exists.
+- **Change:** Ship now: on `packages.html` move the eyebrow inside the H1 as a kicker carrying the search phrase, the way the `schools.html` H1 does (`.hero__kick`), and keep today's display line. The scan does not fix the kicker's words; write it from words the site already uses. After the owner's yes to "backyard" and "birthday party": add them where they are plainly true (the packages lead or intro, `guide.html`, and one FAQ answer about lawn, deck or paving). Draft only, for the owner to choose from: two title options per package page in the pattern "<Name> <what it is>, $<price> | Brisbane Movie Nights", with the price read from `facts.json`; and one descriptor per package for title, Product name and breadcrumb. The check reads a phrase from each `pages.json` row. FIND-2's row list has no phrase field, so add one here.
 - **Number:**
   - Indexable pages whose title and H1 carry a phrase from their `pages.json` row: not checked (the `packages.html` H1 carries none and `pages.json` does not exist), to every indexable page.
   - Pages that use the word "backyard": 0 of 21, target: set in the round's Predict step; the change names three places (the packages lead or intro, `guide.html`, one FAQ answer).
@@ -108,20 +108,20 @@
   - Owner: Are "backyard" and "birthday party" words the business is happy to use?
 
 ## FIND-5. Real places on the areas page
-*Waits on: the owner, in part (the two suburbs, the reviews under regions, the region ids and the checklist wait on nothing; replacing the review link waits on the owner's signed-out test and the public link). Impact: low. Effort: medium. Status: open.*
+*Waits on: the owner, in part (the two suburbs, the reviews under regions, the region links and the checklist wait on nothing; replacing the review link waits on the owner's signed-out test and the public link). Impact: low. Effort: medium. Status: open.*
 
-- **Today:** `areas.html` lists 47 suburbs as plain chips in five groups; no suburb has anything of its own. The four reviews on `testimonials.html` name Riverhills, Forest Lake, Camp Hill and Holland Park. Riverhills and Camp Hill are not on `areas.html`, and `areas.html` shows no review. "Read the reviews" on 11 pages goes to a business.google.com/v/.../rev address. The sandbox cannot test whether that link opens for a signed-out visitor.
-- **Change:** On `areas.html`: add Riverhills and Camp Hill to their region lists (both come from reviews already published on `testimonials.html`). Under each region that has one, show the published review that names a suburb there, word for word, with a source comment. Give each region an id and link to it from at least one page. Write a one-page checklist for the owner's Google Business Profile: service areas equal to the page, phone and site link identical to the site, and the public review address. Ask the owner to open the current review link in a signed-out browser; if it asks for a login, replace it on all 11 pages with the public link the owner supplies.
+- **Today:** `areas.html` lists 47 suburbs as plain chips in five groups that have ids no page links to. The four reviews on `testimonials.html` name Riverhills, Forest Lake, Camp Hill and Holland Park. Riverhills and Camp Hill are not on `areas.html`, which shows no review. The review link on 10 pages (9 "Read the reviews" chips, one `faq.html` link) goes to a business.google.com/v/.../rev address. The sandbox cannot test it signed out.
+- **Change:** On `areas.html`: add Riverhills and Camp Hill to their region lists (both come from reviews already published on `testimonials.html`). Under each region that has one, show the published review that names a suburb there, word for word, with a source comment. The five regions already have ids (`#north`, `#south`, `#east`, `#west`, `#inner`): link to each from at least one page. Write a one-page checklist for the owner's Google Business Profile: service areas equal to the page, phone and site link identical to the site, and the public review address. Ask the owner to open the current review link in a signed-out browser; if it asks for a login, replace it on all 10 pages with the public link the owner supplies.
 - **Number:**
   - Suburbs named in `testimonials.html` that are on `areas.html`: 2 of 4, to 4 of 4.
   - Published reviews shown on `areas.html`: 0, target: set in the round's Predict step; one under each region that has a review naming a suburb there, matching `testimonials.html` character for character.
-  - Regions with an id that at least one page links to: none, to every region.
-  - Pages whose "Read the reviews" link goes to a business.google.com address: 11, target: set in the round's Predict step; replaced only if the signed-out test asks for a login.
+  - Regions with an id that at least one page links to: 0 of 5 (all five have an id; no page links to one), to every region.
+  - Pages whose review link goes to a business.google.com address: 10 (the "Read the reviews" chip on 9, "read our Google reviews" in `faq.html`), target: set in the round's Predict step; replaced only if the signed-out test asks for a login.
 - **Do not:**
   - Do not build a page per suburb.
   - Place nothing by suburb except reviews already published on `testimonials.html` with first name and suburb.
   - Leave the areas title and H1 as they are.
-  - Do not decide the Ipswich, Gold Coast and Sunshine Coast "on request" line: it is already an open owner question (`about.html:487`, `contact.html:455`).
+  - Do not decide the Ipswich, Gold Coast and Sunshine Coast "on request" line: it is already an open owner question (the `OWNER TO CONFIRM: Ipswich, Gold Coast and Sunshine Coast` comments in `about.html` and `contact.html`).
   - Do not replace the review link on a guess: the sandbox could not test it.
   - Keep the page's stance: one page, "The lists are examples, not the whole map".
   - Local results follow the Google profile more than the page, so expect a small gain and claim no more.
@@ -134,7 +134,7 @@
 ## FIND-6. A search-and-sharing spec the WordPress build can be checked against
 *Waits on: the developer, in part (the export, the hand-off note and the local test wait on nothing once FIND-2's `pages.json` exists; the staging run waits on a staging address and network access). Impact: high. Effort: medium. Status: open.*
 
-- **Today:** Each page's head is written by hand: on `home-a.html` lines 6-170 hold the title, description, 13 social tags and the JSON-LD. 20 pages repeat the LocalBusiness block. In WordPress an SEO plugin writes these tags from its own fields. Nothing tells the developer which value goes where, and no script in `tools/` reads a deployed address. If the plugin adds its own business schema, each page will describe two businesses.
+- **Today:** Each page's head is written by hand: title, description, 13 or 15 social tags and the JSON-LD (15 on `home-a.html`). 20 pages repeat the LocalBusiness block. In WordPress an SEO plugin writes these tags from its own fields. Nothing tells the developer which value goes where, and no script in `tools/` reads a deployed address. If the plugin adds its own business schema, each page will describe two businesses.
 - **Change:** After `pages.json` exists: `tools/seo.mjs --export` writes `seo-spec.json` and a CSV with, per page: slug, title, description, robots, share title, share description, share image and alt, JSON-LD by type, breadcrumb. It also writes a table of every content photo with its alt or aria-label, so the Elementor build places photos as image widgets with that text. The same script with `--against <address>` fetches each slug and reports differences field by field, duplicate schema nodes (two LocalBusiness nodes when a plugin adds its own), a missing noindex, a canonical on the wrong host and the sitemap contents. Add a one-page hand-off note: which values the SEO plugin owns and which go in as custom schema.
 - **Number:**
   - Field differences reported by `--against` on `dist/` served locally: the tool does not exist, to 0.
