@@ -9,7 +9,11 @@ At the scan the sandbox could not reach the live site: the proxy answered 403 fo
 - Test once whether the sandbox can reach brisbanemovienights.com.au, forms.sophiie.ai and cdn.sophiie.ai: one request each, read-only. Write the three results here and in the ledger.
 - If a host answers, look only: load the page and photograph the calendar, the form and the bubble at 360 and 390. Never type into, submit or pay on a live form, and do not go past the first step that asks for a name. Pictures of the calendar's first step are enough to size the slot (PAY-3, PAY-4); the steps after it still wait on the developer.
 - If a host is blocked, say so in `prompts/progress.md` and ask there for it to be allowed. Do not stop.
-- Result: not tested yet.
+- Result, 9 Dec 2026 (round 0, FOUND-1): all three are blocked. One read-only GET of `https://<host>/` each:
+  - brisbanemovienights.com.au: blocked. The sandbox's proxy refused the connection with 403, "no rule or network setting allows this host". The site itself was never reached.
+  - forms.sophiie.ai: blocked, the same 403 from the proxy.
+  - cdn.sophiie.ai: blocked, the same 403 from the proxy.
+  - So nothing was photographed, and no number in the backlog has been measured on the real calendar, form or bubble. `prompts/progress.md` asks the owner to allow the three hosts. Test again, once, when the owner says they are allowed.
 
 **Amelia (booking form)**
 

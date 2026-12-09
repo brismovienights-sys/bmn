@@ -11,7 +11,7 @@ This round makes no edits to `site/`. It is small on purpose: the tools serve th
 Then show the sheet's first ten questions in your message and go straight on to round 1 (loop prompt, section 5).
 
 ## FOUND-1. Memory in the repo
-*Waits on: nothing. Impact: medium. Effort: small. Status: open.*
+*Waits on: nothing. Impact: medium. Effort: small. Status: shipped.*
 
 - **Today:** Most of what the loop knows lives outside git. Pass 67's review files (`round1..round10.json`) sit in a session scratchpad that a restart can clear. `.loop/` (9.3 GB) and `dist/` are git-ignored. At the scan git tracked 162 files: of the loop's memory, only `prompts/ledger.json` (15 decisions, 13 refuted findings, 140 handled signatures, 16 owner questions). `AGENTS.md` has rules 1-8 and points to the ledger. Rule 6 still says "desktop intact" and rule 7 still says `pass 67`. No baseline is tracked. The probes the scan wrote are now raw copies in `tools/scratch/`, and the twelve defects GUARD-1 replays are written into GUARD-1 as scripted edits, so the loop no longer needs the scratchpad.
 - **Change:** Make this the first commit of the pass.

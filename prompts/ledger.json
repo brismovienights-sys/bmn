@@ -235,8 +235,45 @@
   }
  ],
  "reverted": [],
- "pass68branch": "claude/modest-rubin-fivsqk",
- "pass68": [],
+ "pass68branch": "worktree-agent-ad0e268baee31004f",
+ "pass68": [
+  {
+   "round": 0,
+   "item": "FOUND-1",
+   "part": "step 0a: the ledger, the two rule changes in AGENTS.md, the test of the three live hosts",
+   "prediction": "The backlog's targets stand: loop memory in git; AGENTS.md rules 6 and 7 changed as written; live hosts tested 3 of 3, each recorded as reached or blocked.",
+   "result": "kept",
+   "rows": [
+    [
+     "Loop memory tracked in git",
+     "the ledger only, no baseline",
+     "the ledger with its pass68 list and this session's branch in pass68branch; the raw probe copies in tools/scratch/ (8 probes and a README); the baseline comes with FOUND-3 in step 0c",
+     "the ledger with its pass68 list, tools/scorecard-baseline.json and the raw probe copies in tools/scratch/"
+    ],
+    [
+     "Rules a subagent reads in AGENTS.md that match this pass",
+     "rule 6 says 'desktop intact', rule 7 says 'pass 67'",
+     "both changed as FOUND-1 words them; grep -c 'pass 67' AGENTS.md prints 0",
+     "both changed"
+    ],
+    [
+     "Live hosts tested",
+     "0 of 3",
+     "3 of 3, all three blocked",
+     "3 of 3, each recorded as reached or blocked"
+    ]
+   ],
+   "hosts": {
+    "tested": "2026-12-09, one read-only GET of https://<host>/ each, from the loop's sandbox, generic user agent",
+    "brisbanemovienights.com.au": "blocked: the sandbox proxy refused the tunnel with 403 (no rule or network setting allows this host); the site itself was never reached",
+    "forms.sophiie.ai": "blocked: the same 403 from the sandbox proxy",
+    "cdn.sophiie.ai": "blocked: the same 403 from the sandbox proxy",
+    "then": "No photographs of the real calendar, form or bubble. No workaround tried. prompts/progress.md asks for the three hosts to be allowed."
+   },
+   "note": "pass68branch changed from claude/modest-rubin-fivsqk to this session's branch, which started at that branch's tip (56e78d2). Push skipped: rehearsal.",
+   "commit": ""
+  }
+ ],
  "leftAsIs": [
   "The package price note's 26ch cap is measured in the fallback font, so 'pack-down' can drop a line when the web font arrives (load shift 0.008 to 0.011).",
   "About 32 elements other than the navy bands print pale.",

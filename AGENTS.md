@@ -18,7 +18,8 @@ site/                 the website (open site/home-a.html)
   design-system.css   shared tokens and components (pages also carry small inline <style> blocks)
   assets/             photos, posters, video, brand art
 tools/                the check loop (see below)
-  facts.json          prices and terms the site must keep (owner-only)
+  facts.json          prices and terms the site must keep. An agent changes it only to copy in
+                      an answer from `owner/answers.json`.
   facts-baseline.json dollar amounts and owner markers as last approved
 ```
 
@@ -67,11 +68,14 @@ instead of site/. Set `CHROME_PATH` if Chrome is not found.
    `#4B4F58`; Fraunces (display) and Source Sans 3 (text); the ticket device
    (the stub is the $100 deposit). Use the tokens in `design-system.css` and
    extend them rather than adding one-off values.
-6. **Mobile first, desktop intact.** Check 360, 390 and 430 px phones and a
-   1440 px laptop. No sideways scroll, tap targets at least 44 px, form fields
-   at least 16 px, reading text at least 15 px, works with reduced motion.
+6. **Mobile first.** Check 360, 390 and 430 px phones and a 1440 px laptop.
+   Desktop and tablet layouts change only as a planned item in
+   `prompts/pass-68-backlog.md`, reviewed at 768, 1024, 1366 and 1440.
+   Otherwise leave them as they are. No sideways scroll, tap targets at least
+   44 px, form fields at least 16 px, reading text at least 15 px, works with
+   reduced motion.
 7. **Say why.** Mark non-obvious changes with a short comment:
-   `/* pass 67: why */` in CSS or `<!-- pass 67: why -->` in HTML. Bump the
+   `/* pass 68: why */` in CSS or `<!-- pass 68: why -->` in HTML. Bump the
    number for each new round of work.
 8. **home-a.html is the home page.** The claude.ai artifact's index page is a
    copy of it. Link to `home-a.html`, not `index.html`.
@@ -93,3 +97,10 @@ instead of site/. Set `CHROME_PATH` if Chrome is not found.
 - `prompts/ledger.json` is the loop's memory: decisions made, findings refuted (with the reason)
   and defect signatures already handled. Read it before you raise a finding or propose a change.
   Add to it; never trim it.
+- `tools/scorecard-baseline.json` holds the scorecard's numbers: each row's before, now and target,
+  and the gate numbers per page.
+- `prompts/progress.md` is what the owner reads: a short entry per round, newest first.
+- `tools/scratch/` holds raw copies of the probes the scan wrote. They are not tools: no check or
+  script may call them.
+- Pass 68 lives on one branch, named in the ledger's `pass68branch`. It opens no pull request until
+  the person asks.
