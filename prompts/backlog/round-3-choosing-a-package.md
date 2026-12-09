@@ -1,0 +1,74 @@
+# Round 3. Choosing a package
+
+## PICK-1. Choose by fit
+*Waits on: the owner, in part (parts 1 to 5 use facts already on the site; the one order, the flag, Platinum's space and any head-count stepper wait). Impact: high. Effort: medium. Status: open.*
+
+- **Today:** The "Ten-second guide" has five mood chips mapping one to one onto the five packages (`packages.html:536-540`). No card gives the space needed. At 390 the compare table is 1,238px wide; Space starts 756px in. The five packages appear in three orders, with a different line per surface and two flags (Featured on Platinum, Most popular on Big Bed). "Send a photo" is 14 mentions on 10 pages, all bare addresses.
+- **Change:** (1) One record per package in `tools/` (name, price, one tag, seating as it comes, space, indoors or outdoors, crew stays or not, extra-seating rule, flag) and a check that home, packages, book-now, the menu and the package page agree: one order, one tag, one flag. (2) Three fit lines in fixed positions on every card, in words already in the compare table and `guide.html` step 2: seating, space, indoors or outdoors. (3) Keep the chip row but sort by what a parent knows, from existing facts only (a pool; might need to go indoors; eating first). (4) Make "Not sure it will fit? Send a photo" a real control beside the cards and on the Platinum card: a pre-filled email naming the package. (5) Phones: fold the table behind "Compare every detail", with Where and Space beside Best for.
+- **Number:**
+  - Orders the five packages are listed in (home, packages, book-now, menu): 3, to 1.
+  - Tag line per package across surfaces: a different line on each surface, to 1 tag per package everywhere.
+  - Recommendation flags: 2 (Featured on Platinum, Most popular on Big Bed), to the same on every surface; which flag waits on the owner.
+  - Cards that show seating, space and where: 0 of 5 show space, to 5 of 5.
+  - "Send a photo" as a control: 0 controls (14 mentions on 10 pages, each a bare address in fine print), to a pre-filled email beside the cards and on the Platinum card.
+  - Compare table at 390: 1,238px wide in a 390px window, with the Space column starting 756px in, to folded behind "Compare every detail", with Where and Space next to Best for.
+  - Scripted tasks from the top of packages that reach "Pick a date" on a package that fits ("we have a pool"; "small courtyard, may need to go indoors"): not measured by the scan, to 2 of 2, with taps and screens recorded.
+- **Do not:**
+  - No head-count stepper and no worked totals until the owner gives capacity and agrees the sums. Then test each total against `tools/facts.json`.
+  - Do not write "suits N children". A seat is not a child for airbeds and air-lounges.
+  - Do not stack the table as cards on phones. Pass 47 chose the swipe table (`packages.html:355`): keep it and fold it.
+  - When the chips sort the five cards, hide none.
+  - Fit lines use only words already in the compare table and `guide.html` step 2. Platinum's space stays "Send us a photo and we will check" until the owner gives one.
+  - Desktop keeps the table. The cards change on desktop too, so they need a 1440 review.
+  - No new dollar amounts.
+- **Check:** Same order, tag and flag on home, packages, book-now and the menu; 5 of 5 cards show seating, space and where. Two scripted tasks from the top of packages reach "Pick a date" on a package that fits. `npm run check`: no new dollar amounts. Review the cards at 1440.
+- **Ask:**
+  - Owner: How many children does each package suit as it comes? For Luxury Big Bed, how many per queen airbed? What about Dive-In?
+  - Owner: What is the most extra cushions, airbeds or air-lounges you can add, and how many people does one air-lounge seat?
+  - Owner: How much space does Platinum need?
+  - Owner: Cushioned Comfort lists 3 m x 6 m ground covers and a space of "about 5 m x 5 m". Which should a parent measure against?
+  - Owner: In what one order should the five packages appear everywhere?
+  - Owner: Should the site keep one "pick me" flag or both ("Featured" on Platinum, "Most popular" on Luxury Big Bed)?
+
+## PICK-2. Packages on a phone
+*Waits on: nothing (build after PICK-1, which supplies the card, and after FOUND-3's journey tool). Impact: medium. Effort: medium. Status: open.*
+
+- **Today:** At 390 x 844 `packages.html` is 17.08 screens and `#book` starts 12.57 screens down. The five cards take 5.28 screens (0.86 to 0.89 each), the compare table 1.46, and the checklist sits at 14.41. "Set-up and pack-down" appears 10 times in main. Every button jumps to the calendar in one tap, so the cost falls on people who scroll and on the trip back from the calendar to a card.
+- **Change:** Phones only, after PICK-1. New order: hero in one screen; the five cards with photo, name, tag, price, three fit lines and two actions (the inclusion list goes behind "What's included", as on home); the booking box directly under the cards, with the "Lock the date first. Change the package later." line; then add-ons, the folded table, the review and videos, the FAQ, the schools box. Fold the four steps into the booking head. Merge "In every package" into the cards' intro. Keep the checklist where it is, folded. Desktop order stays unless a 1440 review shows a gain.
+- **Number:**
+  - `#book` top at 390 x 844: 12.57 screens, to at or under about 6 screens (reported, not enforced).
+  - Page length at 390 x 844: 17.08 screens, to under about 13 screens (reported, not enforced).
+  - Cards section at 390: 5.28 screens, each card 0.86 to 0.89 of a screen, target: set in the round's Predict step.
+  - "Set-up and pack-down" mentions in main: 10, target: set in the round's Predict step.
+  - Questions ledger for packages: baseline taken by `npm run journeys` before the edit, to unchanged or better.
+  - 1440 before/after diff: desktop order as it is now, to empty.
+- **Do not:**
+  - Phones only. Desktop order stays unless a 1440 review shows a gain.
+  - Do not shrink the photos to thumbnails. The compact card keeps its photo and drops the five-bullet list.
+  - Delete nothing that is not said elsewhere on the page or one tap away.
+  - Do not enforce the screen targets. Fixed targets invite deleting content: report them beside the questions ledger.
+  - Do not move the checklist to a page of its own. It stays where it is, folded.
+  - Do not break `#compare`, `#checklist` or `#book`. Home, the hero, booking-confirmed, the guide and the five package pages link to them.
+  - The FAQ structured data must still equal the visible text.
+- **Check:** At 390 report `#book` and page length beside the questions ledger, which must be unchanged or better. `#compare`, `#checklist` and `#book` still land on their targets. FAQ structured data equals visible text. `npm run check`, audit and stickybar clean. The 1440 before/after diff is empty.
+
+## PICK-3. Packages on a laptop: three to a row
+*Waits on: nothing (build `npm run compose` and the phone lock from DESK-1 before this item's first edit). Impact: high. Effort: medium. Status: open.*
+
+- **Today:** Packages opens on an 818px hero, then a 340px "What sort of party is it?" band. The first package name is at y=1993, its price at y=2059: three windows down at 1366x657. Five packages sit two to a row in 556x887px cards. The grid is 2,708px tall; its sixth cell, "Not sure yet?", has empty navy under its button. At 1366x657 "From $350" and the hero buttons are cut (y=630-754).
+- **Change:** From 68.75em on `packages.html`: three cards to a row (about 363px at 1,440 and 329px at 1,100; anatomy and copy as on the phone), photo 4:3, five packages plus "Not sure yet?" in two rows. 700-1,099px stays two to a row. From 62.5em: make the hero short enough that "From $350" and both buttons are on the first screen at 1366x657, and set the "What sort of party is it?" band as one row (heading left, five chips right, about 140px instead of 340px) by CSS only, with DOM order unchanged.
+- **Number:**
+  - First package name, y at 1366x657 and 1440x789: 1,993, to 1,250 or less.
+  - First package price, y at 1366x657 and 1440x789: 2,059, to 1,250 or less.
+  - Packages in view (photo, name and price) after scrolling to the grid at 1366x657: two, cut, to three.
+  - `#packages` height at 1,280 wide: 3,129px, to 1,750px or less.
+  - "What sort of party is it?" band height: 340px, to about 140px.
+  - Hero at 1366x657, "From $350" and both buttons: cut at y=630-754, to on the first screen.
+  - Package cards from 68.75em: two to a row, 556x887px, to three to a row, about 363px wide at 1,440 and 329px at 1,100.
+- **Do not:**
+  - Home's package grid is not touched.
+  - 700-1,099px stays two to a row.
+  - Change the chooser band by CSS only. DOM order stays as it is, so the phone layout stays locked.
+  - Card anatomy and copy stay as on the phone. No facts or copy change.
+  - Set targets at real window heights (1366x657, 1440x789), not at 900px screens.
+- **Check:** `npm run compose` at 1366x657, 1440x789 and 1,280 wide meets the targets. The "Most popular" and "Free popcorn machine" flags do not overlap at 329px and 363px with text at 100% and 125%. The chooser still marks the right card. Platinum's featured border still reads. Phone lock passes.

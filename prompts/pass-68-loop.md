@@ -30,7 +30,7 @@ Work as a loop: measure, change one thing, try to show it did not help, keep it 
 ## 2. Read these first
 
 - `AGENTS.md`: the rules and the commands. They all still hold, with the changes in section 6.
-- `prompts/pass-68-backlog.md`: the things to improve. Each item says what a visitor meets today, the change, the number that should move, what it waits on and what not to do.
+- `prompts/pass-68-backlog.md`: the index of things to improve. The detail is in `prompts/backlog/`, one file per round. Each item says what a visitor meets today, the change, the numbers that should move, what it waits on and what not to do. Read the index now, and each round's file when you start that round.
 - `prompts/ledger.json`: the loop's memory. It holds the decisions already made, the findings already refuted with the reason, and the 140 defect signatures already handled. Do not reopen any of them without new evidence. Add to it; never delete from it.
 
 ## 3. How to tell better from different
@@ -39,7 +39,7 @@ Every existing measure is at its ceiling, so the loop cannot yet tell "better" f
 
 A row is built in the round that first needs it, before that round's first edit, so it records a "before". Every row carries three values: before, now and target. Rows:
 
-- **Journey.** From each landing page to its goal (the calendar slot, or the button that opens the quote form), on a 390x664 phone screen and a 1366x657 laptop window: taps, and how many screens down the goal starts.
+- **Journey.** From each landing page to its goal (the calendar slot, or the button that opens the quote form), on a phone screen and in a laptop window: taps, and how many screens down the goal starts. FOUND-3 names the sizes.
 - **Questions.** For the buyer questions listed in the backlog (rain, cancelling, moving the date, the travel fee, how many children, what a school night costs, when a quote comes back and the rest): is each answered inside the booking or quote block, or in the FAQ directly under it?
 - **Length and repetition.** Phone screens per page, footer height, and how many times one rendered page says "$100", "48 hours" and "set-up and pack-down".
 - **Pictures.** The photo's share of the first phone screen, the longest run of screens with no photo, lead photos that carry a "Screen blurred" label, video tiles that show a logo card.
@@ -72,7 +72,7 @@ One theme per round, in the order of section 5.
 5. **Measure.** `npm run scorecard`, `check`, `audit`, `stickybar` and `build`; `largetext` and `lighthouse` on the touched pages. Run Lighthouse with no other browser job running, because it reads low under load.
 6. **Keep or revert.** Keep the change only if the predicted rows moved, no gate fell and no skeptic refuted it. Revert a change that only looks different. Record every revert and its reason in the ledger, so that nobody tries it again. A round that moves no row is reported as "no visitor-facing change".
 7. **Ratchet.** No fix without a guard, or a written reason why not. Fix any defect met on the way; when it is the second of its kind, add a check for the kind. Prove each new check with a deliberate break. The measure is the mutation score: replay 12 of pass 67's defects as scripted edits on a scratch copy and count how many the gate stops.
-8. **Record and commit.** Update the backlog item's status, the ledger and the scorecard baseline. One commit per theme: `Pass 68 round N (ID): <row> <before> to <after>`. Push.
+8. **Record and commit.** Update the item's status line in its round file, the ledger and the scorecard baseline. One commit per theme: `Pass 68 round N (ID): <row> <before> to <after>`. Push.
 
 If you have no subagents, run the same steps yourself, one role at a time: build, then re-read the result as each skeptic in turn, with fresh screenshots.
 
@@ -83,15 +83,15 @@ Value first, with one exception: the owner's question sheet goes out in round 0,
 | Round | Theme | Items | The number that should move |
 |---|---|---|---|
 | 0 | **Foundations.** The ledger and a numbers-only baseline in the repo, the owner sheet, the first scorecard rows. No edits to `site/`. | FOUND-1 to 3 | Nothing a visitor sees. Owner questions: 81 markers become one sheet of about 40 distinct questions |
-| 1 | **The pay moment.** What happens to the $100 if plans change, who comes to the house, and a calendar box that fits a calendar. | PAY-1 to 4 | "Cancel" answered at the pay box: 0 of 8, to 8 of 8. Calendar width at 360 px: 212–280 px, to 320 px or more |
+| 1 | **The pay moment.** What happens to the $100 if plans change, who comes to the house, and a calendar box that fits a calendar. Build FIND-3's check (a visible FAQ answer equals its structured-data twin) before PAY-1 adds a question. | PAY-1 to 4 | "Cancel" answered at the pay box: 0 of 8, to 8 of 8. Calendar width at 360 px: 212–280 px, to 320 px or more |
 | 2 | **The ratchet.** The cheapest checks for the defect classes that kept coming back. | GUARD-1 | Mutation score: 0 of 12, to 10 of 12 or more |
-| 3 | **Choosing a package.** Choose by what a parent knows (children, pool, indoors), and a packages page that reaches the calendar. | PICK-1 to 3 | Packages on a phone: calendar 12.6 screens down, to about 6. On a laptop: first package name at 1,993 px, to the first screen |
+| 3 | **Choosing a package.** Choose by what a parent knows (children, pool, indoors), and a packages page that reaches the calendar. Build DESK-1's measure and phone lock before PICK-3's first edit. | PICK-1 to 3 | Packages on a phone: calendar 12.6 screens down, to about 6. On a laptop: first package name at 1,993 px, to the first screen |
 | 4 | **Pictures.** Lead photos where the screen looks like a screen, pages that open on a picture, a footer that fits one screen. | PHOTO-1 to 4 | Blurred lead photos: 4 pages, to 0. Phone footer: 1,130 px, to 700 px or less |
 | 5 | **Desktop and tablet.** A measure for them, a phone lock, then the first screens, the header and a tablet tier. | DESK-1 to 6 | Book Now's first laptop screen shows the package list or the calendar. Six menu links hidden between 1,000 and 1,239 px, to shown |
-| 6 | **The quote lane.** A schools page for a reader with ten minutes, a quote hand-off that keeps the buyer's brief, a paper for the committee. | QUOTE-1 to 4 | Schools on a phone: 23.1 screens with the quote button 19 screens down; the backlog sets the target |
+| 6 | **The quote lane.** A schools page for a reader with ten minutes, a quote hand-off that keeps the buyer's brief, a paper for the committee. | QUOTE-1 to 4 | Schools on a phone: 23.1 screens with the quote button 19 screens down. The scan set no target: the round's Predict step does |
 | 7 | **Found and shared.** Share pictures, real addresses in `dist/`, structured data that cannot drift, the words parents search for. | FIND-1 to 6 | Share images that exist: 0 of 10, to 10 of 10. FAQ answers that differ from their structured data: 3, to 0 |
 | 8 | **Answers.** How the night ends, the Dive-In "or indoors" answers, an FAQ search that does not dead-end. | ANSWER-1 to 3 | Questions row for each answer, to "answered" |
-| 9 | **Hand-off.** One generated hand-off pack, the build-route decision sheet, a tested events table, tools that can measure any address, the chat bubble. | HAND-1 to 5 | A fresh agent given only `handoff/` and `dist/` answers 18 of 20 set questions |
+| 9 | **Hand-off.** One generated hand-off pack, the build-route decision sheet, a tested events table, tools that can measure any address, the chat bubble. | HAND-1 to 4 | A fresh agent given only `handoff/` and `dist/` answers 18 of 20 set questions |
 
 After round 9, do what section 9 says.
 
@@ -101,7 +101,7 @@ An item may turn out to be wrong when you look closely. Then say so in the ledge
 
 `AGENTS.md` holds them. Two change for this pass:
 
-- **Desktop and tablet are in scope.** Rule 6 said "desktop intact". For pass 68 a desktop or tablet change is a deliberate design move from the backlog, reviewed at 768, 1024, 1366 and 1440. Phone layouts stay as they are unless the theme is a phone theme. The phone lock proves it: `npm run vdiff` in a mode that fails on any changed pixel at 360, 390 and 430 against a saved label.
+- **Desktop and tablet are in scope.** Rule 6 said "desktop intact". For pass 68 a desktop or tablet change is a deliberate design move from the backlog, reviewed at 768, 1024, 1366 and 1440. Phone layouts stay as they are unless the theme is a phone theme. The phone lock proves it: a saved fingerprint of each page's layout at 360, 390 and 430 (where each block sits and how big it is) that a desktop round must leave unchanged. DESK-1 builds it.
 - **Comments say `pass 68`.**
 
 Four matter more than they did in a defect loop:
@@ -115,9 +115,9 @@ Four matter more than they did in a defect loop:
 
 About half the value in the backlog needs a fact, a photo, a review or a decision that only the owner has. Handle it the same way every time:
 
-1. `npm run owner` (round 0) collects every `OWNER TO CONFIRM` and its unmarked cousins ("owner to decide", "To be completed"), gives each an id written into its comment, merges duplicates and writes `owner/questions.md`. Each entry has the question in plain words, why a customer needs it, the pages it changes and the form of answer wanted. It never suggests an answer. Put the questions that unblock the most first: the wet-weather rule leads. Aim for a sheet the owner can answer in half an hour.
-2. Build the place the answer will go, so that it drops in when it arrives. Nothing unanswered appears as visible text: `npm run build` fails if `dist/` holds an empty slot or placeholder words.
-3. When `owner/answers.json` holds an answer, apply it word for word on every page the question lists, remove the matching markers (the owner has now said so), and add any figure to `tools/facts.json` so that `npm run check` guards it.
+1. `npm run owner` (round 0) collects every `OWNER TO CONFIRM` and its unmarked cousins ("owner to decide", "To be completed"), merges duplicates, gives each question an id and writes `owner/questions.md`. The tool only reads `site/`: it changes no page. Each entry has the question in plain words, why a customer needs it, the pages it changes and the form of answer wanted. It never suggests an answer. Put the questions that unblock the most first: the wet-weather rule leads. Aim for a sheet the owner can answer in half an hour.
+2. Build the place the answer will go, so that it drops in when it arrives. Nothing unanswered appears as visible text. `npm run build` prints what is still a placeholder (today: "8 booking slots hold a placeholder: preview only"), so that nobody takes a preview for a finished site.
+3. When `owner/answers.json` holds an answer, apply it word for word on every page the question lists and remove the matching markers (the owner has now said so). Then make `npm run check` guard it: a figure goes in `tools/facts.json`, and a policy sentence that several pages repeat goes in `tools/policies.json`.
 4. Agents never write an answer, a "suggested" answer or a default. Only the owner fills `owner/answers.json`, or a person pasting the owner's own words.
 
 ## 8. What the loop cannot see
@@ -149,4 +149,4 @@ Hand back, in plain words the owner can read:
 
 ## 10. Picking up where the last session stopped
 
-Read the ledger and the status line of each backlog item. Run `npm run scorecard` and compare it with the committed baseline. Start at the first round whose items are not all shipped, reverted or waiting. If `owner/answers.json` has new answers, apply them first (section 7, step 3): an owner's answer outranks every other item.
+Read the ledger. List where every backlog item stands with `grep -h "^## [A-Z]*-[0-9]\|Status:" prompts/backlog/*.md`. Run `npm run scorecard` and compare it with the committed baseline. Start at the first round whose items are not all shipped, reverted or waiting. If `owner/answers.json` has new answers, apply them first (section 7, step 3): an owner's answer outranks every other item.

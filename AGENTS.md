@@ -84,3 +84,12 @@ instead of site/. Set `CHROME_PATH` if Chrome is not found.
   looked at the screenshots at 390 px and 1440 px.
 - Open owner questions go in an `OWNER TO CONFIRM` comment at the spot they
   affect, not in the commit message only.
+
+## The improvement loop
+
+- `prompts/pass-68-loop.md` is the current loop: what to improve, in what order, and how to tell
+  better from different. `prompts/pass-68-backlog.md` is the index of items; the detail is in
+  `prompts/backlog/`, one file per round.
+- `prompts/ledger.json` is the loop's memory: decisions made, findings refuted (with the reason)
+  and defect signatures already handled. Read it before you raise a finding or propose a change.
+  Add to it; never trim it.

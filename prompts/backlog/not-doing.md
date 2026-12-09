@@ -1,0 +1,97 @@
+# Not doing
+
+## Dropped: do not reopen without new evidence
+
+- An OSHC and vacation care page of its own (dropped by three lenses). An OSHC reader already has a jump card on the first screen (`schools.html:635`) and the band's own quote button. The new page would be the same 362 words at a new address until the owner says what "gaming" includes, it would compete with the schools page, and no data shows the demand. It comes back only if the owner asks for it.
+- The thank-you page as the host's next step (invite, save the dates, checklist). It is mostly new features whose value nobody can check, and pass 67 fixed the checklist complaint. Its two useful parts (package and date on the stub, a pre-filled add-on message) are lines in PAY-4's booking form contract.
+- A paperwork pack for schools, councils and finance teams. Almost all of it is already asked in markers or already decided, and it has nothing to show until answers exist. Its open questions are on the owner's sheet (OWNER-8).
+- A budget of three mentions of each money fact per page. Most of home's "$100" count is the Deposit and Balance lines on the cards and tickets, which pass 67 settled.
+- An id written into all 81 owner comments. It touches all 21 files for no visitor gain; the tool keys questions without editing `site/`.
+- The weather answer restated on at least 12 pages. It would rebuild the repetition pass 67 cut.
+- A worked finishing time ("ends about 8:20pm") and a second Wi-Fi question. The first is a clock time no page states; the second is already asked at `home-a.html:1473`.
+- A fill-in brief with input fields above the quote form. It is a form before a form on pages that already run 13 to 24 phone screens, and its benefit cannot be measured in the prototype.
+- A "How many are coming?" line that prices each package for a head count. It creates computed dollar amounts that `npm run check` rejects as new, and one cushion or bed per guest is the owner's call.
+- A hand-kept bank of all 126 answers, the travel-fee answer cut to two wordings, and "the three most-opened questions" in the FAQ search's empty state. The bank is a second source of truth for a prototype that will be rebuilt in Elementor, the travel wordings differ by audience on purpose, and a prototype cannot know which questions are opened most.
+- The supplier block as a new, separate block. Corporate already has a six-item sign-off list, the verify band and the approval summary.
+- "These takings would cover a hire fee of up to $X", and a reword of the "It depends" answers. The first prints $4,900 beside "hire fee" on first load; the second is taste, because each answer already says what the quote contains and how to get one.
+- A separate at-a-glance block, a rail in the side gutter and a 14-screen target for schools. The block repeats the committee summary, the 1200 px container leaves no gutter below 1264 px, and the measured parts leave about 19 to 20 screens, not 14.
+- A "too close" message when the event date is nearer than the timeline allows. It would state a minimum lead time, which is an open owner question (`schools.html:1056`, `:1446`).
+- A rule that no photo appears on more than one quote page. It is a tidy rule, not a visitor benefit.
+- Four kinds of box instead of 57, each with a pressed state. The 57 counts class names, not looks (a census finds 10 rendered box looks on schools, with 23 of about 48 boxes sharing one), tap feedback is not absent, and what remains is a large refactor that only an impression test could judge.
+- Three levels of section, so long pages have chapters. Large figures, two heading sizes at a ratio of 1.32 and navy bands already exist, band colours need the owner, and the real problem is page length.
+- Three real reviews across on desktop. The site has four reviews, all from parties at home, so the row says nothing to school and office visitors and breaks home's "one real quote per lane, or nothing" rule. Look again when there are eight or more reviews.
+- Content photos as images instead of CSS backgrounds. Rounds 7 to 9 tuned first paint around these backgrounds, a swap risks the 99-100 performance and zero layout shift, and each background already has role="img" with an aria-label. The photo and alt table went into FIND-6.
+- A "Send this page" button or copy-link line on package pages and beside the schools committee summary. Every phone browser already has a share button. (QUOTE-3's Share action sends the summary text and is a different thing.)
+- The areas title and H1 renamed by region, and photos or venues placed by suburb. The rename is taste, and photos by suburb need owner material and make a family photo more identifying.
+- A dead-CSS lint (classes styled but never used, var() with no definition). Two such findings were refuted as true and harmless: tidiness nobody sees is not a finding.
+- `design-system.css` reordered by component, and `npm run check` failing when `handoff/` is stale. A reorder can change which rule wins on every page for no visitor gain; the pack is generated in the build instead.
+- A `--production` build flag that fails while a booking placeholder remains. It would always fail, because Amelia can exist only in WordPress. A printed and recorded count replaces it.
+- A lens retired after two rounds with nothing medium or higher. Replayed over rounds 1-10 it would have lost 6 medium and 17 low findings that were later confirmed. The lens is rested instead.
+- Events for FAQ search, the calculator, the lightbox, folds and video plays. Nobody has asked for them: add only what a scorecard row uses.
+
+## Leave alone
+
+- Home's first two phone screens: the dim photo behind the headline, the Home / School / Office picker with "From $350", one red "Pick a date", and the ticket with the calendar slot about one screen down.
+- The whole price with the split in dollars beside it (Deposit $100 now, Balance $250 due 48 hours before) on cards, package heroes and tickets.
+- The ticket itself (navy stub with the $100, perforated tear, three stops, the calendar in the body). It is the site's signature: extend it, do not restyle it.
+- The ticket's wording: the deposit shown as part of the price, the balance and its timing in the same words everywhere, travel as "you see it before you pay your deposit" and "nothing is added afterwards".
+- Each package page's first phone screen: photo strip, name, price, the deposit and balance split and "Pick a date & pay $100". It is the model for the other heroes.
+- The phone bar: hidden beside the hero button and over the ticket, naming the chosen package and price, with one label. It needs no more jobs.
+- book-now's package rows: radio, price, one line, "Selected", the split in words, "Next: pick your date", and the choice restored on Back.
+- The review and the Google 5.0 pill directly above the ticket on the five package pages, and directly under the calendar on Book Now (pass 67).
+- "Lock the date first. Change the package later." on the packages page.
+- The mobile menu's package list, with a one-line description and the price on every row.
+- The voice: plain Australian English, short sentences, specific pictures instead of adjectives ("We arrive before dark. You press play."), and the cinema words in headings and labels ("Credits", "Now showing: your night", "This reel has run out.").
+- The honesty rules: reviews word for word with first name and suburb, no review count, no invented numbers, "Screen blurred" notes on photos, maps marked "Schematic, not to scale", About's "Every photo here is one of ours, from a real Brisbane booking". Do not trade them for more persuasive copy.
+- The testimonials page's "What we publish" promise: first name, suburb, sort of night; never a surname, an address or anything about children.
+- Dive-In's pool answers: who watches the pool, the technician is not a lifeguard, floats are not life jackets, where the gear goes.
+- The content of the planning guide and the host checklist. Only placement and next steps are open.
+- The two after-the-ask pages. booking-confirmed keeps its "From here to the opening credits" timeline, its "Have these ready" list and a link to change the date. quote-received keeps "Nothing is booked and nothing is charged until you confirm", its four-step list and no invented reply time.
+- The school committee tools: the paste-ready committee summary and the matching corporate approval summary (label-and-value rows that paste cleanly, kept in step), the calculator with the hire line left blank and every figure labelled illustrative, the term timeline and the printable planner (one clean A4 page).
+- The "Things you can check before you sign" band on schools and corporate, until OWNER-8's answers arrive.
+- Blue Cards stated the same way on every page, confirmed by the owner, with card numbers promised on the quote and kept off the public site.
+- The large-events page: 10 years, itemised quote, Blue Cards and the client names straight under its hero. It is the model for the schools page.
+- "What we bring, and what the school provides" on schools and "A clear line between our job and yours" on large-events: plain, complete and committee-ready.
+- The schools hero fork: two cards send the two main school buyers to their lane in one tap. Keep the idea whatever the page becomes.
+- The quote box itself: it says what the form asks before the visitor leaves, opens in the same tab so Back works, offers the phone number, and every "Get a ... quote" button lands on the form button. Use it as the pattern for Amelia's live state.
+- Party terms ($100 deposit, balance 48 hours before) are not applied to quoted events; `terms.html` says the quote carries its own terms. No invented prices, capacities, insurance claims or reviews in the quote lane.
+- The three screens drawn to one scale beside a 1.7 m person (about, large-events, schools) and the areas schematic.
+- Button and link wording after the pass-67 lexicon: "Pick a date" for booking, the audience named in each quote button and on the fixed bar ("Get a school quote", "Quoted for your crowd"), "What's included" for details, screen-reader text that names the package, and the contact page's three-way router.
+- The legal entity named the same way in the footer, Contact, FAQ, About and the terms (Australian Movie Nights Pty Ltd, trading as Brisbane Movie Nights), and the FAQ's "Who am I booking with?".
+- The terms: plain English in the order a customer meets them, with tags showing which clauses restate the live T&Cs and four gaps flagged for the owner. Finish them; do not restyle them.
+- Real footage and photos from real Brisbane bookings: the owner's school-night film, a YouTube video per package, the set-up galleries with honest captions. No stock, even where a stock photo would look better.
+- Gallery alt text and captions: each says what is in the frame and where, says when a screen is blurred and is never keyword-stuffed. File names are descriptive (`cushioned-deck-city.jpg`).
+- The travel-fee explanation: the same rule on every page (no fee within a 20-minute drive of the CBD; further out you see it before you pay or as a line on the quote; nothing added afterwards).
+- The FAQ search's word map for everyday terms (Netflix and Disney find the streaming answer, electricity finds power) and the 404 page's six plain routes back.
+- The visible FAQ content: 36 questions on the FAQ page and focused sets on the landing pages, in the words customers use. Only the markup needs tidying.
+- Titles and descriptions as written: unique on all 21 pages, every title fits a Google result line (longest 574 px at Arial 20 px), every description is 126 to 155 characters, and package titles and descriptions carry the price. Leave the home, schools, corporate and large-events titles alone.
+- The H1 pattern on home, schools, corporate and large-events: the search phrase as a kicker inside the H1, then the display line. It is the model for the party pages.
+- Heading outlines: exactly one H1 per page and no skipped level on any of the 21 pages.
+- Honest structured data: no aggregateRating and no review markup; the 5.0 Google rating is a link with no review count and a dated note to re-check before go-live; Product and Offer prices in AUD match the visible prices; breadcrumb markup matches the visible breadcrumb.
+- Canonical and og:url agree on all 20 pages that have a canonical; the 404 page rightly has none.
+- The noindex choices: 404, booking-confirmed, quote-received, and terms until its unfinished clauses are written.
+- Internal links to the pages that earn money: in-content links reach schools from 16 pages, corporate from 15, packages from 14, large-events from 12 and each package page from 8 or 9, and the anchor text names the destination.
+- The areas page's honesty: one page, "The lists are examples, not the whole map", no fake page per suburb.
+- The type pairing and the price numerals: heavy Fraunces for headlines and for $650 / $100 with the raised dollar sign, Source Sans 3 for text. No new fonts.
+- Colour discipline: navy and red only, red kept for the one booking action, the same pill buttons everywhere. No new accent colour.
+- The dark theme's palette (probed on home and Luxury Big Bed only): complete and consistent.
+- Home's hero from 1,024px up: headline, the lane switch and the ticket with the whole booking slot on the first screen at 1024x768, 1280x800, 1366x768 and 1440x900. A skeptic found the hero buttons below the first screen in real 1366x657 and 1536x730 windows (y=805-865).
+- Home's package block at 1,240px and wider: Platinum featured beside its film, then four cards across in 872px, one screen.
+- Package pages at 1,024px and wider: two-column hero with price, deposit line and button on the first screen, "What's included" beside "Will it suit your party?", heading beside the timeline, text beside the ticket. A skeptic measured Dive-In's hero buttons at y=659-791 in real 1366x657 and 1536x730 windows.
+- The compare table at 1,100px and wider: a real seven-column table in under half a screen.
+- Schools at 1,440: the five-step timeline in one row, the worked table beside the calculator, the quote band in two columns. The page is long but each band is composed.
+- FAQ and Terms with their sticky left rails (search and topics; contents).
+- The 1,200px container and the 62ch line length. Fix empty space by putting related things side by side, not by widening the container or lengthening lines.
+- Breakpoints in em, so large browser text falls back to the simpler layout. Keep that for every new breakpoint.
+- A phone on its side: the package hero already puts the photo beside the text, and the booking bar steps aside for the header button.
+- Every phone layout at or below 43.6875em: nine rounds of measured work. No desktop or tablet change should alter a pixel there.
+- The measured base: Lighthouse mobile 99-100, accessibility 100, layout shift 0, axe 0. Hold it, and stop chasing decimals there.
+- The events already in the pages (`package_select`, `booking_view`, `deposit_paid`, `contact_click`, `quote_view`, `cta_click`, `quote_submitted`). Use them.
+- The facts gate: `tools/facts.json` plus the baseline of dollar amounts and markers keeps prices, the deposit, the phone number and the 81 owner notes safe on every commit. Extend it; do not replace it.
+- Owner questions written at the spot they affect and counted by the gate.
+- `assets/js/bmn.js` as a hand-off document: one file, ten independent guarded parts, each stating the markup it expects and how to rebuild it in Elementor. It is the model for the rest of the hand-off.
+- The round structure of find, adversarially verify, then fix: 117 of 128 raised findings were confirmed and 11 refuted before anyone edited a file. Keep the verify step.
+- The audit's realism: web fonts held back 900 ms and `bmn.js` 400 ms, an Android fallback font set, a test server with gzip and long caching.
+- The large-text sweep with `--compare` and its stated phone tier, and the sticky-bar probe at 390x664. Both are instruments, not one-off probes.
+- `tools/build.mjs`: a dependency-free minifier that proves the output parses to the same rules and the same DOM. The only addition is the printed preview count in PAY-4.
+- vdiff as the proof of "desktop intact": frame by frame, before and after, at 1440. Reuse it for staging parity and for dark, print and forced-colours baselines.
