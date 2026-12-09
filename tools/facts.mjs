@@ -6,7 +6,8 @@
 // Errors: a package/add-on/deposit/balance/phone that disagrees with
 // tools/facts.json; a new dollar amount that was not on the site before; an
 // OWNER TO CONFIRM note, booking placeholder or Sophiie mount that went
-// missing; a broken internal link, anchor or asset; duplicate ids.
+// missing; a broken internal link, anchor or asset; duplicate ids; the word
+// "insurance" anywhere outside a comment (pass 68).
 import fs from 'node:fs';
 import path from 'node:path';
 import { SITE, ROOT, parseArgs } from './lib.mjs';
@@ -100,6 +101,13 @@ export function runFacts({ quiet = false } = {}) {
     }
     for (const m of text.matchAll(/\b1[38]00[\s-]?\d{3}[\s-]?\d{3}\b/g)) {
       if (m[0].replace(/\D/g, '') !== FACTS.phone.tel) err(f, `phone number ${m[0]} (facts.json says ${FACTS.phone.display})`);
+    }
+    // pass 68 (FOUND-2): insurance stays off the site, by the owner's decision of 4 Oct 2026
+    // (ledger: insurance-off-site). Comments may say so; nothing a visitor, a screen reader
+    // or a search engine reads may: visible text, alt and label text, meta tags and JSON-LD.
+    const shown = html.replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g, c => c.replace(/[^\n]/g, ' '));
+    for (const m of shown.matchAll(/\binsur(?:ance|ances|ed|er|ers|es|ing)\b/gi)) {
+      err(f, `"${m[0]}" near line ${lineOf(shown, m.index)}: insurance is not mentioned on the site (decided by the owner, 4 Oct 2026)`);
     }
     // every dollar amount on the page
     for (const m of text.matchAll(/\$(\d[\d,]*(?:\.\d{2})?)/g)) {

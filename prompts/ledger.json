@@ -271,6 +271,59 @@
     "then": "No photographs of the real calendar, form or bubble. No workaround tried. prompts/progress.md asks for the three hosts to be allowed."
    },
    "note": "pass68branch changed from claude/modest-rubin-fivsqk to this session's branch, which started at that branch's tip (56e78d2). Push skipped: rehearsal.",
+   "commit": "786e54c"
+  },
+  {
+   "round": 0,
+   "item": "FOUND-2",
+   "part": "step 0b: the owner's question sheet (npm run owner, owner/question-map.json, owner/questions.md, owner/answers.json), the 'Decided by the owner' list in AGENTS.md, the insurance check in tools/facts.mjs",
+   "prediction": "The backlog's targets stand: every marker, box, unmarked variant and 'Owner:' Ask line mapped to exactly one question; 29 of 29 quote-page comments mapped; a first tier of ten with the weather question first; the open count printed; insurance held out of visible text by a check; npm run check under about 15 seconds.",
+   "result": "kept",
+   "rows": [
+    [
+     "Sources the sheet covers",
+     "81 OWNER TO CONFIRM comments, 4 'To be completed' boxes, at least 9 unmarked variants and the 'Owner:' Ask lines, with no sheet",
+     "81 comments (21 files, 43 distinct texts), 4 boxes, 9 variants, 122 'Owner:' Ask lines and the ledger's 16 questions: every one mapped to exactly one question (two ledger lines to the decided list)",
+     "every one mapped to exactly one question"
+    ],
+    [
+     "Distinct owner questions covered by the sheet",
+     "0 of 41 distinct openings in site/",
+     "133 distinct questions, covering all 43 distinct marker texts",
+     "41 of 41, plus the Ask lines not already among them"
+    ],
+    [
+     "OWNER TO CONFIRM comments on schools, corporate, large-events, contact and quote-received mapped to exactly one question",
+     "0 of 29",
+     "29 of 29",
+     "29 of 29"
+    ],
+    [
+     "Order of the sheet",
+     "no sheet",
+     "'The first ten minutes' (10, weather first), then 'The rest': a 'Start here' block of 18 in the backlog's order, then 105 by topic",
+     "'The first ten minutes' then 'The rest'"
+    ],
+    [
+     "Open-question count printed",
+     "not printed",
+     "printed by npm run owner: 133 open, 0 answered, 0 applied",
+     "printed"
+    ],
+    [
+     "Pages with 'insurance' in visible text",
+     "0 of 21, no check",
+     "0 of 21, held by a check in tools/facts.mjs (it also reads alt text, meta tags and JSON-LD)",
+     "0 of 21, held by a check"
+    ],
+    [
+     "npm run check run time",
+     "about 8 s",
+     "about 8 s",
+     "under about 15 s"
+    ]
+   ],
+   "note": "Deliberate breaks, each caught and then undone: a marker with no question, an 'Owner:' Ask line with no question, an applied answer whose sentence is not on its page, the word 'insurance' in a paragraph and in an alt text. Choices the backlog left open, recorded so that nobody reopens them: (1) the ledger's 16 ownerQuestions are a third source; (2) the weather question is one question whose parts are OWNER-1's Ask lines 1 to 7, and lines 8 to 10 are separate; (3) the first ten are weather, cancel-lines-stand, cancel-inside-7-days, date-change-limits, four PHOTO-1 questions, PHOTO-2's question and guests-per-package; the strip approval cannot be answered before round 2 and sits in 'The rest'; (4) three topics were added to the nine: packages and guests, travel and areas, the website and going live; (5) OWNER-6's 'does the no-count rule still stand' stays a question although the rule is on the decided list; (6) the three Ask lines addressed to 'Developer, or the owner' and 'Owner or developer' are not on the sheet. No commands were added to the Commands block of AGENTS.md: FOUND-1 forbids edits beyond its named lines. Push skipped: rehearsal.",
    "commit": ""
   }
  ],

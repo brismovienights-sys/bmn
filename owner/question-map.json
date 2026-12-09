@@ -1,0 +1,5430 @@
+{
+ "about": "The owner's questions, hand-written once (pass 68, FOUND-2). tools/owner-questions.mjs joins this map to what it finds in site/ and in the backlog and writes owner/questions.md. Each question has an id, the question in plain words, why a customer needs it, the form of answer wanted, the notes and Ask lines it covers, and the pages it changes. A marker is keyed by file plus its text with white space collapsed; an Ask line by backlog file plus its text. Never write an answer, a suggested answer or a default here. When a marker or an Ask line is added, add it to exactly one question's covers, or the tool fails.",
+ "forms": {
+  "ticks": "tick boxes: a yes, a no or a choice that goes into a sentence the page already has",
+  "figure": "a figure that goes into a sentence the page already has",
+  "words": "a sentence or two in your own words: the answer will be published and an agent may not write it",
+  "list": "a short list in your own words",
+  "send": "something to send: a photo, a file, a link or pasted text"
+ },
+ "firstTenMinutes": [
+  "weather",
+  "cancel-lines-stand",
+  "cancel-inside-7-days",
+  "date-change-limits",
+  "photos-new-ten",
+  "photos-unpublished",
+  "photos-consent-children",
+  "photos-title-slide",
+  "photos-school-work",
+  "guests-per-package"
+ ],
+ "restOrder": [
+  "identity",
+  "money",
+  "timing",
+  "paperwork",
+  "film licence",
+  "site and power",
+  "OSHC",
+  "proof assets",
+  "enquiry tools",
+  "packages and guests",
+  "travel and areas",
+  "the website and going live"
+ ],
+ "decided": [
+  {
+   "id": "insurance",
+   "heading": "Decided 4 Oct 2026, not reopened",
+   "decision": "Insurance is not mentioned anywhere on the site.",
+   "ledger": []
+  },
+  {
+   "id": "no-review-count",
+   "heading": "Already decided",
+   "decision": "No review count is shown beside the 5.0 Google rating.",
+   "ledger": []
+  },
+  {
+   "id": "client-names",
+   "heading": "Already decided",
+   "decision": "The approved client names are shown as names, not logos (4 Oct 2026). Somerville House is not listed.",
+   "ledger": []
+  },
+  {
+   "id": "hero-films",
+   "heading": "Already decided",
+   "decision": "The films behind the page headers stay hidden on every screen until you say to show them.",
+   "ledger": [
+    "Show the hero films? On phones too?",
+    "Motion in the home hero on phones?"
+   ]
+  },
+  {
+   "id": "blue-cards",
+   "heading": "Already decided",
+   "decision": "Every crew member holds a Blue Card (confirmed 20 Sep 2026). Card numbers go on the quote, not on the site.",
+   "ledger": []
+  },
+  {
+   "id": "trading-name",
+   "heading": "Already decided",
+   "decision": "The trading name is Australian Movie Nights Pty Ltd t/a Brisbane Movie Nights (confirmed 4 Oct 2026).",
+   "ledger": []
+  }
+ ],
+ "questions": [
+  {
+   "id": "weather",
+   "tier": "first",
+   "topic": "timing",
+   "question": "What happens if it rains or storms on the night of a party at home?",
+   "why": "No page says what happens if it rains, and it is the first thing a parent booking an outdoor night will ask. Every word about weather has to be yours: nothing will be written until you answer.",
+   "answer": [
+    {
+     "label": "Your live terms have a postponement-credit clause for conditions on the night. Does it still apply?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "The clause:",
+     "form": "send",
+     "what": "its wording, pasted in"
+    },
+    {
+     "label": "May the site restate it?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "If rain or storms are forecast or arrive on the day, what can the customer do, and by when?",
+     "form": "words"
+    },
+    {
+     "label": "Can an outdoor party move indoors or under cover on the day?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "If yes, for which packages?",
+     "form": "ticks",
+     "boxes": [
+      "Cushioned Comfort",
+      "Dive-In",
+      "Luxury Big Bed",
+      "Luxury Picnic",
+      "Platinum"
+     ]
+    },
+    {
+     "label": "Can the night be postponed, or the date moved at no cost? Until when?",
+     "form": "words"
+    },
+    {
+     "label": "Who makes the call on the day, and how late?",
+     "form": "words"
+    },
+    {
+     "label": "What happens to the $100 deposit and to the balance? If the balance is paid and the night is rained out, what does the customer get?",
+     "form": "words"
+    },
+    {
+     "label": "Is the rule different for Dive-In? What happens there with lightning or a storm?",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "faq.html",
+    "terms.html",
+    "guide.html",
+    "book-now.html",
+    "home-a.html",
+    "packages.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html",
+    "booking-confirmed.html",
+    "schools.html",
+    "corporate.html",
+    "large-events.html"
+   ],
+   "note": "The answer will be shown in full on the FAQ, the terms and the guide, and as one line with a link elsewhere.",
+   "covers": {
+    "markers": [
+     {
+      "text": "The live T&Cs also carry a postponement-credit clause tied to conditions on the night. It is not restated here because the site does not discuss conditions on the night; owner to decide whether and how to include it.",
+      "files": [
+       "terms.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-1",
+      "text": "Your live terms have a postponement-credit clause for conditions on the night. Can you paste that wording? Does it still apply, and may the site restate it?"
+     },
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-1",
+      "text": "For a party at home, if rain or storms are forecast or arrive on the day, what can the customer do, and by when?"
+     },
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-1",
+      "text": "Can an outdoor party move indoors or under cover on the day? For which packages?"
+     },
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-1",
+      "text": "Can the night be postponed, or the date moved at no cost? Until when?"
+     },
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-1",
+      "text": "Who makes the call on the day, and how late?"
+     },
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-1",
+      "text": "What happens to the $100 deposit and to the balance? If the balance is paid and the night is rained out, what does the customer get?"
+     },
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-1",
+      "text": "Is the rule different for Dive-In? What happens there with lightning or a storm?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "cancel-lines-stand",
+   "tier": "first",
+   "topic": "money",
+   "question": "Do the two cancellation lines on the FAQ still stand? They say: cancel 7 days or more before and everything is refunded except the $100 deposit; cancel less than 7 days before and 75% of the booking amount is refunded.",
+   "why": "The eight pages that take the $100 deposit never say what happens to it if plans change. We want to repeat these two lines beside the calendar, word for word, so they have to be right first.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes, both still stand",
+      "No, something has changed"
+     ]
+    },
+    {
+     "label": "If something has changed, what is the rule now?",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "faq.html",
+    "terms.html",
+    "book-now.html",
+    "home-a.html",
+    "packages.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-1-the-pay-moment.md",
+      "item": "PAY-1",
+      "text": "Do the two cancellation lines on the FAQ still stand: cancel 7 days or more before and everything is refunded except the $100 deposit; cancel less than 7 days before and 75% of the booking amount is refunded?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "cancel-inside-7-days",
+   "tier": "first",
+   "topic": "money",
+   "question": "If someone cancels less than 7 days before the event and has paid only the $100 deposit, what is kept and what do they get back?",
+   "why": "The published rule speaks of 75% of the booking amount. A parent who has paid only the deposit cannot tell from it what they would get back.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "faq.html",
+    "terms.html",
+    "book-now.html",
+    "home-a.html",
+    "packages.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-1-the-pay-moment.md",
+      "item": "PAY-1",
+      "text": "If someone cancels less than 7 days before the event and has paid only the $100 deposit, what is kept and what do they get back?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "date-change-limits",
+   "tier": "first",
+   "topic": "timing",
+   "question": "Moving the date: how many times, and how late?",
+   "why": "The terms page has an unfinished box on exactly this point. A parent wants to know before paying whether the deposit is safe if the date has to move.",
+   "answer": [
+    {
+     "label": "Can a customer move their date more than once?",
+     "form": "ticks",
+     "boxes": [
+      "Yes, more than once",
+      "No, once only"
+     ]
+    },
+    {
+     "label": "Is a date move asked for less than 7 days before the event treated as a move or as a cancellation?",
+     "form": "ticks",
+     "boxes": [
+      "A move",
+      "A cancellation"
+     ]
+    }
+   ],
+   "pages": [
+    "terms.html",
+    "faq.html",
+    "guide.html",
+    "book-now.html",
+    "home-a.html",
+    "packages.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [
+     {
+      "file": "terms.html",
+      "section": "changes",
+      "text": "Whether a date change is unlimited or once-only, and whether a change made inside the 7-day window is treated as a cancellation."
+     }
+    ],
+    "asks": [
+     {
+      "file": "round-1-the-pay-moment.md",
+      "item": "PAY-1",
+      "text": "Can a customer move their date more than once?"
+     },
+     {
+      "file": "round-1-the-pay-moment.md",
+      "item": "PAY-1",
+      "text": "Is a date move asked for less than 7 days before the event treated as a move or as a cancellation?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "photos-new-ten",
+   "tier": "first",
+   "topic": "proof assets",
+   "question": "Can you take or supply about ten photos to this list: one per package, a school oval, a hall and a workplace, at dusk or after dark, guests seen from behind, with BMN's own title slide or a plain lit screen showing, at full resolution?",
+   "why": "On many pages the first photo has the screen blurred, so the first thing a visitor sees is not a working cinema. Platinum has no photo with a clean screen today, and several current files are only 820 to 1,280px wide.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes, I can take them",
+      "I have some already",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "send",
+     "what": "the photos, at full size"
+    }
+   ],
+   "pages": [
+    "home-a.html",
+    "packages.html",
+    "schools.html",
+    "corporate.html",
+    "large-events.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-2-pictures.md",
+      "item": "PHOTO-1",
+      "text": "Can you take or supply about ten photos to this list: one per package, a school oval, a hall and a workplace, at dusk or after dark, guests seen from behind, with BMN's own title slide or a plain lit screen showing, at full resolution? (Platinum has no photo with a clean screen today, and several current files are only 820 to 1,280px wide.)"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "photos-unpublished",
+   "tier": "first",
+   "topic": "proof assets",
+   "question": "What unpublished photos do you already have?",
+   "why": "A photo you already hold may show a clean, lit screen for a page that has none. The loop can only use what is on the site today.",
+   "answer": [
+    {
+     "label": "",
+     "form": "list",
+     "what": "what you have, roughly: which package or kind of event, and how many"
+    },
+    {
+     "label": "",
+     "form": "send",
+     "what": "the photos, or a link to the folder"
+    }
+   ],
+   "pages": [],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-2-pictures.md",
+      "item": "PHOTO-1",
+      "text": "What unpublished photos do you already have?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "photos-consent-children",
+   "tier": "first",
+   "topic": "proof assets",
+   "question": "Do you have consent to show the photos where children's faces can be seen?",
+   "why": "We will not put a photo with a recognisable child at the top of a page or in a link preview without knowing the family agreed.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes, for all of them",
+      "For some of them",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "list",
+     "what": "if for some: which photos"
+    }
+   ],
+   "pages": [],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-2-pictures.md",
+      "item": "PHOTO-1",
+      "text": "Do you have consent to show the photos where children's faces can be seen?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "photos-title-slide",
+   "tier": "first",
+   "topic": "proof assets",
+   "question": "Can BMN's own title slide be on the screen when you photograph a set-up?",
+   "why": "The screens in the current photos were blurred because a commercial film or a studio logo was showing. A photo with your own slide on the screen needs no blur.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-2-pictures.md",
+      "item": "PHOTO-1",
+      "text": "Can BMN's own title slide be on the screen when you photograph a set-up?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "photos-school-work",
+   "tier": "first",
+   "topic": "proof assets",
+   "question": "Do you have more photos of school, OSHC and workplace nights that we may use? Three to five would do (a corporate night, an OSHC day, a council or park night), with consent where people can be recognised.",
+   "why": "On a phone the schools, corporate and large-events pages open with little or no photo.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "send",
+     "what": "the photos, with a note of where each was taken"
+    }
+   ],
+   "pages": [
+    "schools.html",
+    "corporate.html",
+    "large-events.html",
+    "contact.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-2-pictures.md",
+      "item": "PHOTO-2",
+      "text": "Do you have more photos of school, OSHC and workplace nights that we may use?"
+     },
+     {
+      "file": "round-6-the-quote-lane.md",
+      "item": "QUOTE-4",
+      "text": "Can you send three to five photos (a corporate night, an OSHC day, a council or park night), with consent where people can be recognised?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "guests-per-package",
+   "tier": "first",
+   "topic": "packages and guests",
+   "question": "How many children does each package suit as it comes?",
+   "why": "A parent chooses by head count. Three of the five packages say 10; Luxury Big Bed counts five queen beds, not children; Dive-In gives no number.",
+   "answer": [
+    {
+     "label": "Cushioned Comfort",
+     "form": "figure",
+     "what": "children"
+    },
+    {
+     "label": "Dive-In",
+     "form": "figure",
+     "what": "children"
+    },
+    {
+     "label": "Luxury Big Bed",
+     "form": "figure",
+     "what": "children"
+    },
+    {
+     "label": "Luxury Picnic",
+     "form": "figure",
+     "what": "children"
+    },
+    {
+     "label": "Platinum",
+     "form": "figure",
+     "what": "children"
+    },
+    {
+     "label": "For Luxury Big Bed, how many children share one queen airbed in practice?",
+     "form": "figure",
+     "what": "children"
+    }
+   ],
+   "pages": [
+    "packages.html",
+    "book-now.html",
+    "home-a.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-3-choosing-a-package.md",
+      "item": "PICK-1",
+      "text": "How many children does each package suit as it comes? For Luxury Big Bed, how many per queen airbed? What about Dive-In?"
+     },
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-3",
+      "text": "How many children share a queen airbed in practice?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "balance-unpaid",
+   "tier": "next",
+   "topic": "money",
+   "question": "What happens if the balance is not paid by the due date, 48 hours before the event?",
+   "why": "The terms page shows this as an unfinished clause. It is the term a customer is most likely to test.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "terms.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [
+     {
+      "file": "terms.html",
+      "section": "balance",
+      "text": "What happens if the balance is not paid by the due date — a grace period, a follow-up, or the booking being released. State it plainly here, because it is the one term a customer is most likely to test."
+     }
+    ],
+    "asks": [],
+    "ledger": []
+   }
+  },
+  {
+   "id": "site-unsuitable",
+   "tier": "next",
+   "topic": "site and power",
+   "question": "What happens if no workable position exists at all on the day: is the booking treated as cancelled, and what happens to the money already paid?",
+   "why": "The terms page shows this as an unfinished clause. A host should know it before paying.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "terms.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [
+     {
+      "file": "terms.html",
+      "section": "site",
+      "text": "What happens if no workable position exists at all on the day: whether the booking is treated as cancelled, and what happens to the money already paid. This is the clause that protects a wasted truck run, so it is worth being specific."
+     }
+    ],
+    "asks": [],
+    "ledger": []
+   }
+  },
+  {
+   "id": "bmn-cancels",
+   "tier": "next",
+   "topic": "money",
+   "question": "What happens if Brisbane Movie Nights has to cancel, and what does the customer receive?",
+   "why": "The terms page shows this as an unfinished clause. A parent paying a deposit will ask it.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "terms.html",
+    "faq.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [
+     {
+      "file": "terms.html",
+      "section": "cancellation",
+      "text": "What happens if we have to cancel, and what you receive."
+     }
+    ],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-1",
+      "text": "What happens if Brisbane Movie Nights has to cancel?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "terms-signoff",
+   "tier": "next",
+   "topic": "paperwork",
+   "question": "Who signs off the four open clauses in the terms?",
+   "why": "The terms page stays a draft, hidden from search engines, until someone with the authority has written and approved the four clauses.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "terms.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-0-foundations.md",
+      "item": "FOUND-2",
+      "text": "Who signs off the four open clauses in the terms?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "crew-leave-return",
+   "tier": "next",
+   "topic": "timing",
+   "question": "For Cushioned Comfort, Luxury Big Bed and Luxury Picnic: does the crew leave after set-up, and when do they return?",
+   "why": "A host wants to know who is at the house during the film and when the equipment is collected.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "faq.html",
+    "guide.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-luxury-picnic.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-8-answers.md",
+      "item": "ANSWER-1",
+      "text": "For Cushioned Comfort, Luxury Big Bed and Luxury Picnic: does the crew leave after set-up, and when do they return?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "film-over-signal",
+   "tier": "next",
+   "topic": "timing",
+   "question": "How does the host tell you the film is over?",
+   "why": "No page says how the night ends, so a host cannot plan pick-up.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "faq.html",
+    "guide.html",
+    "booking-confirmed.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-8-answers.md",
+      "item": "ANSWER-1",
+      "text": "How does the host tell you the film is over?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "late-pickup",
+   "tier": "next",
+   "topic": "timing",
+   "question": "What does late pick-up ($50, $100 with Dive-In) buy, and until what time?",
+   "why": "The pages list the add-on and its price but not what the host gets for it.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "faq.html",
+    "packages.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-8-answers.md",
+      "item": "ANSWER-1",
+      "text": "What does late pick-up ($50, $100 with Dive-In) buy, and until what time?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "overnight",
+   "tier": "next",
+   "topic": "timing",
+   "question": "Can the Luxury Big Bed beds stay overnight, and at what price?",
+   "why": "No page mentions overnight.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "figure",
+     "what": "the price, if yes"
+    }
+   ],
+   "pages": [
+    "package-detail.html",
+    "faq.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-8-answers.md",
+      "item": "ANSWER-1",
+      "text": "Can the Luxury Big Bed beds stay overnight, and at what price?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "abn",
+   "tier": "next",
+   "topic": "identity",
+   "question": "What is the ABN of Australian Movie Nights Pty Ltd, is the company registered for GST, and may the site show the ABN?",
+   "why": "A school, a company or a council checks the ABN before it pays an invoice. 23 notes across the site ask for it and no page shows one.",
+   "answer": [
+    {
+     "label": "",
+     "form": "figure",
+     "what": "the ABN"
+    },
+    {
+     "label": "Registered for GST?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "May the site show the ABN?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "Should a postal or registered address be published on Contact and in the terms?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "send",
+     "what": "the address, if yes"
+    }
+   ],
+   "pages": [
+    "every page",
+    "contact.html",
+    "terms.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: add ABN here if it should be displayed.",
+      "files": [
+       "404.html",
+       "about.html",
+       "areas.html",
+       "book-now.html",
+       "booking-confirmed.html",
+       "contact.html",
+       "corporate.html",
+       "faq.html",
+       "guide.html",
+       "home-a.html",
+       "large-events.html",
+       "package-cushioned-comfort.html",
+       "package-detail.html",
+       "package-dive-in.html",
+       "package-luxury-picnic.html",
+       "package-platinum.html",
+       "packages.html",
+       "quote-received.html",
+       "schools.html",
+       "terms.html",
+       "testimonials.html"
+      ]
+     },
+     {
+      "text": "OWNER TO CONFIRM: add ABN and a postal address here if they should be published.",
+      "files": [
+       "contact.html"
+      ]
+     },
+     {
+      "text": "OWNER TO CONFIRM: ABN, and a registered or postal address, if they should appear here. Trading name CONFIRMED by the owner (4 Oct 2026): Australian Movie Nights Pty Ltd t/a Brisbane Movie Nights. The live T&Cs still say \"Sofi & Andrew Douglas\"; update them at go-live.",
+      "files": [
+       "terms.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-5",
+      "text": "What is the ABN of Australian Movie Nights Pty Ltd, is the company registered for GST, and may the site show the ABN?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "phone-hours",
+   "tier": "next",
+   "topic": "identity",
+   "question": "In what hours is 1800 560 823 answered, and who answers: a person or the Sophiie assistant?",
+   "why": "The number is on every page with no hours beside it, so a caller cannot tell when someone will pick up.",
+   "answer": [
+    {
+     "label": "The hours",
+     "form": "words"
+    },
+    {
+     "label": "Who answers?",
+     "form": "ticks",
+     "boxes": [
+      "A person",
+      "The Sophiie assistant",
+      "Both"
+     ]
+    }
+   ],
+   "pages": [
+    "contact.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: phone hours (e.g. \"Mon-Sat, 9am-6pm\") if you want them displayed here. None are stated.",
+      "files": [
+       "contact.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-5",
+      "text": "In what hours is 1800 560 823 answered, and who answers: a person or the Sophiie assistant?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "quote-reply-time",
+   "tier": "next",
+   "topic": "timing",
+   "question": "How soon does a school or a business get its itemised quote back? Please give a time in business days that you will keep, in words you are happy to publish. Is it different for schools and companies?",
+   "why": "Nothing near the six quote buttons or on the page a buyer lands on afterwards says when to expect an answer.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    },
+    {
+     "label": "Is it different for schools and companies?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "quote-received.html",
+    "schools.html",
+    "corporate.html",
+    "large-events.html",
+    "contact.html",
+    "home-a.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: how soon can a school or business expect the quote (for example \"within two business days\")? Pass 67 adds no reply time until you confirm one; when you do, put it in this lead.",
+      "files": [
+       "quote-received.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-5",
+      "text": "How soon does a school or a business get its itemised quote back? Please give a time in business days that you will keep, in words you are happy to publish. Is it different for schools and companies?"
+     }
+    ],
+    "ledger": [
+     "How soon does a quote come back (quote-received)?"
+    ]
+   }
+  },
+  {
+   "id": "quote-payment-terms",
+   "tier": "next",
+   "topic": "money",
+   "question": "For schools and companies: is there a deposit or an invoice on confirmation, when does the balance fall due, and do you accept purchase orders?",
+   "why": "A finance officer or a P&C treasurer needs the payment terms before a committee can say yes. The party terms ($100 deposit, balance 48 hours before) are deliberately not shown on the quote pages.",
+   "answer": [
+    {
+     "label": "Deposit or invoice on confirmation, and when the balance falls due",
+     "form": "words"
+    },
+    {
+     "label": "Do you accept purchase orders?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "schools.html",
+    "corporate.html",
+    "home-a.html",
+    "terms.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: payment terms for corporate work (deposit amount, invoice terms, purchase order acceptance). The party-package terms ($100 deposit, balance 48 hours prior) are not stated here because corporate work is quoted; add the real corporate terms if desired.",
+      "files": [
+       "corporate.html"
+      ]
+     },
+     {
+      "text": "OWNER TO CONFIRM: corporate payment terms (deposit or invoice on confirmation, balance timing, purchase-order acceptance, payment days). Deliberately NOT stated: the $100 deposit / balance 48 hours prior terms are party-package terms and do not apply to quoted work. schools.html carries the identical placeholder so the two quoted lanes stay consistent — add the real terms to BOTH pages at the same time.",
+      "files": [
+       "corporate.html"
+      ]
+     },
+     {
+      "text": "OWNER TO CONFIRM: invoicing arrangement for corporate (deposit? net terms?).",
+      "files": [
+       "home-a.html"
+      ]
+     },
+     {
+      "text": "OWNER TO CONFIRM: invoicing terms. (pass 39: the weeknight availability line was removed, unmeasured.)",
+      "files": [
+       "home-a.html"
+      ]
+     },
+     {
+      "text": "OWNER TO CONFIRM: school payment terms (deposit or invoice on confirmation, balance timing, purchase-order acceptance). The $100 deposit / balance 48 hours prior terms are party-package terms and are deliberately NOT stated here. Add the real school terms once confirmed.",
+      "files": [
+       "schools.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-8",
+      "text": "For schools and companies: is there a deposit or an invoice on confirmation, when does the balance fall due, and do you accept purchase orders?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "film-licence",
+   "tier": "next",
+   "topic": "film licence",
+   "question": "Film licence: who arranges the screening licence, who do you send customers to, do you ever arrange it, how long does it take, and what does \"we will point you in the right direction\" mean in practice?",
+   "why": "The terms say a screening open to people outside the household generally needs a public screening licence. The pages say \"point you in the right direction\" eleven times and never say where.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "schools.html",
+    "corporate.html",
+    "large-events.html",
+    "faq.html",
+    "terms.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: how BMN handles screening licences for corporate and public events, and whether BMN can arrange the licence on the client's behalf.",
+      "files": [
+       "corporate.html"
+      ]
+     },
+     {
+      "text": "OWNER TO CONFIRM: who arranges the public screening licence. Many Queensland schools already hold an annual co-curricular screening licence; confirm the wording above matches how BMN actually handles this, and whether BMN can source it on request.",
+      "files": [
+       "schools.html"
+      ]
+     },
+     {
+      "text": "OWNER TO CONFIRM: licence handling wording (see note in the \"What the school provides\" section).",
+      "files": [
+       "schools.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-8",
+      "text": "Film licence: who arranges the screening licence, who do you send customers to, do you ever arrange it, how long does it take, and what does \"we will point you in the right direction\" mean in practice?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "documents-on-request",
+   "tier": "next",
+   "topic": "paperwork",
+   "question": "Which documents can you supply on request with a quote: a risk assessment, a safe work method statement, electrical test-and-tag records?",
+   "why": "A council or a school business manager asks for these before signing. The site claims none of them today because none is confirmed.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "A risk assessment",
+      "A safe work method statement",
+      "Electrical test-and-tag records",
+      "An event management plan",
+      "None of these"
+     ]
+    }
+   ],
+   "pages": [
+    "large-events.html",
+    "about.html",
+    "schools.html",
+    "corporate.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "Insurance is not mentioned on the site (owner, 4 Oct 2026). NOT claimed, because unconfirmed: risk assessments / SWMS, event management plans, electrical test-and-tag records. Add them here if you can supply them.",
+      "files": [
+       "large-events.html"
+      ]
+     },
+     {
+      "text": "Insurance is not mentioned on the site (owner, 4 Oct 2026). Not claimed anywhere, because unconfirmed: risk assessments / SWMS.",
+      "files": [
+       "about.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-8",
+      "text": "Which documents can you supply on request with a quote: a risk assessment, a safe work method statement, electrical test-and-tag records?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "reviews-supply",
+   "tier": "next",
+   "topic": "proof assets",
+   "question": "Can you choose six to ten recent Google reviews you are happy to see quoted word for word, each with a first name and the month and year? Are any from a school, an OSHC service or a workplace?",
+   "why": "Four reviews carry the whole site. All are from parties at home, none is dated, and all came from the old Wix page.",
+   "answer": [
+    {
+     "label": "",
+     "form": "send",
+     "what": "the reviews you choose, copied word for word, each with the first name and the month and year"
+    },
+    {
+     "label": "Are any from a school, an OSHC service or a workplace?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "testimonials.html",
+    "schools.html",
+    "corporate.html",
+    "large-events.html",
+    "contact.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-6",
+      "text": "Can you choose six to ten recent Google reviews you are happy to see quoted word for word, each with a first name and the month and year? Are any from a school, an OSHC service or a workplace?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "reviews-named",
+   "tier": "next",
+   "topic": "proof assets",
+   "question": "Will one school or P&C (Kelvin Grove or another), one OSHC director and one corporate or council organiser let you name them and publish about two sentences in their own words? What are their role and organisation?",
+   "why": "The schools, corporate, large-events and contact pages show no review at all.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "send",
+     "what": "their words, with each name, role and organisation, and their OK"
+    }
+   ],
+   "pages": [
+    "schools.html",
+    "corporate.html",
+    "large-events.html",
+    "testimonials.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-6",
+      "text": "Will one school or P&C (Kelvin Grove or another), one OSHC director and one corporate or council organiser let you name them and publish about two sentences in their own words? What are their role and organisation?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "owners-names",
+   "tier": "next",
+   "topic": "identity",
+   "question": "May the owners be named on the About page, and how is each name spelt? Reviewers wrote \"Sophie\"; the live T&Cs say \"Sofi\".",
+   "why": "The reviews name you; the About page does not.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "The names, spelt as you want them shown",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "about.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-1-the-pay-moment.md",
+      "item": "PAY-2",
+      "text": "May the owners be named on the About page, and how is each name spelt? Reviewers wrote \"Sophie\"; the live T&Cs say \"Sofi\"."
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "crew-photo",
+   "tier": "next",
+   "topic": "proof assets",
+   "question": "Can you supply one photo of the people who turn up, taken at a real set-up, that you are happy to publish?",
+   "why": "We would like to show who comes to the house, and may only use a photo you choose.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "send",
+     "what": "the photo"
+    }
+   ],
+   "pages": [
+    "about.html",
+    "book-now.html",
+    "home-a.html",
+    "packages.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-1-the-pay-moment.md",
+      "item": "PAY-2",
+      "text": "Can you supply one photo of the people who turn up, taken at a real set-up, that you are happy to publish?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "who-arrives",
+   "tier": "rest",
+   "topic": "identity",
+   "question": "Who arrives at a party at home: the owners or crew, and how many people?",
+   "why": "A host wants to know who will be at the door.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "The owners",
+      "Crew",
+      "Either"
+     ]
+    },
+    {
+     "label": "",
+     "form": "figure",
+     "what": "how many people"
+    }
+   ],
+   "pages": [
+    "about.html",
+    "faq.html",
+    "book-now.html",
+    "home-a.html",
+    "packages.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-1-the-pay-moment.md",
+      "item": "PAY-2",
+      "text": "Who arrives at a party at home: the owners or crew, and how many people?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "it-degree",
+   "tier": "rest",
+   "topic": "identity",
+   "question": "The old site's About page said \"IT Degree Qualified\". Do you still want that said?",
+   "why": "It is your claim to make. The new About page leaves it out until you say.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "about.html"
+   ],
+   "note": "The same note on the page also suggests names and a family or crew photo; those are asked separately.",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM (optional): the old site's About page said \"IT Degree Qualified\". Add a line about it here if you still want it said. Names and a family or crew photo would also suit this section if you are happy to show them.",
+      "files": [
+       "about.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [],
+    "ledger": []
+   }
+  },
+  {
+   "id": "package-switch-limits",
+   "tier": "rest",
+   "topic": "money",
+   "question": "Can a customer switch package more than once, and can they still switch less than 7 days before the event?",
+   "why": "The pages say a package can change before the balance is due. They do not say how often or how late.",
+   "answer": [
+    {
+     "label": "More than once?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "Still possible less than 7 days before?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "faq.html",
+    "book-now.html",
+    "packages.html",
+    "terms.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-1-the-pay-moment.md",
+      "item": "PAY-1",
+      "text": "Can a customer switch package more than once, and can they still switch less than 7 days before the event?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "say-deposit-kept",
+   "tier": "rest",
+   "topic": "money",
+   "question": "May the booking block say plainly that the $100 deposit is kept when a customer cancels?",
+   "why": "The FAQ says it. The eight pages that take the deposit do not.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "book-now.html",
+    "home-a.html",
+    "packages.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-1-the-pay-moment.md",
+      "item": "PAY-1",
+      "text": "May the booking block say plainly that the $100 deposit is kept when a customer cancels?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "late-refund-at-calendar",
+   "tier": "rest",
+   "topic": "money",
+   "question": "Do you want the two-hours-late refund shown beside the calendar?",
+   "why": "It is on the FAQ and in the terms today. Beside the calendar it would be read by every parent who books.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "book-now.html",
+    "home-a.html",
+    "packages.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-1-the-pay-moment.md",
+      "item": "PAY-1",
+      "text": "Do you want the two-hours-late refund shown beside the calendar?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "change-answers-as-written",
+   "tier": "rest",
+   "topic": "money",
+   "question": "Are the answers on moving the date and switching package right as written? On Book Now: \"Can I change the package after I have paid the deposit?\" and \"What if I need to move the date?\". On Packages: \"What if I need to change the date?\" and \"Can I switch packages after paying the deposit?\".",
+   "why": "These four answers are published today and each still carries a note asking you to confirm it.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes, all four are right",
+      "No"
+     ]
+    },
+    {
+     "label": "If no: which one is wrong, and what is the rule?",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "book-now.html",
+    "packages.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "Policy: confirm date-change terms with owner.",
+      "files": [
+       "book-now.html"
+      ]
+     },
+     {
+      "text": "Policy: confirm date-change terms with owner",
+      "files": [
+       "packages.html"
+      ]
+     },
+     {
+      "text": "Policy: confirm with owner. Stated in the same words on packages.html.",
+      "files": [
+       "book-now.html"
+      ]
+     },
+     {
+      "text": "Policy: confirm with owner",
+      "files": [
+       "packages.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-1-the-pay-moment.md",
+      "item": "PAY-1",
+      "text": "Are the answers on moving the date and switching package right as written (on Book Now, \"Can I change the package after I have paid the deposit?\" and \"What if I need to move the date?\"; on Packages, \"What if I need to change the date?\" and \"Can I switch packages after paying the deposit?\")?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "platinum-addon-price",
+   "tier": "rest",
+   "topic": "money",
+   "question": "Fairy floss and the hot dog machine are $80 each with Platinum and $70 with the other four packages. Is that right, and should the page say why?",
+   "why": "Without a reason the extra $10 reads like a surcharge.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes, that is right",
+      "No, it should be the same"
+     ]
+    },
+    {
+     "label": "If it is right and you want the reason shown: the reason",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "home-a.html",
+    "packages.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: why fairy floss and hot dogs are $80 each with Platinum but $70 with the other packages. A short reason here, if there is one, would stop it reading like a surcharge.",
+      "files": [
+       "home-a.html"
+      ]
+     },
+     {
+      "text": "OWNER TO CONFIRM: fairy floss and the hot dog machine cost more with Platinum than with the other four packages. Is that right, and should the page say why? (pass 67: asked here, no reason written into the page)",
+      "files": [
+       "packages.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [],
+    "ledger": [
+     "Why is the fairy floss and hot dog add-on $10 more with Platinum ($70 vs $80)?"
+    ]
+   }
+  },
+  {
+   "id": "balance-reminder",
+   "tier": "rest",
+   "topic": "money",
+   "question": "Does a reminder with a payment link go out before the balance is due?",
+   "why": "The terms tell customers that one is sent.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "home-a.html",
+    "terms.html",
+    "faq.html"
+   ],
+   "note": "The same note also asks what happens if a date changes; that is question date-change-limits.",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: reminder email and payment link (Amelia can send these); what happens if a date changes.",
+      "files": [
+       "home-a.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [],
+    "ledger": []
+   }
+  },
+  {
+   "id": "cleaning-charge",
+   "tier": "rest",
+   "topic": "money",
+   "question": "Does a cleaning charge apply to linen or seating beyond normal use?",
+   "why": "It is not in the live terms. If there is one, a host should read it before the night.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "If yes: the rule",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "terms.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: whether a cleaning charge applies to linen or seating beyond normal use. Not in the live T&Cs.",
+      "files": [
+       "terms.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [],
+    "ledger": []
+   }
+  },
+  {
+   "id": "phone-booking-same-price",
+   "tier": "rest",
+   "topic": "money",
+   "question": "If a parent books by phone because the calendar will not load, are the price and the deposit the same as online?",
+   "why": "The page will offer the phone number when the calendar fails, and should not promise a price it cannot keep.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "book-now.html",
+    "home-a.html",
+    "packages.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-1-the-pay-moment.md",
+      "item": "PAY-4",
+      "text": "If a parent books by phone because the calendar will not load, are the price and the deposit the same as online?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "addons-in-booking-form",
+   "tier": "rest",
+   "topic": "money",
+   "question": "Are add-ons (popcorn, fairy floss, extra seating) chosen inside the online booking form?",
+   "why": "The terms say add-ons are added at booking.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "home-a.html",
+    "packages.html",
+    "terms.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: whether add-ons are Amelia extras. (pass 41: the unchecked suburb examples were removed; add real ones back if you want them.)",
+      "files": [
+       "home-a.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [],
+    "ledger": []
+   }
+  },
+  {
+   "id": "price-schools",
+   "tier": "rest",
+   "topic": "money",
+   "question": "For a school evening inside the no-travel-fee zone, with each school screen (200-inch Yard Master, 6 m x 4 m, 10 m x 8 m): will you publish a from price, a typical range, or no price?",
+   "why": "No quoted event shows a dollar figure today. Four cost answers on the site open with \"It depends\".",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "A from price",
+      "A typical range",
+      "We do not publish a price"
+     ]
+    },
+    {
+     "label": "",
+     "form": "figure",
+     "what": "the figure or figures for each screen, if you publish"
+    }
+   ],
+   "pages": [
+    "schools.html",
+    "faq.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-4",
+      "text": "For a school evening inside the no-travel-fee zone, with each school screen (200-inch Yard Master, 6 m x 4 m, 10 m x 8 m): will you publish a from price, a typical range, or no price?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "price-oshc",
+   "tier": "rest",
+   "topic": "money",
+   "question": "For an OSHC day, will you publish a from price, a typical range, or no price? Do extra days in the same holiday block cost less?",
+   "why": "No quoted event shows a dollar figure today, and an OSHC service may book several days in one holiday block.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "A from price",
+      "A typical range",
+      "We do not publish a price"
+     ]
+    },
+    {
+     "label": "",
+     "form": "figure",
+     "what": "the figure or figures, if you publish"
+    },
+    {
+     "label": "Do extra days in the same holiday block cost less?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "schools.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-4",
+      "text": "For an OSHC day, will you publish a from price, a typical range, or no price? Do extra days in the same holiday block cost less?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "price-corporate",
+   "tier": "rest",
+   "topic": "money",
+   "question": "For a corporate night, will you publish a from price, a typical range, or no price?",
+   "why": "No quoted event shows a dollar figure today. The corporate cost answer opens with \"It depends\".",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "A from price",
+      "A typical range",
+      "We do not publish a price"
+     ]
+    },
+    {
+     "label": "",
+     "form": "figure",
+     "what": "the figure or figures, if you publish"
+    }
+   ],
+   "pages": [
+    "corporate.html",
+    "faq.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-4",
+      "text": "For a corporate night, will you publish a from price, a typical range, or no price?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "price-large",
+   "tier": "rest",
+   "topic": "money",
+   "question": "For a large event with the 10 m x 8 m screen, will you publish a from price, a typical range, or no price?",
+   "why": "No quoted event shows a dollar figure today. The large-events cost answer opens with \"It depends\".",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "A from price",
+      "A typical range",
+      "We do not publish a price"
+     ]
+    },
+    {
+     "label": "",
+     "form": "figure",
+     "what": "the figure or figures, if you publish"
+    }
+   ],
+   "pages": [
+    "large-events.html",
+    "faq.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-4",
+      "text": "For a large event with the 10 m x 8 m screen, will you publish a from price, a typical range, or no price?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "school-addons",
+   "tier": "rest",
+   "topic": "money",
+   "question": "Do the party add-on prices (popcorn $60, fairy floss $70) apply to schools? Who supplies the stock, and who runs the machines?",
+   "why": "The schools page has a fundraising calculator, and a P&C needs to know what the machines cost and who works them.",
+   "answer": [
+    {
+     "label": "Do the party prices apply to schools?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "Who supplies the stock, and who runs the machines?",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "schools.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-4",
+      "text": "Do the party add-on prices (popcorn $60, fairy floss $70) apply to schools? Who supplies the stock, and who runs the machines?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "on-the-night-contact",
+   "tier": "rest",
+   "topic": "timing",
+   "question": "Who does the host ring on the night if the picture or sound drops?",
+   "why": "No page says who to ring on the night itself.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "faq.html",
+    "guide.html",
+    "booking-confirmed.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-8-answers.md",
+      "item": "ANSWER-1",
+      "text": "Who does the host ring on the night if the picture or sound drops?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "finishing-time",
+   "tier": "rest",
+   "topic": "timing",
+   "question": "Is there a finishing time you ask for?",
+   "why": "A host plans the film and the pick-up around it.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "If yes: the time, in your words",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "faq.html",
+    "guide.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-8-answers.md",
+      "item": "ANSWER-1",
+      "text": "Is there a finishing time you ask for?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "setup-time-notice",
+   "tier": "rest",
+   "topic": "timing",
+   "question": "How far ahead does the host learn the set-up time inside the 12 to 6pm window, and how long does set-up take?",
+   "why": "Someone over 18 has to be home for the set-up, so the host needs to plan the afternoon.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "faq.html",
+    "guide.html",
+    "booking-confirmed.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-8-answers.md",
+      "item": "ANSWER-1",
+      "text": "How far ahead does the host learn the set-up time inside the 12 to 6pm window, and how long does set-up take?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "party-notice",
+   "tier": "rest",
+   "topic": "timing",
+   "question": "How much notice does a party need?",
+   "why": "A parent looking at next weekend wants to know whether it is still possible before opening the calendar.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "book-now.html",
+    "home-a.html",
+    "packages.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html",
+    "faq.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-1-the-pay-moment.md",
+      "item": "PAY-4",
+      "text": "How much notice does a party need?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "school-arrival-and-start",
+   "tier": "rest",
+   "topic": "timing",
+   "question": "For a school night: how long before the start do you arrive to set up, and what is a typical start time?",
+   "why": "The schools page gives no clock times on purpose until you confirm them. A committee planning stalls and gates needs them.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "schools.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: arrival / setup lead time and typical start time before publishing. No specific clock times are stated below on purpose.",
+      "files": [
+       "schools.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [],
+    "ledger": []
+   }
+  },
+  {
+   "id": "quote-lead-time",
+   "tier": "rest",
+   "topic": "timing",
+   "question": "What is your minimum lead time, how far ahead do dates open, and can a date be pencilled in before a committee approves?",
+   "why": "The schools page gives planning advice for the school, not your own booking rules.",
+   "answer": [
+    {
+     "label": "Minimum lead time, and how far ahead dates open",
+     "form": "words"
+    },
+    {
+     "label": "Can a date be pencilled in before a committee approves?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "schools.html",
+    "corporate.html",
+    "large-events.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: minimum booking lead time BMN needs for a school event, and how far in advance dates open (e.g. can a P&C book next year's Term 4 now?). The timeline above is planning advice for the school, not a statement of BMN's own booking rules.",
+      "files": [
+       "schools.html"
+      ]
+     },
+     {
+      "text": "OWNER TO CONFIRM: minimum lead time and whether dates can be pencilled ahead of committee approval.",
+      "files": [
+       "schools.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-8",
+      "text": "What is your minimum lead time, how far ahead do dates open, and can a date be pencilled in before a committee approves?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "weather-quoted",
+   "tier": "rest",
+   "topic": "timing",
+   "question": "For schools and large events: is an indoor fallback, such as a hall, part of the same quote, and what is charged if the night is called off for weather?",
+   "why": "The schools planner already tells committees to name a backup date. No page says what a night called off for weather costs.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "schools.html",
+    "corporate.html",
+    "large-events.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-1",
+      "text": "For schools and large events: is an indoor fallback, such as a hall, part of the same quote, and what is charged if the night is called off for weather?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "wind-limit",
+   "tier": "rest",
+   "topic": "timing",
+   "question": "Is there a wind limit for the 6 m and 10 m inflatable screens, and who decides?",
+   "why": "It is a safety matter, so nobody but you can state it.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "schools.html",
+    "large-events.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-1",
+      "text": "Is there a wind limit for the 6 m and 10 m inflatable screens, and who decides?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "sample-quote",
+   "tier": "rest",
+   "topic": "paperwork",
+   "question": "Can you send one real quote with the customer's details removed?",
+   "why": "A buyer who can see what a quote looks like knows what they will be able to show their committee or manager.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "send",
+     "what": "the quote, as a PDF or a photo"
+    }
+   ],
+   "pages": [
+    "schools.html",
+    "corporate.html",
+    "large-events.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-6-the-quote-lane.md",
+      "item": "QUOTE-4",
+      "text": "Can you send one real quote with the customer's details removed?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "dive-in-pool-wording",
+   "tier": "rest",
+   "topic": "paperwork",
+   "question": "Is the Dive-In pool wording right: pool supervision sits with the host; the technician is not a lifeguard; floats are not supplied; the equipment stays at the dry end; and the pool barrier and self-closing gate are the host's responsibility?",
+   "why": "It is safety and legal wording about a pool with children in it, so it has to be yours.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes, as written",
+      "No"
+     ]
+    },
+    {
+     "label": "If no: what should change",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "package-dive-in.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "POLICY WORDING (owner to confirm): pool supervision sits with the host; technician is not a lifeguard; floats not supplied; equipment at the dry end. Queensland pools also need a compliant barrier and self-closing gate (host's responsibility).",
+      "files": [
+       "package-dive-in.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [],
+    "ledger": []
+   }
+  },
+  {
+   "id": "terms-index",
+   "tier": "rest",
+   "topic": "paperwork",
+   "question": "Can the terms page be opened to search engines once its unfinished clauses are written?",
+   "why": "The page is hidden from search engines today because it is a draft.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "terms.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-7-found-and-shared.md",
+      "item": "FIND-2",
+      "text": "Can the terms page be opened to search engines once its unfinished clauses are written?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "how-film-is-played",
+   "tier": "rest",
+   "topic": "film licence",
+   "question": "How is the film played at a party at home: through the customer's own streaming account (which needs Wi-Fi or a hotspot), or from a media player you bring?",
+   "why": "A parent needs to know whether to have the film, a login and Wi-Fi ready.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "The customer's own account",
+      "A media player we bring",
+      "Either"
+     ]
+    }
+   ],
+   "pages": [
+    "home-a.html",
+    "faq.html",
+    "guide.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: streaming via the customer's account (needs Wi-Fi or a hotspot) vs a BMN media player.",
+      "files": [
+       "home-a.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [],
+    "ledger": []
+   }
+  },
+  {
+   "id": "preshow-slides",
+   "tier": "rest",
+   "topic": "film licence",
+   "question": "Can pre-show slides or a client's own video be played before the film? Are there file format requirements? For a school's sponsor slides, is there a charge?",
+   "why": "Three pages mention it, and each waits on you.",
+   "answer": [
+    {
+     "label": "Can they be played?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "File format requirements, if any",
+     "form": "words"
+    },
+    {
+     "label": "Is there a charge for a school's sponsor slides?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "corporate.html",
+    "faq.html",
+    "schools.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: that pre-show branded slides or client video content can be played, and any file format requirements.",
+      "files": [
+       "corporate.html"
+      ]
+     },
+     {
+      "text": "OWNER TO CONFIRM: pre-show slides or client video can be played, and any file format requirements (same note as corporate.html).",
+      "files": [
+       "faq.html"
+      ]
+     },
+     {
+      "text": "OWNER TO CONFIRM: that pre-show sponsor slides are something BMN can display, and whether it is charged.",
+      "files": [
+       "schools.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [],
+    "ledger": []
+   }
+  },
+  {
+   "id": "power-distance",
+   "tier": "rest",
+   "topic": "site and power",
+   "question": "Is 20 m the right distance for the power point? Every page says one standard power point within about 20 m of the screen.",
+   "why": "It decides whether a backyard works, so a parent measures against it.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes, 20 m",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "figure",
+     "what": "the distance, if not 20 m"
+    }
+   ],
+   "pages": [
+    "every page"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: power distance (20 m is used on every page).",
+      "files": [
+       "home-a.html"
+      ]
+     },
+     {
+      "text": "20 m: used on every page; owner to confirm",
+      "files": [
+       "packages.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [],
+    "ledger": []
+   }
+  },
+  {
+   "id": "bring-power",
+   "tier": "rest",
+   "topic": "site and power",
+   "question": "Can you bring power to a site that has none?",
+   "why": "An oval or a park may have no power point within reach of the screen.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "If yes: how, and is it charged",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "schools.html",
+    "large-events.html",
+    "corporate.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-8",
+      "text": "Can you bring power to a site that has none?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "space-guide",
+   "tier": "rest",
+   "topic": "site and power",
+   "question": "How much space should a host allow for the cinema?",
+   "why": "The site gives the space in more than one way, and a parent needs one figure to measure against.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "faq.html",
+    "guide.html",
+    "packages.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-8-answers.md",
+      "item": "ANSWER-2",
+      "text": "How much space should a host allow for the cinema?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "platinum-space",
+   "tier": "rest",
+   "topic": "site and power",
+   "question": "How much space does Platinum need?",
+   "why": "A parent choosing by what fits in the yard has no figure for Platinum.",
+   "answer": [
+    {
+     "label": "",
+     "form": "figure",
+     "what": "the space, in metres"
+    }
+   ],
+   "pages": [
+    "package-platinum.html",
+    "packages.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-3-choosing-a-package.md",
+      "item": "PICK-1",
+      "text": "How much space does Platinum need?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "cushioned-space",
+   "tier": "rest",
+   "topic": "site and power",
+   "question": "Cushioned Comfort lists 3 m x 6 m ground covers and a space of \"about 5 m x 5 m\". Which should a parent measure against?",
+   "why": "The two figures on the same page do not agree.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "3 m x 6 m",
+      "About 5 m x 5 m",
+      "Neither"
+     ]
+    }
+   ],
+   "pages": [
+    "package-cushioned-comfort.html",
+    "packages.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-3-choosing-a-package.md",
+      "item": "PICK-1",
+      "text": "Cushioned Comfort lists 3 m x 6 m ground covers and a space of \"about 5 m x 5 m\". Which should a parent measure against?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "home-screen-size",
+   "tier": "rest",
+   "topic": "site and power",
+   "question": "Which screen comes to a party at home outdoors, and which in a lounge room? What size is each?",
+   "why": "\"Huge cinema screen\" heads every package list and no party page gives a size.",
+   "answer": [
+    {
+     "label": "Outdoors: which screen, and its size",
+     "form": "words"
+    },
+    {
+     "label": "In a lounge room: which screen, and its size",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "packages.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-3",
+      "text": "Which screen comes to a party at home outdoors, and which in a lounge room? What size is each?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "screen-best-for",
+   "tier": "rest",
+   "topic": "site and power",
+   "question": "Are the \"best for\" lines under each screen right, on the About page and the Large Events page? The sizes are yours (Sep 2026).",
+   "why": "A buyer picks a screen by those lines.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "If no: what should each line say",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "about.html",
+    "large-events.html"
+   ],
+   "note": "The Large Events note also invites a crowd figure; that is question crowd-guide.",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: the one-line \"best for\" description under each screen. The sizes are yours (Sep 2026); the 135-inch screen is drawn as 16:9.",
+      "files": [
+       "about.html"
+      ]
+     },
+     {
+      "text": "OWNER TO CONFIRM: the \"best for\" line under each screen. Sizes are yours (Sep 2026); the 135-inch screen is drawn 16:9. The old Wix site claimed \"15 screen sizes\" and audiences of 2,000+; neither is repeated here. Add a crowd figure if you want one.",
+      "files": [
+       "large-events.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [],
+    "ledger": []
+   }
+  },
+  {
+   "id": "crowd-guide",
+   "tier": "rest",
+   "topic": "site and power",
+   "question": "Do you want to give a crowd guide for each screen?",
+   "why": "An organiser sizes the screen to the crowd. The old site spoke of audiences of 2,000 or more; the new one repeats no figure.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "figure",
+     "what": "if yes: the crowd for each screen"
+    }
+   ],
+   "pages": [
+    "large-events.html",
+    "about.html",
+    "schools.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-8",
+      "text": "Do you want to give a crowd guide for each screen?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "oshc-gaming",
+   "tier": "rest",
+   "topic": "OSHC",
+   "question": "What does OSHC \"gaming\" include: which consoles, how many controllers, which titles and age ratings?",
+   "why": "The schools page offers \"movie and gaming fun\" and a coordinator has to describe the day to parents.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "schools.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: what \"gaming\" includes (consoles, number of controllers, titles, age ratings) before listing any specifics. The program above is an example shape, not a fixed offer.",
+      "files": [
+       "schools.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-0-foundations.md",
+      "item": "FOUND-2",
+      "text": "What does OSHC \"gaming\" include? (The marker is in `schools.html#oshc`, under \"What an OSHC day can look like\".)"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "oshc-children",
+   "tier": "rest",
+   "topic": "OSHC",
+   "question": "How many children does one OSHC set-up suit?",
+   "why": "A coordinator knows the roll for each holiday day and needs to know whether one set-up covers it.",
+   "answer": [
+    {
+     "label": "",
+     "form": "figure",
+     "what": "children"
+    }
+   ],
+   "pages": [
+    "schools.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-0-foundations.md",
+      "item": "FOUND-2",
+      "text": "How many children does one OSHC set-up suit?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "oshc-room",
+   "tier": "rest",
+   "topic": "OSHC",
+   "question": "What does the room need for an OSHC day?",
+   "why": "The coordinator has to book the hall or the multi-purpose room and wants to know it will do.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "schools.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-0-foundations.md",
+      "item": "FOUND-2",
+      "text": "What does the room need for an OSHC day?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "oshc-film-ratings",
+   "tier": "rest",
+   "topic": "OSHC",
+   "question": "How do you handle film ratings when the children are of mixed ages?",
+   "why": "An OSHC day has children of very different ages in one room.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "schools.html",
+    "faq.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-0-foundations.md",
+      "item": "FOUND-2",
+      "text": "How do you handle film ratings when the children are of mixed ages?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "oshc-day-labels",
+   "tier": "rest",
+   "topic": "OSHC",
+   "question": "On a laptop, the time labels beside the OSHC day plan (\"Before drop-off\", \"Middle of the day\") sit in a narrow column and break over two lines. Are you happy with how that looks?",
+   "why": "It is a design choice pass 67 left to you.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes, leave it",
+      "No, change it"
+     ]
+    }
+   ],
+   "pages": [
+    "schools.html"
+   ],
+   "note": "Pass 67 recorded this only as \"OSHC day labels at desktop\"; the wording here is our reading of it.",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [],
+    "ledger": [
+     "OSHC day labels at desktop."
+    ]
+   }
+  },
+  {
+   "id": "review-dates",
+   "tier": "rest",
+   "topic": "proof assets",
+   "question": "Do you know the dates of the four existing reviews?",
+   "why": "None of the four reviews carries a date. A month and a year would go on each card only if you supply them.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "list",
+     "what": "if yes: the month and year of each"
+    }
+   ],
+   "pages": [
+    "testimonials.html",
+    "home-a.html",
+    "book-now.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-6",
+      "text": "Do you know the dates of the four existing reviews?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "review-count-rule",
+   "tier": "rest",
+   "topic": "proof assets",
+   "question": "Does the rule of showing no review count still stand?",
+   "why": "The site shows the 5.0 Google rating with no count, as you asked. This only checks that the rule has not changed.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes, show no count",
+      "No, a count may be shown"
+     ]
+    }
+   ],
+   "pages": [
+    "every page"
+   ],
+   "note": "Already decided once: see \"Already decided\" at the end of this sheet. Nothing changes unless you say so.",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-6",
+      "text": "Does the rule of showing no review count still stand?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "review-packages",
+   "tier": "rest",
+   "topic": "proof assets",
+   "question": "Which package did each family in the published reviews book?",
+   "why": "No review names a package, so a review cannot be shown beside the package it is about.",
+   "answer": [
+    {
+     "label": "",
+     "form": "list",
+     "what": "the package for each of the four reviews, if you know"
+    }
+   ],
+   "pages": [
+    "testimonials.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-2-pictures.md",
+      "item": "PHOTO-3",
+      "text": "Which package did each family in the published reviews book?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "customer-photos",
+   "tier": "rest",
+   "topic": "proof assets",
+   "question": "Do you have customer photos that you have permission to show?",
+   "why": "The testimonials page shows four reviews and no picture.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "send",
+     "what": "the photos, with whose permission"
+    }
+   ],
+   "pages": [
+    "testimonials.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-2-pictures.md",
+      "item": "PHOTO-3",
+      "text": "Do you have customer photos that you have permission to show?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "photo-approve-strips",
+   "tier": "rest",
+   "topic": "proof assets",
+   "question": "Do you approve each lead-photo change shown in the before and after strips?",
+   "why": "Round 2 changes which photo leads each page. They are your photos and your brand, so each change needs your yes.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes, all of them",
+      "Yes, except some",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "home-a.html",
+    "packages.html",
+    "schools.html",
+    "large-events.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "You cannot answer this yet: the strips will be in prompts/progress.md after round 2.",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-2-pictures.md",
+      "item": "PHOTO-1",
+      "text": "Do you approve each lead-photo change shown in the before and after strips?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "photo-cushioned-landscape",
+   "tier": "rest",
+   "topic": "proof assets",
+   "question": "Do you have a landscape (wide) photo of Cushioned Comfort?",
+   "why": "The wide photo slots need a wide photo of that package.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "send",
+     "what": "the photo"
+    }
+   ],
+   "pages": [
+    "package-cushioned-comfort.html",
+    "packages.html"
+   ],
+   "note": "Pass 67 recorded this only as \"A landscape photo for Cushioned Comfort.\"; the wording here is our reading of it.",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [],
+    "ledger": [
+     "A landscape photo for Cushioned Comfort."
+    ]
+   }
+  },
+  {
+   "id": "photo-schools-crew",
+   "tier": "rest",
+   "topic": "proof assets",
+   "question": "Do you have a photo of the crew at a school night with the screen off or showing your logo?",
+   "why": "The schools photos on the site show a film on the screen, which had to be blurred.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "send",
+     "what": "the photo"
+    }
+   ],
+   "pages": [
+    "schools.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [],
+    "ledger": [
+     "A schools crew photo with the screen off or showing the logo."
+    ]
+   }
+  },
+  {
+   "id": "client-logos",
+   "tier": "rest",
+   "topic": "proof assets",
+   "question": "Will any listed client allow its logo?",
+   "why": "The client names are shown as words with your OK. A logo needs each client's own permission.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "list",
+     "what": "if yes: which clients, and their OK"
+    }
+   ],
+   "pages": [
+    "corporate.html",
+    "schools.html",
+    "large-events.html",
+    "about.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-6-the-quote-lane.md",
+      "item": "QUOTE-4",
+      "text": "Will any listed client allow its logo?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "rating-on-quote-pages",
+   "tier": "rest",
+   "topic": "proof assets",
+   "question": "Do you want the Google rating shown on the schools, corporate, large-events and contact pages?",
+   "why": "It is shown on the party pages today. The four reviews the site quotes are all from parties at home.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "schools.html",
+    "corporate.html",
+    "large-events.html",
+    "contact.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-6-the-quote-lane.md",
+      "item": "QUOTE-4",
+      "text": "Do you want the Google rating shown on the schools, corporate, large-events and contact pages?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "video-title-cards",
+   "tier": "rest",
+   "topic": "proof assets",
+   "question": "Do you want to keep your YouTube title cards as the video tiles on the site? If not: for each of the 8 videos, at what time is there a frame with no close face, no film on the screen and no other brand?",
+   "why": "Fourteen video tiles on nine pages show a title card, not the night itself.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Keep the title cards",
+      "Use a frame from each video"
+     ]
+    },
+    {
+     "label": "",
+     "form": "list",
+     "what": "if a frame: the time in each of the 8 videos"
+    }
+   ],
+   "pages": [
+    "packages.html",
+    "home-a.html",
+    "schools.html",
+    "corporate.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-7",
+      "text": "Do you want to keep your YouTube title cards as the video tiles on the site?"
+     },
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-7",
+      "text": "If not: for each of the 8 videos, at what time is there a frame with no close face, no film on the screen and no other brand?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "video-tile-lead-photo",
+   "tier": "rest",
+   "topic": "proof assets",
+   "question": "On the five package pages, may the video tile show that package's lead photo, as home does for the Platinum film?",
+   "why": "Home's Platinum film already uses a real photo under the play button.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-7",
+      "text": "On the five package pages, may the video tile show that package's lead photo, as home does for the Platinum film?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "share-pictures-approve",
+   "tier": "rest",
+   "topic": "proof assets",
+   "question": "For each of the ten share pictures, is the photo on the contact sheet all right to use for link previews?",
+   "why": "A link preview travels further than the page: it shows in Messages, WhatsApp and Facebook.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes or no for each card, on the contact sheet"
+     ]
+    }
+   ],
+   "pages": [
+    "every page"
+   ],
+   "note": "You cannot answer this yet: round 7 makes the contact sheet.",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-7-found-and-shared.md",
+      "item": "FIND-1",
+      "text": "For each of the ten share pictures, is the photo on the contact sheet all right to use for link previews? (Yes or no for each card.)"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "share-prices",
+   "tier": "rest",
+   "topic": "proof assets",
+   "question": "May prices appear inside the share pictures?",
+   "why": "A price in a picture stays in old messages after the price changes.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "every page"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-7-found-and-shared.md",
+      "item": "FIND-1",
+      "text": "May prices appear inside the share pictures?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "gbp-link",
+   "tier": "rest",
+   "topic": "proof assets",
+   "question": "What is the public link to your Google Business Profile?",
+   "why": "The page data that search engines read should point to your profile.",
+   "answer": [
+    {
+     "label": "",
+     "form": "send",
+     "what": "the link"
+    }
+   ],
+   "pages": [
+    "every page"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-7-found-and-shared.md",
+      "item": "FIND-3",
+      "text": "What is the public link to your Google Business Profile?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "reviews-link",
+   "tier": "rest",
+   "topic": "proof assets",
+   "question": "What is the public link to your Google reviews?",
+   "why": "\"Read the reviews\" should open the reviews for anyone.",
+   "answer": [
+    {
+     "label": "",
+     "form": "send",
+     "what": "the link"
+    }
+   ],
+   "pages": [
+    "home-a.html",
+    "packages.html",
+    "book-now.html",
+    "testimonials.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-7-found-and-shared.md",
+      "item": "FIND-5",
+      "text": "What is the public link to your Google reviews?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "reviews-link-signed-out",
+   "tier": "rest",
+   "topic": "proof assets",
+   "question": "When you open the current \"Read the reviews\" link in a browser where you are signed out of Google, does it show the reviews or ask you to log in?",
+   "why": "A link that asks a visitor to log in is a dead end.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "It shows the reviews",
+      "It asks me to log in"
+     ]
+    }
+   ],
+   "pages": [
+    "home-a.html",
+    "packages.html",
+    "book-now.html",
+    "testimonials.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-7-found-and-shared.md",
+      "item": "FIND-5",
+      "text": "When you open the current \"Read the reviews\" link in a browser where you are signed out of Google, does it show the reviews or ask you to log in?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "gbp-areas",
+   "tier": "rest",
+   "topic": "proof assets",
+   "question": "Which service areas and categories does your Google Business Profile list now?",
+   "why": "The areas page should name the same places Google does.",
+   "answer": [
+    {
+     "label": "",
+     "form": "list",
+     "what": "the service areas and the categories"
+    }
+   ],
+   "pages": [
+    "areas.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-7-found-and-shared.md",
+      "item": "FIND-5",
+      "text": "Which service areas and categories does your Google Business Profile list now?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "youtube-link",
+   "tier": "rest",
+   "topic": "proof assets",
+   "question": "Where should the YouTube link go: the channel's main page or its videos tab?",
+   "why": "The footer links to your channel on every page.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "The channel's main page",
+      "Its videos tab"
+     ]
+    }
+   ],
+   "pages": [
+    "every page"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-7-found-and-shared.md",
+      "item": "FIND-3",
+      "text": "Where should the YouTube link go: the channel's main page or its videos tab?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "booking-step-order",
+   "tier": "rest",
+   "topic": "enquiry tools",
+   "question": "In what order do the booking steps really come in the live booking form: the date first, or the package first?",
+   "why": "Home's ticket says date, then package, then pay; Book Now asks for the package first. Both should say what the real form does.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Date first",
+      "Package first"
+     ]
+    },
+    {
+     "label": "The steps in order, if you know them",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "home-a.html",
+    "book-now.html"
+   ],
+   "note": "You may need to ask your developer.",
+   "covers": {
+    "markers": [
+     {
+      "text": "pass 67: start=\"3\" (and counter-reset: step 2): the package legend is step 1 and the booking box is step 2. On phones this list follows the calendar, so it starts at the deposit; the calendar hint is the slot caption. OWNER TO CONFIRM (developer): the order Amelia really runs (date, extras, details, pay $100?). Home's ticket says date > package > pay, this page asks for the package first; make both match the live widget.",
+      "files": [
+       "book-now.html"
+      ]
+     },
+     {
+      "text": "OWNER TO CONFIRM: the real order of the Amelia booking steps. This strip says date, then package, then pay $100; Book Now asks for the package first. Ask the developer to confirm Amelia's order and make both pages say it.",
+      "files": [
+       "home-a.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-1-the-pay-moment.md",
+      "item": "PAY-4",
+      "text": "In what order do the booking steps really come? (This question is already on the sheet.)"
+     }
+    ],
+    "ledger": [
+     "The real Amelia step order: date first or package first?"
+    ]
+   }
+  },
+  {
+   "id": "booking-screenshots",
+   "tier": "rest",
+   "topic": "enquiry tools",
+   "question": "Can you send phone screenshots or a screen recording of every step of a booking on the live site, stopping before payment?",
+   "why": "The loop cannot reach the live site, so the box the calendar sits in has not been sized to the real form.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "send",
+     "what": "the screenshots or the recording"
+    }
+   ],
+   "pages": [
+    "book-now.html",
+    "home-a.html",
+    "packages.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-1-the-pay-moment.md",
+      "item": "PAY-4",
+      "text": "Can you send phone screenshots or a screen recording of every step of a booking on the live site, stopping before payment?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "date-not-showing",
+   "tier": "rest",
+   "topic": "enquiry tools",
+   "question": "When a date is not showing in the calendar, should the page say \"call us\" or \"choose another date\"?",
+   "why": "A parent whose date is missing needs to be told what to do next.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "\"Call us\"",
+      "\"Choose another date\""
+     ]
+    }
+   ],
+   "pages": [
+    "book-now.html",
+    "home-a.html",
+    "packages.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-1-the-pay-moment.md",
+      "item": "PAY-4",
+      "text": "When a date is not showing in the calendar, should the page say \"call us\" or \"choose another date\"?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "sophiie-prefill",
+   "tier": "rest",
+   "topic": "enquiry tools",
+   "question": "Can the Sophiie quote form take the kind of event (school or corporate) from the link that opens it? And may the form sit inside the page, if a test shows that its thank-you redirect still works?",
+   "why": "The Contact page had a School / Corporate switch that changed nothing in the form, so pass 67 took it out. It can come back if the form can use the choice.",
+   "answer": [
+    {
+     "label": "Can it take the kind of event from the link?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No",
+      "I do not know"
+     ]
+    },
+    {
+     "label": "May the form sit inside the page?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "contact.html",
+    "schools.html",
+    "corporate.html",
+    "large-events.html",
+    "home-a.html"
+   ],
+   "note": "You may need to ask whoever set up Sophiie.",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM (developer): pass 67 took out the School / Corporate switch and its line \"Choose the type of event so we ask you the right questions. Schools first.\" It is one Sophiie form for every enquiry, so the switch changed nothing in it. If Sophiie can take the event type as a prefill (a link parameter, say), put the switch back and pass the choice on. The label below still follows the route a visitor picks above.",
+      "files": [
+       "contact.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [],
+    "ledger": [
+     "Can the Sophiie form take a prefill, and can it be embedded once the staging redirect is checked?"
+    ]
+   }
+  },
+  {
+   "id": "sophiie-chat-asks",
+   "tier": "rest",
+   "topic": "enquiry tools",
+   "question": "What is the Sophiie chat set up to ask a school or a company?",
+   "why": "The page should prepare a buyer for the questions the chat and the form will ask.",
+   "answer": [
+    {
+     "label": "",
+     "form": "list",
+     "what": "the questions it asks, or a screenshot of its set-up"
+    }
+   ],
+   "pages": [
+    "schools.html",
+    "corporate.html",
+    "contact.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-6-the-quote-lane.md",
+      "item": "QUOTE-2",
+      "text": "What is the Sophiie chat set up to ask a school or a company?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "quote-needs",
+   "tier": "rest",
+   "topic": "enquiry tools",
+   "question": "What do you need to know to price each kind of job?",
+   "why": "If the page asks for those details up front, the quote comes back sooner.",
+   "answer": [
+    {
+     "label": "",
+     "form": "list",
+     "what": "what you need for a school night, an OSHC day, a corporate night and a large event"
+    }
+   ],
+   "pages": [
+    "schools.html",
+    "corporate.html",
+    "large-events.html",
+    "contact.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-6-the-quote-lane.md",
+      "item": "QUOTE-2",
+      "text": "What do you need to know to price each kind of job?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "quote-ringback",
+   "tier": "rest",
+   "topic": "enquiry tools",
+   "question": "Do you chase missing details today before you can price a job? What do you most often have to ring back to ask?",
+   "why": "If the page asks for those details first, you ring back less.",
+   "answer": [
+    {
+     "label": "Do you chase missing details today?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "list",
+     "what": "what you most often ring back to ask"
+    }
+   ],
+   "pages": [
+    "schools.html",
+    "corporate.html",
+    "large-events.html",
+    "contact.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-6-the-quote-lane.md",
+      "item": "QUOTE-2",
+      "text": "What do you most often have to ring back to ask?"
+     },
+     {
+      "file": "round-6-the-quote-lane.md",
+      "item": "QUOTE-2",
+      "text": "Do you chase missing details today before you can price a job?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "ticket-for-quotes",
+   "tier": "rest",
+   "topic": "enquiry tools",
+   "question": "The ticket's stub is the $100 deposit, and a quote has no deposit. May a ticket with no amount be used for the quote forms and on the quote-received page?",
+   "why": "The quote forms would get the same ticket frame as the booking pages.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "schools.html",
+    "corporate.html",
+    "large-events.html",
+    "contact.html",
+    "quote-received.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-1-the-pay-moment.md",
+      "item": "PAY-3",
+      "text": "The ticket's stub is the $100 deposit, and a quote has no deposit. May a ticket with no amount be used for the quote forms and on the quote-received page?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "bubble-screenshot",
+   "tier": "rest",
+   "topic": "enquiry tools",
+   "question": "Can you send a phone screenshot of the live site with the chat bubble showing?",
+   "why": "The bubble loads only on the live site. We need to see whether it sits over the \"Pick a date\" button on a phone.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "send",
+     "what": "the screenshot"
+    }
+   ],
+   "pages": [
+    "every page"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-9-hand-off.md",
+      "item": "HAND-4",
+      "text": "Can you send a phone screenshot of the live site with the chat bubble showing?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "extras-max",
+   "tier": "rest",
+   "topic": "packages and guests",
+   "question": "What is the most extra cushions, airbeds or air-lounges you can add, and how many people does one air-lounge seat?",
+   "why": "A parent with a bigger group needs to know whether a package can stretch to fit.",
+   "answer": [
+    {
+     "label": "",
+     "form": "figure",
+     "what": "the most extra cushions"
+    },
+    {
+     "label": "",
+     "form": "figure",
+     "what": "the most extra airbeds"
+    },
+    {
+     "label": "",
+     "form": "figure",
+     "what": "the most extra air-lounges"
+    },
+    {
+     "label": "",
+     "form": "figure",
+     "what": "people one air-lounge seats"
+    }
+   ],
+   "pages": [
+    "packages.html",
+    "book-now.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-3-choosing-a-package.md",
+      "item": "PICK-1",
+      "text": "What is the most extra cushions, airbeds or air-lounges you can add, and how many people does one air-lounge seat?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "chesterfields",
+   "tier": "rest",
+   "topic": "packages and guests",
+   "question": "How many chesterfield lounges make \"seating for 10\", and how many does each extra one seat?",
+   "why": "Platinum says \"seating for 10\" and does not say how many lounges that is.",
+   "answer": [
+    {
+     "label": "",
+     "form": "figure",
+     "what": "lounges for 10"
+    },
+    {
+     "label": "",
+     "form": "figure",
+     "what": "people each extra lounge seats"
+    }
+   ],
+   "pages": [
+    "package-platinum.html",
+    "packages.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-3",
+      "text": "How many chesterfield lounges make \"seating for 10\", and how many does each extra one seat?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "guests-upper",
+   "tier": "rest",
+   "topic": "packages and guests",
+   "question": "What is a sensible upper number for a party at home, and for Dive-In?",
+   "why": "No party page gives an upper number.",
+   "answer": [
+    {
+     "label": "",
+     "form": "figure",
+     "what": "a party at home"
+    },
+    {
+     "label": "",
+     "form": "figure",
+     "what": "Dive-In"
+    }
+   ],
+   "pages": [
+    "packages.html",
+    "faq.html",
+    "package-dive-in.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-3",
+      "text": "What is a sensible upper number for a party at home, and for Dive-In?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "cushion-per-guest",
+   "tier": "rest",
+   "topic": "packages and guests",
+   "question": "Is one cushion one guest?",
+   "why": "Extra cushions are sold one by one, and a parent counts heads.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "packages.html",
+    "package-cushioned-comfort.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-3",
+      "text": "Is one cushion one guest?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "package-order",
+   "tier": "rest",
+   "topic": "packages and guests",
+   "question": "In what one order should the five packages appear everywhere?",
+   "why": "They appear in three different orders across the site today.",
+   "answer": [
+    {
+     "label": "",
+     "form": "list",
+     "what": "the five names in your order"
+    }
+   ],
+   "pages": [
+    "home-a.html",
+    "packages.html",
+    "book-now.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-3-choosing-a-package.md",
+      "item": "PICK-1",
+      "text": "In what one order should the five packages appear everywhere?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "featured-flag",
+   "tier": "rest",
+   "topic": "packages and guests",
+   "question": "Should the site keep one \"pick me\" flag or both (\"Featured\" on Platinum, \"Most popular\" on Luxury Big Bed)? If one, which package carries it? And should Platinum's button be red or navy?",
+   "why": "The site has two flags today: Featured on Platinum and Most popular on Luxury Big Bed.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Keep both",
+      "One flag only"
+     ]
+    },
+    {
+     "label": "If one flag: which package?",
+     "form": "ticks",
+     "boxes": [
+      "Platinum",
+      "Luxury Big Bed",
+      "Another"
+     ]
+    },
+    {
+     "label": "Platinum's button",
+     "form": "ticks",
+     "boxes": [
+      "Red",
+      "Navy"
+     ]
+    }
+   ],
+   "pages": [
+    "home-a.html",
+    "packages.html",
+    "book-now.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: Platinum as the featured package. Move the flag if another sells better.",
+      "files": [
+       "home-a.html"
+      ]
+     },
+     {
+      "text": "Same featured package as the homepage. OWNER TO CONFIRM; move the flag if another sells better.",
+      "files": [
+       "packages.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-3-choosing-a-package.md",
+      "item": "PICK-1",
+      "text": "Should the site keep one \"pick me\" flag or both (\"Featured\" on Platinum, \"Most popular\" on Luxury Big Bed)?"
+     }
+    ],
+    "ledger": [
+     "Which package carries the Featured flag: Platinum or the best seller? Red or navy Platinum button?"
+    ]
+   }
+  },
+  {
+   "id": "school-seating",
+   "tier": "rest",
+   "topic": "packages and guests",
+   "question": "Which seating is offered to schools? The live page says \"seating options available\".",
+   "why": "A school wants to know whether families bring their own rugs and chairs.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "schools.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: which seating is offered to schools (the live page says \"seating options available\").",
+      "files": [
+       "schools.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [],
+    "ledger": []
+   }
+  },
+  {
+   "id": "delivery-line-once",
+   "tier": "rest",
+   "topic": "packages and guests",
+   "question": "May \"Delivery, set-up and pack-down\" be said once above the packages grid instead of on every card?",
+   "why": "The packages page says it nine times.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes, once",
+      "No, keep it on every card"
+     ]
+    }
+   ],
+   "pages": [
+    "packages.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [],
+    "ledger": [
+     "Say 'Delivery, set-up and pack-down' once above the packages grid instead of on every card?"
+    ]
+   }
+  },
+  {
+   "id": "travel-pricing",
+   "tier": "rest",
+   "topic": "travel and areas",
+   "question": "How is travel beyond the 20-minute drive priced: what are the amounts or bands?",
+   "why": "Sixteen statements on twelve pages say a travel fee shows before paying. No page gives an amount.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "areas.html",
+    "faq.html",
+    "terms.html",
+    "home-a.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: how travel beyond the 20-minute zone is priced.",
+      "files": [
+       "home-a.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-2",
+      "text": "How is travel beyond the 20-minute drive priced: what are the amounts or bands?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "travel-boundary",
+   "tier": "rest",
+   "topic": "travel and areas",
+   "question": "Which of the 47 listed suburbs are inside the 20-minute drive? Or what rule do you use: measured from where, and at what time of day?",
+   "why": "A parent in a listed suburb cannot tell whether a fee applies to them.",
+   "answer": [
+    {
+     "label": "",
+     "form": "list",
+     "what": "the suburbs inside, or"
+    },
+    {
+     "label": "the rule you use",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "areas.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-2",
+      "text": "Which of the 47 listed suburbs are inside the 20-minute drive? Or what rule do you use: measured from where, and at what time of day?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "travel-furthest",
+   "tier": "rest",
+   "topic": "travel and areas",
+   "question": "What is the furthest a party at home can be booked?",
+   "why": "A parent outside Brisbane should learn that before choosing a package.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "areas.html",
+    "faq.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-2",
+      "text": "What is the furthest a party at home can be booked?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "outer-regions",
+   "tier": "rest",
+   "topic": "travel and areas",
+   "question": "Does \"on request\" still apply to Ipswich, the Gold Coast and the Sunshine Coast? Can they book a party online, or must they ask first?",
+   "why": "The About and Contact pages still ask whether the line applies; a note on the FAQ says you confirmed it on 4 Oct 2026.",
+   "answer": [
+    {
+     "label": "Does \"on request\" still apply?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "A party at home in those regions",
+     "form": "ticks",
+     "boxes": [
+      "They can book online",
+      "They must ask first"
+     ]
+    }
+   ],
+   "pages": [
+    "about.html",
+    "contact.html",
+    "faq.html",
+    "areas.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: Ipswich, Gold Coast and Sunshine Coast \"on request\" comes from the old Wix site's About and School/Corporate pages. Delete that line if it no longer applies.",
+      "files": [
+       "about.html"
+      ]
+     },
+     {
+      "text": "OWNER TO CONFIRM: Ipswich, Gold Coast and Sunshine Coast \"on request\" comes from the old Wix site (also on about.html). Delete that legend line on both pages if it no longer applies.",
+      "files": [
+       "contact.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-2",
+      "text": "Can Ipswich, the Gold Coast and the Sunshine Coast book a party, or must they ask?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "travel-fee-how",
+   "tier": "rest",
+   "topic": "travel and areas",
+   "question": "How does the travel fee reach the customer today: inside the booking form, or added afterwards?",
+   "why": "The pages promise the fee is seen before the deposit is paid.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Inside the booking form",
+      "Added afterwards"
+     ]
+    }
+   ],
+   "pages": [
+    "areas.html",
+    "terms.html",
+    "book-now.html",
+    "home-a.html",
+    "packages.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-2",
+      "text": "How does the fee reach the customer today: inside the booking form, or added afterwards?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "menu-large-events",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "Should Large Events be in the desktop menu, yes or no?",
+   "why": "It is in the phone menu on every page. On a laptop a council or festival organiser has no menu link to it.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "every page"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: the live site's menu has \"Book Now\" here. Pass 67 put Large Events in its place on phones (the \"Pick a date\" button below still books in one tap). Should Large Events also be in the desktop nav?",
+      "files": [
+       "404.html",
+       "about.html",
+       "areas.html",
+       "book-now.html",
+       "contact.html",
+       "faq.html",
+       "guide.html",
+       "home-a.html",
+       "package-cushioned-comfort.html",
+       "package-detail.html",
+       "package-dive-in.html",
+       "package-luxury-picnic.html",
+       "package-platinum.html",
+       "packages.html",
+       "terms.html",
+       "testimonials.html"
+      ]
+     },
+     {
+      "text": "OWNER TO CONFIRM: the live site's menu has \"Book Now\". Pass 67 added Large Events on phones; this page's menu button is a call button, not \"Pick a date\", so Book Now stays as the menu's booking link. Should Large Events also be in the desktop nav?",
+      "files": [
+       "booking-confirmed.html",
+       "quote-received.html"
+      ]
+     },
+     {
+      "text": "OWNER TO CONFIRM: the live site's menu has \"Book Now\". Pass 67 added Large Events on phones; this page's menu button is a quote button, not \"Pick a date\", so Book Now stays as the menu's booking link. Should Large Events also be in the desktop nav?",
+      "files": [
+       "corporate.html",
+       "large-events.html",
+       "schools.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-5-desktop-and-tablet.md",
+      "item": "DESK-3",
+      "text": "Should Large Events be in the desktop menu, yes or no? (The note is already in the phone menu on all 21 pages: the `OWNER TO CONFIRM` comment that ends \"Should Large Events also be in the desktop nav?\".)"
+     }
+    ],
+    "ledger": [
+     "Should Large Events be in the desktop menu?"
+    ]
+   }
+  },
+  {
+   "id": "office-or-workplace",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "On the home page the third choice says \"Office\"; the menu says \"Corporate Events\" and Contact says \"A workplace or event\". Should it read \"Workplace\" (the headline word would change with it)? And do large or community events belong in that choice?",
+   "why": "One name for one thing helps a visitor find their lane.",
+   "answer": [
+    {
+     "label": "The label",
+     "form": "ticks",
+     "boxes": [
+      "Office",
+      "Workplace"
+     ]
+    },
+    {
+     "label": "Do large or community events belong in that choice?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "home-a.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [
+     {
+      "text": "OWNER TO CONFIRM: the third option says \"Office\", which matches the headline's word (\"your office becomes the cinema\"); the menu says \"Corporate Events\" and Contact says \"A workplace or event\". Should it read \"Workplace\" (the headline word would change with it)? And do large or community events belong in this option, with its short line saying so?",
+      "files": [
+       "home-a.html"
+      ]
+     }
+    ],
+    "boxes": [],
+    "asks": [],
+    "ledger": [
+     "'Office' or 'Workplace' as the home lane label?"
+    ]
+   }
+  },
+  {
+   "id": "fundraiser-page",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "May the fundraiser handbook (money, calculator, attendance tips, timeline, planner) move to its own page, \"Plan your fundraiser night\"? If yes, where does that page sit in the menu?",
+   "why": "The schools page is about 23 phone screens long and the button that asks for a quote is about 19 screens down. No new page is built without your yes.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "If yes: where it sits in the menu",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "schools.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-6-the-quote-lane.md",
+      "item": "QUOTE-1",
+      "text": "May the fundraiser handbook (money, calculator, attendance tips, timeline, planner) move to its own page, \"Plan your fundraiser night\"?"
+     },
+     {
+      "file": "round-6-the-quote-lane.md",
+      "item": "QUOTE-1",
+      "text": "If yes, where does that page sit in the menu?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "schools-section-order",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "Are you happy for the order of the sections on the schools page to change?",
+   "why": "Round 6 reorders the page for a reader with ten minutes.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "schools.html"
+   ],
+   "note": "Pass 67 recorded this only as \"The order of the sections on the schools page\"; the wording here is our reading of it.",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [],
+    "ledger": [
+     "The order of the sections on the schools page."
+    ]
+   }
+  },
+  {
+   "id": "dark-theme",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "Should the site keep switching to a dark theme by itself on phones set to dark mode?",
+   "why": "The prototype does this today. Whether the WordPress build should is your call.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "every page"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-1-the-pay-moment.md",
+      "item": "PAY-4",
+      "text": "Should the site keep switching to a dark theme by itself on phones set to dark mode?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "font-display",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "While the brand fonts load, the page shows a stand-in font for a moment and then swaps. The other choice is to keep the stand-in for that visit when the brand font is slow. Which do you want?",
+   "why": "It is a design call pass 67 left to you.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Swap to the brand font (as now)",
+      "Keep the stand-in when the brand font is slow"
+     ]
+    }
+   ],
+   "pages": [
+    "every page"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [],
+    "ledger": [
+     "font-display: optional instead of swap?"
+    ]
+   }
+  },
+  {
+   "id": "serve-dist",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "Should the smaller built copy of the site (the dist folder) be the one that is served? It strips the notes that mark your open questions.",
+   "why": "The built copy is smaller. The notes then live only in this sheet.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "every page"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [],
+    "ledger": [
+     "Serve the minified dist/ build? (It strips the OWNER TO CONFIRM comments.)"
+    ]
+   }
+  },
+  {
+   "id": "hosting",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "Where will the built files (the dist folder) be hosted, and under which domain?",
+   "why": "Page addresses, the sitemap and link previews all depend on it.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [
+    "every page"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-7-found-and-shared.md",
+      "item": "FIND-2",
+      "text": "Where will the built files (the `dist/` folder) be hosted, and under which domain?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "live-page-list",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "Can you send the live site's page list with its addresses (a WordPress Pages export or the sitemap XML)?",
+   "why": "Nobody has checked that the addresses the new pages use match the live ones.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "send",
+     "what": "the export or the sitemap"
+    }
+   ],
+   "pages": [
+    "every page"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-7-found-and-shared.md",
+      "item": "FIND-2",
+      "text": "Can you send the live site's page list with its addresses (a WordPress Pages export or the sitemap XML)?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "old-wix-addresses",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "Do any pages from the old Wix site still get visits? If so, what were their addresses?",
+   "why": "An old address with no redirect loses the visitor.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No",
+      "I do not know"
+     ]
+    },
+    {
+     "label": "",
+     "form": "list",
+     "what": "the addresses, if yes"
+    }
+   ],
+   "pages": [],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-7-found-and-shared.md",
+      "item": "FIND-2",
+      "text": "Do any pages from the old Wix site still get visits? If so, what were their addresses?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "search-console",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "Can you export from Search Console the pages, the queries for each page and the top linked pages for the last 16 months?",
+   "why": "Page titles stay drafts until we know what people search for.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "send",
+     "what": "the export"
+    }
+   ],
+   "pages": [],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-7-found-and-shared.md",
+      "item": "FIND-2",
+      "text": "Can you export from Search Console the pages, the queries for each page and the top linked pages for the last 16 months?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "search-words",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "Are \"backyard\" and \"birthday party\" words the business is happy to use?",
+   "why": "They are words parents may search for; they are not in the page titles or main headings today.",
+   "answer": [
+    {
+     "label": "\"backyard\"",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "\"birthday party\"",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "home-a.html",
+    "packages.html",
+    "package-cushioned-comfort.html",
+    "package-detail.html",
+    "package-dive-in.html",
+    "package-luxury-picnic.html",
+    "package-platinum.html"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-7-found-and-shared.md",
+      "item": "FIND-4",
+      "text": "Are \"backyard\" and \"birthday party\" words the business is happy to use?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "share-images-exist",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "Do the ten share images the pages name (for example assets/social/share-dive-in.jpg) already exist on the live server?",
+   "why": "None exists in this copy of the site, so link previews show no picture.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No",
+      "I do not know"
+     ]
+    }
+   ],
+   "pages": [
+    "every page"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-7-found-and-shared.md",
+      "item": "FIND-1",
+      "text": "Do the ten share images the pages name (for example `assets/social/share-dive-in.jpg`) already exist on the live server?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "build-route-meeting",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "Can you and the developer set aside thirty minutes to choose how the site will be built in WordPress?",
+   "why": "The choice decides what the developer is handed.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-9-hand-off.md",
+      "item": "HAND-1",
+      "text": "Can you and the developer set aside thirty minutes to choose how the site will be built in WordPress?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "analytics-owner",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "Who manages the analytics account?",
+   "why": "Several questions on this sheet can only be answered from it.",
+   "answer": [
+    {
+     "label": "",
+     "form": "words"
+    }
+   ],
+   "pages": [],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-9-hand-off.md",
+      "item": "HAND-2",
+      "text": "Who manages the analytics account?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "consent-banner",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "Do you want a consent banner on the site?",
+   "why": "It decides how visits may be counted.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "every page"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-9-hand-off.md",
+      "item": "HAND-2",
+      "text": "Do you want a consent banner on the site?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "analytics-tablet-share",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "Can you share the live site's analytics: what share of visits comes from screens 700 to 1,099px wide?",
+   "why": "It decides how much work a tablet layout deserves.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "figure",
+     "what": "the share, if you have it"
+    }
+   ],
+   "pages": [],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-5-desktop-and-tablet.md",
+      "item": "DESK-4",
+      "text": "Can you share the live site's analytics: what share of visits comes from screens 700 to 1,099px wide?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "analytics-video",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "Do you have analytics that show video plays per page view?",
+   "why": "It would show whether the video tiles are worth the space they take.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    },
+    {
+     "label": "",
+     "form": "figure",
+     "what": "the figure, if you have it"
+    }
+   ],
+   "pages": [],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "waits-on-owner.md",
+      "item": "OWNER-7",
+      "text": "Do you have analytics that show video plays per page view?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "allow-staging",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "May the loop's network be allowed to reach the staging site?",
+   "why": "The loop could then check the WordPress build against the prototype.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-9-hand-off.md",
+      "item": "HAND-3",
+      "text": "May the loop's network be allowed to reach the staging site?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "test-phones",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "Which phones can you, or someone you know, test on?",
+   "why": "Some things can only be seen on a real iPhone and a real Android phone.",
+   "answer": [
+    {
+     "label": "",
+     "form": "list",
+     "what": "the phones"
+    }
+   ],
+   "pages": [],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-9-hand-off.md",
+      "item": "HAND-4",
+      "text": "Which phones can you, or someone you know, test on?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "private-preview",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "Is it all right to put the prototype on a private preview address for that test?",
+   "why": "A phone needs an address to open.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-9-hand-off.md",
+      "item": "HAND-4",
+      "text": "Is it all right to put the prototype on a private preview address for that test?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "goal-this-quarter",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "Which outcome matters most to you this quarter: deposits, school quotes, corporate quotes or calls?",
+   "why": "The loop will weigh its choices towards it.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Deposits",
+      "School quotes",
+      "Corporate quotes",
+      "Calls"
+     ]
+    }
+   ],
+   "pages": [],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-0-foundations.md",
+      "item": "FOUND-3",
+      "text": "Which outcome matters most to you this quarter: deposits, school quotes, corporate quotes or calls?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "monthly-figures",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "Roughly how many of each do you get in a month now: deposits, school quotes, corporate quotes and calls?",
+   "why": "It is the only starting point there is for judging the new site after launch. It will be recorded as your estimate, with the date.",
+   "answer": [
+    {
+     "label": "",
+     "form": "figure",
+     "what": "deposits"
+    },
+    {
+     "label": "",
+     "form": "figure",
+     "what": "school quotes"
+    },
+    {
+     "label": "",
+     "form": "figure",
+     "what": "corporate quotes"
+    },
+    {
+     "label": "",
+     "form": "figure",
+     "what": "calls"
+    }
+   ],
+   "pages": [],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-0-foundations.md",
+      "item": "FOUND-3",
+      "text": "Roughly how many of each do you get in a month now?"
+     }
+    ],
+    "ledger": []
+   }
+  }
+ ]
+}

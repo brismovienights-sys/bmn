@@ -80,6 +80,19 @@ instead of site/. Set `CHROME_PATH` if Chrome is not found.
 8. **home-a.html is the home page.** The claude.ai artifact's index page is a
    copy of it. Link to `home-a.html`, not `index.html`.
 
+## Decided by the owner
+
+These are settled. Do not propose them again, in a review or as a change, without the owner's say-so.
+
+- **Insurance is not mentioned** anywhere on the site (4 Oct 2026, not reopened). `npm run check` fails if
+  the word appears outside a comment.
+- **No review count** beside the 5.0 Google rating.
+- **Client names**: the approved names are shown as names, not logos (4 Oct 2026). Somerville House is not
+  listed.
+- **The hero films stay hidden** on every screen until the owner says to show them.
+- **Blue Cards**: every crew member holds one (20 Sep 2026). Card numbers go on the quote, not on the site.
+- **Trading name**: Australian Movie Nights Pty Ltd t/a Brisbane Movie Nights (4 Oct 2026).
+
 ## Working together
 
 - One branch per agent or task (`claude/...`, `codex/...`), small commits, a
