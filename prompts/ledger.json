@@ -1,0 +1,411 @@
+{
+ "about": "The memory of the Brisbane Movie Nights site loop. It holds what pass 67 decided, refuted and handled, and it is where pass 68 records its own decisions and reverts. Read it before raising a finding or proposing a change: do not reopen a decision or a refuted finding without new evidence, do not re-report a handled signature, and do not retry a reverted change. Add to it; never trim it.",
+ "state": {
+  "commit": "e82e52d",
+  "gates": "npm run check and npm run build pass; audit 0 errors at 360/390/430; axe 0 violations; Lighthouse mobile performance 99 to 100, accessibility 100, best practices 100, layout shift 0 (measured at 2ce3ccd, before round 10)",
+  "ownerNotes": 81,
+  "pages": 21
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "raised": 18,
+   "confirmed": 15,
+   "high": 1,
+   "medium": 6,
+   "low": 8,
+   "commit": "fbfe937"
+  },
+  {
+   "round": 2,
+   "raised": 16,
+   "confirmed": 16,
+   "high": 0,
+   "medium": 6,
+   "low": 10,
+   "commit": "2aa3460"
+  },
+  {
+   "round": 3,
+   "raised": 11,
+   "confirmed": 10,
+   "high": 0,
+   "medium": 5,
+   "low": 5,
+   "commit": "cb90c00"
+  },
+  {
+   "round": 4,
+   "raised": 13,
+   "confirmed": 10,
+   "high": 0,
+   "medium": 2,
+   "low": 8,
+   "commit": "5f0d81f"
+  },
+  {
+   "round": 5,
+   "raised": 14,
+   "confirmed": 14,
+   "high": 3,
+   "medium": 5,
+   "low": 6,
+   "commit": "6f3b4a9"
+  },
+  {
+   "round": 6,
+   "raised": 7,
+   "confirmed": 7,
+   "high": 0,
+   "medium": 4,
+   "low": 3,
+   "commit": "634e70b"
+  },
+  {
+   "round": 7,
+   "raised": 13,
+   "confirmed": 11,
+   "high": 0,
+   "medium": 5,
+   "low": 6,
+   "commit": "4ea3b0d"
+  },
+  {
+   "round": 8,
+   "raised": 16,
+   "confirmed": 15,
+   "high": 0,
+   "medium": 4,
+   "low": 11,
+   "commit": "1c1f50c"
+  },
+  {
+   "round": 9,
+   "raised": 20,
+   "confirmed": 19,
+   "high": 0,
+   "medium": 4,
+   "low": 15,
+   "commit": "2ce3ccd"
+  },
+  {
+   "round": 10,
+   "raised": 12,
+   "confirmed": 11,
+   "high": 1,
+   "medium": 7,
+   "low": 3,
+   "commit": "e82e52d"
+  }
+ ],
+ "decisions": [
+  {
+   "id": "cta-lexicon",
+   "decision": "The booking action is 'Pick a date' everywhere. The five package-page hero buttons say 'Pick a date & pay $100'. Card and swipe-row buttons carry the package name for screen readers only. Compare-table buttons say 'Book' plus the hidden package name, never a bare price. The details link is 'What's included'. Where several quote buttons share a page each names its audience ('Get a school quote')."
+  },
+  {
+   "id": "stickybar-offer",
+   "decision": "One phone bar component. Party pages: 'Parties from $350' over '$100 holds the date'. Package pages: '<Name> · $X' over '$100 holds the date'. Quote pages keep their own words. On book-now, after a package is picked the bar shows that package and the split ('$100 today, $250 due 48 hours before'): this is deliberate."
+  },
+  {
+   "id": "stickybar-hide-zones",
+   "decision": "The phone bar hides beside a hero that has its own button, while #book, #quote, .ticket or .bmn-booking is on screen, and at the closing band. It does not hide beside mid-page buttons. npm run stickybar enforces the first-screen rule at 390 and 390x664."
+  },
+  {
+   "id": "phone-menu",
+   "decision": "On phones 'Large Events' took the place of the duplicate 'Book Now' text link; the menu's 'Pick a date' button still books in one tap. Whether Large Events joins the desktop menu is an open owner question."
+  },
+  {
+   "id": "price-once",
+   "decision": "The visible word 'Stub' became 'Deposit' (class names kept). Repeated deposit and balance list items were removed from each package page's booking list and from the trust strip; nothing new was written in their place."
+  },
+  {
+   "id": "sophiie-same-tab",
+   "decision": "The quote form opens in the same tab. [data-sophiie-form], the form URL, #sophiie-call and the bmn-sophiie-js loader stay as they are. Contact's School/Corporate switch was removed until the owner confirms the form can take the event type as a prefill."
+  },
+  {
+   "id": "hero-films-hidden",
+   "decision": "The hero films stay hidden on every screen until the owner says to show them. Only their hidden download was stopped. Any autoplaying video that is shown gets a visible pause button from the shared script."
+  },
+  {
+   "id": "font-display-swap",
+   "decision": "font-display stays 'swap'. 'optional' is an owner design call."
+  },
+  {
+   "id": "no-avif",
+   "decision": "No AVIF this pass. CSS is minified by npm run build into dist/; site/ keeps its commented source."
+  },
+  {
+   "id": "shared-script",
+   "decision": "Shared behaviour lives in site/assets/js/bmn.js, each part guarded and documented for the Elementor build. bmn-sophiie-js and bmn-lazybg-js stay inline (a WordPress mount point; lazybg must run early). Page-specific scripts stay in their pages."
+  },
+  {
+   "id": "large-text-tiers",
+   "decision": "Large-text layouts switch at 22em, 19.9375em and 12.5em. Under 12.5em h4 may equal body size: that is deliberate, it stops words breaking. Layouts at 320 px with 200% text are accepted as they are."
+  },
+  {
+   "id": "insurance-off-site",
+   "decision": "Insurance is not mentioned anywhere on the site, at the owner's request (4 Oct 2026). No page may add it without the owner's say-so."
+  },
+  {
+   "id": "reviews-honest",
+   "decision": "Reviews are quoted word for word with a first name and suburb. No review count is shown beside the 5.0 Google rating. Structured data carries no ratings or review markup."
+  },
+  {
+   "id": "blue-cards",
+   "decision": "Every crew member holds a Blue Card (confirmed by the owner). Card numbers go on the quote, not on the public site."
+  },
+  {
+   "id": "lcp-honest",
+   "decision": "Package heroes paint the real photo first, not the illustration layer. Lighthouse therefore reads LCP 1.9 to 2.1 s on three package pages instead of 1.2 to 1.4 s: the higher number is the honest one."
+  }
+ ],
+ "method": [
+  "Test large text with the browser's own text-size setting (CDP Page.setFontSizes) or page zoom, never html{font-size:200%}: that probe invents sideways scroll that no visitor gets. npm run largetext does it properly.",
+  "Judge first screens at the heights phones really show with the browser bars up: 390x664, 393x659, 375x667, 360x640.",
+  "Run Lighthouse with no other browser job on the machine. Under load one page scored 98 (LCP 2.4 s); three clean re-runs gave 100 (1.2 s).",
+  "tools/vdiff.mjs counts a pixel only when its colour moves by more than 96 of 255, so it misses small colour changes. Use an exact pixel diff when a colour is what changed.",
+  "A finding counts only if a visitor would notice it or it would lead the WordPress developer to build something wrong. Tidiness that changes nothing either would see is not a finding."
+ ],
+ "refuted": [
+  {
+   "id": "stickybar-duplicate-cta",
+   "claim": "The phone bar's button repeats an identical red button in the content.",
+   "why": "Only mid-page buttons are affected and they are outside the bar's hide zones by design; hiding there has side effects (contact's bar also carries Call)."
+  },
+  {
+   "id": "large-text-200-pages-overflow",
+   "claim": "At 200% text eight pages scroll sideways and four heroes clip.",
+   "why": "Tool artefact of html{font-size:200%}. With the real text-size setting or 200% zoom every page fits."
+  },
+  {
+   "id": "booknow-stickybar-split",
+   "claim": "book-now's bar shows a different offer line from packages once a package is picked.",
+   "why": "Intended: after a pick the bar names the package and the split."
+  },
+  {
+   "id": "confirmed-help-call-card-hover-target",
+   "claim": "booking-confirmed's call/email card lost its hover lift and whole-card target.",
+   "why": "Intended trade-off from round 2: the card holds two links, so it cannot be one target; an underline on hover is the cue."
+  },
+  {
+   "id": "slot-caption-desktop-11px",
+   "claim": "The calendar slot caption is 11.67 px from 768 px up on six pages.",
+   "why": "Unchanged since before the rework, sits with the 12 px note tier by plan, and is a placeholder caption the real widget replaces."
+  },
+  {
+   "id": "home-pkgs-lead-step-order",
+   "claim": "Home contradicts itself: the ticket says date first, the packages lead says package first.",
+   "why": "The lead describes the path its own buttons offer: each card's button pins that package on the ticket."
+  },
+  {
+   "id": "h4-below-body",
+   "claim": "Under 12.5em h4 falls below body size.",
+   "why": "Deliberate (round 5): it stops FAQ questions and card headings breaking mid-word."
+  },
+  {
+   "id": "package-detail-undefined-badge-modifier",
+   "claim": "package-detail's hero flag uses a badge modifier no stylesheet defines.",
+   "why": "True and harmless: nothing visible depends on it and it cannot mislead the developer."
+  },
+  {
+   "id": "stickybar-covers-faq-search-and-terms-contents",
+   "claim": "The bar covers the FAQ search box and the terms contents row on the first screen.",
+   "why": "Normal overlap of a fixed bottom bar on short screens only; the page scrolls and focus brings the field clear."
+  },
+  {
+   "id": "package-pages-dead-pd-gallery-overrides",
+   "claim": "The five package pages carry dead .pd-gallery CSS.",
+   "why": "True and harmless: the real gallery is .bmn-gal, so nobody sees or builds from it."
+  },
+  {
+   "id": "card-photo-bg-illustration-layer",
+   "claim": "24 card and film photos still stack the package illustration under the photo.",
+   "why": "It shows only on the first lazy card at slow-4G speed, for about half a second. Round 9 reviewed these layers and left them: lazy cards load 600 px ahead of the screen."
+  },
+  {
+   "id": "conv-packages-book-depth",
+   "claim": "The booking box on packages is too far down the page (raised as a defect).",
+   "why": "Not a defect: every button jumps to it in one tap. It is now a page-length improvement in the pass-68 backlog, measured in screens."
+  },
+  {
+   "id": "third-party-widgets",
+   "claim": "The Amelia and Sophiie placeholders are defects.",
+   "why": "They are mount points for the live site, kept by rule."
+  }
+ ],
+ "reverted": [],
+ "leftAsIs": [
+  "The package price note's 26ch cap is measured in the fallback font, so 'pack-down' can drop a line when the web font arrives (load shift 0.008 to 0.011).",
+  "About 32 elements other than the navy bands print pale.",
+  "Schools' desktop poster preload also matches a phone held sideways (844x390).",
+  "The large-events 'Screen blurred' pill sits over the hero caption's padded box at 360 px with 28 px text and 430 px with 32 px text or 200% zoom.",
+  "audit warnings: guide has 3 cut-off elements at 360/390/430 and 1 lazy first-screen image at 430; packages has 4 oversized images at 360."
+ ],
+ "ownerQuestions": [
+  "Should Large Events be in the desktop menu?",
+  "Show the hero films? On phones too?",
+  "font-display: optional instead of swap?",
+  "Serve the minified dist/ build? (It strips the OWNER TO CONFIRM comments.)",
+  "The real Amelia step order: date first or package first?",
+  "Why is the fairy floss and hot dog add-on $10 more with Platinum ($70 vs $80)?",
+  "Which package carries the Featured flag: Platinum or the best seller? Red or navy Platinum button?",
+  "Say 'Delivery, set-up and pack-down' once above the packages grid instead of on every card?",
+  "'Office' or 'Workplace' as the home lane label?",
+  "Motion in the home hero on phones?",
+  "How soon does a quote come back (quote-received)?",
+  "Can the Sophiie form take a prefill, and can it be embedded once the staging redirect is checked?",
+  "The order of the sections on the schools page.",
+  "A landscape photo for Cushioned Comfort.",
+  "A schools crew photo with the screen off or showing the logo.",
+  "OSHC day labels at desktop."
+ ],
+ "seen": [
+  "shared:stickybar:large-text-overflow",
+  "shared:stickybar-hide-targets:dead-zone",
+  "shared:stickybar:duplicate-cta",
+  "shared:large-text-rules:sideways-scroll",
+  "shared:heading:hyphen-break",
+  "shared:faq-question:orphan",
+  "shared:quote-landing:lands-short",
+  "book-now:talk-line:spacing",
+  "large-events:quote-email:not-linked",
+  "contact:route-card-buttons:misaligned",
+  "home-a:feature-video-link:focus-indicator-invisible",
+  "terms:tc-toc:focus-offscreen",
+  "book-now:bk-next-live-region:status-not-announced",
+  "home-a:compare-packages-links:duplicate-link-text",
+  "book-now:amelia-slot-caption:developer-note",
+  "shared:mobile-menu:booking-link-missing",
+  "book-now:bk-terms:duplicate-copy",
+  "book-now:stickybar-price:offer-wording",
+  "shared:ticket-steps:large-text-word-break",
+  "shared:inline-tel-link:number-split",
+  "schools:scope-badge:pill-wrap",
+  "booking-confirmed:help-call-card:email-inside-tel-link",
+  "home-a:encore-school-lane:merges-with-how",
+  "home-a:lane__s:forced-colours-contrast",
+  "book-now:bk-steps:order-after-calendar",
+  "home-a:pkg-note-addons:ambiguous-price",
+  "shared:menu-toggle-script:divergent-copies",
+  "shared:stickybar-price-css:dead-compat-selectors",
+  "shared:bmnjs:double-init",
+  "shared:sophiie-comment:stale-new-tab",
+  "home-a:head-comment:stale-google-fonts",
+  "shared:design-system:dead-selectors-left-by-pass67",
+  "shared:design-system:version-number-clash",
+  "shared:tokens:undefined-custom-properties",
+  "package-cushioned-comfort:ticket-label:clipped-large-text",
+  "shared:mfold-summary:large-text-word-break",
+  "shared:hero-film-caption:under-blur-badge",
+  "shared:pkg-card-name-link:focus-ring-overlaps-text",
+  "booking-confirmed:help-call-card:hover-and-target-parity",
+  "book-now:amelia-slot-caption:desktop-text-11px",
+  "home-a:amelia-slot-caption:developer-note",
+  "shared:root-tokens:overridden-values-and-stale-table",
+  "shared:fraunces-variation-settings:noop-axes",
+  "shared:measurement-script:divergent-copies",
+  "packages:bmn-pkg--featured:duplicate-definition",
+  "home-a:hero-headline:large-text-word-break",
+  "packages:featured-flag:covered-by-blur-pill-large-text",
+  "book-now:package-pick-cards:large-text-misaligned",
+  "shared:amelia-slot-caption:package-pages-desktop-11px",
+  "package-platinum:hero-film-link:focus-ring-clipped",
+  "shared:panel-buttons:large-text-word-break",
+  "contact:sophiie-slot-comment:missing-iframe-caveat",
+  "home-a:pkgs-lead:step-order-contradiction",
+  "shared:amelia-slot:missing-data-integration",
+  "shared:bmn-slot-small:desktop-text-11px",
+  "shared:lazybg-script:divergent-copies",
+  "shared:pressed-chip:dark-mode-state-invisible",
+  "package-pages:style-comment:stale-font-and-generator",
+  "shared:list-item-caption:orphan",
+  "schools:oshc-day-labels:awkward-wrap",
+  "largetext:phone-menu-package-rows",
+  "largetext:figures-split",
+  "largetext:skip-link-offset",
+  "largetext:nested-box-padding",
+  "largetext:heading-floor",
+  "largetext:nowrap-spans",
+  "largetext:feature-and-film-frames",
+  "packages:nav-toggle:header-cluster-off-centre",
+  "shared:mfold-and-pk-faq-summary:css-icon-in-accessible-name",
+  "shared:footer-logo-full:forced-colours-invisible",
+  "shared:page-nav-css:duplicate-overrides-design-system",
+  "design-system:pk-compare-caption:stale-phone-layout-note",
+  "shared:hero-cta:below-first-screen",
+  "largetext:tel-number-split",
+  "largetext:calc-figure-far-from-label",
+  "largetext:pill-button-oval",
+  "shared:lightbox-buttons:focus-ring-contrast",
+  "home-a:hero-youtube-note:pause-mechanism-missing",
+  "packages:pkg-card-flag:stale-badge-modifiers",
+  "faq:faq-search-results:hidden-below-topics",
+  "largetext:email-break-points",
+  "largetext:card-strip-padding",
+  "largetext:h4-below-body",
+  "perf:package-pages:phone-hero-portrait-file-in-16x9-frame",
+  "perf:package-pages:hero-buttons-rewrap-on-font-swap",
+  "perf:home-a:platinum-film-poster-eager",
+  "perf:schools:phone-preload-below-first-screen",
+  "book-now:bk-picks-legend:step-1-not-a-heading",
+  "packages:fine-print-start-time:double-colon",
+  "shared:print-stylesheet:navy-bands-print-pale",
+  "home-a:lane:forced-colours-fill-overridden",
+  "package-detail:pd-flag-badge:undefined-modifier",
+  "shared:stickybar:covers-first-screen-control",
+  "shared:ticket-label:stair-step-wrap",
+  "package-pages:pd-price-note:hyphen-break",
+  "largetext:fixed-marker-rem-indent",
+  "largetext:card-flag-no-inset",
+  "largetext:trust-tick-centred",
+  "largetext:pill-label-oval",
+  "perf:terms:contents-fold-closes-after-first-paint",
+  "perf:faq:search-box-unhidden-after-first-paint",
+  "perf:shared:audit-skips-early-phone-shifts",
+  "shared:email-link:accessible-name-split-by-wbr",
+  "shared:bmnjs-header:lazybg-placement-and-swap-styles-undocumented",
+  "schools:calc-neg:overridden-by-calc-row-small",
+  "home-a:nav-btn-css:overrides-design-system-header-button",
+  "packages:compare-table-css:stale-tablet-fade-hint-block",
+  "design-system:build-comments:claim-build-adds-blurnote-and-email-span",
+  "large-events:scale-chart:phone-blank-clipped-hidden-10m",
+  "book-now:bk-next-split:figure-unit-split-and-run-together-amounts",
+  "schools:screen-card:figure-unit-split",
+  "largetext:table-columns-in-scroll-box",
+  "largetext:rem-step-disc",
+  "largetext:page-box-12-5em-step",
+  "largetext:ticket-secure-lock-centred",
+  "perf:package-pages:hero-illustration-layer-takes-lcp",
+  "perf:package-pages:phone-hero-4x3-file-in-16x9-frame-detail-picnic-platinum",
+  "home-a:proof-schools:same-band-merge",
+  "package-platinum:hero-film:focus-order-visual-mismatch",
+  "shared:nav-submenu-links:css-arrow-and-run-on-accessible-name",
+  "packages:pk-picker:missing-initial-pressed-state",
+  "booking-confirmed:stub-tear:48-hours-split",
+  "shared:bmnjs-scroll-regions:stale-phone-cards-comment",
+  "home-a:page-css:dead-proof-band-hero-tag-and-slot-rules",
+  "schools:scroll-wrap-css:stale-shared-block-and-double-ledger-wrap",
+  "booking-confirmed:stub-tear:48-hours-unit-splits-at-large-text",
+  "design-system:ticket-header-comment:stub-pages-stale",
+  "package-pages:pd-gallery-css:dead-copy-overrides-design-system",
+  "package-cushioned-comfort:hero-strip:screen-cropped-under-caption",
+  "packages:corporate-quote-button:detour-via-contact",
+  "largetext:pk-lane-button-nowrap-spill",
+  "largetext:balance-48-hours-label-split",
+  "perf:shared:lazybg-row-cascade-on-wrapped-grids",
+  "shared:stickybar-body-padding:strip-under-footer-when-hidden",
+  "shared:bmn-faq-icon:forced-colours-invisible",
+  "shared:yt-player-iframe:focus-ring-clipped",
+  "home-a:pkg-card-picnic:food-caveat-hidden-on-phones",
+  "shared:eyebrow-on-dark:duplicate-definitions-two-colours",
+  "faq-terms:anchor-targets:double-header-offset",
+  "shared:card-photo-bg:illustration-layer-and-stale-layer-comments"
+ ],
+ "howToAdd": {
+  "decisions": "{ \"id\", \"decision\", plus \"pass\" and \"round\" for anything decided after pass 67 }",
+  "refuted": "{ \"id\", \"claim\", \"why\", plus \"pass\" and \"round\" }",
+  "reverted": "{ \"item\": backlog id, \"what\": the change tried, \"why\": the row that did not move or the skeptic that refuted it, \"pass\", \"round\", \"commit\" }",
+  "seen": "one short signature per handled defect: page | selector or component | what was wrong"
+ }
+}
