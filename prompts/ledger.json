@@ -235,7 +235,7 @@
   }
  ],
  "reverted": [],
- "pass68branch": "worktree-agent-ad0e268baee31004f",
+ "pass68branch": "claude/modest-rubin-fivsqk",
  "pass68": [
   {
    "round": 0,
@@ -271,7 +271,7 @@
     "then": "No photographs of the real calendar, form or bubble. No workaround tried. prompts/progress.md asks for the three hosts to be allowed."
    },
    "note": "pass68branch changed from claude/modest-rubin-fivsqk to this session's branch, which started at that branch's tip (56e78d2). Push skipped: rehearsal.",
-   "commit": "786e54c"
+   "commit": "d9dda0f"
   },
   {
    "round": 0,
@@ -324,7 +324,7 @@
     ]
    ],
    "note": "Deliberate breaks, each caught and then undone: a marker with no question, an 'Owner:' Ask line with no question, an applied answer whose sentence is not on its page, the word 'insurance' in a paragraph and in an alt text. Choices the backlog left open, recorded so that nobody reopens them: (1) the ledger's 16 ownerQuestions are a third source; (2) the weather question is one question whose parts are OWNER-1's Ask lines 1 to 7, and lines 8 to 10 are separate; (3) the first ten are weather, cancel-lines-stand, cancel-inside-7-days, date-change-limits, four PHOTO-1 questions, PHOTO-2's question and guests-per-package; the strip approval cannot be answered before round 2 and sits in 'The rest'; (4) three topics were added to the nine: packages and guests, travel and areas, the website and going live; (5) OWNER-6's 'does the no-count rule still stand' stays a question although the rule is on the decided list; (6) the three Ask lines addressed to 'Developer, or the owner' and 'Owner or developer' are not on the sheet. No commands were added to the Commands block of AGENTS.md: FOUND-1 forbids edits beyond its named lines. Push skipped: rehearsal.",
-   "commit": ""
+   "commit": "971b288"
   }
  ],
  "leftAsIs": [
@@ -499,6 +499,6 @@
   "refuted": "{ \"id\", \"claim\", \"why\", plus \"pass\" and \"round\" }",
   "reverted": "{ \"item\": backlog id, \"what\": the change tried, \"why\": the row that did not move or the skeptic that refuted it, \"pass\", \"round\", \"commit\" }",
   "seen": "one short signature per handled defect: page | selector or component | what was wrong",
-  "pass68": "one entry per commit, added in step 8 of the loop prompt: { \"round\", \"item\", \"part\", \"prediction\": the target written before the edit, \"result\": predicted | kept | kept, part way | reverted | judged low | waiting, \"rows\": [[row, before, after, target]], \"commit\" }. A commit cannot hold its own hash, so the next commit fills in \"commit\" for the entry before it. \"pass68branch\" names the branch that has the latest pass 68 commit: change it when a session moves to another branch."
+  "pass68": "one entry per commit, added in step 8 of the loop prompt: { \"round\", \"item\", \"part\", \"prediction\": the target written before the edit, \"result\": predicted | kept | kept, part way | reverted | judged low | waiting, \"rows\": [[row, before, after, target]], \"commit\" }, plus an optional \"note\" (plain words: anything the next session needs that the rows do not say) and, for the one test of the live hosts, \"hosts\". A commit cannot hold its own hash, so the next commit fills in \"commit\" for the entry before it. \"pass68branch\" names the branch that has the latest pass 68 commit: change it when a session moves to another branch."
  }
 }

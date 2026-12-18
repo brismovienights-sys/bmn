@@ -40,6 +40,8 @@ npm run stickybar     phone booking bar: hidden on load beside a hero button and
 npm run largetext     large text and zoom sweep, about 15 min: every page at 320-430 px with browser text at 100-200%
                       and 150/200% zoom, menus and folds open (words split mid-word, clipped text, overlaps,
                       sideways scroll). -- --compare before marks each defect new or pre-existing
+npm run owner         the owner's question sheet: every OWNER TO CONFIRM marker and backlog Ask line as one question
+                      in owner/questions.md. Fails if a marker or Ask line is not mapped in owner/question-map.json.
 npm run fonts-android Android fallback fonts for the audit, then: npm run audit -- --fontconfig .loop/fonts/android.conf
                       (the same as FONTCONFIG_FILE=.loop/fonts/android.conf npm run audit; Linux only)
 ```
@@ -95,7 +97,7 @@ These are settled. Do not propose them again, in a review or as a change, withou
 
 ## Working together
 
-- One branch per agent or task (`claude/...`, `codex/...`), small commits, a
+- Outside pass 68: one branch per agent or task (`claude/...`, `codex/...`), small commits, a
   pull request into `main`. CI runs `npm run check` on every pull request.
 - Before you hand back: `npm run check` passes, and for visual changes you have
   looked at the screenshots at 390 px and 1440 px.
