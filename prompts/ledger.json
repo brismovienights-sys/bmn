@@ -302,6 +302,12 @@
    "decision": "On 18 December 2026 the owner asked for the site to look as professional and high-quality as possible, and for the session to keep improving it until 10 am Brisbane time on 19 December. So that night the order of work in section 5 of the loop prompt was changed: the items a visitor sees went first (round 2 pictures, round 3 choosing a package, round 5 desktop and tablet), ahead of round 1. The method was kept in a lighter form: one builder per item (the three-proposal explore step was dropped for the night), two skeptics who must show evidence (a design skeptic and a rules, regression and robustness skeptic), one fix attempt, then a keep-or-revert judge who measures the item's main row again. Items were built in separate git worktrees, two lanes side by side (laptop-only items; phone and picture items), with tools and the prompt repairs in side lanes, and merged into the pass branch by cherry-pick. Because a cherry-pick changes a commit's hash, the ledger's pass68 entries and the items' Status lines for that night were written at each merge, in one bookkeeping commit, not in the item's own commit. A design critique (eight lenses, each finding checked by a skeptic against the page, the backlog, this ledger and the rules) supplied polish items beyond the backlog; they are in prompts/backlog/polish.md. Round 1 (the pay moment) and the items not reached stay open, in the order the loop prompt gives.",
    "pass": 68,
    "round": 0
+  },
+  {
+   "id": "owner-18-dec-stopped",
+   "decision": "On 18 December 2026 at about 11.20 pm Brisbane time the owner stopped the night's run ('stop now and show me what you've built'), was shown the three visible items, and asked for them to be merged and the prototype updated. PHOTO-1, PICK-3 and DESK-3 were merged by cherry-pick, reviewed together, fixed once and judged; all three were kept (the pass68 entries hold the rows). Nothing else from that night is on the pass branch, whatever owner-18-dec-look-first says. Not merged: DESK-1 parts a to c (npm run compose and npm run phonelock, built on a side lane, one fix after an independent test, the fix not re-tested) and FOUND-3, which was not started. The design critique was stopped before its ranked list was written, so prompts/backlog/polish.md does not exist. What it had by then, the lead finding of each of its eight lenses, each confirmed by a second reader against the pages (none is built, none is a decision): (1) on laptops, section headings and their intro sit stacked in the left 40% of the page with the right 60% blank, on 11 pages; (2) on tablets and laptops most copy is set at the 14px caption size, smaller than the same copy on a phone; (3) the outline button on navy heroes has an outline too faint to read as a button (13 buttons on 12 pages), and the site uses three outline strengths; (4) Cushioned Comfort's own page leads with a 540px video still stretched to about twice its size; (5) on phones the swipe rows stop 10 to 16px short of the screen edge and give no sign that they swipe; (6) home's proof strip (10 years, Blue Cards, six client names) is typeset like a footnote, 74px tall in 14px text, while Corporate sets the same facts large; (7) on an upright tablet the footer is 892px tall, one single-file list of 13 links; (8) on laptops the card text on Schools, Corporate, Large Events and About is 14px, smaller than on a phone. Treat these as unverified ideas until a round measures them again. Do not restart an overnight run unless the owner asks for one.",
+   "pass": 68,
+   "round": 0
   }
  ],
  "method": [
@@ -469,6 +475,159 @@
    ],
    "note": "Deliberate breaks, each caught and then undone: a marker with no question, an 'Owner:' Ask line with no question, an applied answer whose sentence is not on its page, the word 'insurance' in a paragraph and in an alt text. Choices the backlog left open, recorded so that nobody reopens them: (1) the ledger's 16 ownerQuestions are a third source; (2) the weather question is one question whose parts are OWNER-1's Ask lines 1 to 7, and lines 8 to 10 are separate; (3) the first ten are weather, cancel-lines-stand, cancel-inside-7-days, date-change-limits, four PHOTO-1 questions, PHOTO-2's question and guests-per-package; the strip approval cannot be answered before round 2 and sits in 'The rest'; (4) three topics were added to the nine: packages and guests, travel and areas, the website and going live; (5) OWNER-6's 'does the no-count rule still stand' stays a question although the rule is on the decided list; (6) the three Ask lines addressed to 'Developer, or the owner' and 'Owner or developer' are not on the sheet. No commands were added to the Commands block of AGENTS.md: FOUND-1 forbids edits beyond its named lines. Push skipped: rehearsal.",
    "commit": "971b288"
+  },
+  {
+   "round": 2,
+   "item": "PHOTO-1",
+   "part": "step a: lead slots from photos already on the site (Platinum cut so the blurred screen is out of frame; Cushioned Comfort cards on cushioned-deck-city; the film's crowd frame as hero on Schools and Large Events), with tools/blurred-photos.json and tools/lead-slots.mjs",
+   "prediction": "The backlog's targets stand: lead slots that show a photo whose screen is blurred 15 to 0; 'Screen blurred' pills 24 to 12 or fewer; pages with a pill in the first two phone screens 3 to 0; Lighthouse mobile performance 99 or more on changed pages; layout shift no higher than before.",
+   "result": "kept",
+   "rows": [
+    [
+     "Lead slots that show a photo whose screen is blurred",
+     "15 (3 heroes, 11 package cards, home's Platinum film poster). My own probe of the rendered parent commit found the same slots at seven window sizes.",
+     "0 (node tools/lead-slots.mjs, exit 0; my rendered probe also found 0 at 390x844, 390x664, 360x640, 768x1024, 1024x768, 1366x657 and 1440x789)",
+     "0"
+    ],
+    [
+     "\"Screen blurred\" pills (.bmn-blurnote) across the site",
+     "24 on 10 pages (counted in the parent commit's markup)",
+     "9 on 4 pages (home-a 2, corporate 3, large-events 1, schools 3)",
+     "12 or fewer"
+    ],
+    [
+     "Pages with a pill in the first two screens at 390 (x and y tested)",
+     "3 (schools, large-events, package-platinum)",
+     "0 (also 0 at 390x664 and 360x640)",
+     "0"
+    ],
+    [
+     "Lighthouse mobile performance on changed pages",
+     "99-100 (builder's run; I did not rerun the parent commit)",
+     "99-100 on my run: package-platinum 99, home-a 99, packages 100, schools 100, large-events 100, package-detail 99, package-dive-in 99, package-luxury-picnic 100, package-cushioned-comfort 100",
+     "99 or more"
+    ],
+    [
+     "Layout shift on changed pages (npm run audit at 360 and 390, parent copy against current)",
+     "0 on packages and schools; 0.0168 on home-a (360) and large-events (390); 0.0093 to 0.0124 on the five package pages",
+     "0 on packages and schools; 0.0168 on home-a (360) and large-events (390); 0.0092 to 0.0125 on the five package pages. The package-page figure moves both ways between runs and comes from text settling as fonts arrive, not from the photos.",
+     "no higher than today"
+    ],
+    [
+     "packages.html page weight at 360 (npm run audit)",
+     "692 KB",
+     "787 KB",
+     "none set; reported because it rose"
+    ]
+   ],
+   "note": "Built on a lane on 18 December 2026 and merged by cherry-pick (ledger decision owner-18-dec-look-first): the item is 8a6570d and its owner pictures 2162bc2 on the pass branch. Two skeptics, both 'keep', nits only; the judge re-measured every row. The hero choice the item asks the ledger to hold: Large Events takes school-oval-crowd, the same film frame as Schools; Corporate keeps uni-courtyard. Waiting on the owner: approval of each lead-photo change, consent for the crowd frame (guests' faces from a distance in fading light, children among them), the title-slide answer and step b, the shot list. The share-picture alt text on schools.html and package-platinum.html still says '(screen blurred)': that is FIND-1's, whose ten share files do not exist yet. The scorecard's 'now' was not saved: npm run scorecard (FOUND-3) is not built.",
+   "commit": "8a6570d"
+  },
+  {
+   "round": 3,
+   "item": "PICK-3",
+   "part": "packages.html on a laptop: cards three to a row from 68.75em, a shorter hero and a one-row chooser band from 62.5em, 'Not sure yet?' set as a ticket; then the two fixes after review (no jump when the brand font arrives, no taller cards when a chip is tapped)",
+   "prediction": "The backlog's targets stand: first package name and price at y=1,250 or less at 1366x657 and 1440x789; three packages in view after scrolling to the grid; #packages 1,750px or less at 1,280 wide; the chooser band about 140px; 'From $350' and both hero buttons on the first screen at 1366x657; cards three to a row, about 363px at 1,440 and 329px at 1,100.",
+   "result": "kept, part way",
+   "rows": [
+    [
+     "First package name, y at 1366x657 and 1440x789 (main row)",
+     "1,993 (both windows)",
+     "1,354 (both windows; 1,423 at 1,100 wide)",
+     "1,250 or less: NOT MET, 104px over (86% of the way)"
+    ],
+    [
+     "First package price, y at 1366x657 and 1440x789",
+     "2,059 (both windows)",
+     "1,420 (both windows)",
+     "1,250 or less: NOT MET, 170px over (79% of the way)"
+    ],
+    [
+     "Packages in view (photo, name and price) after scrolling to the grid at 1366x657",
+     "two, cut",
+     "three, each with photo, name, price and the full five-line list in the window",
+     "three: met"
+    ],
+    [
+     "#packages height at 1,280 wide",
+     "3,129px (grid 2,708px)",
+     "1,929px (grid 1,508px)",
+     "1,750px or less: NOT MET, 179px over (87% of the way)"
+    ],
+    [
+     "\"What sort of party is it?\" band height",
+     "340px (336px at 1,024, 338px at 1,100)",
+     "138px from 1,200px wide, one row; 177px at 1,000 to 1,199px",
+     "about 140px: met from 1,200px, not below it"
+    ],
+    [
+     "Hero at 1366x657, \"From $350\" and both buttons",
+     "hero 818px; \"From $350\" y=630-670, cut by the 657px fold; buttons y=694-754, below it",
+     "hero 526px; \"From $350\" y=423-463; buttons y=487-547, on the first screen (also at 1280x593; at 1,100 wide buttons end at y=606, at 1024x768 at y=603)",
+     "on the first screen: met"
+    ],
+    [
+     "Package cards from 68.75em",
+     "two to a row, 556x887px at 1,280 and wider (506x847px at 1,100)",
+     "three to a row, 363x742px at 1,200 and wider (329x735px at 1,100); two rows of equal height, package buttons on one line per row",
+     "three to a row, about 363px at 1,440 and 329px at 1,100: met"
+    ],
+    [
+     "Extra (orchestrator note): empty navy under the \"Not sure yet?\" button",
+     "330px at 1,280 and wider (310px at 1,100, 281px at 1,024)",
+     "25px from 1,100px wide; 282px at 1,024 (two-to-a-row layout, unchanged)",
+     "no empty navy under the button: met from 1,100px; not at 700 to 1,099px"
+    ],
+    [
+     "Extra (objection 1): grid height after tapping a chip, 1,100 to 1,920 wide",
+     "+1px before the item; +41px at the builder's commit (1,508 to 1,549px)",
+     "0px for all five chips at seven windows",
+     "no change: met"
+    ],
+    [
+     "Extra (objection 2): #packages top, brand fonts blocked against loaded, 1,000 to 1,920 wide",
+     "0px before the item; 66px at the builder's commit from 1,200px",
+     "0px at all ten widths; audit layout shift 0 at 1280, 1366, 1440 and 1536",
+     "0px: met"
+    ]
+   ],
+   "note": "Built on a lane on 18 December 2026 and merged by cherry-pick: the item is b94fa95, its fixes after review 841a7ec and its owner pictures e466eec on the pass branch. Two skeptics said 'fix' with one should-fix each (the page under the hero jumped 66px when the brand font arrived; tapping the first chip made every card 20px taller); both were fixed and the judge re-tested both as resolved. Main row 1,993 to 1,354 against 1,250: 86% of the way. What is left is the section's own 96px padding and 229px heading block and two rows of today's five-line cards. The item's Check names npm run compose and the phone lock: neither is merged (DESK-1's tools were built on a side lane that night and not merged), so the rows were measured by the builder's, the skeptics' and the judge's own probes; phones and the 768px tablet show 0 changed frames. design-system.css gained one token, --fs-h1-long, used only by packages.html. At 1,024px the hero and the band changed, as the item says ('from 62.5em'); the card grid there did not. The scorecard's 'now' was not saved: npm run scorecard (FOUND-3) is not built.",
+   "commit": "b94fa95"
+  },
+  {
+   "round": 5,
+   "item": "DESK-3",
+   "part": "the six-link header from 62.5em: one header breakpoint block in site/design-system.css, the 44px 'Parties at Home' arrow on touch screens; then the two fixes after review (a menu left marked open after a tablet is turned; the 36px 'Home' link on touch screens)",
+   "prediction": "The backlog's targets stand: the six menu links show from 1,000px (62.5em), not 1,240px; one 69px line with the links showing at 1000 to 1239px on all 21 pages; no sideways scroll at 1000, 1024, 1100, 1180 and 1239px with text at 16, 20, 24 and 32px; with touch on, the 'Parties at Home' arrow opens the list and is at least 44px; phone layouts unchanged.",
+   "result": "kept",
+   "rows": [
+    [
+     "Width from which the six menu links show (16px text, 21 pages)",
+     "1,240px (77.5em): links on 0 of 21 pages at 1,239px and 21 of 21 at 1,240px",
+     "1,000px (62.5em): links on 0 of 21 pages at 999px and 21 of 21 at 1,000px",
+     "1,000px (62.5em)"
+    ],
+    [
+     "Header at 1000, 1024, 1100, 1180 and 1239px with 16px text, 21 pages",
+     "One 69px line with logo, phone number, button and menu button; links hidden; 501-575px of empty bar between logo and phone number at 1,000, 525-599px at 1,024, 701-775px at 1,239",
+     "One 69px line with logo, six links and button on all 105 page-widths; no overlap, no wrapped link, one centre line (y=34); phone number and menu button out of the bar. Logo-to-Home gap 48-122px at 1,000 (48px on schools, the widest button), 72-146px at 1,024, 248-322px at 1,239",
+     "One 69px line with the six links showing"
+    ],
+    [
+     "Sideways scroll at 1000, 1024, 1100, 1180 and 1239px with text at 16, 20, 24 and 32px",
+     "Not measured with the links showing (one forced probe at 1,000px had none); 0 of 105 at 16px with the menu-button bar",
+     "None in 420 page states (21 pages x 5 widths x 4 text sizes). At 20, 24 and 32px the bar falls back to the menu button on every page, with no overlap",
+     "None"
+    ],
+    [
+     "\"Parties at Home\" arrow with touch on (home and schools)",
+     "28x44px at 1,240 and 1,440; first tap opens the list, but a second tap marks it closed and leaves it on screen. At 1,000-1,239 the links are not shown",
+     "44x44px at 1000, 1024, 1180, 1240 and 1440; first tap opens, second closes, third opens, a tap outside closes; the list is wholly on screen (x 277-885 on schools at 1,000); a tap on the link's words goes to packages.html",
+     "Opens the list and is at least 44px"
+    ]
+   ],
+   "note": "Built on a lane on 18 December 2026 and merged by cherry-pick with no review of its own, at the owner's word ('merge and republish'). On the pass branch the item is df9f4e2; 7fb288d rewords one CSS comment that quoted an owner marker (npm run owner counted it: 82 in the files, 81 in comments); 14ce2b5 holds the fixes after review; 1aba805 the owner pictures. The review was of the merged site, PHOTO-1 and PICK-3 with it: a design skeptic ('keep', three nits) and a rules, regression and robustness skeptic ('keep', two should-fix, three nits). Both should-fix points were reproduced, fixed and re-tested by the judge as resolved: after a window crossed 1,000px with the menu panel open, the first tap or Enter on the 'Parties at Home' arrow did nothing (site/assets/js/bmn.js, stale(): a menu whose button is not rendered is closed; no breakpoint number in the script); and 'Home' was 36px wide on touch screens (44px now, nothing in the bar moves). Phones and the 768px tablet: no layout difference on any of the 21 pages beyond PHOTO-1's removed pills. The item's Check names the phone lock: it is not merged, so the judge used a layout fingerprint of every page. New for the owner: whether the phone number should show at the top of the page at laptop widths (question phone-number-laptop-bar). The seventh link, Large Events, still waits on the owner. The scorecard's 'now' was not saved: npm run scorecard (FOUND-3) is not built.",
+   "commit": "df9f4e2"
   }
  ],
  "leftAsIs": [
@@ -477,7 +636,16 @@
   "Schools' desktop poster preload also matches a phone held sideways (844x390).",
   "The large-events 'Screen blurred' pill sits over the hero caption's padded box at 360 px with 28 px text and 430 px with 32 px text or 200% zoom.",
   "audit warnings: guide has 3 cut-off elements at 360/390/430 and 1 lazy first-screen image at 430; packages has 4 oversized images at 360.",
-  "site/faq.html carries a comment that Ipswich, Gold Coast and Sunshine Coast 'on request' was CONFIRMED by the owner (4 Oct 2026), while about.html and contact.html still carry OWNER TO CONFIRM notes asking whether the line applies. Seen in the round 0 rehearsal (log point 22), left: the sheet asks it once (question outer-regions). When the owner answers, the line joins the 'Decided by the owner' list or the faq.html comment goes."
+  "site/faq.html carries a comment that Ipswich, Gold Coast and Sunshine Coast 'on request' was CONFIRMED by the owner (4 Oct 2026), while about.html and contact.html still carry OWNER TO CONFIRM notes asking whether the line applies. Seen in the round 0 rehearsal (log point 22), left: the sheet asks it once (question outer-regions). When the owner answers, the line joins the 'Decided by the owner' list or the faq.html comment goes.",
+  "PICK-3, seen, left (the judge's nits, 18 December 2026): 'Not sure yet?' as a ticket from 1,100px has 281px of plain navy between its headline and the tear (258px at 1,100), its red button starts 52px lower than the two 'Pick a date' buttons in its row, and its headline is larger than the package names; at 700 to 1,099px (two to a row, not this item's) it still has empty navy above and under its button, 282px under it at 1,024.",
+  "PICK-3, seen, left: the one-row chooser band from 1,200px ends its chips about 24px short of the content's right edge; its hint is 14px at laptop widths (16px before); tapping a chip pushes the page under the band down 149px (90px before the item; it follows a tap, so it is not layout shift); with Luxury Picnic marked, the ticket's left notch shows as a faint pale dot in that card's shadow; the one-row band relies on :has(), and a browser without it keeps the stacked band.",
+  "PICK-3, not tested: real Georgia and Safari for the font swap (the test used the Linux fallback and Georgia's metric twin); browser text at 150% in a window 750px tall or less, where the headline still changes line count at 1,500 to 1,799px wide; '48' and 'hours' can split across lines in the 'Not sure yet?' sentence at some widths under 1,100px, the 360px phone included, as before the item.",
+  "PHOTO-1, seen, left (the judge's nits, 18 December 2026): platinum-deck-lounges-sm.jpg (113 KB) and cushioned-deck-city-4x3-sm.jpg (96 KB) are saved at quality 88 from sources near quality 68 and replace files of 54 and 60 KB, so packages and three package pages each load about 95 KB more (packages 692 to 787 KB at 360; Lighthouse still 99 to 100): re-saving them near the source's quality would give most of it back. site/assets/photos/platinum-deck-strip-sm.jpg is no longer used by any page and was left in place.",
+  "PHOTO-1, seen, left: on large-events.html the hero and the first card of the 'What we run' row show the same crowd frame (one repeat before, one now). On home-a.html at about 1,024 wide the cup on the barrel is cut by the left edge of the Platinum film frame, and on a sharp laptop screen that frame stretches the 1,072px cut about 1.5 times (1.3 before): only a full-resolution Platinum photo fixes it. On schools.html and large-events.html at 390 the two-line caption sits over the crowd and the frame is dim. On tablets and laptops a pill still falls in the first two screens on large-events (second card of the events row) and corporate (at 1,024): row photos, not lead slots.",
+  "PHOTO-1, two wrong notes left in place: tools/blurred-photos.json says the screen's stand is wholly left of the Platinum cut, but the tip of its floor bar shows under the bag (a few pixels of metal bar, not blurred screen); the CSS comment at home-a.html line 645 still calls the schools photo the 'same photo as the Schools hero'.",
+  "DESK-3, seen, left (the review of 18 December 2026): with browser text at 20px or more the header bar is wider than the page under it (at 20px and 1,920 wide the bar runs 210 to 1,710 and the page 360 to 1,560), the trade-off written in the CSS comment; only visitors with large text see it. With a mouse alone 'Home' stays 36x44px and the arrow 28x44px, so npm run audit at 1,024px, a mouse context, lists both as warnings.",
+  "Laptop audit baseline, seen, left: npm run audit at 1024, 1100, 1280 and 1366 exits 1 at 8ad724d and after the three items alike: 8 page-widths with '3 tap target(s) under 24px' (the planner checklist labels, 22px tall, on packages and schools) and 10 page-widths over 0.02 layout shift (largest 0.0447, booking-confirmed at 1,024; package-detail at 1,024 improved from 0.0701 to 0.0439). It cannot gate a laptop item until DESK-1 part d records it; the repo's gate at 360 and 390 passes.",
+  "PHOTO-1, seen, left: if a hero photo fails to load, the Schools hero, the Large Events hero (and its crowd card) and the Platinum page's film poster show a navy box with the caption only; they have one background layer, as before the item. The package cards and home's film poster fall back to the SVG art."
  ],
  "ownerQuestions": [
   "Should Large Events be in the desktop menu?",

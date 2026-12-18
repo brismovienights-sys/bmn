@@ -4,7 +4,7 @@ This sheet is written by `npm run owner`. Do not edit it by hand: answer in any 
 
 A tick box names a kind of answer. It never suggests one. Where the page has no sentence for your answer yet, we ask for a sentence or two in your own words, because only you may write it.
 
-**Open questions: 135.** Answered: 0. Answers now on the pages: 0.
+**Open questions: 136.** Answered: 0. Answers now on the pages: 0.
 
 You do not need to answer them all at once. The first ten unblock the most work.
 
@@ -1124,7 +1124,16 @@ Why we ask: It is in the phone menu on every page. On a laptop a council or fest
 Where the answer goes: every page.
 Id: `menu-large-events`. Asked by: DESK-3; 21 notes on 21 pages; pass 67.
 
-#### 111. On the home page the third choice says "Office"; the menu says "Corporate Events" and Contact says "A workplace or event". Should it read "Workplace" (the headline word would change with it)? And do large or community events belong in that choice?
+#### 111. On a laptop or a tablet held sideways, should the phone number show at the top of the page, yes or no?
+
+Why we ask: Since 18 December 2026 the six menu links show there in place of the menu button and the phone number, as they always have on a wide screen. A visitor who wants to ring finds the number through Contact, in the booking blocks or in the footer; on Home that is about nine screens down.
+
+- ☐ Yes   ☐ No
+
+Where the answer goes: every page.
+Id: `phone-number-laptop-bar`. Asked by: DESK-3.
+
+#### 112. On the home page the third choice says "Office"; the menu says "Corporate Events" and Contact says "A workplace or event". Should it read "Workplace" (the headline word would change with it)? And do large or community events belong in that choice?
 
 Why we ask: One name for one thing helps a visitor find their lane.
 
@@ -1134,7 +1143,7 @@ Why we ask: One name for one thing helps a visitor find their lane.
 Where the answer goes: Home.
 Id: `office-or-workplace`. Asked by: 1 note on 1 page; pass 67.
 
-#### 112. May the fundraiser handbook (money, calculator, attendance tips, timeline, planner) move to its own page, "Plan your fundraiser night"? If yes, where does that page sit in the menu?
+#### 113. May the fundraiser handbook (money, calculator, attendance tips, timeline, planner) move to its own page, "Plan your fundraiser night"? If yes, where does that page sit in the menu?
 
 Why we ask: The schools page is about 23 phone screens long and the button that asks for a quote is about 19 screens down. No new page is built without your yes.
 
@@ -1144,7 +1153,7 @@ Why we ask: The schools page is about 23 phone screens long and the button that 
 Where the answer goes: Schools.
 Id: `fundraiser-page`. Asked by: QUOTE-1.
 
-#### 113. Are you happy for the order of the sections on the schools page to change?
+#### 114. Are you happy for the order of the sections on the schools page to change?
 
 Why we ask: Round 6 reorders the page for a reader with ten minutes.
 
@@ -1155,7 +1164,7 @@ Note: Pass 67 recorded this only as "The order of the sections on the schools pa
 Where the answer goes: Schools.
 Id: `schools-section-order`. Asked by: pass 67.
 
-#### 114. Should the site keep switching to a dark theme by itself on phones set to dark mode?
+#### 115. Should the site keep switching to a dark theme by itself on phones set to dark mode?
 
 Why we ask: The prototype does this today. Whether the WordPress build should is your call.
 
@@ -1164,7 +1173,7 @@ Why we ask: The prototype does this today. Whether the WordPress build should is
 Where the answer goes: every page.
 Id: `dark-theme`. Asked by: PAY-4.
 
-#### 115. While the brand fonts load, the page shows a stand-in font for a moment and then swaps. The other choice is to keep the stand-in for that visit when the brand font is slow. Which do you want?
+#### 116. While the brand fonts load, the page shows a stand-in font for a moment and then swaps. The other choice is to keep the stand-in for that visit when the brand font is slow. Which do you want?
 
 Why we ask: It is a design call pass 67 left to you.
 
@@ -1173,7 +1182,7 @@ Why we ask: It is a design call pass 67 left to you.
 Where the answer goes: every page.
 Id: `font-display`. Asked by: pass 67.
 
-#### 116. Should the smaller built copy of the site (the dist folder) be the one that is served? It strips the notes that mark your open questions.
+#### 117. Should the smaller built copy of the site (the dist folder) be the one that is served? It strips the notes that mark your open questions.
 
 Why we ask: The built copy is smaller. The notes then live only in this sheet.
 
@@ -1182,7 +1191,7 @@ Why we ask: The built copy is smaller. The notes then live only in this sheet.
 Where the answer goes: every page.
 Id: `serve-dist`. Asked by: pass 67.
 
-#### 117. Where will the built files (the dist folder) be hosted, and under which domain?
+#### 118. Where will the built files (the dist folder) be hosted, and under which domain?
 
 Why we ask: Page addresses, the sitemap and link previews all depend on it.
 
@@ -1191,7 +1200,7 @@ Why we ask: Page addresses, the sitemap and link previews all depend on it.
 Where the answer goes: every page.
 Id: `hosting`. Asked by: FIND-2.
 
-#### 118. Can you send the live site's page list with its addresses (a WordPress Pages export or the sitemap XML)?
+#### 119. Can you send the live site's page list with its addresses (a WordPress Pages export or the sitemap XML)?
 
 Why we ask: Nobody has checked that the addresses the new pages use match the live ones.
 
@@ -1201,7 +1210,7 @@ Why we ask: Nobody has checked that the addresses the new pages use match the li
 Where the answer goes: every page.
 Id: `live-page-list`. Asked by: FIND-2.
 
-#### 119. Do any pages from the old Wix site still get visits? If so, what were their addresses?
+#### 120. Do any pages from the old Wix site still get visits? If so, what were their addresses?
 
 Why we ask: An old address with no redirect loses the visitor.
 
@@ -1211,7 +1220,7 @@ Why we ask: An old address with no redirect loses the visitor.
 Where the answer goes: no page: it helps us build and measure.
 Id: `old-wix-addresses`. Asked by: FIND-2.
 
-#### 120. Can you export from Search Console the pages, the queries for each page and the top linked pages for the last 16 months?
+#### 121. Can you export from Search Console the pages, the queries for each page and the top linked pages for the last 16 months?
 
 Why we ask: Page titles stay drafts until we know what people search for.
 
@@ -1221,7 +1230,7 @@ Why we ask: Page titles stay drafts until we know what people search for.
 Where the answer goes: no page: it helps us build and measure.
 Id: `search-console`. Asked by: FIND-2.
 
-#### 121. Are "backyard" and "birthday party" words the business is happy to use?
+#### 122. Are "backyard" and "birthday party" words the business is happy to use?
 
 Why we ask: They are words parents may search for; they are not in the page titles or main headings today.
 
@@ -1231,7 +1240,7 @@ Why we ask: They are words parents may search for; they are not in the page titl
 Where the answer goes: Home, Packages, Cushioned Comfort, Luxury Big Bed, Dive-In, Luxury Picnic, Platinum.
 Id: `search-words`. Asked by: FIND-4.
 
-#### 122. Do the ten share images the pages name (for example assets/social/share-dive-in.jpg) already exist on the live server?
+#### 123. Do the ten share images the pages name (for example assets/social/share-dive-in.jpg) already exist on the live server?
 
 Why we ask: None exists in this copy of the site, so link previews show no picture.
 
@@ -1240,7 +1249,7 @@ Why we ask: None exists in this copy of the site, so link previews show no pictu
 Where the answer goes: every page.
 Id: `share-images-exist`. Asked by: FIND-1.
 
-#### 123. Can you and the developer set aside thirty minutes to choose how the site will be built in WordPress?
+#### 124. Can you and the developer set aside thirty minutes to choose how the site will be built in WordPress?
 
 Why we ask: The choice decides what the developer is handed.
 
@@ -1249,7 +1258,7 @@ Why we ask: The choice decides what the developer is handed.
 Where the answer goes: no page: it helps us build and measure.
 Id: `build-route-meeting`. Asked by: HAND-1.
 
-#### 124. Who manages the analytics account?
+#### 125. Who manages the analytics account?
 
 Why we ask: Several questions on this sheet can only be answered from it.
 
@@ -1258,7 +1267,7 @@ Why we ask: Several questions on this sheet can only be answered from it.
 Where the answer goes: no page: it helps us build and measure.
 Id: `analytics-owner`. Asked by: HAND-2.
 
-#### 125. Do you want a consent banner on the site?
+#### 126. Do you want a consent banner on the site?
 
 Why we ask: It decides how visits may be counted.
 
@@ -1267,7 +1276,7 @@ Why we ask: It decides how visits may be counted.
 Where the answer goes: every page.
 Id: `consent-banner`. Asked by: HAND-2.
 
-#### 126. Can you share the live site's analytics: what share of visits comes from screens 700 to 1,099px wide?
+#### 127. Can you share the live site's analytics: what share of visits comes from screens 700 to 1,099px wide?
 
 Why we ask: It decides how much work a tablet layout deserves.
 
@@ -1277,7 +1286,7 @@ Why we ask: It decides how much work a tablet layout deserves.
 Where the answer goes: no page: it helps us build and measure.
 Id: `analytics-tablet-share`. Asked by: DESK-4.
 
-#### 127. Do you have analytics that show video plays per page view?
+#### 128. Do you have analytics that show video plays per page view?
 
 Why we ask: It would show whether the video tiles are worth the space they take.
 
@@ -1287,7 +1296,7 @@ Why we ask: It would show whether the video tiles are worth the space they take.
 Where the answer goes: no page: it helps us build and measure.
 Id: `analytics-video`. Asked by: OWNER-7.
 
-#### 128. Which SEO plugin does the WordPress site use?
+#### 129. Which SEO plugin does the WordPress site use?
 
 Why we ask: On the WordPress site an SEO plugin writes each page's title, description and sharing tags from its own fields. Nothing yet tells the developer which value goes where, and we need the plugin's name to say so.
 
@@ -1298,7 +1307,7 @@ Note: You may need to ask your developer.
 Where the answer goes: no page: it helps us build and measure.
 Id: `seo-plugin`. Asked by: FIND-6.
 
-#### 129. What is the staging address, and does the staging site sit behind a login?
+#### 130. What is the staging address, and does the staging site sit behind a login?
 
 Why we ask: Every check the loop has measures a folder on its own machine. To check the WordPress build against the prototype it needs the address of the staging site.
 
@@ -1310,7 +1319,7 @@ Note: You may need to ask your developer. Please do not send a password: only sa
 Where the answer goes: no page: it helps us build and measure.
 Id: `staging-address`. Asked by: FIND-6.
 
-#### 130. May the loop's network be allowed to reach the staging site?
+#### 131. May the loop's network be allowed to reach the staging site?
 
 Why we ask: The loop could then check the WordPress build against the prototype.
 
@@ -1319,7 +1328,7 @@ Why we ask: The loop could then check the WordPress build against the prototype.
 Where the answer goes: no page: it helps us build and measure.
 Id: `allow-staging`. Asked by: HAND-3.
 
-#### 131. Which phones can you, or someone you know, test on?
+#### 132. Which phones can you, or someone you know, test on?
 
 Why we ask: Some things can only be seen on a real iPhone and a real Android phone.
 
@@ -1328,7 +1337,7 @@ Why we ask: Some things can only be seen on a real iPhone and a real Android pho
 Where the answer goes: no page: it helps us build and measure.
 Id: `test-phones`. Asked by: HAND-4.
 
-#### 132. Is it all right to put the prototype on a private preview address for that test?
+#### 133. Is it all right to put the prototype on a private preview address for that test?
 
 Why we ask: A phone needs an address to open.
 
@@ -1337,7 +1346,7 @@ Why we ask: A phone needs an address to open.
 Where the answer goes: no page: it helps us build and measure.
 Id: `private-preview`. Asked by: HAND-4.
 
-#### 133. What is the oldest iPhone software version the site must work on?
+#### 134. What is the oldest iPhone software version the site must work on?
 
 Why we ask: Every screenshot and score so far came from Chrome made to look like a phone, not from iPhone Safari. The site uses some newer browser features, and the version tells us which of them need a fallback.
 
@@ -1348,7 +1357,7 @@ Note: You may need to ask your developer.
 Where the answer goes: no page: it helps us build and measure.
 Id: `oldest-iphone`. Asked by: HAND-4.
 
-#### 134. Which outcome matters most to you this quarter: deposits, school quotes, corporate quotes or calls?
+#### 135. Which outcome matters most to you this quarter: deposits, school quotes, corporate quotes or calls?
 
 Why we ask: The loop will weigh its choices towards it.
 
@@ -1357,7 +1366,7 @@ Why we ask: The loop will weigh its choices towards it.
 Where the answer goes: no page: it helps us build and measure.
 Id: `goal-this-quarter`. Asked by: FOUND-3.
 
-#### 135. Roughly how many of each do you get in a month now: deposits, school quotes, corporate quotes and calls?
+#### 136. Roughly how many of each do you get in a month now: deposits, school quotes, corporate quotes and calls?
 
 Why we ask: It is the only starting point there is for judging the new site after launch. It will be recorded as your estimate, with the date.
 
@@ -1390,5 +1399,5 @@ These are settled. Tell us only if one has changed.
 - 81 `OWNER TO CONFIRM` notes in 21 files of `site/` (43 distinct texts).
 - 4 "To be completed" boxes on the Terms page.
 - 9 notes that ask you without the marker.
-- 124 questions the pass 68 backlog holds for you, and 16 that pass 67 left.
-- Together they come to 135 distinct questions: each note and each backlog line belongs to exactly one.
+- 125 questions the pass 68 backlog holds for you, and 16 that pass 67 left.
+- Together they come to 136 distinct questions: each note and each backlog line belongs to exactly one.

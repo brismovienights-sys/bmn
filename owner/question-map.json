@@ -4638,6 +4638,39 @@
    }
   },
   {
+   "id": "phone-number-laptop-bar",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "On a laptop or a tablet held sideways, should the phone number show at the top of the page, yes or no?",
+   "why": "Since 18 December 2026 the six menu links show there in place of the menu button and the phone number, as they always have on a wide screen. A visitor who wants to ring finds the number through Contact, in the booking blocks or in the footer; on Home that is about nine screens down.",
+   "answer": [
+    {
+     "label": "",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [
+    "every page"
+   ],
+   "note": "",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-5-desktop-and-tablet.md",
+      "item": "DESK-3",
+      "text": "On a laptop or a tablet held sideways, should the phone number show at the top of the page, yes or no? (Since 18 December 2026 the six menu links show from 1,000px and the number is out of the bar there, as it always was from 1,240px. On Home in a 1024x768 window the first phone number a visitor sees is about 9.5 screens down; Contact is one click away in the bar.)"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
    "id": "office-or-workplace",
    "tier": "rest",
    "topic": "the website and going live",

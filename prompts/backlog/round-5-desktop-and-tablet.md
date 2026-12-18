@@ -57,7 +57,7 @@ DESK-1 is listed here, but PICK-3 needs its two tools in round 3: `npm run compo
   - Developer: What are the height and the minimum width of the real Amelia widget when it is embedded?
 
 ## DESK-3. The menu between 1,000 and 1,239 px
-*Waits on: the owner, in part (the six-link header can be built now, after DESK-1; a seventh link, Large Events, waits on the owner). Impact: medium. Effort: small. Status: open.*
+*Waits on: the owner, in part (the six-link header can be built now, after DESK-1; a seventh link, Large Events, waits on the owner). Impact: medium. Effort: small. Status: the six-link header shipped (18 December 2026, links from 1,240px to 1,000px; built before the phone lock was merged, see the ledger); the seventh link waiting on the owner.*
 
 - **Today:** Between 1,000 and 1,239px (a sideways iPad, a 1366px laptop at 125% scaling, a snapped window) the header shows logo, phone number, button and menu button, with 501-775px of empty bar. The six links are hidden although they fit: a forced probe at 1,000px puts them and the widest button ("Get a school quote", 152px) on one 69px line with 88px spare. Rules: both `@media` blocks hiding `.bmn-nav__links` in `site/design-system.css`.
 - **Change:** Show the six links and the button from 62.5em, and the menu button only below that. The phone number steps out of the bar from 62.5em up (as it already does from 77.5em) and stays in the menu, footer and booking blocks. Use one breakpoint token so a seventh link moves it in one place: with Large Events added the measure says about 68em. Keep all breakpoints in em.
@@ -75,6 +75,7 @@ DESK-1 is listed here, but PICK-3 needs its two tools in round 3: `npm run compo
 - **Check:** On all 21 pages at 1000, 1024, 1100, 1180 and 1239px with browser text at 16, 20, 24 and 32px: one-line header, no sideways scroll, menu button back when the text no longer fits. Touch on: the 44px caret opens the list. `npm run check` at 1000,1024,1239. Phone lock passes.
 - **Ask:**
   - Owner: Should Large Events be in the desktop menu, yes or no? (The note is already in the phone menu on all 21 pages: the `OWNER TO CONFIRM` comment that ends "Should Large Events also be in the desktop nav?".)
+  - Owner: On a laptop or a tablet held sideways, should the phone number show at the top of the page, yes or no? (Since 18 December 2026 the six menu links show from 1,000px and the number is out of the bar there, as it always was from 1,240px. On Home in a 1024x768 window the first phone number a visitor sees is about 9.5 screens down; Contact is one click away in the bar.)
 
 ## DESK-4. A tablet tier
 *Waits on: nothing for the build, after DESK-1 (how far to take the tier waits on the owner's analytics and on the developer's breakpoints). Impact: medium. Effort: medium. Status: open.*
