@@ -260,6 +260,42 @@
    "decision": "The 29 points of prompts/rehearsal/rehearsal-log.md were folded into the prompt and the backlog as the log words them, with these differences. Point 2: the loop prompt (section 10, step 1) follows the handover, not the log. A branch the session names becomes pass68branch; a worktree branch the harness makes for a subagent does not, because it is never pushed and the ledger would then name a branch that is gone. Point 3: a step that changes no page also runs npm run owner, which point 28 adds to the Measure step. Point 4: FOUND-1 says the host results go in the entry's hosts field, where round 0 put them. Points 8 and 28 each put one sentence in the loop prompt as well (section 4, step 8; section 7, step 2), because later rounds do not read FOUND-1 or FOUND-2 again. Point 10 needed no edit. Point 15: OWNER-6's Ask line 'Does the rule of showing no review count still stand?' was deleted and its question, review-count-rule, left the sheet. The rule is on the sheet's 'Already decided' list, which asks the owner to say if one has changed. This replaces choice (5) in the note of the FOUND-2 entry. Point 23: the three Ask lines addressed to both people (two in FIND-6, one in HAND-4) are now 'Owner:' lines, each with a sheet question flagged 'ask your developer'. This replaces choice (6) in the same note. After these the Ask-line grep gives 124 and the sheet holds 135 questions.",
    "pass": 68,
    "round": 0
+  },
+  {
+   "id": "quote-1-six-targets",
+   "decision": "From the adversarial read of the repaired prompt. It adds to quote-1-main-row. QUOTE-1's main row now fixes the six targets and what landing means: a link lands when the tap leaves the target's top at the scroll padding, with the answer showing. You get: #included or its 'We bring' heading. You provide: the 'You provide' heading. Cost: the committee summary's Cost row or the FAQ question 'How much does it cost?'. How far ahead: #timing. Paperwork: #verify-title. Next step: the quote box. The 1 of 6 is now measured, not read from the markup (schools.html at 390 x 664): 'Get a school quote' leaves #quote at 88 px; 'Committee summary' leaves the summary's heading at the top and its Cost row 1,162 px down; #fundraiser and #oshc land on none of the six. A link to #committee counts for none. The Today line now says what the summary gives. Why: the row named no targets, so one reading counted the committee link for five questions (the item would be judged low) and another let any six links score 6 of 6.",
+   "pass": 68,
+   "round": 0
+  },
+  {
+   "id": "hand-4-census-source",
+   "decision": "From the adversarial read. It adds to hand-4-main-row. The census list is made by the script and committed before any version is looked up, so 'every one' is a count: each distinct property, at-rule, pseudo-class, pseudo-element, function and unit in design-system.css and the pages' style blocks; script and HTML features are added by hand and marked so. The versions come from the @mdn/browser-compat-data package, added as a dev dependency in that step, never from memory. Checked on 18 December: the registry answers, and version 8.1.14 holds safari and safari_ios version_added values for :has(), text-wrap, @container, color-mix() and inert. If the package cannot be installed the row reads 'waits' and no version is typed in. Why: the repo held no browser-support data, so the row asked an agent to type version numbers from memory into a hand-off paper, and 'every one' had no count.",
+   "pass": 68,
+   "round": 0
+  },
+  {
+   "id": "steps-that-change-no-page",
+   "decision": "From the adversarial read. The paragraph after step 8 of section 4 of the loop prompt now says: a step that changes no file in site/ skips the before shots, step 2 and step 4's skeptics, and the tools test that closes step 4 still applies, because step 6 keeps a tool by it. Step 0c also runs npm run audit and npm run lighthouse once, alone, because the baseline saves their numbers per page (the half of rehearsal point 3 that was not carried over); FOUND-3's round 0 Check names both. A step that edits only comments in site/ (1f, 3g) shoots a before and an after and shows by vdiff that no page looks different, because its keep rule needs that.",
+   "pass": 68,
+   "round": 0
+  },
+  {
+   "id": "pick-1-order-waits",
+   "decision": "From the adversarial read. PICK-1's row on the orders the five packages are listed in reads 'waits' in place of '3, to 1': the one order is an open question on the owner's sheet (package-order). The check holds each surface's order as it is today, 'same order' left the Check line, and a Do-not line says no surface is reordered before the answer. Why: PICK-1 is an Explore item, and three builders would each have picked an order for the owner. This is a fourth row of the kind owner-rows-read-waits fixed.",
+   "pass": 68,
+   "round": 0
+  },
+  {
+   "id": "policies-file-starts-in-1a",
+   "decision": "From the adversarial read. tools/policies.json is started in step 1a, not by PAY-1 in step 1c: the policy check is built in 1a and cannot catch a deliberate break without its file. It starts with the policy sentences PAY-1 names, each as faq.html words it, marked unconfirmed, with its source and the spots that show it today. The check starts with the differences it finds on its first run listed as known differences and fails only on a new one, as the FAQ twin check does (seen on 18 December: packages.html says 'we'll', booking-confirmed.html paraphrases, terms.html words the second cancel sentence differently). A known difference is cleared by the owner's answer, or on one of the eight booking pages by putting the source sentence in its place word for word; terms.html is never edited for it. Section 7 step 4 of the loop prompt and the index now say what an agent may put in the file: an owner's answer, a sentence the site already publishes word for word, and the empty weather entry of step 1f.",
+   "pass": 68,
+   "round": 0
+  },
+  {
+   "id": "find-1-cards-with-no-faces",
+   "decision": "From the adversarial read. FIND-1 is read one way: a share card with no faces ships now, and a card that shows a recognisable face, a child's or an adult's, waits for the owner's yes to that card. The main row says so, and the Do-not line that stopped every photo the owner had not approved for link previews now says: only photos the site already shows; no new yes for a card with no faces; a no from the owner takes a card out again. Why this reading: FIND-1's heading, its first Do-not line and PHOTO-1's Do-not line all tie the wait to a recognisable child, and every photo is one the site already publishes. The sheet's question on the ten cards stays as it is.",
+   "pass": 68,
+   "round": 0
   }
  ],
  "method": [
