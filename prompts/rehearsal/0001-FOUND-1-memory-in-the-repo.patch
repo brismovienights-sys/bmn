@@ -1,0 +1,167 @@
+From 786e54c1625cfcb06a2bd8e85e5fe3907fe89f01 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 9 Dec 2026 03:15:16 +0000
+Subject: [PATCH 1/2] Pass 68 round 0 (FOUND-1): loop memory in git, the ledger
+ only to the ledger with its pass68 list; live hosts tested 0 of 3 to 3 of 3
+ (all blocked)
+
+AGENTS.md: rule 6 now plans desktop and tablet work, rule 7 says pass 68,
+the facts.json line and four lines under The improvement loop.
+The ledger names this session's branch in pass68branch.
+The three live hosts answered 403 from the sandbox proxy: recorded in the
+ledger, waits-on-developer.md and progress.md. No site/ edits.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_019YdAL75dxtA9UddDtD3aUG
+---
+ AGENTS.md                              | 21 +++++++++----
+ prompts/backlog/round-0-foundations.md |  2 +-
+ prompts/backlog/waits-on-developer.md  |  6 +++-
+ prompts/ledger.json                    | 41 ++++++++++++++++++++++++--
+ prompts/progress.md                    |  6 ++++
+ 5 files changed, 67 insertions(+), 9 deletions(-)
+
+diff --git a/AGENTS.md b/AGENTS.md
+index 8a68cd0..9f721d8 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -18,7 +18,8 @@ site/                 the website (open site/home-a.html)
+   design-system.css   shared tokens and components (pages also carry small inline <style> blocks)
+   assets/             photos, posters, video, brand art
+ tools/                the check loop (see below)
+-  facts.json          prices and terms the site must keep (owner-only)
++  facts.json          prices and terms the site must keep. An agent changes it only to copy in
++                      an answer from `owner/answers.json`.
+   facts-baseline.json dollar amounts and owner markers as last approved
+ ```
+ 
+@@ -67,11 +68,14 @@ instead of site/. Set `CHROME_PATH` if Chrome is not found.
+    `#4B4F58`; Fraunces (display) and Source Sans 3 (text); the ticket device
+    (the stub is the $100 deposit). Use the tokens in `design-system.css` and
+    extend them rather than adding one-off values.
+-6. **Mobile first, desktop intact.** Check 360, 390 and 430 px phones and a
+-   1440 px laptop. No sideways scroll, tap targets at least 44 px, form fields
+-   at least 16 px, reading text at least 15 px, works with reduced motion.
++6. **Mobile first.** Check 360, 390 and 430 px phones and a 1440 px laptop.
++   Desktop and tablet layouts change only as a planned item in
++   `prompts/pass-68-backlog.md`, reviewed at 768, 1024, 1366 and 1440.
++   Otherwise leave them as they are. No sideways scroll, tap targets at least
++   44 px, form fields at least 16 px, reading text at least 15 px, works with
++   reduced motion.
+ 7. **Say why.** Mark non-obvious changes with a short comment:
+-   `/* pass 67: why */` in CSS or `<!-- pass 67: why -->` in HTML. Bump the
++   `/* pass 68: why */` in CSS or `<!-- pass 68: why -->` in HTML. Bump the
+    number for each new round of work.
+ 8. **home-a.html is the home page.** The claude.ai artifact's index page is a
+    copy of it. Link to `home-a.html`, not `index.html`.
+@@ -93,3 +97,10 @@ instead of site/. Set `CHROME_PATH` if Chrome is not found.
+ - `prompts/ledger.json` is the loop's memory: decisions made, findings refuted (with the reason)
+   and defect signatures already handled. Read it before you raise a finding or propose a change.
+   Add to it; never trim it.
++- `tools/scorecard-baseline.json` holds the scorecard's numbers: each row's before, now and target,
++  and the gate numbers per page.
++- `prompts/progress.md` is what the owner reads: a short entry per round, newest first.
++- `tools/scratch/` holds raw copies of the probes the scan wrote. They are not tools: no check or
++  script may call them.
++- Pass 68 lives on one branch, named in the ledger's `pass68branch`. It opens no pull request until
++  the person asks.
+diff --git a/prompts/backlog/round-0-foundations.md b/prompts/backlog/round-0-foundations.md
+index 6a91aba..4f9ae4a 100644
+--- a/prompts/backlog/round-0-foundations.md
++++ b/prompts/backlog/round-0-foundations.md
+@@ -11,7 +11,7 @@ This round makes no edits to `site/`. It is small on purpose: the tools serve th
+ Then show the sheet's first ten questions in your message and go straight on to round 1 (loop prompt, section 5).
+ 
+ ## FOUND-1. Memory in the repo
+-*Waits on: nothing. Impact: medium. Effort: small. Status: open.*
++*Waits on: nothing. Impact: medium. Effort: small. Status: shipped.*
+ 
+ - **Today:** Most of what the loop knows lives outside git. Pass 67's review files (`round1..round10.json`) sit in a session scratchpad that a restart can clear. `.loop/` (9.3 GB) and `dist/` are git-ignored. At the scan git tracked 162 files: of the loop's memory, only `prompts/ledger.json` (15 decisions, 13 refuted findings, 140 handled signatures, 16 owner questions). `AGENTS.md` has rules 1-8 and points to the ledger. Rule 6 still says "desktop intact" and rule 7 still says `pass 67`. No baseline is tracked. The probes the scan wrote are now raw copies in `tools/scratch/`, and the twelve defects GUARD-1 replays are written into GUARD-1 as scripted edits, so the loop no longer needs the scratchpad.
+ - **Change:** Make this the first commit of the pass.
+diff --git a/prompts/backlog/waits-on-developer.md b/prompts/backlog/waits-on-developer.md
+index cccca83..91dbfcd 100644
+--- a/prompts/backlog/waits-on-developer.md
++++ b/prompts/backlog/waits-on-developer.md
+@@ -9,7 +9,11 @@ At the scan the sandbox could not reach the live site: the proxy answered 403 fo
+ - Test once whether the sandbox can reach brisbanemovienights.com.au, forms.sophiie.ai and cdn.sophiie.ai: one request each, read-only. Write the three results here and in the ledger.
+ - If a host answers, look only: load the page and photograph the calendar, the form and the bubble at 360 and 390. Never type into, submit or pay on a live form, and do not go past the first step that asks for a name. Pictures of the calendar's first step are enough to size the slot (PAY-3, PAY-4); the steps after it still wait on the developer.
+ - If a host is blocked, say so in `prompts/progress.md` and ask there for it to be allowed. Do not stop.
+-- Result: not tested yet.
++- Result, 9 Dec 2026 (round 0, FOUND-1): all three are blocked. One read-only GET of `https://<host>/` each:
++  - brisbanemovienights.com.au: blocked. The sandbox's proxy refused the connection with 403, "no rule or network setting allows this host". The site itself was never reached.
++  - forms.sophiie.ai: blocked, the same 403 from the proxy.
++  - cdn.sophiie.ai: blocked, the same 403 from the proxy.
++  - So nothing was photographed, and no number in the backlog has been measured on the real calendar, form or bubble. `prompts/progress.md` asks the owner to allow the three hosts. Test again, once, when the owner says they are allowed.
+ 
+ **Amelia (booking form)**
+ 
+diff --git a/prompts/ledger.json b/prompts/ledger.json
+index acef3a1..fbc2f79 100644
+--- a/prompts/ledger.json
++++ b/prompts/ledger.json
+@@ -235,8 +235,45 @@
+   }
+  ],
+  "reverted": [],
+- "pass68branch": "claude/modest-rubin-fivsqk",
+- "pass68": [],
++ "pass68branch": "worktree-agent-ad0e268baee31004f",
++ "pass68": [
++  {
++   "round": 0,
++   "item": "FOUND-1",
++   "part": "step 0a: the ledger, the two rule changes in AGENTS.md, the test of the three live hosts",
++   "prediction": "The backlog's targets stand: loop memory in git; AGENTS.md rules 6 and 7 changed as written; live hosts tested 3 of 3, each recorded as reached or blocked.",
++   "result": "kept",
++   "rows": [
++    [
++     "Loop memory tracked in git",
++     "the ledger only, no baseline",
++     "the ledger with its pass68 list and this session's branch in pass68branch; the raw probe copies in tools/scratch/ (8 probes and a README); the baseline comes with FOUND-3 in step 0c",
++     "the ledger with its pass68 list, tools/scorecard-baseline.json and the raw probe copies in tools/scratch/"
++    ],
++    [
++     "Rules a subagent reads in AGENTS.md that match this pass",
++     "rule 6 says 'desktop intact', rule 7 says 'pass 67'",
++     "both changed as FOUND-1 words them; grep -c 'pass 67' AGENTS.md prints 0",
++     "both changed"
++    ],
++    [
++     "Live hosts tested",
++     "0 of 3",
++     "3 of 3, all three blocked",
++     "3 of 3, each recorded as reached or blocked"
++    ]
++   ],
++   "hosts": {
++    "tested": "2026-12-09, one read-only GET of https://<host>/ each, from the loop's sandbox, generic user agent",
++    "brisbanemovienights.com.au": "blocked: the sandbox proxy refused the tunnel with 403 (no rule or network setting allows this host); the site itself was never reached",
++    "forms.sophiie.ai": "blocked: the same 403 from the sandbox proxy",
++    "cdn.sophiie.ai": "blocked: the same 403 from the sandbox proxy",
++    "then": "No photographs of the real calendar, form or bubble. No workaround tried. prompts/progress.md asks for the three hosts to be allowed."
++   },
++   "note": "pass68branch changed from claude/modest-rubin-fivsqk to this session's branch, which started at that branch's tip (56e78d2). Push skipped: rehearsal.",
++   "commit": ""
++  }
++ ],
+  "leftAsIs": [
+   "The package price note's 26ch cap is measured in the fallback font, so 'pack-down' can drop a line when the web font arrives (load shift 0.008 to 0.011).",
+   "About 32 elements other than the navy bands print pale.",
+diff --git a/prompts/progress.md b/prompts/progress.md
+index 861b6bc..a26837c 100644
+--- a/prompts/progress.md
++++ b/prompts/progress.md
+@@ -5,4 +5,10 @@ Each change a visitor can see comes with one before-and-after pair of phone pict
+ Questions for you will be in `owner/questions.md` once round 0 has written it, the first ten first. Answer in any form: in the chat, by email, or in plain words in `owner/answers.md`.
+ The numbers here are measured on test screens. They are not bookings or enquiries: those can only be counted after launch.
+ 
++## Something we need from you: let the loop see the live site
++
++On 9 Dec 2026 the loop tried, once each, to open brisbanemovienights.com.au, forms.sophiie.ai and cdn.sophiie.ai. All three were blocked by the network settings of the machine the loop runs on (the answer was "403: no rule or network setting allows this host"). The loop did not try to get around the block.
++
++Please allow those three hosts in the loop's network settings. The loop would then look, and only look: it would photograph the real booking calendar, the real quote form and the chat bubble on a phone-sized screen, so that the boxes on the new pages can be sized to fit them. It would never type into a form, send one or pay. Until then every calendar and form measurement is taken on a stand-in.
++
+ Nothing has shipped yet. Round 0 comes first: it changes nothing a visitor sees.
+-- 
+2.43.0
+
