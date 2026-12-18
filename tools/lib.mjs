@@ -95,11 +95,14 @@ export function serve(port = 0, root = SITE) {
 // Google Fonts load (the real fonts matter for layout), and accept its CA.
 // pass 67: `fontconfig` swaps the system fonts Chromium sees (Linux only), via
 // FONTCONFIG_FILE; tools/fonts-android.mjs writes an Android-like set.
-export async function launch({ fontconfig } = {}) {
-  const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
+// pass 68: `offline` is for the tools that compare layouts exactly (compose, the
+// phone lock): no proxy, and every host name but this machine fails to resolve,
+// so nothing outside the repo can change a measurement between two runs.
+export async function launch({ fontconfig, offline } = {}) {
+  const proxy = offline ? null : (process.env.HTTPS_PROXY || process.env.https_proxy);
   return chromium.launch({
     executablePath: CHROME,
-    args: ['--disable-dev-shm-usage', '--font-render-hinting=none'],
+    args: ['--disable-dev-shm-usage', '--font-render-hinting=none', ...(offline ? ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'] : [])],
     proxy: proxy ? { server: proxy, bypass: '127.0.0.1,localhost' } : undefined,
     env: fontconfig ? { ...process.env, FONTCONFIG_FILE: fontconfig } : undefined,
   });
@@ -134,3 +137,45 @@ export async function settle(page, step = 500, pause = 120) {
 }
 
 export function ensureDir(d) { fs.mkdirSync(d, { recursive: true }); return d; }
+
+// pass 68: the clock the layout tools give every page, so text a page writes
+// from the date (the footer year) is the same on every run. Only Date is
+// pinned; timers, transitions and observers run as usual.
+export const FIXED_NOW = '2026-07-01T02:00:00Z';
+
+// pass 68: wait until the page has stopped moving: fonts in, every scroll
+// watcher told where the page now is, every image that has started loading
+// done, no transition or animation still running, then two frames. A box read
+// before this can be a box half-way through a slide, or a sticky bar that has
+// not yet heard that the page is back at the top.
+export async function atRest(page, { images = true, timeout = 8000 } = {}) {
+  await page.evaluate(async ({ images, timeout }) => {
+    const frame = () => new Promise(r => requestAnimationFrame(() => r()));
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    // A new IntersectionObserver hears about its target in the next round of
+    // notifications: the round in which the page's own observers (the sticky
+    // bar, lazy backgrounds) hear where the page now is. A frame after that
+    // they have acted, and what they started shows up as a running transition.
+    const watchers = () => Promise.race([sleep(1500), new Promise(r => {
+      if (!('IntersectionObserver' in window)) return r();
+      const io = new IntersectionObserver(() => { io.disconnect(); r(); });
+      io.observe(document.documentElement);
+    })]);
+    const end = performance.now() + timeout;
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    await frame(); await watchers(); await frame();
+    const busy = () => (images && [...document.images].some(i => i.currentSrc && !i.complete))
+      || document.getAnimations().some(a => a.playState === 'running' && Number.isFinite(a.effect?.getComputedTiming().endTime));
+    while (busy() && performance.now() < end) await sleep(40);
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    await watchers(); await frame(); await frame();
+  }, { images, timeout });
+}
+
+// pass 68: every page the layout tools measure, with home once per lane (the
+// lane switch reorders its sections: ORDER in site/home-a.html). "home-a.html"
+// is the Home lane as the page opens; the other two open through ?for=.
+export const HOME_LANES = ['home-a.html', 'home-a.html?for=school', 'home-a.html?for=office'];
+export function withLanes(pages) {
+  return pages.flatMap(p => (p === 'home-a.html' ? HOME_LANES : [p]));
+}

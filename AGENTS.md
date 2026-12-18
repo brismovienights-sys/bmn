@@ -42,6 +42,12 @@ npm run largetext     large text and zoom sweep, about 15 min: every page at 320
                       sideways scroll). -- --compare before marks each defect new or pre-existing
 npm run owner         the owner's question sheet: every OWNER TO CONFIRM marker and backlog Ask line as one question
                       in owner/questions.md. Fails if a marker or Ask line is not mapped in owner/question-map.json.
+npm run compose       desktop and tablet measure, 15 to 30 s: per page in real windows (1366x657, 1440x789, 768x1024, 1024x768,
+                      844x390): screens, sideways scroll, one-line header, section heights and where the first-screen target sits,
+                      beside the "before" in tools/compose-baseline.json. -- --pages packages (3 s), --extra, --windows 1536x730
+npm run phonelock     the phone lock, about 40 s: every page's layout at 360/390/430 compared exactly with
+                      tools/phonelock-baseline.json. Must pass after a desktop- or tablet-only change. A change meant for phones
+                      accepts the pages it lists: -- --update --pages faq,terms
 npm run fonts-android Android fallback fonts for the audit, then: npm run audit -- --fontconfig .loop/fonts/android.conf
                       (the same as FONTCONFIG_FILE=.loop/fonts/android.conf npm run audit; Linux only)
 ```
