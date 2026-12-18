@@ -1659,7 +1659,7 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
    max-widths 1/16em short of the next min-width, so at 20px text a 1,549px window fell between two of them and got
    links and phone number together, over the logo). Every "under it" rule is now the plain default and every "from
    it" rule is in this block, so there is no max-width to keep in step.
-   A seventh link (Large Events: OWNER TO CONFIRM in every page's menu) moves this one number: the measure says
+   A seventh link (Large Events: the owner has still to confirm it, see the comment in every page's menu) moves this one number: the measure says
    about 68em.
    em, not px: with bigger browser text the same window counts fewer em, so the bar falls back to the menu button.
    The links are 24px apart (--sp-5) at every width, as at 1,440px (they were 16px up to 1,339px). On the page with
