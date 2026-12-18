@@ -1,5 +1,7 @@
 # Round 7. Found and shared
 
+Take the items in the order below, one commit per item. After FIND-5, build OWNER-2's pre-filled travel-fee email on `areas.html` (`prompts/backlog/waits-on-owner.md`) in a commit of its own, kept by OWNER-2's first row.
+
 ## FIND-1. Share pictures
 *Waits on: the owner, in part (the tool, the link check, the share titles and any card with no faces can go ahead; a card that shows a recognisable child waits for the owner's yes to that card). Impact: high. Effort: medium. Status: open.*
 
@@ -90,7 +92,7 @@
 - **Change:** Ship now: on `packages.html` move the eyebrow inside the H1 as a kicker carrying the search phrase, the way the `schools.html` H1 does (`.hero__kick`), and keep today's display line. The scan does not fix the kicker's words; write it from words the site already uses. After the owner's yes to "backyard" and "birthday party": add them where they are plainly true (the packages lead or intro, `guide.html`, and one FAQ answer about lawn, deck or paving). Draft only, for the owner to choose from: two title options per package page in the pattern "<Name> <what it is>, $<price> | Brisbane Movie Nights", with the price read from `facts.json`; and one descriptor per package for title, Product name and breadcrumb. The check reads a phrase from each `pages.json` row. FIND-2's row list has no phrase field, so add one here.
 - **Number:**
   - Indexable pages whose title and H1 carry a phrase from their `pages.json` row: not checked (the `packages.html` H1 carries none and `pages.json` does not exist), to every indexable page.
-  - Pages that use the word "backyard": 0 of 21, target: set in the round's Predict step; the change names three places (the packages lead or intro, `guide.html`, one FAQ answer).
+  - Pages that use the word "backyard": 0 of 21, waits; the word needs the owner's yes, and the change then names three places (the packages lead or intro, `guide.html`, one FAQ answer).
   - Names per package across title, Product name and breadcrumb: 3, to 1, as a draft for the owner; nothing ships in the title until Search Console data exists.
   - Longest title as a Google result line: 574 px (package-cushioned-comfort), to 580 px or less at Arial 20 px, titles unique.
   - Description length: 126 to 155 characters, to 120 to 158 characters, unique.
@@ -118,7 +120,7 @@
   - Suburbs named in `testimonials.html` that are on `areas.html`: 2 of 4, to 4 of 4.
   - Published reviews shown on `areas.html`: 0, target: set in the round's Predict step; one under each region that has a review naming a suburb there, matching `testimonials.html` character for character.
   - Regions with an id that at least one page links to: 0 of 5 (all five have an id; no page links to one), to every region.
-  - Pages whose review link goes to a business.google.com address: 10 (the "Read the reviews" chip on 9, "read our Google reviews" in `faq.html`), target: set in the round's Predict step; replaced only if the signed-out test asks for a login.
+  - Pages whose review link goes to a business.google.com address: 10 (the "Read the reviews" chip on 9, "read our Google reviews" in `faq.html`), waits; replaced only if the owner's signed-out test asks for a login and the owner supplies the public link.
 - **Do not:**
   - Do not build a page per suburb.
   - Place nothing by suburb except reviews already published on `testimonials.html` with first name and suburb.
@@ -151,5 +153,5 @@
   - HAND-3's `--url` switch also reads a deployed address. The scan does not say whether the two share code: decide that before writing a second fetcher.
 - **Check:** Run `--against` on `dist/` served locally: 0 differences. Then run it on a scratch copy with four planted faults (one changed title, one dropped noindex, one second LocalBusiness node, one canonical on another host). Every fault must be reported.
 - **Ask:**
-  - Developer, or the owner: Which SEO plugin does the WordPress site use?
-  - Developer, or the owner: What is the staging address, and does the staging site sit behind a login?
+  - Owner: Which SEO plugin does the WordPress site use? (The developer can answer this too.)
+  - Owner: What is the staging address, and does the staging site sit behind a login? (The developer can answer this too.)

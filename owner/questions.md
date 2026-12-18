@@ -4,7 +4,7 @@ This sheet is written by `npm run owner`. Do not edit it by hand: answer in any 
 
 A tick box names a kind of answer. It never suggests one. Where the page has no sentence for your answer yet, we ask for a sentence or two in your own words, because only you may write it.
 
-**Open questions: 133.** Answered: 0. Answers now on the pages: 0.
+**Open questions: 135.** Answered: 0. Answers now on the pages: 0.
 
 You do not need to answer them all at once. The first ten unblock the most work.
 
@@ -736,18 +736,7 @@ Why we ask: None of the four reviews carries a date. A month and a year would go
 Where the answer goes: Testimonials, Home, Book Now, Cushioned Comfort, Luxury Big Bed, Dive-In, Luxury Picnic, Platinum.
 Id: `review-dates`. Asked by: OWNER-6.
 
-#### 72. Does the rule of showing no review count still stand?
-
-Why we ask: The site shows the 5.0 Google rating with no count, as you asked. This only checks that the rule has not changed.
-
-- ☐ Yes, show no count   ☐ No, a count may be shown
-
-Note: Already decided once: see "Already decided" at the end of this sheet. Nothing changes unless you say so.
-
-Where the answer goes: every page.
-Id: `review-count-rule`. Asked by: OWNER-6.
-
-#### 73. Which package did each family in the published reviews book?
+#### 72. Which package did each family in the published reviews book?
 
 Why we ask: No review names a package, so a review cannot be shown beside the package it is about.
 
@@ -756,7 +745,7 @@ Why we ask: No review names a package, so a review cannot be shown beside the pa
 Where the answer goes: Testimonials, Cushioned Comfort, Luxury Big Bed, Dive-In, Luxury Picnic, Platinum.
 Id: `review-packages`. Asked by: PHOTO-3.
 
-#### 74. Do you have customer photos that you have permission to show?
+#### 73. Do you have customer photos that you have permission to show?
 
 Why we ask: The testimonials page shows four reviews and no picture.
 
@@ -766,7 +755,7 @@ Why we ask: The testimonials page shows four reviews and no picture.
 Where the answer goes: Testimonials.
 Id: `customer-photos`. Asked by: PHOTO-3.
 
-#### 75. Do you approve each lead-photo change shown in the before and after strips?
+#### 74. Do you approve each lead-photo change shown in the before and after strips?
 
 Why we ask: Round 2 changes which photo leads each page. They are your photos and your brand, so each change needs your yes.
 
@@ -777,7 +766,7 @@ Note: You cannot answer this yet: the strips will be in prompts/progress.md afte
 Where the answer goes: Home, Packages, Schools, Large Events, Cushioned Comfort, Luxury Big Bed, Dive-In, Luxury Picnic, Platinum.
 Id: `photo-approve-strips`. Asked by: PHOTO-1.
 
-#### 76. Do you have a landscape (wide) photo of Cushioned Comfort?
+#### 75. Do you have a landscape (wide) photo of Cushioned Comfort?
 
 Why we ask: The wide photo slots need a wide photo of that package.
 
@@ -789,7 +778,7 @@ Note: Pass 67 recorded this only as "A landscape photo for Cushioned Comfort."; 
 Where the answer goes: Cushioned Comfort, Packages.
 Id: `photo-cushioned-landscape`. Asked by: pass 67.
 
-#### 77. Do you have a photo of the crew at a school night with the screen off or showing your logo?
+#### 76. Do you have a photo of the crew at a school night with the screen off or showing your logo?
 
 Why we ask: The schools photos on the site show a film on the screen, which had to be blurred.
 
@@ -799,7 +788,7 @@ Why we ask: The schools photos on the site show a film on the screen, which had 
 Where the answer goes: Schools.
 Id: `photo-schools-crew`. Asked by: pass 67.
 
-#### 78. Will any listed client allow its logo?
+#### 77. Will any listed client allow its logo?
 
 Why we ask: The client names are shown as words with your OK. A logo needs each client's own permission.
 
@@ -809,7 +798,7 @@ Why we ask: The client names are shown as words with your OK. A logo needs each 
 Where the answer goes: Corporate, Schools, Large Events, About.
 Id: `client-logos`. Asked by: QUOTE-4.
 
-#### 79. Do you want the Google rating shown on the schools, corporate, large-events and contact pages?
+#### 78. Do you want the Google rating shown on the schools, corporate, large-events and contact pages?
 
 Why we ask: It is shown on the party pages today. The four reviews the site quotes are all from parties at home.
 
@@ -818,7 +807,7 @@ Why we ask: It is shown on the party pages today. The four reviews the site quot
 Where the answer goes: Schools, Corporate, Large Events, Contact.
 Id: `rating-on-quote-pages`. Asked by: QUOTE-4.
 
-#### 80. Do you want to keep your YouTube title cards as the video tiles on the site? If not: for each of the 8 videos, at what time is there a frame with no close face, no film on the screen and no other brand?
+#### 79. Do you want to keep your YouTube title cards as the video tiles on the site? If not: for each of the 8 videos, at what time is there a frame with no close face, no film on the screen and no other brand?
 
 Why we ask: Fourteen video tiles on nine pages show a title card, not the night itself.
 
@@ -828,7 +817,7 @@ Why we ask: Fourteen video tiles on nine pages show a title card, not the night 
 Where the answer goes: Packages, Home, Schools, Corporate, Cushioned Comfort, Luxury Big Bed, Dive-In, Luxury Picnic, Platinum.
 Id: `video-title-cards`. Asked by: OWNER-7.
 
-#### 81. On the five package pages, may the video tile show that package's lead photo, as home does for the Platinum film?
+#### 80. On the five package pages, may the video tile show that package's lead photo, as home does for the Platinum film?
 
 Why we ask: Home's Platinum film already uses a real photo under the play button.
 
@@ -837,7 +826,7 @@ Why we ask: Home's Platinum film already uses a real photo under the play button
 Where the answer goes: Cushioned Comfort, Luxury Big Bed, Dive-In, Luxury Picnic, Platinum.
 Id: `video-tile-lead-photo`. Asked by: OWNER-7.
 
-#### 82. For each of the ten share pictures, is the photo on the contact sheet all right to use for link previews?
+#### 81. For each of the ten share pictures, is the photo on the contact sheet all right to use for link previews?
 
 Why we ask: A link preview travels further than the page: it shows in Messages, WhatsApp and Facebook.
 
@@ -848,7 +837,7 @@ Note: You cannot answer this yet: round 7 makes the contact sheet.
 Where the answer goes: every page.
 Id: `share-pictures-approve`. Asked by: FIND-1.
 
-#### 83. May prices appear inside the share pictures?
+#### 82. May prices appear inside the share pictures?
 
 Why we ask: A price in a picture stays in old messages after the price changes.
 
@@ -857,7 +846,7 @@ Why we ask: A price in a picture stays in old messages after the price changes.
 Where the answer goes: every page.
 Id: `share-prices`. Asked by: FIND-1.
 
-#### 84. What is the public link to your Google Business Profile?
+#### 83. What is the public link to your Google Business Profile?
 
 Why we ask: The page data that search engines read should point to your profile.
 
@@ -866,7 +855,7 @@ Why we ask: The page data that search engines read should point to your profile.
 Where the answer goes: every page.
 Id: `gbp-link`. Asked by: FIND-3.
 
-#### 85. What is the public link to your Google reviews?
+#### 84. What is the public link to your Google reviews?
 
 Why we ask: "Read the reviews" should open the reviews for anyone.
 
@@ -875,7 +864,7 @@ Why we ask: "Read the reviews" should open the reviews for anyone.
 Where the answer goes: Home, Packages, Book Now, Testimonials, Cushioned Comfort, Luxury Big Bed, Dive-In, Luxury Picnic, Platinum.
 Id: `reviews-link`. Asked by: FIND-5.
 
-#### 86. When you open the current "Read the reviews" link in a browser where you are signed out of Google, does it show the reviews or ask you to log in?
+#### 85. When you open the current "Read the reviews" link in a browser where you are signed out of Google, does it show the reviews or ask you to log in?
 
 Why we ask: A link that asks a visitor to log in is a dead end.
 
@@ -884,7 +873,7 @@ Why we ask: A link that asks a visitor to log in is a dead end.
 Where the answer goes: Home, Packages, Book Now, Testimonials, Cushioned Comfort, Luxury Big Bed, Dive-In, Luxury Picnic, Platinum.
 Id: `reviews-link-signed-out`. Asked by: FIND-5.
 
-#### 87. Which service areas and categories does your Google Business Profile list now?
+#### 86. Which service areas and categories does your Google Business Profile list now?
 
 Why we ask: The areas page should name the same places Google does.
 
@@ -893,7 +882,7 @@ Why we ask: The areas page should name the same places Google does.
 Where the answer goes: Areas.
 Id: `gbp-areas`. Asked by: FIND-5.
 
-#### 88. Where should the YouTube link go: the channel's main page or its videos tab?
+#### 87. Where should the YouTube link go: the channel's main page or its videos tab?
 
 Why we ask: The footer links to your channel on every page.
 
@@ -904,7 +893,7 @@ Id: `youtube-link`. Asked by: FIND-3.
 
 ### Enquiry tools
 
-#### 89. In what order do the booking steps really come in the live booking form: the date first, or the package first?
+#### 88. In what order do the booking steps really come in the live booking form: the date first, or the package first?
 
 Why we ask: Home's ticket says date, then package, then pay; Book Now asks for the package first. Both should say what the real form does.
 
@@ -916,7 +905,7 @@ Note: You may need to ask your developer.
 Where the answer goes: Home, Book Now.
 Id: `booking-step-order`. Asked by: PAY-4; 2 notes on 2 pages; pass 67.
 
-#### 90. Can you send phone screenshots or a screen recording of every step of a booking on the live site, stopping before payment?
+#### 89. Can you send phone screenshots or a screen recording of every step of a booking on the live site, stopping before payment?
 
 Why we ask: The loop cannot reach the live site, so the box the calendar sits in has not been sized to the real form.
 
@@ -926,7 +915,7 @@ Why we ask: The loop cannot reach the live site, so the box the calendar sits in
 Where the answer goes: Book Now, Home, Packages, Cushioned Comfort, Luxury Big Bed, Dive-In, Luxury Picnic, Platinum.
 Id: `booking-screenshots`. Asked by: PAY-4.
 
-#### 91. When a date is not showing in the calendar, should the page say "call us" or "choose another date"?
+#### 90. When a date is not showing in the calendar, should the page say "call us" or "choose another date"?
 
 Why we ask: A parent whose date is missing needs to be told what to do next.
 
@@ -935,7 +924,7 @@ Why we ask: A parent whose date is missing needs to be told what to do next.
 Where the answer goes: Book Now, Home, Packages, Cushioned Comfort, Luxury Big Bed, Dive-In, Luxury Picnic, Platinum.
 Id: `date-not-showing`. Asked by: PAY-4.
 
-#### 92. Can the Sophiie quote form take the kind of event (school or corporate) from the link that opens it? And may the form sit inside the page, if a test shows that its thank-you redirect still works?
+#### 91. Can the Sophiie quote form take the kind of event (school or corporate) from the link that opens it? And may the form sit inside the page, if a test shows that its thank-you redirect still works?
 
 Why we ask: The Contact page had a School / Corporate switch that changed nothing in the form, so pass 67 took it out. It can come back if the form can use the choice.
 
@@ -947,7 +936,7 @@ Note: You may need to ask whoever set up Sophiie.
 Where the answer goes: Contact, Schools, Corporate, Large Events, Home.
 Id: `sophiie-prefill`. Asked by: 1 note on 1 page; pass 67.
 
-#### 93. What is the Sophiie chat set up to ask a school or a company?
+#### 92. What is the Sophiie chat set up to ask a school or a company?
 
 Why we ask: The page should prepare a buyer for the questions the chat and the form will ask.
 
@@ -956,7 +945,7 @@ Why we ask: The page should prepare a buyer for the questions the chat and the f
 Where the answer goes: Schools, Corporate, Contact.
 Id: `sophiie-chat-asks`. Asked by: QUOTE-2.
 
-#### 94. What do you need to know to price each kind of job?
+#### 93. What do you need to know to price each kind of job?
 
 Why we ask: If the page asks for those details up front, the quote comes back sooner.
 
@@ -965,7 +954,7 @@ Why we ask: If the page asks for those details up front, the quote comes back so
 Where the answer goes: Schools, Corporate, Large Events, Contact.
 Id: `quote-needs`. Asked by: QUOTE-2.
 
-#### 95. Do you chase missing details today before you can price a job? What do you most often have to ring back to ask?
+#### 94. Do you chase missing details today before you can price a job? What do you most often have to ring back to ask?
 
 Why we ask: If the page asks for those details first, you ring back less.
 
@@ -975,7 +964,7 @@ Why we ask: If the page asks for those details first, you ring back less.
 Where the answer goes: Schools, Corporate, Large Events, Contact.
 Id: `quote-ringback`. Asked by: QUOTE-2.
 
-#### 96. The ticket's stub is the $100 deposit, and a quote has no deposit. May a ticket with no amount be used for the quote forms and on the quote-received page?
+#### 95. The ticket's stub is the $100 deposit, and a quote has no deposit. May a ticket with no amount be used for the quote forms and on the quote-received page?
 
 Why we ask: The quote forms would get the same ticket frame as the booking pages.
 
@@ -984,7 +973,7 @@ Why we ask: The quote forms would get the same ticket frame as the booking pages
 Where the answer goes: Schools, Corporate, Large Events, Contact, Quote received.
 Id: `ticket-for-quotes`. Asked by: PAY-3.
 
-#### 97. Can you send a phone screenshot of the live site with the chat bubble showing?
+#### 96. Can you send a phone screenshot of the live site with the chat bubble showing?
 
 Why we ask: The bubble loads only on the live site. We need to see whether it sits over the "Pick a date" button on a phone.
 
@@ -996,7 +985,7 @@ Id: `bubble-screenshot`. Asked by: HAND-4.
 
 ### Packages and guests
 
-#### 98. What is the most extra cushions, airbeds or air-lounges you can add, and how many people does one air-lounge seat?
+#### 97. What is the most extra cushions, airbeds or air-lounges you can add, and how many people does one air-lounge seat?
 
 Why we ask: A parent with a bigger group needs to know whether a package can stretch to fit.
 
@@ -1008,7 +997,7 @@ Why we ask: A parent with a bigger group needs to know whether a package can str
 Where the answer goes: Packages, Book Now, Cushioned Comfort, Luxury Big Bed, Dive-In, Luxury Picnic, Platinum.
 Id: `extras-max`. Asked by: PICK-1.
 
-#### 99. How many chesterfield lounges make "seating for 10", and how many does each extra one seat?
+#### 98. How many chesterfield lounges make "seating for 10", and how many does each extra one seat?
 
 Why we ask: Platinum says "seating for 10" and does not say how many lounges that is.
 
@@ -1018,7 +1007,7 @@ Why we ask: Platinum says "seating for 10" and does not say how many lounges tha
 Where the answer goes: Platinum, Packages.
 Id: `chesterfields`. Asked by: OWNER-3.
 
-#### 100. What is a sensible upper number for a party at home, and for Dive-In?
+#### 99. What is a sensible upper number for a party at home, and for Dive-In?
 
 Why we ask: No party page gives an upper number.
 
@@ -1028,7 +1017,7 @@ Why we ask: No party page gives an upper number.
 Where the answer goes: Packages, FAQ, Dive-In.
 Id: `guests-upper`. Asked by: OWNER-3.
 
-#### 101. Is one cushion one guest?
+#### 100. Is one cushion one guest?
 
 Why we ask: Extra cushions are sold one by one, and a parent counts heads.
 
@@ -1037,7 +1026,7 @@ Why we ask: Extra cushions are sold one by one, and a parent counts heads.
 Where the answer goes: Packages, Cushioned Comfort.
 Id: `cushion-per-guest`. Asked by: OWNER-3.
 
-#### 102. In what one order should the five packages appear everywhere?
+#### 101. In what one order should the five packages appear everywhere?
 
 Why we ask: They appear in three different orders across the site today.
 
@@ -1046,7 +1035,7 @@ Why we ask: They appear in three different orders across the site today.
 Where the answer goes: Home, Packages, Book Now, Cushioned Comfort, Luxury Big Bed, Dive-In, Luxury Picnic, Platinum.
 Id: `package-order`. Asked by: PICK-1.
 
-#### 103. Should the site keep one "pick me" flag or both ("Featured" on Platinum, "Most popular" on Luxury Big Bed)? If one, which package carries it? And should Platinum's button be red or navy?
+#### 102. Should the site keep one "pick me" flag or both ("Featured" on Platinum, "Most popular" on Luxury Big Bed)? If one, which package carries it? And should Platinum's button be red or navy?
 
 Why we ask: The site has two flags today: Featured on Platinum and Most popular on Luxury Big Bed.
 
@@ -1057,7 +1046,7 @@ Why we ask: The site has two flags today: Featured on Platinum and Most popular 
 Where the answer goes: Home, Packages, Book Now.
 Id: `featured-flag`. Asked by: PICK-1; 2 notes on 2 pages; pass 67.
 
-#### 104. Which seating is offered to schools? The live page says "seating options available".
+#### 103. Which seating is offered to schools? The live page says "seating options available".
 
 Why we ask: A school wants to know whether families bring their own rugs and chairs.
 
@@ -1066,7 +1055,7 @@ Why we ask: A school wants to know whether families bring their own rugs and cha
 Where the answer goes: Schools.
 Id: `school-seating`. Asked by: 1 note on 1 page.
 
-#### 105. May "Delivery, set-up and pack-down" be said once above the packages grid instead of on every card?
+#### 104. May "Delivery, set-up and pack-down" be said once above the packages grid instead of on every card?
 
 Why we ask: The packages page says it nine times.
 
@@ -1077,7 +1066,7 @@ Id: `delivery-line-once`. Asked by: pass 67.
 
 ### Travel and areas
 
-#### 106. How is travel beyond the 20-minute drive priced: what are the amounts or bands?
+#### 105. How is travel beyond the 20-minute drive priced: what are the amounts or bands?
 
 Why we ask: Sixteen statements on twelve pages say a travel fee shows before paying. No page gives an amount.
 
@@ -1086,7 +1075,7 @@ Why we ask: Sixteen statements on twelve pages say a travel fee shows before pay
 Where the answer goes: Areas, FAQ, Terms, Home.
 Id: `travel-pricing`. Asked by: OWNER-2; 1 note on 1 page.
 
-#### 107. Which of the 47 listed suburbs are inside the 20-minute drive? Or what rule do you use: measured from where, and at what time of day?
+#### 106. Which of the 47 listed suburbs are inside the 20-minute drive? Or what rule do you use: measured from where, and at what time of day?
 
 Why we ask: A parent in a listed suburb cannot tell whether a fee applies to them.
 
@@ -1096,7 +1085,7 @@ Why we ask: A parent in a listed suburb cannot tell whether a fee applies to the
 Where the answer goes: Areas.
 Id: `travel-boundary`. Asked by: OWNER-2.
 
-#### 108. What is the furthest a party at home can be booked?
+#### 107. What is the furthest a party at home can be booked?
 
 Why we ask: A parent outside Brisbane should learn that before choosing a package.
 
@@ -1105,7 +1094,7 @@ Why we ask: A parent outside Brisbane should learn that before choosing a packag
 Where the answer goes: Areas, FAQ.
 Id: `travel-furthest`. Asked by: OWNER-2.
 
-#### 109. Does "on request" still apply to Ipswich, the Gold Coast and the Sunshine Coast? Can they book a party online, or must they ask first?
+#### 108. Does "on request" still apply to Ipswich, the Gold Coast and the Sunshine Coast? Can they book a party online, or must they ask first?
 
 Why we ask: The About and Contact pages still ask whether the line applies; a note on the FAQ says you confirmed it on 4 Oct 2026.
 
@@ -1115,7 +1104,7 @@ Why we ask: The About and Contact pages still ask whether the line applies; a no
 Where the answer goes: About, Contact, FAQ, Areas.
 Id: `outer-regions`. Asked by: OWNER-2; 2 notes on 2 pages.
 
-#### 110. How does the travel fee reach the customer today: inside the booking form, or added afterwards?
+#### 109. How does the travel fee reach the customer today: inside the booking form, or added afterwards?
 
 Why we ask: The pages promise the fee is seen before the deposit is paid.
 
@@ -1126,7 +1115,7 @@ Id: `travel-fee-how`. Asked by: OWNER-2.
 
 ### The website and going live
 
-#### 111. Should Large Events be in the desktop menu, yes or no?
+#### 110. Should Large Events be in the desktop menu, yes or no?
 
 Why we ask: It is in the phone menu on every page. On a laptop a council or festival organiser has no menu link to it.
 
@@ -1135,7 +1124,7 @@ Why we ask: It is in the phone menu on every page. On a laptop a council or fest
 Where the answer goes: every page.
 Id: `menu-large-events`. Asked by: DESK-3; 21 notes on 21 pages; pass 67.
 
-#### 112. On the home page the third choice says "Office"; the menu says "Corporate Events" and Contact says "A workplace or event". Should it read "Workplace" (the headline word would change with it)? And do large or community events belong in that choice?
+#### 111. On the home page the third choice says "Office"; the menu says "Corporate Events" and Contact says "A workplace or event". Should it read "Workplace" (the headline word would change with it)? And do large or community events belong in that choice?
 
 Why we ask: One name for one thing helps a visitor find their lane.
 
@@ -1145,7 +1134,7 @@ Why we ask: One name for one thing helps a visitor find their lane.
 Where the answer goes: Home.
 Id: `office-or-workplace`. Asked by: 1 note on 1 page; pass 67.
 
-#### 113. May the fundraiser handbook (money, calculator, attendance tips, timeline, planner) move to its own page, "Plan your fundraiser night"? If yes, where does that page sit in the menu?
+#### 112. May the fundraiser handbook (money, calculator, attendance tips, timeline, planner) move to its own page, "Plan your fundraiser night"? If yes, where does that page sit in the menu?
 
 Why we ask: The schools page is about 23 phone screens long and the button that asks for a quote is about 19 screens down. No new page is built without your yes.
 
@@ -1155,7 +1144,7 @@ Why we ask: The schools page is about 23 phone screens long and the button that 
 Where the answer goes: Schools.
 Id: `fundraiser-page`. Asked by: QUOTE-1.
 
-#### 114. Are you happy for the order of the sections on the schools page to change?
+#### 113. Are you happy for the order of the sections on the schools page to change?
 
 Why we ask: Round 6 reorders the page for a reader with ten minutes.
 
@@ -1166,7 +1155,7 @@ Note: Pass 67 recorded this only as "The order of the sections on the schools pa
 Where the answer goes: Schools.
 Id: `schools-section-order`. Asked by: pass 67.
 
-#### 115. Should the site keep switching to a dark theme by itself on phones set to dark mode?
+#### 114. Should the site keep switching to a dark theme by itself on phones set to dark mode?
 
 Why we ask: The prototype does this today. Whether the WordPress build should is your call.
 
@@ -1175,7 +1164,7 @@ Why we ask: The prototype does this today. Whether the WordPress build should is
 Where the answer goes: every page.
 Id: `dark-theme`. Asked by: PAY-4.
 
-#### 116. While the brand fonts load, the page shows a stand-in font for a moment and then swaps. The other choice is to keep the stand-in for that visit when the brand font is slow. Which do you want?
+#### 115. While the brand fonts load, the page shows a stand-in font for a moment and then swaps. The other choice is to keep the stand-in for that visit when the brand font is slow. Which do you want?
 
 Why we ask: It is a design call pass 67 left to you.
 
@@ -1184,7 +1173,7 @@ Why we ask: It is a design call pass 67 left to you.
 Where the answer goes: every page.
 Id: `font-display`. Asked by: pass 67.
 
-#### 117. Should the smaller built copy of the site (the dist folder) be the one that is served? It strips the notes that mark your open questions.
+#### 116. Should the smaller built copy of the site (the dist folder) be the one that is served? It strips the notes that mark your open questions.
 
 Why we ask: The built copy is smaller. The notes then live only in this sheet.
 
@@ -1193,7 +1182,7 @@ Why we ask: The built copy is smaller. The notes then live only in this sheet.
 Where the answer goes: every page.
 Id: `serve-dist`. Asked by: pass 67.
 
-#### 118. Where will the built files (the dist folder) be hosted, and under which domain?
+#### 117. Where will the built files (the dist folder) be hosted, and under which domain?
 
 Why we ask: Page addresses, the sitemap and link previews all depend on it.
 
@@ -1202,7 +1191,7 @@ Why we ask: Page addresses, the sitemap and link previews all depend on it.
 Where the answer goes: every page.
 Id: `hosting`. Asked by: FIND-2.
 
-#### 119. Can you send the live site's page list with its addresses (a WordPress Pages export or the sitemap XML)?
+#### 118. Can you send the live site's page list with its addresses (a WordPress Pages export or the sitemap XML)?
 
 Why we ask: Nobody has checked that the addresses the new pages use match the live ones.
 
@@ -1212,7 +1201,7 @@ Why we ask: Nobody has checked that the addresses the new pages use match the li
 Where the answer goes: every page.
 Id: `live-page-list`. Asked by: FIND-2.
 
-#### 120. Do any pages from the old Wix site still get visits? If so, what were their addresses?
+#### 119. Do any pages from the old Wix site still get visits? If so, what were their addresses?
 
 Why we ask: An old address with no redirect loses the visitor.
 
@@ -1222,7 +1211,7 @@ Why we ask: An old address with no redirect loses the visitor.
 Where the answer goes: no page: it helps us build and measure.
 Id: `old-wix-addresses`. Asked by: FIND-2.
 
-#### 121. Can you export from Search Console the pages, the queries for each page and the top linked pages for the last 16 months?
+#### 120. Can you export from Search Console the pages, the queries for each page and the top linked pages for the last 16 months?
 
 Why we ask: Page titles stay drafts until we know what people search for.
 
@@ -1232,7 +1221,7 @@ Why we ask: Page titles stay drafts until we know what people search for.
 Where the answer goes: no page: it helps us build and measure.
 Id: `search-console`. Asked by: FIND-2.
 
-#### 122. Are "backyard" and "birthday party" words the business is happy to use?
+#### 121. Are "backyard" and "birthday party" words the business is happy to use?
 
 Why we ask: They are words parents may search for; they are not in the page titles or main headings today.
 
@@ -1242,7 +1231,7 @@ Why we ask: They are words parents may search for; they are not in the page titl
 Where the answer goes: Home, Packages, Cushioned Comfort, Luxury Big Bed, Dive-In, Luxury Picnic, Platinum.
 Id: `search-words`. Asked by: FIND-4.
 
-#### 123. Do the ten share images the pages name (for example assets/social/share-dive-in.jpg) already exist on the live server?
+#### 122. Do the ten share images the pages name (for example assets/social/share-dive-in.jpg) already exist on the live server?
 
 Why we ask: None exists in this copy of the site, so link previews show no picture.
 
@@ -1251,7 +1240,7 @@ Why we ask: None exists in this copy of the site, so link previews show no pictu
 Where the answer goes: every page.
 Id: `share-images-exist`. Asked by: FIND-1.
 
-#### 124. Can you and the developer set aside thirty minutes to choose how the site will be built in WordPress?
+#### 123. Can you and the developer set aside thirty minutes to choose how the site will be built in WordPress?
 
 Why we ask: The choice decides what the developer is handed.
 
@@ -1260,7 +1249,7 @@ Why we ask: The choice decides what the developer is handed.
 Where the answer goes: no page: it helps us build and measure.
 Id: `build-route-meeting`. Asked by: HAND-1.
 
-#### 125. Who manages the analytics account?
+#### 124. Who manages the analytics account?
 
 Why we ask: Several questions on this sheet can only be answered from it.
 
@@ -1269,7 +1258,7 @@ Why we ask: Several questions on this sheet can only be answered from it.
 Where the answer goes: no page: it helps us build and measure.
 Id: `analytics-owner`. Asked by: HAND-2.
 
-#### 126. Do you want a consent banner on the site?
+#### 125. Do you want a consent banner on the site?
 
 Why we ask: It decides how visits may be counted.
 
@@ -1278,7 +1267,7 @@ Why we ask: It decides how visits may be counted.
 Where the answer goes: every page.
 Id: `consent-banner`. Asked by: HAND-2.
 
-#### 127. Can you share the live site's analytics: what share of visits comes from screens 700 to 1,099px wide?
+#### 126. Can you share the live site's analytics: what share of visits comes from screens 700 to 1,099px wide?
 
 Why we ask: It decides how much work a tablet layout deserves.
 
@@ -1288,7 +1277,7 @@ Why we ask: It decides how much work a tablet layout deserves.
 Where the answer goes: no page: it helps us build and measure.
 Id: `analytics-tablet-share`. Asked by: DESK-4.
 
-#### 128. Do you have analytics that show video plays per page view?
+#### 127. Do you have analytics that show video plays per page view?
 
 Why we ask: It would show whether the video tiles are worth the space they take.
 
@@ -1298,7 +1287,30 @@ Why we ask: It would show whether the video tiles are worth the space they take.
 Where the answer goes: no page: it helps us build and measure.
 Id: `analytics-video`. Asked by: OWNER-7.
 
-#### 129. May the loop's network be allowed to reach the staging site?
+#### 128. Which SEO plugin does the WordPress site use?
+
+Why we ask: On the WordPress site an SEO plugin writes each page's title, description and sharing tags from its own fields. Nothing yet tells the developer which value goes where, and we need the plugin's name to say so.
+
+- *Please send the plugin's name.*
+
+Note: You may need to ask your developer.
+
+Where the answer goes: no page: it helps us build and measure.
+Id: `seo-plugin`. Asked by: FIND-6.
+
+#### 129. What is the staging address, and does the staging site sit behind a login?
+
+Why we ask: Every check the loop has measures a folder on its own machine. To check the WordPress build against the prototype it needs the address of the staging site.
+
+- The address: *Please send the staging address.*
+- Is it behind a login? ☐ Yes   ☐ No
+
+Note: You may need to ask your developer. Please do not send a password: only say whether there is a login.
+
+Where the answer goes: no page: it helps us build and measure.
+Id: `staging-address`. Asked by: FIND-6.
+
+#### 130. May the loop's network be allowed to reach the staging site?
 
 Why we ask: The loop could then check the WordPress build against the prototype.
 
@@ -1307,7 +1319,7 @@ Why we ask: The loop could then check the WordPress build against the prototype.
 Where the answer goes: no page: it helps us build and measure.
 Id: `allow-staging`. Asked by: HAND-3.
 
-#### 130. Which phones can you, or someone you know, test on?
+#### 131. Which phones can you, or someone you know, test on?
 
 Why we ask: Some things can only be seen on a real iPhone and a real Android phone.
 
@@ -1316,7 +1328,7 @@ Why we ask: Some things can only be seen on a real iPhone and a real Android pho
 Where the answer goes: no page: it helps us build and measure.
 Id: `test-phones`. Asked by: HAND-4.
 
-#### 131. Is it all right to put the prototype on a private preview address for that test?
+#### 132. Is it all right to put the prototype on a private preview address for that test?
 
 Why we ask: A phone needs an address to open.
 
@@ -1325,7 +1337,18 @@ Why we ask: A phone needs an address to open.
 Where the answer goes: no page: it helps us build and measure.
 Id: `private-preview`. Asked by: HAND-4.
 
-#### 132. Which outcome matters most to you this quarter: deposits, school quotes, corporate quotes or calls?
+#### 133. What is the oldest iPhone software version the site must work on?
+
+Why we ask: Every screenshot and score so far came from Chrome made to look like a phone, not from iPhone Safari. The site uses some newer browser features, and the version tells us which of them need a fallback.
+
+- *A figure (the iOS version):* ______
+
+Note: You may need to ask your developer.
+
+Where the answer goes: no page: it helps us build and measure.
+Id: `oldest-iphone`. Asked by: HAND-4.
+
+#### 134. Which outcome matters most to you this quarter: deposits, school quotes, corporate quotes or calls?
 
 Why we ask: The loop will weigh its choices towards it.
 
@@ -1334,7 +1357,7 @@ Why we ask: The loop will weigh its choices towards it.
 Where the answer goes: no page: it helps us build and measure.
 Id: `goal-this-quarter`. Asked by: FOUND-3.
 
-#### 133. Roughly how many of each do you get in a month now: deposits, school quotes, corporate quotes and calls?
+#### 135. Roughly how many of each do you get in a month now: deposits, school quotes, corporate quotes and calls?
 
 Why we ask: It is the only starting point there is for judging the new site after launch. It will be recorded as your estimate, with the date.
 
@@ -1367,5 +1390,5 @@ These are settled. Tell us only if one has changed.
 - 81 `OWNER TO CONFIRM` notes in 21 files of `site/` (43 distinct texts).
 - 4 "To be completed" boxes on the Terms page.
 - 9 notes that ask you without the marker.
-- 122 questions the pass 68 backlog holds for you, and 16 that pass 67 left.
-- Together they come to 133 distinct questions: each note and each backlog line belongs to exactly one.
+- 124 questions the pass 68 backlog holds for you, and 16 that pass 67 left.
+- Together they come to 135 distinct questions: each note and each backlog line belongs to exactly one.

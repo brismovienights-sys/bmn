@@ -3034,7 +3034,7 @@
     "boxes": [],
     "asks": [],
     "ledger": [
-     "OSHC day labels at desktop."
+     "On a laptop two of the OSHC day plan's five time labels ('Before drop-off', 'Middle of the day') break over two lines in a 104 px column: leave or change? (Pass 67 recorded only 'OSHC day labels at desktop.')"
     ]
    }
   },
@@ -3078,39 +3078,6 @@
       "file": "waits-on-owner.md",
       "item": "OWNER-6",
       "text": "Do you know the dates of the four existing reviews?"
-     }
-    ],
-    "ledger": []
-   }
-  },
-  {
-   "id": "review-count-rule",
-   "tier": "rest",
-   "topic": "proof assets",
-   "question": "Does the rule of showing no review count still stand?",
-   "why": "The site shows the 5.0 Google rating with no count, as you asked. This only checks that the rule has not changed.",
-   "answer": [
-    {
-     "label": "",
-     "form": "ticks",
-     "boxes": [
-      "Yes, show no count",
-      "No, a count may be shown"
-     ]
-    }
-   ],
-   "pages": [
-    "every page"
-   ],
-   "note": "Already decided once: see \"Already decided\" at the end of this sheet. Nothing changes unless you say so.",
-   "covers": {
-    "markers": [],
-    "boxes": [],
-    "asks": [
-     {
-      "file": "waits-on-owner.md",
-      "item": "OWNER-6",
-      "text": "Does the rule of showing no review count still stand?"
      }
     ],
     "ledger": []
@@ -4781,7 +4748,7 @@
     "boxes": [],
     "asks": [],
     "ledger": [
-     "The order of the sections on the schools page."
+     "May the order of the sections on the schools page change? (Pass 67 recorded only 'The order of the sections on the schools page.')"
     ]
    }
   },
@@ -5261,6 +5228,70 @@
    }
   },
   {
+   "id": "seo-plugin",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "Which SEO plugin does the WordPress site use?",
+   "why": "On the WordPress site an SEO plugin writes each page's title, description and sharing tags from its own fields. Nothing yet tells the developer which value goes where, and we need the plugin's name to say so.",
+   "answer": [
+    {
+     "label": "",
+     "form": "send",
+     "what": "the plugin's name"
+    }
+   ],
+   "pages": [],
+   "note": "You may need to ask your developer.",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-7-found-and-shared.md",
+      "item": "FIND-6",
+      "text": "Which SEO plugin does the WordPress site use? (The developer can answer this too.)"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "staging-address",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "What is the staging address, and does the staging site sit behind a login?",
+   "why": "Every check the loop has measures a folder on its own machine. To check the WordPress build against the prototype it needs the address of the staging site.",
+   "answer": [
+    {
+     "label": "The address:",
+     "form": "send",
+     "what": "the staging address"
+    },
+    {
+     "label": "Is it behind a login?",
+     "form": "ticks",
+     "boxes": [
+      "Yes",
+      "No"
+     ]
+    }
+   ],
+   "pages": [],
+   "note": "You may need to ask your developer. Please do not send a password: only say whether there is a login.",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-7-found-and-shared.md",
+      "item": "FIND-6",
+      "text": "What is the staging address, and does the staging site sit behind a login? (The developer can answer this too.)"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
    "id": "allow-staging",
    "tier": "rest",
    "topic": "the website and going live",
@@ -5345,6 +5376,34 @@
       "file": "round-9-hand-off.md",
       "item": "HAND-4",
       "text": "Is it all right to put the prototype on a private preview address for that test?"
+     }
+    ],
+    "ledger": []
+   }
+  },
+  {
+   "id": "oldest-iphone",
+   "tier": "rest",
+   "topic": "the website and going live",
+   "question": "What is the oldest iPhone software version the site must work on?",
+   "why": "Every screenshot and score so far came from Chrome made to look like a phone, not from iPhone Safari. The site uses some newer browser features, and the version tells us which of them need a fallback.",
+   "answer": [
+    {
+     "label": "",
+     "form": "figure",
+     "what": "the iOS version"
+    }
+   ],
+   "pages": [],
+   "note": "You may need to ask your developer.",
+   "covers": {
+    "markers": [],
+    "boxes": [],
+    "asks": [
+     {
+      "file": "round-9-hand-off.md",
+      "item": "HAND-4",
+      "text": "What is the oldest iPhone software version the site must work on? (The developer can answer this too.)"
      }
     ],
     "ledger": []

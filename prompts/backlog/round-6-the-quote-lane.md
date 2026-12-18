@@ -2,11 +2,11 @@
 
 **Order of work.** Each step is one commit.
 
-- 6a. The round's tools, before any edit to `site/`: the journey probe reports the screen at which each of QUOTE-1's six questions is first answered on the quote pages; the questions row gains the quote pages; `tools/reviews.json` and its check (QUOTE-4, FOUND-3).
+- 6a. The round's tools, before any edit to `site/`: the journey probe reports the screen at which each of QUOTE-1's six questions is first answered on the quote pages, and which of the six have a link in or directly under the hero that lands on the answer's heading; the questions row gains the quote pages; `tools/reviews.json` and its check (QUOTE-4, FOUND-3).
 - 6b. PAY-3 parts 2 and 3: the six quote mounts share `.bmn-booking`, so home's two `.quote-panel` copies go (`prompts/backlog/round-1-the-pay-moment.md`). It comes before QUOTE-2, which edits the same boxes.
 - 6c. QUOTE-1.
 - 6d. QUOTE-2.
-- 6e. QUOTE-3.
+- 6e. QUOTE-3, then OWNER-4's break-even line (`prompts/backlog/waits-on-owner.md`), in a commit of its own, kept by OWNER-4's first row.
 - 6f. QUOTE-4.
 
 After this round, run the second of the two blind checks in section 3 of the loop prompt, before round 7 starts.
@@ -14,13 +14,14 @@ After this round, run the second of the two blind checks in section 3 of the loo
 ## QUOTE-1. A schools page for a reader with ten minutes
 *Waits on: the owner, in part (stage 1 needs nothing; stage 2 waits on one decision). Explore: yes. Impact: high. Effort: medium. Status: open.*
 
-- **Today:** `schools.html` is the longest page: 23.1 phone screens (19,505 px at 390 x 844) and 18 sections for four audiences. The four "ways" cards are not links (`.who article`); rewards and incursions have no section. A buyer's answers are spread out: what we bring at screen 5.6, lead time 10.9, paperwork 16.1, form button 19.0. At 390 x 664 the OSHC fork card starts 61 px below the first screen.
+- **Today:** `schools.html` is the longest page: 23.1 phone screens (19,505 px at 390 x 844) and 18 sections for four audiences. The four "ways" cards are not links (`.who article`); rewards and incursions have no section. A buyer's answers are spread out: what we bring at screen 5.6, lead time 10.9, paperwork 16.1, form button 19.0. The hero links only to the quote box, the committee summary and the two lanes, so five of the buyer's six answers are reached by scrolling alone. At 390 x 664 the OSHC fork card starts 61 px below the first screen.
 - **Change:** Stage 1, no owner input. (a) A section menu: the buyer's six questions (You get, You provide, Cost, How far ahead, Paperwork, Next step) plus the two lanes (fundraiser, OSHC). Phones: one "On this page" fold under the hero. Desktop: the row DESK-5 builds, with scroll padding raised to match where it sticks. (b) Make the four "ways" cards links, and add one short "During the school day" section for rewards and incursions from wording already on the site (the schools FAQ's "Can it be indoors?" and "start before dark"; home's End of term and Incursion lines). (c) Bring the OSHC fork card onto the first screen at 390 x 664 (fork cards side by side, or above the lead). Stage 2, one owner decision: may the fundraiser handbook move to its own page, "Plan your fundraiser night"?
 - **Number:**
-  - Screen at which the form button sits (390 px): 19.0 (`[data-sophiie-form]` top at 16,044 px), target: set in the round's Predict step.
-  - Screen at which "what we bring" is first answered (390 px): 5.6 (`#included` starts at 4,712 px), target: set in the round's Predict step; the journey probe reports before and after.
-  - Screen at which lead time is first answered (390 px): 10.9 (`#timing` starts at 9,165 px), target: set in the round's Predict step.
-  - Screen at which paperwork is first answered (390 px): 16.1 (the section holding `#verify-title` starts at 13,550 px), target: set in the round's Predict step.
+  - Buyer's six questions (You get, You provide, Cost, How far ahead, Paperwork, Next step) with a link in or directly under the hero that lands on the answer's heading inside the scroll padding, at 390 px: 1 of 6 (Next step: the hero's "Get a school quote" goes to `#quote`; the hero's other three links go to `#committee`, `#fundraiser` and `#oshc`), to 6 of 6. Step 6a measures it before the first edit.
+  - Screen at which the form button sits (390 px): 19.0 (`[data-sophiie-form]` top at 16,044 px). Reported in stage 1, not targeted: a menu, four links and one new section do not move it. Only a new section order or the stage 2 split does, and both wait on the owner (the order of the schools sections is a question on the owner's sheet).
+  - Screen at which "what we bring" is first answered (390 px): 5.6 (`#included` starts at 4,712 px). Reported in stage 1, not targeted, for the same reason; the journey probe reports before and after.
+  - Screen at which lead time is first answered (390 px): 10.9 (`#timing` starts at 9,165 px). Reported in stage 1, not targeted, for the same reason.
+  - Screen at which paperwork is first answered (390 px): 16.1 (the section holding `#verify-title` starts at 13,550 px). Reported in stage 1, not targeted, for the same reason.
   - "Ways" cards that are valid links: 0 of 4, to 4 of 4.
   - OSHC fork card at 390 x 664: starts 61 px below the first screen (at 390 x 844 it ends 17 px below), to its bottom is within 664 px.
   - `schools.html` height at 390 px: 23.1 screens (19,505 px), to does not grow in stage 1; measured, not promised, after a split.
@@ -39,7 +40,7 @@ After this round, run the second of the two blind checks in section 3 of the loo
   - One row, not two. The quotes lens put the desktop strip "from about 64em"; DESK-5's 62.5em edge, its limit of eight links and its rule on when the row sticks apply.
   - A new page waits for the owner's yes. Do not build it. Write a half-page outline in `prompts/progress.md` (the sections, and the page each sentence would come from) and put the yes-or-no question on the owner's sheet (loop prompt, section 6).
   - The check needs the journey probe to cover the quote lane. Step 6a builds that before the first edit.
-- **Check:** A journey probe at 390 and 1440 reports the screen at which each of the six questions is first answered, before and after. The link gate passes four of four cards. Check, audit, axe, stickybar and the large-text sweep stay clean. The 1440 sheets are reviewed frame by frame.
+- **Check:** A journey probe at 390 and 1440 reports the screen at which each of the six questions is first answered, and whether a link in or directly under the hero lands on its heading, before and after. The link gate passes four of four cards. Check, audit, axe, stickybar and the large-text sweep stay clean. The 1440 sheets are reviewed frame by frame.
 - **Ask:**
   - Owner: May the fundraiser handbook (money, calculator, attendance tips, timeline, planner) move to its own page, "Plan your fundraiser night"?
   - Owner: If yes, where does that page sit in the menu?
@@ -116,7 +117,7 @@ After this round, run the second of the two blind checks in section 3 of the loo
   - Case card: none, to the school's name, the term and year, which screen, what the P&C ran and one or two sentences in the organiser's own words, with a permission note in a comment, once a school agrees.
   - Corporate hero image: `uni-courtyard.jpg` at the scan (PHOTO-1 settled the Large Events and Corporate heroes in round 2: read the ledger for what shipped), to a photo of a workplace night, once one arrives.
   - Cards under the Schools & OSHC filter on `testimonials.html`: 0 (`#tm-empty`, "Nothing published here yet", is what that filter would show), to at least 1, once a review arrives.
-  - Cards under the Corporate filter on `testimonials.html`: 0, target: set in the round's Predict step.
+  - Cards under the Corporate filter on `testimonials.html`: 0, waits; a card appears only when the owner supplies a workplace review (OWNER-6).
   - Image weight per page and Lighthouse LCP: today's values, to unchanged.
 - **Do not:**
   - No new reviews, no review count (the owner's rule, in the comment under `#where-can-i-read-reviews` in `faq.html`) and no new wording. One chip per ask, with the same markup and link as on the other pages.

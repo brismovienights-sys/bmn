@@ -22,7 +22,7 @@ Built here from other files: PAY-4 parts 3, 5 and 6 are built in this round, bes
 - **Number:**
   - Cold-read test, set questions answered from `handoff/` and `dist/` alone: not run (no pack exists), to 18 of 20.
   - Build route on record: none, to one: route A, route B or a named hybrid.
-  - Open questions the developer and owner can read in one place: 81 notes in the HTML source, 41 distinct, to one merged list of 41, split into owner and developer.
+  - Open questions the developer and owner can read in one place: 81 notes in the HTML source (43 distinct texts), to one merged list, the owner sheet's open questions from `npm run owner` (133 at round 0), split into owner and developer.
   - Hooks the tools rely on, named as a contract: 0 of about a dozen (`.bmn-stickybar`, `#book`, `#quote`, `[data-stickybar-hide]`, `.bmn-nav__toggle`, `#mobile-menu`, `.bmn-slot`, `.bmn-booking`, `.bmn-btn`), to all named in the pack.
   - Mount points recorded: nowhere (8 Amelia slots, 6 quote-form links on 5 pages, `#sophiie-call` on 2 pages, the loader on 21), to all listed in the pack.
   - Header main-button variants recorded in the template map: 4, unrecorded ("Pick a date"; "Get a school quote" on schools; "Get a quote" on corporate and large-events; "Call us" on the two thank-you pages), with a footer that differs only by aria-current, to all 4, plus the one footer.
@@ -41,7 +41,7 @@ Built here from other files: PAY-4 parts 3, 5 and 6 are built in this round, bes
 - **Check:** The cold-read test has three steps.
   1. Before any part of the pack is built (step 9a), an agent that has not seen the plan for the pack writes 20 set questions: what a developer must know to rebuild the site. Each question comes with its answer and the file in `site/` that proves it. Give that agent `site/`, `AGENTS.md` and the three examples that follow. Do not give it this item's Change or the loop prompt. The examples: which file is the Dive-In phone hero, and how does it load; what does Escape do with the menu open; which button does the schools header show. Commit the questions and answers in `tools/handoff-questions.json`. Do not change them afterwards.
   2. After the pack is built, a fresh agent gets only `handoff/`, `dist/` and the 20 questions, without the answers. It answers them. The pass mark is 18 of 20 (loop prompt, section 5).
-  3. The same agent rebuilds one section from the pack. Run vdiff on the rebuilt section against the original and report the share of pixels that changed. This step has no pass mark.
+  3. The same agent rebuilds one section from the pack. Run vdiff on the rebuilt section against the original and report the share of pixels that changed. This step has no pass mark: no share was measured before the pack existed, and a mark set afterwards proves nothing. The 18 of 20 is what keeps the item; read the diff sheet by eye and say in `prompts/progress.md` what differed.
 
   If the loop has no subagents, say in `prompts/progress.md` that one agent wrote the questions and the pack.
 - **Ask:**
@@ -109,9 +109,10 @@ Built here from other files: PAY-4 parts 3, 5 and 6 are built in this round, bes
 - **Today:** Every screenshot and score came from Chromium in phone emulation; `/opt/pw-browsers` holds nothing else. The loop has never run WebKit, iPhone Safari's engine. The Sophiie chat bubble loads as an overlay on all 21 pages, but only on the live domain (`bmn-sophiie-js`), so no screenshot shows it. The sticky bar's "Pick a date" button sits at x 214-344, y 578-632 on a 360x640 screen, where chat launchers usually sit.
 - **Change:** 1. Chat bubble: build the bubble stand-in, a plain circle sized from one phone screenshot of the live site (the owner's, or the loop's own if round 0 found the live host open); add the bubble stand-in to the sticky-bar probe and shots. Measure how much of the bar's button and each first-screen button it covers at 360x640 and 390x664. Write the rule into the design system: lift the bubble by `--stickybar-h`, move it, or hide it while the bar shows. 2. Feature census, no install: a script lists each CSS and script feature the site uses with the oldest Safari that supports it. A layout-carrying feature above the chosen floor gets a fallback or written acceptance. 3. Try installing Playwright's WebKit; add an engine flag to check, audit, shots and the sticky-bar probe. 4. A 15-minute real-phone script of 12 yes-or-no steps: one iPhone in Safari, one Android phone, a private noindex preview of `dist/`, a recording sent back.
 - **Number:**
-  - WebKit at 390, audit errors and sticky-bar probe on 21 pages: never run (only Chromium is installed), to 0 errors and a passing probe.
+  - Census, the CSS and script features the site uses, each listed with the oldest Safari that supports it: none listed (the scan counted :has() 119 uses, color-mix() 8, container queries 4, text-wrap 21, plus dvh and inert), to every one listed. It is the first row because it is the one row the loop can move without a download or a person.
+  - Census features above the support floor with no fallback or sign-off: not counted, to 0, once the owner or the developer names the floor (the last Ask line). Until then it reads "waits".
+  - WebKit at 390, audit errors and sticky-bar probe on 21 pages: never run (only Chromium is installed), to 0 errors and a passing probe. It reads "waits" if the download is blocked.
   - Pixels of the bar's button, and of any first-screen button, covered by the bubble stand-in at 360x640 and 390x664: unknown, because no screenshot shows the bubble (button at x 214-344, y 578-632 at 360x640; x 244-374, y 602-656 at 390x664), to 0px.
-  - Census features above the support floor with no fallback or sign-off: not counted (:has() 119 uses, color-mix() 8, container queries 4, text-wrap 21, plus dvh and inert), to 0.
   - Frames that differ between WebKit and Chromium at 390: never compared, to every one explained or fixed.
   - Real-phone script steps that pass: not run, to 12 of 12 on both phones.
 - **Do not:**
@@ -128,4 +129,4 @@ Built here from other files: PAY-4 parts 3, 5 and 6 are built in this round, bes
   - Owner: Can you send a phone screenshot of the live site with the chat bubble showing?
   - Owner: Which phones can you, or someone you know, test on?
   - Owner: Is it all right to put the prototype on a private preview address for that test?
-  - Owner or developer: What is the oldest iPhone software version the site must work on?
+  - Owner: What is the oldest iPhone software version the site must work on? (The developer can answer this too.)

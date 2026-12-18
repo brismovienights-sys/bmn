@@ -8,6 +8,7 @@
 - 3d. PAY-4 part 4: the package rule (`prompts/backlog/round-1-the-pay-moment.md`). The phone bar stays as the ledger's `stickybar-offer` decision has it.
 - 3e. DESK-1's two tools, `npm run compose` and the phone lock (`prompts/backlog/round-5-desktop-and-tablet.md`). They change no page.
 - 3f. PICK-3.
+- 3g. OWNER-3's two markers (`prompts/backlog/waits-on-owner.md`): one beside the included list on `packages.html`, one on the Luxury Big Bed question "How many airbeds come with it?". Comments only, no visible word. They are kept by OWNER-3's marker row (loop prompt, section 4, step 6).
 
 After this round, run the first of the two blind checks in section 3 of the loop prompt, before round 4 starts.
 

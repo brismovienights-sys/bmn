@@ -19,7 +19,7 @@ Read this file at the start of every round. The part of an item that needs no an
   - Owner: Is there a wind limit for the 6 m and 10 m inflatable screens, and who decides?
   - Owner: What happens if Brisbane Movie Nights has to cancel?
 - **Today:** No page says what happens if it rains: none of the 21 pages or 36 FAQ questions shows rain, weather, storm or postpone. At 390px the FAQ search gives "0 of 36 questions match" for rain, weather, storm, wind and wet. The one hit is a plain comment (`terms.html#cancellation`) on the live T&Cs' postponement-credit clause, "owner to decide". The build strips it, so the question never reached the owner.
-- **Change:** The loop writes no weather policy. Step 1: put the weather questions at the top of the owner's sheet, starting from the live T&Cs postponement-credit clause, with the four open boxes on `terms.html`. Step 2: add an `OWNER TO CONFIRM` in the "Booking and payment" group of `faq.html`, turn the `terms.html#cancellation` comment into one, and put one at each other spot the answer will go. Add a "weather" entry to `tools/policies.json` with empty text and the list of those spots. Step 3, only when the owner answers: copy the wording from `owner/answers.json` into that entry. Show it in full in three places: a new FAQ question "What if it rains or storms?" with its JSON-LD twin, a Weather clause in `terms.html` and guide step 1. Elsewhere use one line that links to it; Number lists the spots.
+- **Change:** The loop writes no weather policy. Step 1, done in round 0 by FOUND-2: the weather question is first on the owner's sheet, one question whose parts start from the live T&Cs postponement-credit clause. The four open boxes on `terms.html` are not beside it: the date-change limits are in the first ten and the other three open "The rest". Step 2, in round 1 (step 1f): add an `OWNER TO CONFIRM` in the "Booking and payment" group of `faq.html`, turn the `terms.html#cancellation` comment into one, and put one at each other spot the answer will go. Add a "weather" entry to `tools/policies.json` with empty text and the list of those spots. Step 3, only when the owner answers: copy the wording from `owner/answers.json` into that entry. Show it in full in three places: a new FAQ question "What if it rains or storms?" with its JSON-LD twin, a Weather clause in `terms.html` and guide step 1. Elsewhere use one line that links to it; Number lists the spots.
 - **Number:**
   - Booking surfaces where rain is answered in the block or the question list directly under it: 0 of 8, to 8 of 8, after the owner answers; the one line with its link counts.
   - Visible weather sentences on the site: 0 on 21 pages and in 36 FAQ questions (a whole-word search for rain, weather, storm, wind, forecast and wet finds only "walk wet" on Dive-In), to 0 until the owner answers; then every copy, visible and JSON-LD, equals the sentence stored in `tools/policies.json`.
@@ -27,7 +27,7 @@ Read this file at the start of every round. The part of an item that needs no an
   - Places that show the weather answer in full: 0, to 3 (the FAQ question, the terms clause, guide step 1).
   - Spots that carry one line linking to the answer: 0, to the plans-change row or line on the 8 booking pages, the Dive-In question list, the booking-confirmed timeline, the schools planner and committee summary (they already say to name a backup date), the corporate summary and "who brings what" on large-events.
   - FAQ search at 390 px, weather words (rain, weather, storm, wind, wet) that return a question: 0 of 5, to 5 of 5, once the owner answers.
-  - Visible FAQ count and FAQPage JSON-LD count on `faq.html`: 36, to 37 in both, after the owner answers.
+  - Visible FAQ count and FAQPage JSON-LD count on `faq.html`: 36 at the scan, to one more in both than the count just before this edit, after the owner answers. Count again first: ANSWER-1 and ANSWER-2 add questions to the same page, so the count may no longer be 36.
   - "What happens if we have to cancel" in the terms: "To be completed" (the `.tc-todo` box in `terms.html#cancellation`), to the owner's words.
 - **Do not:**
   - Publish nothing about weather until the owner answers. Every weather word is the owner's. An `OWNER TO CONFIRM` sits at each spot until then.
@@ -39,7 +39,7 @@ Read this file at the start of every round. The part of an item that needs no an
   - Hold the FAQ search mapping of rain, weather, storm, wet and wind to the change-the-date, indoors and cancel answers until the owner answers. An ordinary date change must not read as the rain policy.
   - A marker goes only when `owner/answers.json` holds the reply.
   - The new markers add about 15 to the count of 81. Record the new count in the facts baseline in the same commit.
-- **Check:** Before the answer: `npm run check` requires the markers and finds no visible weather sentence. After: every copy, visible and JSON-LD, equals the stored sentence; the FAQ count is 37 in both; each of the 5 weather words returns a question; rain is answered at 8 of 8 booking surfaces.
+- **Check:** Before the answer: `npm run check` requires the markers and finds no visible weather sentence. After: every copy, visible and JSON-LD, equals the stored sentence; the FAQ count is one higher in both than just before the edit; each of the 5 weather words returns a question; rain is answered at 8 of 8 booking surfaces.
 
 ## OWNER-2. The travel fee before the form
 *Waits on: the owner, in part (the pre-filled email on `areas.html` needs no answer and rides with FIND-5 in round 7, which edits that page; the contract line is PAY-4 part 5, built in round 9; the amounts, the boundary and every marked suburb wait). Impact: medium. Effort: medium. Status: open.*
@@ -82,6 +82,7 @@ Read this file at the start of every round. The part of an item that needs no an
   - FAQ search "how many": finds only a corporate answer, to finds a party answer.
   - New dollar amounts: 0, to 0.
   - Layout shift: 0, to 0.
+  - `OWNER TO CONFIRM` markers that ask for the screen's size and the guests per package at the spot the answer will go: 0 of 2 (none beside the included list on `packages.html`, none on the Luxury Big Bed question "How many airbeds come with it?"), to 2 of 2, until `owner/answers.json` holds the reply. The marker step in round 3 (step 3g) is kept by this row.
 - **Do not:**
   - No "How many are coming?" price line or calculator. `npm run check` rejects computed dollar amounts as new, and one cushion or bed per guest is the owner's call.
   - Nothing ships before the owner answers.
@@ -142,7 +143,6 @@ Read this file at the start of every round. The part of an item that needs no an
   - Owner: Can you choose six to ten recent Google reviews you are happy to see quoted word for word, each with a first name and the month and year? Are any from a school, an OSHC service or a workplace?
   - Owner: Will one school or P&C (Kelvin Grove or another), one OSHC director and one corporate or council organiser let you name them and publish about two sentences in their own words? What are their role and organisation?
   - Owner: Do you know the dates of the four existing reviews?
-  - Owner: Does the rule of showing no review count still stand?
 - **Today:** Four reviews carry the whole site: all from parties at home, none dated, all from the old Wix page. Jillian's is on book-now, Luxury Big Bed and Luxury Picnic. schools, corporate, large-events and contact show no review. Comments above the verify bands on schools and corporate already say to add a quote once a client gives permission. The testimonials filter is hidden because the Schools and Corporate lanes are empty.
 - **Change:** Put the supply questions on the owner's sheet. When real reviews arrive, enter each in `tools/reviews.json` with its exact text, first name, suburb or organisation, lane, source and date. Build the lane-matched review above each quote box, at the place QUOTE-4 marked with an `OWNER TO CONFIRM` comment. No slot waits there empty. Add month and year to the four existing cards only when the owner supplies them. The testimonials filter appears once two lanes have entries. Show nothing until it is real.
 - **Number:**
@@ -170,7 +170,7 @@ Read this file at the start of every round. The part of an item that needs no an
 - **Number:**
   - Video tiles that use a yt- title-card poster (grep `assets/posters/yt-`): 14 on 9 pages, from 8 poster files, waits; it depends on the owner's choice.
   - LCP and Lighthouse mobile on the nine pages: Lighthouse mobile 99-100, to unchanged.
-  - Video plays per page view: not measured (needs the owner's analytics), after launch. No target in this pass: it is asked for under "Analytics" in `prompts/backlog/waits-on-developer.md`.
+  - Video plays per page view: not measured (needs the owner's analytics), after launch. No target in this pass: it is on the list "What to measure after launch" in `prompts/backlog/waits-on-developer.md`.
 - **Do not:**
   - Do not replace the title cards without the owner's choice: the royal blue and the rounded typeface are the owner's channel branding.
   - Do not pick frames by guess: the loop cannot view the videos.
@@ -223,7 +223,7 @@ Read this file at the start of every round. The part of an item that needs no an
 - Motion in the home hero on phones?
 - How soon does a quote come back (quote-received)?
 - Can the Sophiie form take a prefill, and can it be embedded once the staging redirect is checked?
-- The order of the sections on the schools page.
+- May the order of the sections on the schools page change? (Pass 67 recorded only "The order of the sections on the schools page.")
 - A landscape photo for Cushioned Comfort.
 - A schools crew photo with the screen off or showing the logo.
-- OSHC day labels at desktop.
+- On a laptop two of the OSHC day plan's five time labels ("Before drop-off", "Middle of the day") break over two lines in a 104 px column: leave or change? (Pass 67 recorded only "OSHC day labels at desktop.")

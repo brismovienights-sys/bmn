@@ -7,6 +7,7 @@
 - 1c. PAY-1: the Deposit row and the cancel answer, on all eight tickets.
 - 1d. PAY-2: the Blue Card lines.
 - 1e. PAY-4 part 2, then part 1: the test calendar, then the slot's live state.
+- 1f. OWNER-1 step 2 (`prompts/backlog/waits-on-owner.md`): the weather markers and the empty "weather" entry in `tools/policies.json`. Comments only, no visible word. It is kept by OWNER-1's marker row (loop prompt, section 4, step 6).
 
 Built in other rounds: PAY-3 parts 2 and 3 (the quote mounts) in round 6. PAY-4 part 4 (the package rule) in round 3. PAY-4 parts 3, 5 and 6 (the slot's fallback states, the contract and promises papers, the build line) in round 9, beside HAND-1.
 
@@ -82,7 +83,7 @@ The FAQ twin check starts with three known differences on `faq.html` listed as e
 
 - **Today:** The ticket (navy stub with the $100, perforated tear, the calendar in its body) holds 6 of the 8 `[AMELIA BOOKING WIDGET]` mounts. `book-now.html` and `packages.html` put theirs in the plain `.bmn-booking#book` panel. The header's "Pick a date" (10 pages) and "Book Now" (all 21) lead to `book-now.html`, a booking page without the ticket. The six quote mounts use two containers: `.bmn-booking` on four pages, `.quote-panel` twice on home.
 - **Change:** (1) Round 1. Book Now and Packages mount the Amelia slot in the shared `.ticket` with home's generic wording as it stands ("Admit · a party at home", "Your date, held today", $100 holds the date, "Balance due 48 hours before the event"). On both pages the ticket takes the place of the `.bmn-booking` panel and of its `.bmn-booking__reassure` row. The four fine-print rows are Deposit, Included, Travel and Questions (the package pages' row, with the phone and the email). Do not copy home's "Not a party?" row: its links work only on home. Every fact in the old reassure row is on the stub or in those rows. Book Now keeps its "1. Choose a package / 2. Reserve your date" numbering and shows the chosen package in the existing `.ticket__selected` line. Keep `#book`, tabindex, `data-stickybar-hide`, `[AMELIA BOOKING WIDGET]` and `data-integration`. (2) Round 6, before QUOTE-2. The six quote mounts use one container, `.bmn-booking`, so home's two `.quote-panel` copies (`#panel-school` and `#panel-office`) go. Keep `#sophiie-call` and `bmn-sophiie-js`. (3) Round 6, with part 2. Record one `OWNER TO CONFIRM`: may a ticket with no amount be used for quotes and on quote-received?
-- **Number:**
+- **Number:** Each part is kept by its own row: part 1 by the first row, parts 2 and 3 by the second.
   - `[AMELIA BOOKING WIDGET]` mounts inside `.ticket`: 6 of 8 (`book-now.html` and `packages.html` use the plain `.bmn-booking#book` panel), to 8 of 8.
   - Quote mounts that share one container class: 4 of 6 (`.bmn-booking` on schools, corporate, large-events and contact; home's two use `.quote-panel`), to 6 of 6 in `.bmn-booking`.
 - **Do not:**
@@ -108,7 +109,7 @@ The FAQ twin check starts with three known differences on `faq.html` listed as e
   - Round 3, after PICK-2. (4) One package-state rule (the page's choice, else `?package=`, else none) on home, packages and book-now, shown on the ticket and the booking head. The phone bar stays as the ledger's `stickybar-offer` decision has it: it names the chosen package on book-now only.
   - Round 9, beside HAND-1. (3) Slot states: reserved height, loading, and "Calendar not loading? Call 1800 560 823". (5) A one-page booking form contract with a promises list. (6) `npm run build` prints and records "8 booking slots hold a placeholder: preview only".
   - Later: the Number rows that wait on an answer.
-- **Number:**
+- **Number:** Each part is kept by its own row. Part 1: the first row (width offered). Part 2: the tools test (the test calendar reproduces the 210-212px inside the slot at 360 and the build refuses to copy it). Part 4: the `?package=dive-in` row. Part 3: the fallback-line row. Part 5: the contract row and the promises row. Part 6: the placeholder-count row.
   - Width offered to the calendar at a 360px screen: 212-280px (slot 278-280px outside, 210-212px inside), to at least 320px.
   - Text inside the slot that computes as uppercase or letter-spaced, test calendar on: all of it (uppercase, 0.9px letter-spacing, Fraunces bold, centred; the `.bmn-slot` rule in `design-system.css` has no live state), to none.
   - Day width of a seven-column calendar in the slot at 360px: 34px, and it shows as a white block on the navy dark-theme ticket, target: set in the round's Predict step (Amelia's own padding and cell size are unknown).

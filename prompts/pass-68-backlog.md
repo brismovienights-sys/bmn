@@ -12,7 +12,7 @@ grep -h "^## [A-Z]*-[0-9]\|Status:" prompts/backlog/*.md
 
 The status lives in one place only: the line in italics under each item's heading in its round file. An item built in parts carries one status per part on that line, each with its round.
 
-Rounds 0 to 6 each open with an order of work. Follow it: each step is one commit. In rounds 7 to 9, take the items in the order the file lists them, one commit per item.
+Rounds 0 to 6 and round 9 each open with an order of work. Follow it: each step is one commit. In rounds 7 and 8, take the items in the order the file lists them, one commit per item.
 
 ## The items
 
@@ -22,7 +22,7 @@ Rounds 0 to 6 each open with an order of work. Follow it: each step is one commi
 | Id | Item | Impact | Effort | Waits on |
 |---|---|---|---|---|
 | FOUND-1 | Memory in the repo | medium | small | nothing |
-| FOUND-2 | The owner's question sheet | high | medium | nothing |
+| FOUND-2 | The owner's question sheet | high | large | nothing |
 | FOUND-3 | Scorecard and journeys | high | medium | the owner, in part |
 
 ### Round 1. The pay moment
@@ -132,7 +132,7 @@ Round 3 also builds DESK-1's two tools (`npm run compose` and the phone lock), b
 | OWNER-7 | Video tiles that show the night | low | small | the owner |
 | OWNER-8 | The supplier file: what finance or a council asks for | high | medium | the owner |
 
-OWNER-1 to OWNER-8 have no round of their own. The part of each that can go now rides with the round that touches the same block. The rest lands when the answer arrives.
+OWNER-1 to OWNER-8 have no round of their own. The part of each that can go now rides with the round that touches the same block, and that round's file names it in its order of work: OWNER-1's markers in round 1, OWNER-3's markers in round 3, OWNER-4's break-even line in round 6, OWNER-2's pre-filled email in round 7. The rest lands when the answer arrives.
 
 ### Other files
 
@@ -147,10 +147,10 @@ OWNER-1 to OWNER-8 have no round of their own. The part of each that can go now 
 - The line in italics gives what the item waits on, its impact, its effort and its status. "Explore: yes" marks the five items that get three proposals and blind judges (loop prompt, section 4, step 2). Every other item has one builder.
 - Status is one of five words. **open**: not built yet, and at least part of it can be built now. **shipped**: built, kept and committed; add "part way" when it was kept short of its target. **reverted**: built and taken out again; `prompts/ledger.json` has the reason. **waiting**: every part that can be built has been built and kept or reverted, and the rest needs an answer; the line names who it waits on. **judged low**: looked at closely and set aside, with a number: its **Today** line is no longer true, or the change cannot move its main row. The ledger has the reason.
 - An item built in parts has one status per part, for example `Status: part 1 (round 1) shipped; parts 2 and 3 (round 6) open.` The pass is over when no part reads `open`.
-- **Today** is what a visitor meets now (for a tool, what the next agent meets). **Change** is what to build. **Number** lists the rows that should move, each as `row: before, to target`. The first row is the item's main row: the loop's keep rule reads it (loop prompt, section 4, step 6). **Do not** holds the limits. **Check** is how the loop proves the change. **Ask** holds questions for the owner or the developer, and never an answer.
+- **Today** is what a visitor meets now (for a tool, what the next agent meets). **Change** is what to build. **Number** lists the rows that should move, each as `row: before, to target`. The first row is the item's main row: the loop's keep rule reads it (loop prompt, section 4, step 6). Where an item is built in parts, the Number line names the row each part is kept by. **Do not** holds the limits. **Check** is how the loop proves the change. **Ask** holds questions for the owner or the developer, and never an answer. A question for both is written as an "Owner:" line, so that it reaches the owner's sheet.
 - "target: set in the round's Predict step" means the scan measured the before and set no target. The round writes the target into that Number row and into the ledger, and commits it before the first edit to `site/`. It is not changed afterwards. It must make at least one sentence of the item's **Today** line false. A row that only real traffic, the owner or the WordPress build can move gets no target: the round writes "after launch" or "waits" (loop prompt, section 4, step 1).
 - One name for one thing. The **questions row** is the scorecard row that says whether each buyer question is answered at the booking or quote block. The **test calendar** is the labelled calendar grid, in `tools/` only, that measures the slot. The **stand-in** is PAY-4's later imitation of the booking form's steps, built only after the developer's screenshots. The **gate** is `npm run check` plus `npm run audit` on the pages a change touches.
 - People and things named throughout. The owner runs Brisbane Movie Nights. The developer is whoever rebuilds the site in WordPress and Elementor. Amelia is the booking plugin whose calendar takes the $100 deposit; it exists only on the WordPress site. The slot is the box on a page where that calendar will mount, marked `[AMELIA BOOKING WIDGET]` today. Sophiie is the hosted quote form, chat bubble and call assistant. The ticket is the booking block drawn as a cinema ticket, with the $100 on its stub. An `OWNER TO CONFIRM` is an HTML comment that marks a fact only the owner can confirm. Home is `site/home-a.html`. "Pick a date" is the booking call to action. A lens is one point of view a review takes, such as content, desktop, code or accessibility. The scan behind this file ran eight: parents, trust and risk, content, quotes, phone design, desktop design, search and sharing, and hand-off and loop.
 - Numbers such as 360, 390 and 1440 are screen widths in px. 390 x 844 and 390x664 are phone screens. 1366x657 is a real laptop browser window.
-- Three files hold approved words and figures. The first two do not exist yet: FOUND-2 starts `owner/answers.json` in round 0 and PAY-1 starts `tools/policies.json` in round 1. `owner/answers.json` holds the owner's replies: the owner answers in any form (in the chat, in an email pasted in, or in `owner/answers.md`), and an agent copies the words exactly, with the question id, the date and where they came from. An agent never composes, completes or tidies an answer. `tools/policies.json` holds each policy sentence the pages repeat, with its source and the spots that show it. `tools/facts.json` holds prices and other figures the owner has approved. When an answer arrives, copy it word for word from `owner/answers.json` into the other two where a check needs it. That is the one edit an agent makes to them.
+- Three files hold approved words and figures. FOUND-2 started `owner/answers.json` in round 0; `tools/policies.json` does not exist yet, and PAY-1 starts it in round 1. `owner/answers.json` holds the owner's replies: the owner answers in any form (in the chat, in an email pasted in, or in `owner/answers.md`), and an agent copies the words exactly, with the question id, the date and where they came from. An agent never composes, completes or tidies an answer. `tools/policies.json` holds each policy sentence the pages repeat, with its source and the spots that show it. `tools/facts.json` holds prices and other figures the owner has approved. When an answer arrives, copy it word for word from `owner/answers.json` into the other two where a check needs it. That is the one edit an agent makes to them.
 - The scan measured line numbers at commit 2ce3ccd, while review round 10 was still editing `site/`. Check a line number before relying on it.

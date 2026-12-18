@@ -158,6 +158,108 @@
   {
    "id": "lcp-honest",
    "decision": "Package heroes paint the real photo first, not the illustration layer. Lighthouse therefore reads LCP 1.9 to 2.1 s on three package pages instead of 1.2 to 1.4 s: the higher number is the honest one."
+  },
+  {
+   "id": "index-orders-of-work",
+   "decision": "Handover tidy point 1. The backlog index now says that rounds 0 to 6 and round 9 open with an order of work, and that rounds 7 and 8 take their items in file order. Round 7's file opens with one line that says so, because it also carries OWNER-2's pre-filled email.",
+   "pass": 68,
+   "round": 0
+  },
+  {
+   "id": "pick-3-main-row",
+   "decision": "Handover tidy point 2, and the doubted main row of PICK-3. PICK-3's main row stands: first package name at 1,993 px, to 1,250 px or less, at 1366x657 and 1440x789. The loop prompt's round 3 line said 'to the first screen' and now gives the same 1,250 px. Why: PICK-3 puts the hero, 'From $350' and both buttons on the first laptop screen, with the chooser band under them, so the first package name cannot be on that screen too. 1,250 px is inside the second screen in both windows.",
+   "pass": 68,
+   "round": 0
+  },
+  {
+   "id": "owner-rows-read-waits",
+   "decision": "Handover tidy point 3. Three rows that only the owner can move now read 'waits' in place of 'target: set in the round's Predict step': QUOTE-4's cards under the Corporate filter, FIND-4's pages that use the word backyard, and FIND-5's pages whose review link goes to a business.google.com address. The Predict step sets no target for them.",
+   "pass": 68,
+   "round": 0
+  },
+  {
+   "id": "parts-kept-by-their-own-row",
+   "decision": "Handover tidy point 4. An item built in parts is kept part by part. Its Number line names the row each part is kept by (PAY-3, PAY-4), or says that every part builds tools and is kept by the tools test (FOUND-3, DESK-1). The keep rule (loop prompt, section 4, step 6) and the index's 'How to read an item' say so. A later part is never read against a row an earlier part moved: PAY-4's round 9 parts are read on the fallback-line, contract, promises and placeholder-count rows, not on the calendar width that round 1 moves.",
+   "pass": 68,
+   "round": 0
+  },
+  {
+   "id": "quote-1-main-row",
+   "decision": "Handover tidy point 5, and the doubted main row of QUOTE-1. A new row is first: of the buyer's six questions, those with a link in or directly under the hero that lands on the answer's heading, 1 of 6, to 6 of 6. The 1 was read from the hero's markup: its four in-page links go to #quote, #committee, #fundraiser and #oshc. Why this row: it is what stage 1's section menu gives a reader with ten minutes, and stage 1 can move it. The four 'screen at which' rows stay, reported and not targeted in stage 1: a menu, four links and one new section move none of them, and a new section order or the stage 2 split waits on the owner. Step 6a measures the new row before the first edit. The stage 1 change itself is as it was.",
+   "pass": 68,
+   "round": 0
+  },
+  {
+   "id": "owner-parts-in-the-orders-of-work",
+   "decision": "Handover tidy point 6. The parts of the OWNER items that need no answer are now named in the round files. OWNER-1 step 2 (the weather markers and the empty weather entry in tools/policies.json) is step 1f. OWNER-3's two markers are step 3g. OWNER-4's break-even line follows QUOTE-3 in step 6e. OWNER-2's pre-filled email follows FIND-5 in round 7. Steps 1f and 3g were added at the end of their orders, so that no step letter another item cites has changed. The parts of OWNER-5 and OWNER-6 that can go now are QUOTE-2 and QUOTE-4 themselves.",
+   "pass": 68,
+   "round": 0
+  },
+  {
+   "id": "marker-only-steps",
+   "decision": "Handover tidy point 7. A step that adds only OWNER TO CONFIRM comments is kept by its marker row: the markers are at their spots, npm run owner maps each one, the facts baseline holds the new count and no page looks different. It is never judged low or skipped, because the marker is what carries the question to the owner (loop prompt, section 4, step 6). OWNER-1 already had a marker row; OWNER-3 gained one (0 of 2 spots, to 2 of 2).",
+   "pass": 68,
+   "round": 0
+  },
+  {
+   "id": "after-launch-list",
+   "decision": "Handover tidy point 8. The list 'What to measure after launch' in prompts/backlog/waits-on-developer.md gained two lines: the share of enquiries that need a call back before they can be quoted (ANSWER-3), and video plays per page view (OWNER-7). The two items' rows now point at the list.",
+   "pass": 68,
+   "round": 0
+  },
+  {
+   "id": "handoff-questions-file",
+   "decision": "Handover tidy point 9. HAND-1's 20 set questions stay in tools/handoff-questions.json, and the loop prompt's round 9 line now names the file. Why there: handoff/ is generated and is all the cold-read agent is given, so the answers cannot live in it, and tools/ already holds the loop's other fixed lists. The rebuilt-section vdiff keeps no pass mark: no share was measured before the pack existed, and a mark set afterwards proves nothing. HAND-1 is kept by the 18 of 20.",
+   "pass": 68,
+   "round": 0
+  },
+  {
+   "id": "tidy-additions-kept",
+   "decision": "Handover tidy point 10. The six additions the tidy pass made beyond its brief are all kept, with no edit. HAND-1's Do-not line on the route agrees with step 9b. The second paragraph that opens waits-on-owner.md is what sends each round to the OWNER parts. HAND-4's line that tells the bubble stand-in from PAY-4's stand-in keeps one name for one thing. HAND-4's blocked-download line is the loop prompt's own rule for a blocked host (section 8). The opening sentence of unverified-ideas.md agrees with section 5. The sentence in not-doing.md that a printed and recorded count replaces a --production flag agrees with PAY-4 part 6.",
+   "pass": 68,
+   "round": 0
+  },
+  {
+   "id": "faq-count-relative",
+   "decision": "Handover tidy point 11. OWNER-1 no longer expects the FAQ count to go from 36 to 37. Its row and its Check now say one more than the count just before the edit, in the visible list and in the JSON-LD, because ANSWER-1 and ANSWER-2 add questions to the same page and may land first.",
+   "pass": 68,
+   "round": 0
+  },
+  {
+   "id": "weather-first-terms-boxes-open-the-rest",
+   "decision": "Handover tidy point 12. FOUND-2's order stands, as round 0 built it: the weather question is first on the sheet, the date-change limits (one of the four open boxes in terms.html) are in the first ten, and the other three boxes open 'The rest' under 'Start here'. OWNER-1's Change no longer says the four boxes sit with the weather question. Why: the first tier is ten questions chosen by what rounds 1 to 3 can build, and the other three boxes unblock nothing there.",
+   "pass": 68,
+   "round": 0
+  },
+  {
+   "id": "hand-4-main-row",
+   "decision": "Doubted main row of HAND-4. The census row moved first and was split in two: the features the site uses, each listed with the oldest Safari that supports it (none listed, to every one listed); then the features above the support floor with no fallback or sign-off, which reads 'waits' until the owner or the developer names the floor. Why: the WebKit row moves only if the download is allowed, and every other row waits on a person, so the list is the one row the loop can always move. The WebKit row is now third and reads 'waits' if the download is blocked.",
+   "pass": 68,
+   "round": 0
+  },
+  {
+   "id": "owner-5-main-row",
+   "decision": "Doubted main row of OWNER-5. The row order stands, with the ABN first: 23 markers ask for it, more than for any other fact. The reply-time row has an equal claim, so the keep rule no longer depends on the order: an applied answer is kept by the row that names its fact, and a row that waits on another answer does not count against it (loop prompt, section 7, step 4).",
+   "pass": 68,
+   "round": 0
+  },
+  {
+   "id": "owner-3-main-row",
+   "decision": "Doubted main row of OWNER-3. The main row stands: pages with a size beside 'screen', 0 of 6, to 6 of 6 after the owner's answers. It is what a visitor gains, and nothing visible ships before the answers. The one part that can go now, the two markers, is kept by OWNER-3's new marker row (decision marker-only-steps), not by the main row.",
+   "pass": 68,
+   "round": 0
+  },
+  {
+   "id": "owner-7-main-row",
+   "decision": "Doubted main row of OWNER-7. The main row stands: video tiles that use a yt- title-card poster, 14 on 9 pages, waits. The whole item waits on the owner's choice and its status is 'waiting', so no keep decision reads the row before the owner chooses. When the owner chooses, it is the row that moves.",
+   "pass": 68,
+   "round": 0
+  },
+  {
+   "id": "rehearsal-points-changed-from-the-log",
+   "decision": "The 29 points of prompts/rehearsal/rehearsal-log.md were folded into the prompt and the backlog as the log words them, with these differences. Point 2: the loop prompt (section 10, step 1) follows the handover, not the log. A branch the session names becomes pass68branch; a worktree branch the harness makes for a subagent does not, because it is never pushed and the ledger would then name a branch that is gone. Point 3: a step that changes no page also runs npm run owner, which point 28 adds to the Measure step. Point 4: FOUND-1 says the host results go in the entry's hosts field, where round 0 put them. Points 8 and 28 each put one sentence in the loop prompt as well (section 4, step 8; section 7, step 2), because later rounds do not read FOUND-1 or FOUND-2 again. Point 10 needed no edit. Point 15: OWNER-6's Ask line 'Does the rule of showing no review count still stand?' was deleted and its question, review-count-rule, left the sheet. The rule is on the sheet's 'Already decided' list, which asks the owner to say if one has changed. This replaces choice (5) in the note of the FOUND-2 entry. Point 23: the three Ask lines addressed to both people (two in FIND-6, one in HAND-4) are now 'Owner:' lines, each with a sheet question flagged 'ask your developer'. This replaces choice (6) in the same note. After these the Ask-line grep gives 124 and the sheet holds 135 questions.",
+   "pass": 68,
+   "round": 0
   }
  ],
  "method": [
@@ -332,7 +434,8 @@
   "About 32 elements other than the navy bands print pale.",
   "Schools' desktop poster preload also matches a phone held sideways (844x390).",
   "The large-events 'Screen blurred' pill sits over the hero caption's padded box at 360 px with 28 px text and 430 px with 32 px text or 200% zoom.",
-  "audit warnings: guide has 3 cut-off elements at 360/390/430 and 1 lazy first-screen image at 430; packages has 4 oversized images at 360."
+  "audit warnings: guide has 3 cut-off elements at 360/390/430 and 1 lazy first-screen image at 430; packages has 4 oversized images at 360.",
+  "site/faq.html carries a comment that Ipswich, Gold Coast and Sunshine Coast 'on request' was CONFIRMED by the owner (4 Oct 2026), while about.html and contact.html still carry OWNER TO CONFIRM notes asking whether the line applies. Seen in the round 0 rehearsal (log point 22), left: the sheet asks it once (question outer-regions). When the owner answers, the line joins the 'Decided by the owner' list or the faq.html comment goes."
  ],
  "ownerQuestions": [
   "Should Large Events be in the desktop menu?",
@@ -347,10 +450,10 @@
   "Motion in the home hero on phones?",
   "How soon does a quote come back (quote-received)?",
   "Can the Sophiie form take a prefill, and can it be embedded once the staging redirect is checked?",
-  "The order of the sections on the schools page.",
+  "May the order of the sections on the schools page change? (Pass 67 recorded only 'The order of the sections on the schools page.')",
   "A landscape photo for Cushioned Comfort.",
   "A schools crew photo with the screen off or showing the logo.",
-  "OSHC day labels at desktop."
+  "On a laptop two of the OSHC day plan's five time labels ('Before drop-off', 'Middle of the day') break over two lines in a 104 px column: leave or change? (Pass 67 recorded only 'OSHC day labels at desktop.')"
  ],
  "seen": [
   "shared:stickybar:large-text-overflow",
@@ -495,6 +598,7 @@
   "shared:card-photo-bg:illustration-layer-and-stale-layer-comments"
  ],
  "howToAdd": {
+  "state": "pass 67's closing record: the site at e82e52d, where pass 68 began, with its gates, its marker count and its page count. Never update it. It is the fixed 'before' that the two blind checks (loop prompt, section 3) and DESK-1's baselines go back to. Where the site stands now is the last pass68 entry, tools/scorecard-baseline.json and what npm run check prints: a second copy kept here by hand would drift, and a commit cannot hold its own hash.",
   "decisions": "{ \"id\", \"decision\", plus \"pass\" and \"round\" for anything decided after pass 67 }",
   "refuted": "{ \"id\", \"claim\", \"why\", plus \"pass\" and \"round\" }",
   "reverted": "{ \"item\": backlog id, \"what\": the change tried, \"why\": the row that did not move or the skeptic that refuted it, \"pass\", \"round\", \"commit\" }",

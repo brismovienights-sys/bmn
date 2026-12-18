@@ -63,7 +63,7 @@
   - Page height at 390 px: schools 23.1 screens, corporate 14.6, large-events 12.1, to does not rise.
   - Button size and feedback: no button, to at least 44 px, and it announces "Copied".
   - axe violations: 0, to 0.
-  - Share of enquiries that need a call back before quoting: cannot be measured in the prototype, after launch. No target in this pass. This round adds it to the list "What to measure after launch" in `prompts/backlog/waits-on-developer.md`.
+  - Share of enquiries that need a call back before quoting: cannot be measured in the prototype, after launch. No target in this pass: it is on the list "What to measure after launch" in `prompts/backlog/waits-on-developer.md`.
 - **Do not:**
   - Add no input fields. This is a list and one button, not a form before the form.
   - Use only prompts the pages already give.

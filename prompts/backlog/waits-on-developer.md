@@ -13,7 +13,7 @@ At the scan the sandbox could not reach the live site: the proxy answered 403 fo
   - brisbanemovienights.com.au: blocked. The sandbox's proxy refused the connection with 403, "no rule or network setting allows this host". The site itself was never reached.
   - forms.sophiie.ai: blocked, the same 403 from the proxy.
   - cdn.sophiie.ai: blocked, the same 403 from the proxy.
-  - So nothing was photographed, and no number in the backlog has been measured on the real calendar, form or bubble. `prompts/progress.md` asks the owner to allow the three hosts. Test again, once, when the owner says they are allowed.
+  - So nothing was photographed, and no number in the backlog has been measured on the real calendar, form or bubble. `prompts/progress.md` asks the owner to allow the three hosts. Test again, once, when the owner says they are allowed, with the command in FOUND-1's Change 3.
 
 **Amelia (booking form)**
 
@@ -93,6 +93,8 @@ At the scan the sandbox could not reach the live site: the proxy answered 403 fo
 - Clicks on the "On this page" row (DESK-5).
 - The share of visits from screens 700 to 1,099px wide (DESK-4).
 - Search Console impressions and click-through for the six party pages, 28 days before against 28 days after (FIND-4).
+- The share of enquiries that need a call back before they can be quoted (ANSWER-3).
+- Video plays per page view, if the owner's analytics show them (OWNER-7).
 - The owner's own monthly figures for deposits, school quotes, corporate quotes and calls (FOUND-3 asks for them). Write them here as the owner's estimate, with the date. An agent never writes an estimate of its own.
 
 **Google**
