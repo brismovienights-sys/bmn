@@ -159,7 +159,7 @@ Hand back `prompts/progress.md`, brought up to date, and say in your last messag
 
 ## 10. Picking up where the last session stopped
 
-0. If the ledger's `pass68` list is empty and `prompts/HANDOVER.md` exists, read the handover first: it says what to fix in this prompt and the backlog before the first run, and where the round 0 rehearsal left its work.
+0. If `prompts/HANDOVER.md` exists, read its first lines: unless they say its steps were done, read the handover first. It says what to fix in this prompt and the backlog before the first run, and where the round 0 rehearsal left its work.
 1. Work on the branch the ledger names in `pass68branch`: it has the latest pass 68 commit. If your session was given a different branch, start it from that branch's tip and write the new name in the ledger.
 2. Run `git status` and `git worktree list`. Uncommitted edits or leftover worktrees mean the last session stopped mid-item. Throw them away and start that item again from the last commit.
 3. Read the ledger. Its `pass68` list has one entry per commit: round, item, part, prediction, result, rows, commit. The last entry is where the pass stands.
