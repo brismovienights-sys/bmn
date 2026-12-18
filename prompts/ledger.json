@@ -296,6 +296,12 @@
    "decision": "From the adversarial read. FIND-1 is read one way: a share card with no faces ships now, and a card that shows a recognisable face, a child's or an adult's, waits for the owner's yes to that card. The main row says so, and the Do-not line that stopped every photo the owner had not approved for link previews now says: only photos the site already shows; no new yes for a card with no faces; a no from the owner takes a card out again. Why this reading: FIND-1's heading, its first Do-not line and PHOTO-1's Do-not line all tie the wait to a recognisable child, and every photo is one the site already publishes. The sheet's question on the ten cards stays as it is.",
    "pass": 68,
    "round": 0
+  },
+  {
+   "id": "owner-18-dec-look-first",
+   "decision": "On 18 December 2026 the owner asked for the site to look as professional and high-quality as possible, and for the session to keep improving it until 10 am Brisbane time on 19 December. So that night the order of work in section 5 of the loop prompt was changed: the items a visitor sees went first (round 2 pictures, round 3 choosing a package, round 5 desktop and tablet), ahead of round 1. The method was kept in a lighter form: one builder per item (the three-proposal explore step was dropped for the night), two skeptics who must show evidence (a design skeptic and a rules, regression and robustness skeptic), one fix attempt, then a keep-or-revert judge who measures the item's main row again. Items were built in separate git worktrees, two lanes side by side (laptop-only items; phone and picture items), with tools and the prompt repairs in side lanes, and merged into the pass branch by cherry-pick. Because a cherry-pick changes a commit's hash, the ledger's pass68 entries and the items' Status lines for that night were written at each merge, in one bookkeeping commit, not in the item's own commit. A design critique (eight lenses, each finding checked by a skeptic against the page, the backlog, this ledger and the rules) supplied polish items beyond the backlog; they are in prompts/backlog/polish.md. Round 1 (the pay moment) and the items not reached stay open, in the order the loop prompt gives.",
+   "pass": 68,
+   "round": 0
   }
  ],
  "method": [

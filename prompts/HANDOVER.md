@@ -1,5 +1,7 @@
 # Handover: the Brisbane Movie Nights site, 18 December 2026
 
+**Steps 0 to 3 were done at 8b3b1ae (18 December, evening). Start later sessions with the loop prompt's own line: "Read `prompts/pass-68-loop.md` and run it. Use multi-agent workflows."** The same evening the owner asked for the look of the site to come first: the ledger decision `owner-18-dec-look-first` says how that night's work was ordered, and `prompts/progress.md` says what shipped.
+
 For the next coding-agent session. It says where the work stands, what is finished, what is half done, and what to do first. Read this file first, then `AGENTS.md`, then `prompts/pass-68-loop.md`.
 
 **To start the next session, paste this line:**
