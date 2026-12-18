@@ -1,0 +1,514 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index ab5ee66..b615dc8 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -43,12 +43,16 @@ npm run largetext     large text and zoom sweep, about 15 min: every page at 320
+ npm run owner         the owner's question sheet: every OWNER TO CONFIRM marker and backlog Ask line as one question
+                       in owner/questions.md. Fails if a marker or Ask line is not mapped in owner/question-map.json.
+ npm run compose       desktop and tablet measure, 15 to 30 s: per page in real windows (1366x657, 1440x789, 768x1024, 1024x768,
+-                      844x390): screens, sideways scroll, one-line header, section heights and where the first-screen target sits,
+-                      beside the "before" in tools/compose-baseline.json. -- --pages packages (3 s), --extra, --windows 1536x730
++                      844x390): screens, sideways scroll, a header on one line and not too full (nothing in it squeezed or over
++                      its neighbour), section heights and where the first-screen target sits, beside the "before" in
++                      tools/compose-baseline.json. -- --pages packages (3 s), --extra, --windows 1536x730
+ npm run phonelock     the phone lock, 40 to 60 s: every page's layout at 360/390/430 (each element's box, font size and lines of
+-                      text; menu and folds open) compared exactly with tools/phonelock-baseline.json. Must pass after a desktop-
+-                      or tablet-only change. It sees no colour or picture: npm run vdiff -- --width 390 second. A change meant
+-                      for phones accepts the pages it lists: -- --update --pages faq,terms
++                      text; what ::before and ::after draw, list bullets, boxes that scroll) compared exactly with
++                      tools/phonelock-baseline.json. Must pass after a desktop- or tablet-only change. Locked: each page as it
++                      opens, with its menu, its folds and its booking bar open. Not locked: colour and pictures (npm run vdiff
++                      -- --width 390 second), what shows only after another tap (a chooser chip, the FAQ search, the lightbox)
++                      and what changes only while the page is scrolled (a header that should stay on screen): check those by
++                      hand. A change meant for phones accepts the pages it lists: -- --update --pages faq,terms
+ npm run fonts-android Android fallback fonts for the audit, then: npm run audit -- --fontconfig .loop/fonts/android.conf
+                       (the same as FONTCONFIG_FILE=.loop/fonts/android.conf npm run audit; Linux only)
+ ```
+diff --git a/tools/compose.mjs b/tools/compose.mjs
+index b39feca..b887724 100644
+--- a/tools/compose.mjs
++++ b/tools/compose.mjs
+@@ -23,7 +23,13 @@
+ //   sideways  px of sideways scroll (0 is the only good answer)
+ //   header    its height, whether everything in the bar sits on one line with
+ //             no label wrapped, what it shows (the links or the menu button)
+-//             and the widest empty stretch of the bar
++//             and the widest empty stretch of the bar. A bar on one line can
++//             still be too full: the labels do not wrap and the logo's box may
++//             shrink, so one link too many squeezes the logo and slides the
++//             links over it, with no second row and no sideways scroll. That is
++//             "TOO FULL": what is drawn in an item (its words, picture or icon)
++//             is wider than the item's box, or runs into the item beside it, or
++//             is cut by the window's edge.
+ //   sections  top and height of each block of <main>, and of the footer
+ //   targets   the thing each page's first screen is for (TARGETS below: the
+ //             hero button, the price, the calendar slot, ...): its top and
+@@ -42,10 +48,11 @@
+ // better; --note "why" is kept with it). --baseline <file> reads and saves
+ // another file, e.g. one in .loop/ made just before an item.
+ //
+-// This is a measure, not a gate, with three exceptions that fail the run (exit
++// This is a measure, not a gate, with four exceptions that fail the run (exit
+ // code 1; --no-fail turns that off): sideways scroll, a header that is not on
+-// one line, and a target that can no longer be found. Width use is not
+-// measured here and is never a pass mark: read the screenshots.
++// one line, a header that is too full, and a target that can no longer be
++// found. Width use is not measured here and is never a pass mark: read the
++// screenshots.
+ // Output: the table (--json for the numbers), and .loop/compose/compose.json.
+ import fs from 'node:fs';
+ import path from 'node:path';
+@@ -154,6 +161,50 @@ function measure({ targets }) {
+     };
+     if (wrapped.length) header.wrapped = wrapped;
+     if (!sameBand) header.rows = 'the bar wraps to a second row';
++
++    // Too full. Every item the bar displays counts here, also one squeezed to no width at all (`items` above
++    // leaves those out, and so would miss a logo with no room left). What an item draws: the lines of its words,
++    // and each picture, icon or empty drawn box in it (the logo is an empty span with a mask).
++    const displayed = el => el.checkVisibility({ visibilityProperty: true });
++    const drawn = el => {
++      const rects = [];
++      const visit = n => {
++        if (n.nodeType === 3) {
++          if (!n.nodeValue.trim()) return;
++          const range = document.createRange();
++          range.selectNodeContents(n);
++          rects.push(...range.getClientRects());
++          return;
++        }
++        if (n.nodeType !== 1 || !displayed(n) || n.matches('.bmn-sr, .sr-only, .bmn-nav__sub')) return;   // as in lines(): read-aloud text, the drop-down list
++        const cs = getComputedStyle(n);
++        if (cs.position === 'absolute' && parseFloat(cs.width) <= 1) return;
++        if (/^(svg|img|picture|video|canvas)$/i.test(n.tagName) || (!n.children.length && !n.textContent.trim())) rects.push(n.getBoundingClientRect());
++        else for (const c of n.childNodes) visit(c);
++      };
++      visit(el);
++      const real = rects.filter(r => r.width > 0 && r.height > 0);
++      return real.length ? { l: Math.min(...real.map(r => r.left)), r: Math.max(...real.map(r => r.right)), t: Math.min(...real.map(r => r.top)), b: Math.max(...real.map(r => r.bottom)) } : null;
++    };
++    const named = el => (el === brand ? 'the logo' : el === toggle ? 'the menu button' : `"${words(el.matches('a, button') ? el : el.querySelector('a, button') || el).slice(0, 30)}"`);
++    const inBar = [];
++    for (const el of inner.children) {
++      if (!displayed(el)) continue;
++      for (const it of el === links ? [...el.children].filter(displayed) : [el]) {
++        const d = drawn(it);
++        if (d) inBar.push({ name: named(it), box: it.getBoundingClientRect(), ...d });
++      }
++    }
++    inBar.sort((a, b) => a.l - b.l);
++    const full = [];
++    const wide = document.documentElement.clientWidth;
++    inBar.forEach((it, i) => {
++      if (it.r - it.l > it.box.width + 1) full.push(`${it.name} is squeezed: ${R(it.r - it.l)}px of it in a box ${R(it.box.width)}px wide`);
++      if (it.l < -1 || it.r > wide + 1) full.push(`${it.name} is cut by the window's edge (it runs from x=${R(it.l)} to ${R(it.r)})`);
++      const over = inBar.slice(0, i).find(o => o.r - it.l > 1 && Math.min(o.b, it.b) - Math.max(o.t, it.t) > 1);
++      if (over) full.push(`${it.name} starts ${R(Math.min(over.r, it.r) - it.l)}px inside ${over.name}`);
++    });
++    if (full.length) header.crowded = full;
+   }
+ 
+   // ---- sections of <main>, in the order they sit on screen, then the footer
+@@ -284,7 +335,7 @@ function line(m, b) {
+   head.push(`${m.screens.toFixed(1)} screens${was(m.screens, b?.screens, v => v.toFixed(1))}`);
+   head.push(`sideways ${m.sideways}${was(m.sideways, b?.sideways)}`);
+   if (m.header) {
+-    const hd = h => `${h.h}px ${h.oneLine ? 'one line' : 'NOT one line'}, ${h.shows}, widest gap ${h.gap}`;
++    const hd = h => `${h.h}px ${h.oneLine ? 'one line' : 'NOT one line'}${h.crowded ? ', TOO FULL' : ''}, ${h.shows}, widest gap ${h.gap}`;
+     head.push(`header ${hd(m.header)}${b?.header && hd(b.header) !== hd(m.header) ? ` (was ${hd(b.header)})` : ''}`);
+   }
+   if (m.fold) head.push(`first screen ends at ${m.fold} (sticky bar)`);
+@@ -335,6 +386,7 @@ if (isMain) {
+       if (b) { compared++; if (changed) differ++; }
+       if (m.sideways > 1) problems.push(`${tag}: the page scrolls sideways by ${m.sideways}px`);
+       if (m.header && !m.header.oneLine) problems.push(`${tag}: the header is not on one line (${m.header.rows || `wrapped: ${m.header.wrapped.join(', ')}`})`);
++      if (m.header && m.header.crowded) problems.push(`${tag}: the header is too full (${m.header.crowded.join('; ')})`);
+       for (const t of m.targets) if (t.missing) problems.push(`${tag}: first-screen target "${t.name}" was not found (has its markup changed? see TARGETS in tools/compose.mjs)`);
+       if (args.json || (args.changed && !changed)) continue;
+       if (!named) { console.log(`\n${short(state)}`); named = true; }
+diff --git a/tools/phonelock.mjs b/tools/phonelock.mjs
+index 5bcaa98..6f74fe1 100644
+--- a/tools/phonelock.mjs
++++ b/tools/phonelock.mjs
+@@ -19,21 +19,37 @@
+ // keeps its lines), and a hash of every line box. That is what catches a change
+ // inside a box that keeps its size: padding on a full-width link, text-align, a
+ // font weight that does not happen to rewrap, justified text. `-` means no text
+-// of its own. A form field has `f:` and its inner box instead (the box less its
+-// border and padding: where the typed text sits).
+-// Two more kinds of element get a row although they have no box of their own
+-// in the page:
++// of its own. A form field has `f:`, its inner box (the box less its border and
++// padding: where the typed text sits) and a hash of the type set in it (font,
++// weight, style, spacing, line height, case, alignment, and its placeholder's).
++// Four more kinds of row are not elements with a box of their own in the page:
+ //   ::before, ::after   what a rule draws before or after an element (a bullet,
+-//                       a step number, the + on a fold): its offset (when it is
+-//                       placed by position: absolute) and size as the browser
+-//                       resolved them, its font size and its content
++//                       a step number, the + on a fold). The browser gives a
++//                       script no box for it, so the row holds what the rules
++//                       resolved to: its offset (when it is placed by position:
++//                       absolute) and size, its font size, then `d:` and every
++//                       property that moves it, hides it or thickens it inside
++//                       that size (margin, transform, visibility, border width,
++//                       order, ...: DRAWN below) and what the element it is
++//                       drawn in does with a box inside it (justify-content,
++//                       align-items, gap, padding, ...: PLACES below, marked ^),
++//                       then its content. A counter is counted: the row holds
++//                       the "3" a visitor reads, not "counter(step)"
++//   ::marker            a list item's own bullet or number (list-style): its
++//                       font size and what it shows ("disc outside")
++//   ::scroll            a box that clips or scrolls what does not fit in it (a
++//                       row of photos to swipe through): the size of what is in
++//                       it and its overflow, sideways then down
+ //   display: contents   has no box, but its children do: they are rows
+-// Four states are taken from one load:
++// Five states are taken from one load:
+ //   page            the whole page as it opens, after everything lazy has loaded
+ //   menu            the header with the phone menu open
+ //   menu+packages   the same with the "Parties at Home" list open too
+ //   folds           each closed fold (<details>) opened by itself, measured from
+ //                   the fold's own corner, so the answers behind a fold are locked too
++//   bar             the phone booking bar (.bmn-stickybar) shown, measured from its
++//                   own corner. Most pages open with it hidden; it slides up once
++//                   the visitor scrolls, so the page state holds only its height
+ // Home is taken once per lane (Home, School, Office: ?for=school, ?for=office).
+ // The clock is pinned (FIXED_NOW in lib.mjs) and nothing outside this machine
+ // loads, so two runs of the same files give the same rows.
+@@ -49,11 +65,25 @@
+ // what it accepts, so read it before you commit the baseline. Then run
+ // `npm run phonelock` once more for the pages you did not name.
+ //
+-// What it does not see: anything that moves no box and no line of text. Colour,
+-// background, border colour and radius, shadow, opacity, a picture's crop
+-// (object-fit, background-position), a rotated ::before, which of two
+-// overlapping boxes is on top, text-align inside a form field. This is a layout
+-// lock, not a pixel lock: those are `npm run vdiff`'s job at 390, second.
++// What it does not see. Only those five states are locked, so:
++// 1. Nothing that shows only after another tap: the answer under a chooser chip
++//    (packages), a pressed chip (contact), the FAQ search's results and its "no
++//    results" block, the lightbox, a form's error messages.
++// 2. Nothing that changes only while the page is scrolled: a header that should
++//    stay at the top of the screen (position: sticky moves no box while the page
++//    is at the top), where on the page the booking bar comes and goes, whether a
++//    row of photos snaps as it is swiped.
++// 3. Nothing that moves no box and no line of text: colour, background, border
++//    colour and radius, shadow, opacity, underlines, a picture's crop (object-fit,
++//    background-position), which of two overlapping boxes is on top.
++// 4. Where a ::before or ::after ends up is not measured (the browser gives no
++//    box for it): it is locked by the rules listed in DRAWN and PLACES. A rule
++//    outside those lists that moves one and moves nothing else passes. In the
++//    folds state a counter that began outside the fold counts from the fold's
++//    own start.
++// This is a layout lock, not a pixel lock and not a test of what a tap does:
++// 3 is `npm run vdiff`'s job at 390, second; 1 and 2 are checked by hand (or
++// `npm run stickybar` for the booking bar) when a change could reach them.
+ //
+ // The rows depend on the browser build and the fonts on the machine. On another
+ // machine, or after a browser update, make a baseline of the untouched site in
+@@ -67,14 +97,28 @@ import { serve, siteRoot, launch, newMobileContext, atRest, pickPages, withLanes
+ 
+ export const WIDTHS = [360, 390, 430];
+ export const BASELINE = path.join(ROOT, 'tools', 'phonelock-baseline.json');
+-const STATES = ['page', 'menu', 'menu+packages', 'folds'];
++const STATES = ['page', 'menu', 'menu+packages', 'folds', 'bar'];
+ 
+ // What a row holds, as a number: a baseline written with other rows is not compared, it is made again.
+-export const ROWS = 2;
++export const ROWS = 3;
++
++// What a ::before or ::after row keeps of the rule that draws it, besides its size: every property that moves it,
++// hides it or thickens it inside that size, each with the value it has when no rule sets it (left out of the row).
++// The browser gives a script no box for what a rule draws, so this is how its place is locked.
++const DRAWN = {
++  display: 'inline', position: 'static', float: 'none', visibility: 'visible', 'box-sizing': 'content-box',
++  margin: '0px', padding: '0px', 'border-width': '0px', transform: 'none', translate: 'none', rotate: 'none', scale: 'none',
++  order: '0', 'align-self': 'auto', 'justify-self': 'auto', 'vertical-align': 'baseline',
++};
++// ... and of the element it is drawn in: what that element does with a box inside it (marked ^ in the row)
++const PLACES = {
++  display: 'block', 'flex-direction': 'row', 'flex-wrap': 'nowrap', 'justify-content': 'normal', 'align-items': 'normal',
++  'align-content': 'normal', 'justify-items': 'normal', gap: 'normal', padding: '0px', 'text-align': 'start',
++};
+ 
+ // In the page: the rows of one state. Returns { rows, cls } (cls: class names
+ // for the report only, never saved).
+-function capture(state) {
++function capture({ state, DRAWN, PLACES }) {
+   const SKIP = /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|HEAD|BR|WBR|SOURCE|TRACK)$/i;
+   const FIELD = /^(INPUT|TEXTAREA|SELECT)$/;
+   const num = v => { const r = Math.round(v * 100) / 100; return r === 0 ? 0 : r; };
+@@ -114,23 +158,73 @@ function capture(state) {
+     const first = q[0], last = q[q.length - 1];
+     return `${new Set(q.map(t => t[1])).size}:${first[0]},${first[1]},${last[2]},${last[3]}${q.length > 1 ? `:${hash(q.join(';'))}` : ''}`;
+   };
+-  // "f:13,11,345,37": a form field's inner box, from its own corner (the typed text has no line boxes to read)
+-  const fieldOf = (cs, r) => {
++  // "f:13,11,345,37:1k2j3": a form field's inner box, from its own corner, and a hash of the type set in it (the
++  // typed text has no line boxes to read, so the type is what the rules resolved to: the field's and its placeholder's)
++  const TYPE = ['fontFamily', 'fontWeight', 'fontStyle', 'fontStretch', 'letterSpacing', 'wordSpacing', 'lineHeight', 'textTransform', 'textIndent'];
++  const typeOf = cs => TYPE.map(k => cs[k]).join('|');
++  const fieldOf = (el, cs, r) => {
+     const px = k => parseFloat(cs[k]) || 0;
+-    return `f:${num(px('borderLeftWidth') + px('paddingLeft'))},${num(px('borderTopWidth') + px('paddingTop'))},${num(r.width - px('borderRightWidth') - px('paddingRight'))},${num(r.height - px('borderBottomWidth') - px('paddingBottom'))}`;
++    const ph = el.tagName === 'SELECT' ? null : getComputedStyle(el, '::placeholder');
++    const type = hash(`${typeOf(cs)}|${cs.textAlign}${ph ? `|${ph.fontSize}|${typeOf(ph)}` : ''}`);
++    return `f:${num(px('borderLeftWidth') + px('paddingLeft'))},${num(px('borderTopWidth') + px('paddingTop'))},${num(r.width - px('borderRightWidth') - px('paddingRight'))},${num(r.height - px('borderBottomWidth') - px('paddingBottom'))}:${type}`;
+   };
+   const rows = [], cls = [];
++  const row = (s, c = '') => { rows.push(s); cls.push(c); };
++  const px = v => num(parseFloat(v) || 0);
++  const local = s => s.split(location.origin).join('');   // a url() in a row would hold this run's port: keep the path only
++  // "margin=0px_6px;^justify-content=space-between": the properties of a table (DRAWN, PLACES) a rule has set
++  const kept = (cs, table, mark = '') => Object.keys(table).map(k => [k, cs.getPropertyValue(k)]).filter(([k, v]) => v && v !== table[k]).map(([k, v]) => `${mark}${k}=${v.replace(/\s+/g, '_')}`);
++
++  // CSS counters (the numbers on booking steps and clauses), counted as the walk goes, so a row holds the number a
++  // visitor reads and not "counter(step)". A counter made by an element lasts for that element's later siblings and
++  // everything in them (CSS 2.1, 12.4.1); one that is used before any counter-reset starts at 0 where it is used.
++  const made = new Map();   // name -> [{ in: the element whose children share it, n }]
++  const PAIR = /(\S+)\s+(-?\d+)/g;
++  const count = (cs, scope) => {
++    if (cs.counterReset === 'none' && cs.counterIncrement === 'none' && cs.counterSet === 'none') return;
++    const of = name => { if (!made.has(name)) made.set(name, []); return made.get(name); };
++    const top = name => { const s = of(name); if (!s.length) s.push({ in: scope, n: 0 }); return s[s.length - 1]; };
++    for (const [, name, n] of cs.counterReset.matchAll(PAIR)) { const s = of(name), t = s[s.length - 1]; if (t && t.in === scope) t.n = Number(n); else s.push({ in: scope, n: Number(n) }); }
++    for (const [, name, n] of cs.counterIncrement.matchAll(PAIR)) top(name).n += Number(n);
++    for (const [, name, n] of cs.counterSet.matchAll(PAIR)) top(name).n = Number(n);
++  };
++  const leave = el => { for (const s of made.values()) while (s.length && s[s.length - 1].in === el) s.pop(); };
++  // "counter(step)" -> "3"; "counters(item, ".")" -> "2.1"; another numbering keeps its name: "3 lower-alpha"
++  const counted = content => content.replace(/\b(counters?)\(([^)]*)\)/g, (all, kind, inside) => {
++    const [name, ...rest] = inside.split(',').map(t => t.trim());
++    const s = made.get(name) || [];
++    const sep = kind === 'counters' && rest.length ? rest.shift().replace(/^"|"$/g, '') : '';
++    const n = kind === 'counters' ? (s.length ? s.map(t => t.n).join(sep) : '0') : String(s.length ? s[s.length - 1].n : 0);
++    return rest[0] && rest[0] !== 'decimal' ? `${n} ${rest[0]}` : n;
++  });
+   // What a rule draws before or after an element. The page has no node to measure, so the row is what the
+   // browser resolved: left and top when it is placed (position absolute or fixed, from the box it is placed
+   // in), width and height when it is a box of its own (0 when it runs in the line), font size and content.
+-  const drawn = (el, which, depth) => {
++  // Where a row has the lines of an element's text, this row has `d:` and what else the rules say of it (DRAWN, and
++  // PLACES of the element it is in; `type=` is a hash of the type its content is set in), or `-` when no rule says more.
++  const drawn = (el, pcs, which, depth, show) => {
+     const cs = getComputedStyle(el, which);
+     if (cs.content === 'none' || cs.content === 'normal' || cs.display === 'none') return;
+-    const px = v => num(parseFloat(v) || 0);
++    count(cs, el);
++    if (!show) return;
+     const placed = cs.position === 'absolute' || cs.position === 'fixed';
+-    const said = /^"[^"]*"$/.test(cs.content) ? cs.content.slice(1, -1) : cs.content;
+-    rows.push(`${depth} ${which} ${placed ? px(cs.left) : 0},${placed ? px(cs.top) : 0},${px(cs.width)},${px(cs.height)} ${px(cs.fontSize)} -${short(said) ? ` ${short(said)}` : ''}`);
+-    cls.push('');
++    let said = counted(local(cs.content));
++    if (/^"[^"]*"$/.test(said)) said = said.slice(1, -1);
++    const how = [...kept(cs, DRAWN), ...kept(pcs, PLACES, '^')];
++    if (short(said) && !/^url\(/.test(said)) how.push(`type=${hash(typeOf(cs))}`);
++    row(`${depth} ${which} ${placed ? px(cs.left) : 0},${placed ? px(cs.top) : 0},${px(cs.width)},${px(cs.height)} ${px(cs.fontSize)} ${how.length ? `d:${how.join(';')}` : '-'}${short(said) ? ` ${short(said)}` : ''}`);
++  };
++  // The bullet or number a list item gets from the browser (list-style), which is no ::before and moves no box:
++  // a ::marker row with its font size and what it shows ("disc outside", "decimal outside from 3").
++  const marker = (el, cs, depth) => {
++    if (!/list-item/.test(cs.display)) return;
++    const mk = getComputedStyle(el, '::marker');
++    const own = mk.content !== 'normal' && mk.content !== 'none';
++    if (mk.content === 'none' || (!own && cs.listStyleType === 'none' && cs.listStyleImage === 'none')) return;
++    const ol = el.tagName === 'LI' && el.parentElement && el.parentElement.tagName === 'OL' ? el.parentElement : null;
++    const said = [own ? counted(local(mk.content)) : cs.listStyleType, cs.listStylePosition, cs.listStyleImage !== 'none' ? local(cs.listStyleImage) : '',
++      ol && (ol.start !== 1 || ol.reversed) ? `from ${ol.start}${ol.reversed ? ' down' : ''}` : '', el.tagName === 'LI' && el.hasAttribute('value') ? `value ${el.value}` : ''].filter(Boolean).join(' ');
++    row(`${depth} ::marker 0,0,0,0 ${px(mk.fontSize)} - ${short(said)}`);
+   };
+   const walk = (el, depth, ox, oy) => {
+     if (SKIP.test(el.tagName)) return;
+@@ -139,35 +233,42 @@ function capture(state) {
+       // level up, and text of its own is a row whose box is the box around its lines
+       const cs = getComputedStyle(el);
+       if (cs.display !== 'contents') return;   // display:none, or inside a closed fold: nothing under it shows
++      count(cs, el.parentElement);
+       const boxes = cs.visibility === 'visible' ? lineBoxes(el) : [];
+       if (boxes.length) {
+         const x = Math.min(...boxes.map(t => t.left)), y = Math.min(...boxes.map(t => t.top));
+-        rows.push(`${depth} ${el.tagName.toLowerCase()} ${num(x + scrollX - ox)},${num(y + scrollY - oy)},${num(Math.max(...boxes.map(t => t.right)) - x)},${num(Math.max(...boxes.map(t => t.bottom)) - y)} ${num(parseFloat(cs.fontSize))} ${linesOf(boxes, x, y)} ${ownText(el)}`);
+-        cls.push([...el.classList].slice(0, 2).join('.'));
++        row(`${depth} ${el.tagName.toLowerCase()} ${num(x + scrollX - ox)},${num(y + scrollY - oy)},${num(Math.max(...boxes.map(t => t.right)) - x)},${num(Math.max(...boxes.map(t => t.bottom)) - y)} ${num(parseFloat(cs.fontSize))} ${linesOf(boxes, x, y)} ${ownText(el)}`, [...el.classList].slice(0, 2).join('.'));
+       }
+-      if (cs.visibility === 'visible') drawn(el, '::before', depth);
++      drawn(el, cs, '::before', depth, cs.visibility === 'visible');
+       for (const c of el.children) walk(c, depth, ox, oy);
+-      if (cs.visibility === 'visible') drawn(el, '::after', depth);
++      drawn(el, cs, '::after', depth, cs.visibility === 'visible');
++      leave(el);
+       return;
+     }
+     const r = el.getBoundingClientRect();
+     const seen = el.checkVisibility({ visibilityProperty: true });
+     const isSvg = el.tagName.toLowerCase() === 'svg';
++    const cs = getComputedStyle(el);
++    count(cs, el.parentElement);
+     let d = depth;
+     if (seen && (r.width > 0 || r.height > 0)) {
+       const tag = el.tagName.toLowerCase();
+       const id = el.id && !/[\s#]/.test(el.id) ? `#${el.id}` : '';
+       const text = ownText(el);
+-      const cs = getComputedStyle(el);
+-      const lines = FIELD.test(el.tagName) ? fieldOf(cs, r) : isSvg ? '-' : linesOf(lineBoxes(el), r.left, r.top);
+-      rows.push(`${depth} ${tag}${id} ${num(r.left + scrollX - ox)},${num(r.top + scrollY - oy)},${num(r.width)},${num(r.height)} ${num(parseFloat(cs.fontSize))} ${lines}${text ? ` ${text}` : ''}`);
+-      cls.push([...el.classList].slice(0, 2).join('.'));
++      const lines = FIELD.test(el.tagName) ? fieldOf(el, cs, r) : isSvg ? '-' : linesOf(lineBoxes(el), r.left, r.top);
++      row(`${depth} ${tag}${id} ${num(r.left + scrollX - ox)},${num(r.top + scrollY - oy)},${num(r.width)},${num(r.height)} ${num(parseFloat(cs.fontSize))} ${lines}${text ? ` ${text}` : ''}`, [...el.classList].slice(0, 2).join('.'));
+       d = depth + 1;
++      if (isSvg) return;   // an icon is one box
++      // A box that clips or scrolls what does not fit in it (a row of photos to swipe through): a ::scroll row with
++      // the size of what is in it and its overflow, sideways then down. No rule on overflow moves a box.
++      if ((el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight) && (cs.overflowX !== 'visible' || cs.overflowY !== 'visible')) row(`${d} ::scroll 0,0,${el.scrollWidth},${el.scrollHeight} 0 - ${cs.overflowX} ${cs.overflowY}`);
++      marker(el, cs, d);
+     }
+-    if (isSvg) return;   // an icon is one box
+-    if (seen) drawn(el, '::before', d);
++    if (isSvg) return;
++    drawn(el, cs, '::before', d, seen);
+     for (const c of el.children) walk(c, d, ox, oy);
+-    if (seen) drawn(el, '::after', d);
++    drawn(el, cs, '::after', d, seen);
++    leave(el);
+   };
+   if (state === 'page') walk(document.documentElement, 0, 0, 0);
+   else if (state === 'menu') {
+@@ -182,20 +283,37 @@ function capture(state) {
+       const opened = [d, ...d.querySelectorAll('details:not([open])')];
+       for (const x of opened) x.open = true;
+       const r = d.getBoundingClientRect();
++      made.clear();   // each fold by itself: a counter that began outside it counts from the fold's own start
+       walk(d, 0, r.left + scrollX, r.top + scrollY);
+       for (const x of opened) x.open = false;
+     }
++  } else if (state === 'bar') {
++    // The phone booking bar, shown. Most pages open with it hidden (data-hidden="true" and inert, set by the shared
++    // script while a hero button or the booking box is on screen); it slides up once the visitor scrolls on.
++    const bar = document.querySelector('.bmn-stickybar');
++    if (bar) {
++      const was = bar.getAttribute('data-hidden'), inert = bar.inert;
++      bar.setAttribute('data-hidden', 'false');
++      bar.inert = false;
++      if (bar.checkVisibility({ visibilityProperty: true })) {
++        const r = bar.getBoundingClientRect();
++        walk(bar, 0, r.left + scrollX, r.top + scrollY);
++      }
++      if (was === null) bar.removeAttribute('data-hidden'); else bar.setAttribute('data-hidden', was);
++      bar.inert = inert;
++    }
+   }
+   return { rows, cls };
+ }
+ 
+ // Take a state twice, a moment apart, until two takes agree: a page still
+ // moving (a slide, a late font) must not reach the baseline or fail the lock.
++const take = (page, state) => page.evaluate(capture, { state, DRAWN, PLACES });
+ async function steady(page, state) {
+-  let a = await page.evaluate(capture, state);
++  let a = await take(page, state);
+   for (let i = 0; i < 25; i++) {
+     await page.waitForTimeout(60);
+-    const b = await page.evaluate(capture, state);
++    const b = await take(page, state);
+     if (a.rows.length === b.rows.length && a.rows.every((r, k) => r === b.rows[k])) return b;
+     a = b;
+   }
+@@ -248,10 +366,12 @@ async function fingerprint(ctx, url, state) {
+       await press(TOGGLE);
+       await atRest(page);
+     }
+-    // folds last, with transitions off: each is opened, measured and closed again in one step
++    // folds and the booking bar last, with transitions off: each is opened, measured and closed again in one step
+     await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
+-    const folds = await page.evaluate(capture, 'folds');
+-    if (folds.rows.length) out.folds = folds;
++    for (const s of ['folds', 'bar']) {
++      const got = await take(page, s);
++      if (got.rows.length) out[s] = got;
++    }
+     return out;
+   } finally {
+     await page.close();
+@@ -362,19 +482,38 @@ const boxOf = s => { const [x, y, w, h] = s.split(',').map(Number); return { x,
+ const showBox = s => { const b = boxOf(s); return `${b.x},${b.y} ${b.w}x${b.h}`; };
+ const quote = t => (t ? ` "${t.length > 40 ? `${t.slice(0, 40)}…` : t}"` : '');
+ const signed = v => `${v > 0 ? '+' : ''}${Math.round(v * 100) / 100}`;
+-// "3:0,3.5,291.4,77.5:1k2j3" -> "3 lines 0,3.5 to 291.4,77.5"; "f:13,11,345,37" -> "13,11 to 345,37"
++// "3:0,3.5,291.4,77.5:1k2j3" -> "3 lines 0,3.5 to 291.4,77.5"; "f:13,11,345,37:1k2j3" -> "13,11 to 345,37"
+ function showLines(s) {
+   if (s === '-') return 'none';
+   const [n, at] = s.split(':');
+   const [l, t, r, b] = at.split(',');
+   return `${n === 'f' ? '' : `${n} line${n === '1' ? '' : 's'} `}${l},${t} to ${r},${b}`;
+ }
+-// what to say when the lines of an element's own text (or a field's inner box) differ
+-function linesChange(was, now) {
+-  if (was[0] === 'f' || now[0] === 'f') return `inner box ${showLines(was)} → ${showLines(now)}`;
++// "d:margin=0px_6px;^gap=8px" -> what the rules say of a ::before or ::after, one entry per property
++const drawnMap = s => new Map(s === '-' ? [] : s.slice(2).split(';').map(p => { const i = p.indexOf('='); return [p.slice(0, i), p.slice(i + 1).replace(/_/g, ' ')]; }));
++function drawnChange(was, now) {
++  const a = drawnMap(was), b = drawnMap(now), out = [];
++  for (const k of new Set([...a.keys(), ...b.keys()])) {
++    if (a.get(k) === b.get(k)) continue;
++    const up = k[0] === '^', name = up ? k.slice(1) : k;
++    if (name === 'type') { out.push('the type its content is set in (font, weight, style, spacing, line height or case)'); continue; }
++    const unset = (up ? PLACES : DRAWN)[name];
++    out.push(`${up ? 'the element it is drawn in has ' : ''}${name} ${a.get(k) ?? unset} → ${b.get(k) ?? unset}`);
++  }
++  return `the rule that draws it: ${out.join(', ')}`;
++}
++// what to say when the lines of an element's own text (or a field's inner box, or how a ::before is drawn) differ
++function linesChange(was, now, tag = '') {
++  if (tag.startsWith('::')) return drawnChange(was, now);
+   const a = showLines(was), b = showLines(now);
++  if (was[0] === 'f' || now[0] === 'f') {
++    const typed = was.split(':')[2] !== now.split(':')[2] ? 'the type set in the field (its font, weight, style, spacing, line height, case or alignment, or its placeholder\'s)' : '';
++    return [a === b ? '' : `inner box ${a} → ${b}`, typed].filter(Boolean).join('; ');
++  }
+   return a === b ? `text inside it: a line between the first and the last moved (${a})` : `text inside it ${a} → ${b}`;
+ }
++// what the words after a row are: an element's own text, or what a ::scroll or ::marker row says
++const SAYS = { '::scroll': 'overflow (sideways, then down)', '::marker': 'marker' };
+ 
+ // Differences between the baseline rows and the rows now, in document order.
+ // A box that only changed size because something inside it did is marked
+@@ -441,8 +580,8 @@ function describe(diffs, full = false) {
+     const what = [];
+     what.push(d.was.box !== d.now.box ? `box ${showBox(d.was.box)} → ${showBox(d.now.box)}  (${delta(d)})` : `box ${showBox(d.now.box)} as it was`);
+     if (d.was.fs !== d.now.fs) what.push(`font size ${d.was.fs} → ${d.now.fs}px`);
+-    if (d.was.lines !== d.now.lines) what.push(linesChange(d.was.lines, d.now.lines));
+-    if (d.was.text !== d.now.text) what.push(`text${quote(d.was.text) || ' (none)'} →${quote(d.now.text) || ' (none)'}`);
++    if (d.was.lines !== d.now.lines) what.push(linesChange(d.was.lines, d.now.lines, d.now.tag));
++    if (d.was.text !== d.now.text) what.push(`${SAYS[d.now.tag] || 'text'}${quote(d.was.text) || ' (none)'} →${quote(d.now.text) || ' (none)'}`);
+     lines.push(`changed  ${d.sel}${d.was.text === d.now.text ? quote(d.text) : ''}  ${what.join('; ')}`);
+   }
+   const boxes = diffs.filter(d => d.container);
+@@ -538,7 +677,7 @@ if (isMain) {
+   if (!args.all && perPage.size > maxPages) brief.push(`(details for the first ${maxPages} pages; the rest are in the report file)`);
+   ensureDir(path.join(OUT, 'phonelock'));
+   const reportFile = path.join(OUT, 'phonelock', 'report.txt');
+-  fs.writeFileSync(reportFile, [`phone lock, ${new Date().toISOString()}, ${rel(root) || '.'} against ${rel(baseFile)}`, '[3] after a tag means the third visible element of that tag in its parent; boxes are x,y widthxheight from the top left of the page (of the fold, in the folds state)', 'text inside an element is the lines of its own words, from the element\'s own corner: how many, where the first starts, where the last ends', 'a ::before or ::after box is what the browser resolved from the rule: its offset from the box it is placed in (0,0 when it is not placed) and its size', '', ...(full.length ? full : ['no differences']), ...errors.map(e => `✗ could not be measured: ${e}`)].join('\n') + '\n');
++  fs.writeFileSync(reportFile, [`phone lock, ${new Date().toISOString()}, ${rel(root) || '.'} against ${rel(baseFile)}`, '[3] after a tag means the third visible element of that tag in its parent; boxes are x,y widthxheight from the top left of the page (of the fold in the folds state, of the booking bar in the bar state)', 'text inside an element is the lines of its own words, from the element\'s own corner: how many, where the first starts, where the last ends', 'a ::before or ::after box is what the browser resolved from the rule: its offset from the box it is placed in (0,0 when it is not placed) and its size', 'a ::scroll box is the size of what is inside a box that clips or scrolls; a ::marker is a list item\'s own bullet or number and has no box', '', ...(full.length ? full : ['no differences']), ...errors.map(e => `✗ could not be measured: ${e}`)].join('\n') + '\n');
+ 
+   if (args.update) {
+     if (errors.length) {
+@@ -547,7 +686,7 @@ if (isMain) {
+       process.exit(1);
+     }
+     const data = {
+-      about: 'The phone lock: the layout fingerprint of every page at 360, 390 and 430 px (npm run phonelock). One row per visible element: depth, tag (and id), box x,y,width,height, font size, the lines of its own text (how many, where the first starts and the last ends from the element\'s corner, a hash of every line box; f: is a form field\'s inner box; - is none), own text. A ::before or ::after row is what a rule draws: offset and size as the browser resolved them, font size, content. Written by `npm run phonelock -- --update --pages <the pages the change lists>`. Never edit by hand.',
++      about: 'The phone lock: the layout fingerprint of every page at 360, 390 and 430 px (npm run phonelock). One row per visible element: depth, tag (and id), box x,y,width,height, font size, the lines of its own text (how many, where the first starts and the last ends from the element\'s corner, a hash of every line box; f: is a form field\'s inner box and a hash of its type; - is none), own text. A ::before or ::after row is what a rule draws: offset and size as the browser resolved them, font size, d: and what else the rules say of it (^ marks the element it is drawn in), content with counters counted. A ::scroll row is a box that clips or scrolls: the size of what is in it, its overflow. A ::marker row is a list item\'s own bullet or number. States: page, menu, menu+packages, folds, bar (the booking bar shown). Written by `npm run phonelock -- --update --pages <the pages the change lists>`. Never edit by hand.',
+       made: { rows: ROWS, chromium, platform: process.platform, clock: FIXED_NOW, viewports: Object.fromEntries(WIDTHS.map(w => [w, `${w}x${VIEWPORTS[w].height}`])) },
+       pages: base ? base.pages : {},
+     };
+@@ -577,7 +716,7 @@ if (isMain) {
+     if (bad && base?.made?.chromium && base.made.chromium !== chromium) console.log(`note: the baseline was made with Chromium ${base.made.chromium}; this is ${chromium}. A different browser build lays text out differently: see the top of tools/phonelock.mjs.`);
+     console.log(`\nphone lock: ${nStates} page${nStates === 1 ? '' : 's'} at ${widths.join(', ')} px in ${secs} s: ${bad || errors.length ? `${bad} differ${bad === 1 ? 's' : ''} from the baseline${errors.length ? `, ${errors.length} could not be measured` : ''}` : '0 differences'}`);
+     if (bad) console.log(`every difference: ${rel(reportFile)}\nif the change is meant to reach these phone pages: npm run phonelock -- --update --pages ${[...new Set([...perPage.keys()].map(p => p.split('?')[0].replace('.html', '')))].join(',')}`);
+-    else if (!errors.length && !strays.length) console.log('(layout only: boxes, lines of text and font sizes. A change of colour or picture moves none of them: npm run vdiff -- --width 390)');
++    else if (!errors.length && !strays.length) console.log('(layout only, of each page as it opens, its menu, its folds and its booking bar. A change of colour or picture is not in it, nor what shows only after another tap or while the page is scrolled: npm run vdiff -- --width 390)');
+     if (bad || errors.length || strays.length) process.exitCode = 1;
+   }
+ }

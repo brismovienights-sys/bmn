@@ -5,6 +5,14 @@ Each change a visitor can see comes with one before-and-after pair of pictures, 
 Questions for you will be in `owner/questions.md` once round 0 has written it, the first ten first. Answer in any form: in the chat, by email, or in plain words in `owner/answers.md`.
 The numbers here are measured on test screens. They are not bookings or enquiries: those can only be counted after launch.
 
+## 19 December 2026: two measuring tools, merged at your word
+
+Nothing on the site changed, so the prototype you look at is the same. These two tools help the next rounds check their own work.
+
+- The laptop measure (`npm run compose`) measures every page in five real windows: two laptops, a tablet upright and on its side, and a phone on its side. A tester checked it by hand on 22 measurements and it agreed with every one to within half a pixel.
+- The phone lock (`npm run phonelock`) records exactly where everything sits on every page at three phone widths. It fails when a change meant for laptops moves anything on a phone. It caught all 21 deliberate one-line phone breaks a tester tried, and it let through all 4 changes that should not count (laptop-only rules, colours, a photo of the same size). On the site as merged it confirms that the three changes above left phones exactly as they were.
+- The tester also found nine things the tools do not yet see: for example the text inside the booking bar at the bottom of a phone screen, and the step numbers on the booking steps. These are written down for the next session. Until they are fixed, those spots are checked by eye.
+
 ## 18 December 2026: three changes you can see
 
 You asked for the look of the site to come first, so three items a visitor sees were built ahead of round 1. Each was built by one agent and checked by two reviewers who had to show evidence. What they found was fixed once, and a judge then measured the result again from fresh screenshots. All three stayed. The prototype you look at was updated the same night.
@@ -41,7 +49,7 @@ You asked for the look of the site to come first, so three items a visitor sees 
 
 You stopped the night's run at about 11.20 pm, so only these three items are in. Round 1 (the pay moment) and every other item are still open. Nothing was taken out again.
 
-Two measuring tools and a design critique of the whole site were also started that night. Neither is in the repo. The critique's eight main findings are kept in `prompts/ledger.json` (the entry `owner-18-dec-stopped`) so that a later round can measure them again.
+Two measuring tools and a design critique of the whole site were also started that night. The tools were merged later, at your word (see 19 December above). The critique is not in the repo. Its eight main findings are kept in `prompts/ledger.json` (the entry `owner-18-dec-stopped`) so that a later round can measure them again.
 
 ## Something we need from you: let the loop see the live site
 
