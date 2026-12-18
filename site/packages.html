@@ -407,6 +407,18 @@
   .pk-hero__grid { align-items: stretch; }
   .pk-hero .bmn-lead { max-width: var(--measure); }
   .pk-hero .bmn-ph.hero-film { aspect-ratio: auto; }
+  /* pass 68 (PICK-3, after review): the headline keeps one line count while the fonts load. The font shown until
+     Fraunces arrives sets it about 4% wider, and the headline had almost no room to spare: from 1,200px three lines
+     needed 727px of the 736px column (the fallback 771px), so it was four lines, then three, and everything under
+     the hero jumped up 66px; on a tablet on its side (1,000 to 1,030px) it was five lines, then four, a 62px jump.
+     Now it is capped at 56px (it was 58 to 64px) and at a share of its own column, as home's headline is: four
+     lines under 1,200px and three from there, with 4% or more of the column to spare in the widest font tested
+     (the brand font, Georgia's twin and the Linux fallback, with browser text at 100 to 150%). min(): a screen
+     that shrinks --fs-h1 still wins. @supports: a browser without container units would read the second size as
+     no size at all. */
+  .pk-hero__grid > :first-child { container-type: inline-size; }
+  .pk-hero h1 { font-size: min(var(--fs-h1), var(--fs-h1-long)); }
+  @supports (font-size: 1cqi) { .pk-hero h1 { font-size: min(var(--fs-h1), var(--fs-h1-long), 10.4cqi); } }
 
   /* Chooser band: a slim strip, not a chapter. The heading drops to the card-name size and sits on one line with
      the hint (small size); the five chips run under them. The empty answer line keeps no space: it stays in the
@@ -419,12 +431,26 @@
   .bmn-container:has(> .pk-picker) > .pk-picker__answer { grid-area: 4 / 1 / auto / -1; }
   .pk-picker__answer:empty { min-height: 0; margin: 0; }
 }
+@media screen and (min-width: 62.5em) and (min-height: 31.3125em) {
+  /* pass 68 (PICK-3, after review): under 1,200px the headline is four lines, but near 1,199px the brand font alone
+     comes within 2% of fitting three, so a browser that sets it a little narrower would jump there. This cap keeps
+     it at four (the 1,200px block lifts it); the lines are balanced, so the cap shows nowhere. Not on short
+     sideways screens (31.25em tall and under), where the design system makes the headline small and fewer lines
+     are right. */
+  .pk-hero h1 { max-width: 10.5em; }
+}
 @media screen and (min-width: 68.75em) {
   /* Cards: three to a row (363px wide at 1,440, 329px at 1,100), so the five packages and "Not sure yet?" make two
      rows. Both rows are one height and every button sits on its card's foot, so a card that gains a line later
      does not leave the grid ragged. Anatomy and words are the phone card's. Home's grid is not this one. */
   #packages .bmn-grid--2 { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; }
   #packages .bmn-pkg__incl li { text-wrap: pretty; }   /* at 329px four list lines ended on one word ("covers", "quilts", "lanterns", "styling") */
+  /* pass 68 (PICK-3, after review): the chooser's 2px border made the marked card's text 2px narrower. At 363px
+     Cushioned Comfort's first list line has under 2px to spare, so tapping "Kids' birthday, keep it simple" wrapped
+     it and, with both rows at one height, all six cards grew 20px and the page under them jumped 41px. The marked
+     card now takes its extra pixel of border from the gap around it, so its text keeps its width and no card
+     changes height. Platinum's border is 2px already. */
+  #packages .bmn-pkg.is-suggested:not(.bmn-pkg--featured) { margin: -1px; }
 
   /* "Not sure yet?" is as tall as a package card now. Centred, it had 330px of empty navy above it and under its
      button; here it is set as a ticket, the site's own device: the line as the face (at the size of a section
@@ -442,6 +468,10 @@
   /* Hero from 1,200px: two thirds for the words, so the headline is three lines, not four; the film keeps a third
      (368px, the width its caption needs to stay on one line). */
   .pk-hero__grid { grid-template-columns: 2fr 1fr; }
+  /* pass 68 (after review): three lines need 647px of this 736px column at 56px (674 to 676px in the fallback
+     fonts), and the headline ends near the lead's right edge instead of running to the film */
+  .pk-hero h1 { max-width: none; }
+  @supports (font-size: 1cqi) { .pk-hero h1 { font-size: min(var(--fs-h1), var(--fs-h1-long), 7.9cqi); } }
 
   /* Chooser band from 1,200px: one row. Eyebrow over the heading on the left, the hint over the five chips on the
      right. Under 1,200px the chips alone need 801px of a 936px column, so there the heading stays above them. */
