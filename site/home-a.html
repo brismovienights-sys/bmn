@@ -1142,11 +1142,17 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
              It earns its place here: the featured package, shown running, next to its price. -->
         <!-- pass 67: the design system's featured video (.bmn-vid--feature): the red play disc used by every video, the caption under the frame.
              The link's name holds the words shown on it in the order they come ("Screen blurred", "Play video"), so voice control finds it. -->
+        <!-- pass 68: the poster is platinum-deck cut so the blurred screen is out of frame (the right-hand 1,072 px; see
+             tools/blurred-photos.json), so the "Screen blurred" pill is gone and the link's name starts at "Play video". Laptops get
+             the tall cut (this frame is about 708 by 675 px there, taller than 4:3); phones get the 16:9 strip the Platinum page
+             also uses. background-position: 45% down matters from 47.5em to 56.25em, where the tall cut sits in a 16:9 frame and
+             45% shows the same band as the strip; 56% across matters on laptops, where the frame trims the sides, and keeps the
+             balloon by the bar wholly out instead of a sliver of it on the left edge. -->
         <figure class="bmn-vid bmn-vid--feature">
           <!-- pass 67: the poster loads as the film comes near the screen (bmn-lazybg, as home's other photo frames), not with the first
                screen: it starts three or more screens down on a phone. Longhands, not the background shorthand, which would reset
                background-image and beat .bmn-lazybg.is-in. The Platinum page keeps its eager poster: there it is the hero. -->
-          <a class="bmn-vid__link bmn-phone-sm bmn-lazybg" href="https://www.youtube.com/watch?v=_vHR05c56C0" data-yt="_vHR05c56C0" style="--bg:url('assets/photos/platinum-deck.jpg'), url('assets/art/pkg-chesterfield.svg');background-size:cover;background-position:center;background-color:var(--navy-900);--bg-sm:url('assets/photos/platinum-deck-sm.jpg'), url('assets/art/pkg-chesterfield.svg')" aria-label="Screen blurred. Play video: a Platinum set-up, filmed by us at a Brisbane home" target="_blank" rel="noopener"><span class="bmn-blurnote" aria-hidden="true">Screen blurred</span>
+          <a class="bmn-vid__link bmn-phone-sm bmn-lazybg" href="https://www.youtube.com/watch?v=_vHR05c56C0" data-yt="_vHR05c56C0" style="--bg:url('assets/photos/platinum-deck-lounges-tall.jpg'), url('assets/art/pkg-chesterfield.svg');background-size:cover;background-position:56% 45%;background-color:var(--navy-900);--bg-sm:url('assets/photos/platinum-deck-lounges-strip-sm.jpg'), url('assets/art/pkg-chesterfield.svg')" aria-label="Play video: a Platinum set-up, filmed by us at a Brisbane home" target="_blank" rel="noopener">
             <span class="bmn-vid__tag" aria-hidden="true"><span class="bmn-vid__play"></span><span class="bmn-vid__t">Play video</span></span>
           </a>
           <figcaption>Watch a Platinum set-up, filmed by us at a Brisbane home</figcaption>
@@ -1204,7 +1210,8 @@ html[data-chosen] .panel { animation: panel-in var(--dur-slow) var(--ease-out); 
     <div class="pkg-grid" role="group" aria-label="Party packages" tabindex="0" data-scroll-region="Party packages">
 
       <article class="bmn-pkg">
-        <div class="bmn-ph bmn-ph--4x3 bmn-pkg__media has-photo bmn-lazybg" role="img" aria-label="Cushioned Comfort set-up (screen blurred)" style="--bg:url('assets/photos/cushioned-deck-sm.jpg'), url('assets/art/pkg-cushioned.svg');background-size:cover;background-position:center"><span class="bmn-blurnote" aria-hidden="true">Screen blurred</span><span>Cushioned Comfort set-up</span></div>
+        <!-- pass 68: cushioned-deck-city, a 4:3 cut of it (our own title slide on the screen), in place of cushioned-deck, whose screen is blurred; no "Screen blurred" pill -->
+        <div class="bmn-ph bmn-ph--4x3 bmn-pkg__media has-photo bmn-lazybg" role="img" aria-label="Cushioned Comfort set-up" style="--bg:url('assets/photos/cushioned-deck-city-4x3-sm.jpg'), url('assets/art/pkg-cushioned.svg');background-size:cover;background-position:center"><span>Cushioned Comfort set-up</span></div>
         <div class="bmn-pkg__body">
           <h3 class="bmn-pkg__name"><a href="package-cushioned-comfort.html">Cushioned Comfort</a></h3>
           <p class="bmn-pkg__tag">The classic birthday at home.</p>

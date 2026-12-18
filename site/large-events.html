@@ -4,8 +4,9 @@
 <html lang="en-AU">
 <title>Movies in the Park &amp; Big Screen Hire | Brisbane Movie Nights</title>
 <!-- pass 67: no video poster attribute (it ignores media queries, so phones fetched the 1,280 px photo first); preload the photo each width paints -->
-<link rel="preload" as="image" href="assets/photos/school-oval-poster-sm.jpg" media="(max-width: 47.5em)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/photos/school-oval-poster.jpg" media="(min-width: 47.5625em)" fetchpriority="high">
+<!-- pass 68: the poster is the film's crowd frame (school-oval-crowd), which shows no blurred screen; same media rules as before -->
+<link rel="preload" as="image" href="assets/photos/school-oval-crowd-sm.jpg" media="(max-width: 47.5em)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/photos/school-oval-crowd.jpg" media="(min-width: 47.5625em)" fetchpriority="high">
 <link rel="canonical" href="https://brisbanemovienights.com.au/large-events/">
 <meta name="description" content="Movies in the park, council screenings, school ovals, clubs and festivals across Brisbane. Screens up to 10 m by 8 m, crew on site, quoted to your crowd.">
 <meta property="og:type" content="website">
@@ -306,12 +307,10 @@
 /* pass 43: the plain-words line is the first line of the page's h1; the big line keeps its look */
 .hero h1 .hero__kick { display: block; font-family: var(--font-body); line-height: 1.5; text-wrap: balance; }
 .hero h1 .hero__big { display: block; }
-/* pass 67: phones see the crew larger and less blurred screen. The 16:9 poster already shows its full height in the 4:3 box,
-   so zoom past cover and sit on the crew; all four stay in frame from 320 to 639px. !important beats the inline
-   background-size/position. Same rule as schools.html, which shows the same poster. */
-@media (max-width: 39.99em) {
-  .hero-film.bmn-phone-sm { background-size: auto 120% !important; background-position: 73% 90% !important; }
-}
+/* pass 68: the hero poster is the film's crowd frame now, with no screen in it, so pass 67's phone zoom onto the crew
+   (background-size auto 120% at 73% 90%, under 40em) is gone. The 16:9 frame fills the 4:3 box at every width (cover),
+   set right of centre in the markup (70%) so the child standing at the right-hand edge is whole, not cut by the frame.
+   Same as schools.html, which shows the same poster. */
 /* pass 67: "How a school night works" was a 30 px tall tap target. 7 px more above and below, taken back with negative
    margins so nothing moves (phones only: the cards stack there, so margin-top: auto has nothing to absorb) */
 @media (max-width: 39.99em) {
@@ -406,7 +405,11 @@
         </div>
         <p class="hero__note">Large events are quoted, not packaged. You get an itemised quote in AUD to take to your committee, council or finance team.</p>
       </div>
-      <div class="bmn-ph bmn-ph--4x3 has-photo hero-film bmn-phone-sm" role="img" aria-label="Our crew in front of the big inflatable screen, then the crowd filling the oval at a community movie night (screen blurred)" style="background-image:url('assets/photos/school-oval-poster.jpg');background-size:cover;background-position:center;--bg-sm:url('assets/photos/school-oval-poster-sm.jpg')"><span class="bmn-blurnote" aria-hidden="true">Screen blurred</span>
+      <!-- pass 68: the poster was the film's first frame, our crew in front of the blurred screen (school-oval-poster). It is now the
+           same film's crowd frame, which shows no screen, so the "Screen blurred" pill and "(screen blurred)" in the label are gone
+           with it. If the hidden film is ever shown here, its first seconds show the blurred screen: put the pill back then.
+           uni-courtyard stays Corporate's hero and is not the hero here: this frame belongs to this page's own film. -->
+      <div class="bmn-ph bmn-ph--4x3 has-photo hero-film bmn-phone-sm" role="img" aria-label="The crowd filling the oval at a community movie night" style="background-image:url('assets/photos/school-oval-crowd.jpg');background-size:cover;background-position:70% center;--bg-sm:url('assets/photos/school-oval-crowd-sm.jpg')">
         <video class="bmn-bgvideo" autoplay muted loop playsinline preload="none" aria-hidden="true"><source data-src="assets/video/school-oval.webm" type="video/webm"><source data-src="assets/video/school-oval.mp4" type="video/mp4"></video>
         <span class="hero-film__cap">A school community movie night in Brisbane, filmed by our crew</span>
       </div>

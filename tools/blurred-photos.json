@@ -1,0 +1,34 @@
+{
+  "about": "Photos in site/assets/photos whose screen was blurred before publishing (a commercial film or a studio logo was showing; see the .bmn-blurnote comment in site/design-system.css). A photo is blurred by its file, not by its label: taking the 'Screen blurred' pill off a picture does not take its file off this list. tools/lead-slots.mjs reads this file. Add a photo here when a blurred one joins the site; take one off only when its files leave the site.",
+  "made": "Pass 68, PHOTO-1, from the site's own labels on 18 Dec 2026: 8 photos carried a .bmn-blurnote pill and 7 more were captioned 'screen blurred' in a gallery. All 35 full-size photos were also looked at one by one, and no other blurred screen was found. FOUND-3 keeps this list from here.",
+  "photos": [
+    { "name": "bigbed-indoor", "labelled": "caption", "files": ["bigbed-indoor.jpg", "bigbed-indoor-sm.jpg"] },
+    { "name": "bigbed-lawn-dusk", "labelled": "caption", "files": ["bigbed-lawn-dusk.jpg", "bigbed-lawn-dusk-sm.jpg"] },
+    { "name": "bigbed-queenslander", "labelled": "caption", "files": ["bigbed-queenslander.jpg", "bigbed-queenslander-sm.jpg"] },
+    { "name": "corporate-function-room", "labelled": "pill", "files": ["corporate-function-room.jpg", "corporate-function-room-sm.jpg"] },
+    { "name": "corporate-riverside", "labelled": "pill", "files": ["corporate-riverside.jpg", "corporate-riverside-sm.jpg"] },
+    { "name": "cushioned-deck", "labelled": "pill", "files": ["cushioned-deck.jpg", "cushioned-deck-sm.jpg"] },
+    { "name": "cushioned-patio", "labelled": "caption", "files": ["cushioned-patio.jpg", "cushioned-patio-sm.jpg"] },
+    { "name": "divein-night", "labelled": "caption", "files": ["divein-night.jpg", "divein-night-sm.jpg"] },
+    { "name": "oshc-hall", "labelled": "pill", "files": ["oshc-hall.jpg", "oshc-hall-sm.jpg"] },
+    { "name": "picnic-terrace", "labelled": "caption", "files": ["picnic-terrace.jpg", "picnic-terrace-sm.jpg"] },
+    { "name": "platinum-deck", "labelled": "pill", "files": ["platinum-deck.jpg", "platinum-deck-sm.jpg", "platinum-deck-strip-sm.jpg"],
+      "size": [1400, 1050],
+      "screen": [0, 100, 326, 600],
+      "screenNote": "Left, top, right, bottom in pixels of platinum-deck.jpg. The blurred sheet ends at x=302; its frame, stand and the string of lights on the stand run on to x=325. The box is generous above and below." },
+    { "name": "platinum-riverside", "labelled": "caption", "files": ["platinum-riverside.jpg", "platinum-riverside-sm.jpg"] },
+    { "name": "popcorn-machine", "labelled": "pill", "files": ["popcorn-machine.jpg", "popcorn-machine-sm.jpg"] },
+    { "name": "school-hall-lounges", "labelled": "pill", "files": ["school-hall-lounges.jpg", "school-hall-lounges-sm.jpg"] },
+    { "name": "school-oval-poster", "labelled": "pill", "files": ["school-oval-poster.jpg", "school-oval-poster-sm.jpg"] }
+  ],
+  "cleanCrops": [
+    { "files": ["platinum-deck-lounges.jpg", "platinum-deck-lounges-sm.jpg", "platinum-deck-lounges-strip-sm.jpg"],
+      "from": "platinum-deck.jpg",
+      "box": [328, 32, 1400, 836],
+      "note": "The right-hand 1,072 px of platinum-deck.jpg, 4:3: the lounges, the festoon lights and the popcorn machine. The screen, its frame and its stand are wholly left of the cut, so these files need no 'Screen blurred' pill. Nothing was retouched: a straight crop on the JPEG's own 8 px grid, saved at quality 88. -sm is the same picture at 720 px; -strip-sm is its middle 16:9 band (rows 132 to 735 of the source) at 720 px, saved at quality 66 like the strip it replaced: it is the first picture an upright phone paints on the Platinum page, and at quality 88 (87 KB) that paint came 0.7 s later in Lighthouse." },
+    { "files": ["platinum-deck-lounges-tall.jpg"],
+      "from": "platinum-deck.jpg",
+      "box": [328, 0, 1400, 896],
+      "note": "The same cut at nearly full height, for home's tall Platinum film frame (708 by 675 px on a laptop), which the 4:3 cut would only fill by stretching. It stops above the rubbish bin in the bottom right corner." }
+  ]
+}

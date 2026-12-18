@@ -746,9 +746,10 @@
     <!-- pass 67: each card's link is its package name, named "name price" (aria-labelledby) with the tag as its
          description; the whole-card link read every line of the card before (140 to 190 characters). The name link's
          ::after (page CSS) still makes the whole card one tap target, and the card takes the focus ring. -->
+    <!-- pass 68: the Cushioned Comfort card shows cushioned-deck-city (our own title slide on the screen) and the Platinum card shows platinum-deck-lounges (platinum-deck cut so the screen is out of frame): no blurred screen (see tools/blurred-photos.json), so the "Screen blurred" pill is gone from both. -->
     <div class="pd-xsell" style="margin-top: var(--sp-5);">
       <article class="bmn-pkg">
-        <div class="bmn-ph bmn-ph--4x3 bmn-pkg__media has-photo bmn-lazybg" style="--bg:url('assets/photos/cushioned-deck-sm.jpg'), url('assets/art/pkg-cushioned.svg');background-size:cover;background-position:center" role="img" aria-label="Cushioned Comfort set-up (screen blurred)"><span class="bmn-blurnote" aria-hidden="true">Screen blurred</span><span>Cushioned Comfort</span></div>
+        <div class="bmn-ph bmn-ph--4x3 bmn-pkg__media has-photo bmn-lazybg" style="--bg:url('assets/photos/cushioned-deck-city-4x3-sm.jpg'), url('assets/art/pkg-cushioned.svg');background-size:cover;background-position:center" role="img" aria-label="Cushioned Comfort set-up"><span>Cushioned Comfort</span></div>
         <div class="bmn-pkg__body">
           <h3 class="bmn-pkg__name"><a href="package-cushioned-comfort.html" id="xs-cushioned-name" aria-labelledby="xs-cushioned-name xs-cushioned-price" aria-describedby="xs-cushioned-tag">Cushioned Comfort</a></h3>
           <div class="bmn-pkg__price" id="xs-cushioned-price">$350</div>
@@ -772,7 +773,7 @@
         </div>
       </article>
       <article class="bmn-pkg">
-        <div class="bmn-ph bmn-ph--4x3 bmn-pkg__media has-photo bmn-lazybg" style="--bg:url('assets/photos/platinum-deck-sm.jpg'), url('assets/art/pkg-chesterfield.svg');background-size:cover;background-position:center" role="img" aria-label="Platinum set-up (screen blurred)"><span class="bmn-blurnote" aria-hidden="true">Screen blurred</span><span>Platinum</span></div>
+        <div class="bmn-ph bmn-ph--4x3 bmn-pkg__media has-photo bmn-lazybg" style="--bg:url('assets/photos/platinum-deck-lounges-sm.jpg'), url('assets/art/pkg-chesterfield.svg');background-size:cover;background-position:center" role="img" aria-label="Platinum set-up"><span>Platinum</span></div>
         <div class="bmn-pkg__body">
           <h3 class="bmn-pkg__name"><a href="package-platinum.html" id="xs-platinum-name" aria-labelledby="xs-platinum-name xs-platinum-price" aria-describedby="xs-platinum-tag">Platinum</a></h3>
           <div class="bmn-pkg__price" id="xs-platinum-price">$650</div>
