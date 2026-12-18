@@ -65,18 +65,42 @@
     if (!toggle || !menu) return;
     var nav = toggle.closest('.bmn-nav');
     function isOpen() { return menu.getAttribute('data-open') === 'true'; }
+    /* pass 68 (DESK-3, after review): a menu whose button is not on the screen is closed.
+       The six links now come in at 1,000px, between an iPad held upright (768 to 834px) and one on its side (1,024 to
+       1,194px), so a window can cross the header breakpoint with the panel open. The stylesheet hides the button and
+       the panel there, but the open state stayed on both. The next click anywhere then "closed" a menu nobody could
+       see: toggle.click() below bubbles to the page's own click handler, which shuts every package list, so the first
+       tap or Enter on the "Parties at Home" arrow did nothing and the second one worked.
+       stale() puts the state back by hand, with no click: the three attributes the page's script sets, and the
+       panel's own package list folded, as every other way of closing leaves it. It runs when the window changes size
+       and at the start of each way out below (bigger browser text moves the breakpoint with no resize event).
+       No breakpoint number here: the stylesheet decides whether the button shows. On a phone the button always
+       shows, so nothing changes there. */
+    function stale() {
+      if (!isOpen() || toggle.getClientRects().length) return false;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
+      menu.setAttribute('data-open', 'false');
+      each(menu.querySelectorAll('[data-nav-item]'), function (item) {
+        item.setAttribute('data-open', 'false');
+        var b = item.querySelector('.bmn-nav__caret');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+      return true;
+    }
+    window.addEventListener('resize', stale);
     document.addEventListener('click', function (e) {
-      if (!isOpen() || menu.contains(e.target) || toggle.contains(e.target)) return;
+      if (stale() || !isOpen() || menu.contains(e.target) || toggle.contains(e.target)) return;
       toggle.click();
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape' || !isOpen() || e.defaultPrevented) return;
+      if (e.key !== 'Escape' || stale() || !isOpen() || e.defaultPrevented) return;
       if (e.target && e.target.closest && e.target.closest('dialog[open]')) return;   // the lightbox handles its own Escape
       toggle.click();
       toggle.focus();
     });
     if (nav) nav.addEventListener('focusout', function (e) {
-      if (isOpen() && e.relatedTarget && !nav.contains(e.relatedTarget)) toggle.click();
+      if (!stale() && isOpen() && e.relatedTarget && !nav.contains(e.relatedTarget)) toggle.click();
     });
   });
 

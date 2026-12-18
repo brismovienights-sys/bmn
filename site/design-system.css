@@ -1688,6 +1688,17 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
 @media (any-pointer: coarse) {
   .bmn-nav__links .bmn-nav__caret { position: relative; width: var(--tap); margin-inline: calc((28px - var(--tap)) / 2); }
   .bmn-nav__links .bmn-nav__caret:focus-visible { outline-offset: -6px; }
+  /* pass 68 (DESK-3, after review): "Home", the first link, was 36px wide by 44px tall on touch screens: the one
+     link in the bar under the 44px tap size, and the links now show on every iPad held sideways. The word is
+     2.5625em wide (35.875px of the bar's 14px text). Where a finger can be the pointer its box is 44px with the word
+     centred, and it gives the extra 4px a side back as margin, as the arrow does, so nothing in the bar moves. The
+     red line under the word (hover, and the current page on home) keeps the word's width. Once bigger browser text
+     makes the word 44px or wider, the extra is 0 and the link is as it was. With a mouse alone it stays 36px. */
+  .bmn-nav__links > a:first-child {
+    --home-extra: max(0px, calc((var(--tap) - 2.5625em) / 2));
+    min-width: var(--tap); justify-content: center; margin-inline: calc(-1 * var(--home-extra));
+  }
+  .bmn-nav__links > a:first-child::after { left: var(--home-extra); right: var(--home-extra); }
 }
 @media (hover: none) {
   .bmn-nav__links .bmn-nav__item:hover:not([data-open="true"]) .bmn-nav__sub { opacity: 0; visibility: hidden; transform: translate(-50%, -4px); }
