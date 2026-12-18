@@ -1281,17 +1281,12 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
 @media (min-width: 62.5em) and (max-width: 78.75em) { .bmn-nav__brand { font-size: 1rem; } }
 .bmn-nav__brand span { display: block; font-size: .625rem; font-weight: var(--fw-med); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-muted); margin-top: 2px; }
 .bmn-nav__links { display: none; gap: var(--sp-4); align-items: center; }
-@media (min-width: 62.5em) { .bmn-nav__links { display: flex; } }
-@media (min-width: 73.75em) { .bmn-nav__links { gap: var(--sp-5); } }
+/* pass 68 (DESK-3): the rules that showed the links, widened their gaps and hid the phone number at 62.5em, 73.75em
+   and 62.5-73.6875em are gone from here. The bar's whole switch is one block now: "THE HEADER BREAKPOINT" below. */
 /* Six items, a phone number and a button share one bar. Left to wrap, "School
    Packages" and "Corporate Events" each broke onto two lines and the bar grew
-   to 90px of ragged type. They hold one line now, and the phone number steps
-   out of the way first on the narrower desktop widths. */
+   to 90px of ragged type. They hold one line now. */
 .bmn-nav__links a { white-space: nowrap; }
-/* Only between 1000 and 1180px, where the six links, the phone and the button
-   genuinely do not fit. Below 1000px the links are already in the hamburger, so
-   the phone number is the most useful thing in the bar and it stays. */
-@media (min-width: 62.5em) and (max-width: 73.6875em) { .bmn-nav__phone { display: none; } }
 .bmn-nav__links a {
   color: var(--ink); text-decoration: none;
   font-size: var(--fs-sm); font-weight: var(--fw-med);
@@ -1324,13 +1319,12 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
 .bmn-nav__toggle .ico-close { display: none; }
 .bmn-nav__toggle[aria-expanded="true"] .ico-open { display: none; }
 .bmn-nav__toggle[aria-expanded="true"] .ico-close { display: block; }
-@media (min-width: 62.5em) { .bmn-nav__toggle { display: none; } }
 .bmn-nav__menu {
   display: none; border-top: 1px solid var(--border);
   background: var(--surface); padding: var(--sp-3) 0 var(--sp-4);
 }
 .bmn-nav__menu[data-open="true"] { display: block; }
-@media (min-width: 62.5em) { .bmn-nav__menu { display: none !important; } }
+/* pass 68 (DESK-3): the two 62.5em rules that hid the menu button and its panel moved to "THE HEADER BREAKPOINT" below */
 .bmn-nav__menu a {
   display: flex; align-items: center; min-height: 48px;
   padding: 0 var(--gutter); color: var(--ink); text-decoration: none; font-weight: var(--fw-med);
@@ -1643,22 +1637,60 @@ ul.bmn-clean { list-style: none; margin: 0; padding: 0; }
    1,000 and ~1,180px the bar ran off the right edge and the whole page scrolled
    sideways (the phone-hiding rule above lost to the later .bmn-nav__phone
    display rule); wider than that it overflowed the container or wrapped.
-   Now: hamburger (with the phone number beside it) until 1,240px; from there
+   Then: hamburger (with the phone number beside it) until 1,240px; from there
    the six links and the button, and the number lives in the menu, the footer
-   and every booking block. !important because the MOBILE NAV block above
-   hides the open panel from 1,000px (62.5em) with !important.
+   and every booking block.
+   pass 68 (DESK-3): that sum was made with the phone number in the bar and the
+   business name set in words beside the mark. Since v3.18 the brand is the logo
+   alone (128px), and without the phone number the six links and the widest
+   button ("Get a school quote") fit on one line from 1,000px. The rule that the
+   phone number and the links never share the bar stands. The block below
+   replaces this one's three @media rules.
    ========================================================================== */
 .bmn-nav__phone, .bmn-nav__cta { white-space: nowrap; }
-@media (min-width: 62.5em) and (max-width: 77.4375em) {
-  .bmn-nav__links { display: none !important; }
-  .bmn-nav__toggle { display: inline-flex !important; }
-  .bmn-nav__menu[data-open="true"] { display: block !important; }
+
+/* --------------------------------------------------------------------------
+   pass 68 (DESK-3) — THE HEADER BREAKPOINT: 62.5em, in the one line below.
+   Under it the bar is logo, phone number (from 43.75em), button (from 40em) and menu button. From it the bar is logo,
+   six links and button; the phone number is in the menu, the footer and every booking block.
+   Why: between 1,000 and 1,239px (an iPad on its side, a 1366px laptop at 125%, a snapped window) the bar showed the
+   menu button beside 501 to 775px of nothing, although the links fit. They show from 1,000px now.
+   One place: this was nine @media rules in four spots (62.5em, 73.75em, 77.5em and 83.75em, some !important, with
+   max-widths 1/16em short of the next min-width, so at 20px text a 1,549px window fell between two of them and got
+   links and phone number together, over the logo). Every "under it" rule is now the plain default and every "from
+   it" rule is in this block, so there is no max-width to keep in step.
+   A seventh link (Large Events: OWNER TO CONFIRM in every page's menu) moves this one number: the measure says
+   about 68em.
+   em, not px: with bigger browser text the same window counts fewer em, so the bar falls back to the menu button.
+   The links are 24px apart (--sp-5) at every width, as at 1,440px (they were 16px up to 1,339px). On the page with
+   the widest button (schools, "Get a school quote") that leaves 48px beside the logo at 1,000px and 72px at 1,024px.
+   The cap, last line of the block: with the links showing, the bar's cap follows the text size, as the breakpoint
+   does. The page container stops at 1,200px whatever the text size, and the logo, links and widest button need
+   56.5em, more than it holds once the text is 20px or bigger: with 24px text on a 1,920px screen "Home" sat on top of
+   the logo. At the standard 16px, 75rem is the same 1,200px and nothing moves; with smaller text the cap stays
+   1,200px; with bigger text the bar is wider than the page below it.
+   -------------------------------------------------------------------------- */
+@media (min-width: 62.5em) {
+  .bmn-nav__links { display: flex; gap: var(--sp-5); }
+  .bmn-nav__toggle, .bmn-nav__phone, .bmn-nav__menu[data-open="true"] { display: none; }
+  .bmn-nav__inner { max-width: max(var(--container), 75rem); }
 }
-@media (min-width: 77.5em) {
-  .bmn-nav__phone { display: none !important; }
+/* The "Parties at Home" arrow in the bar, on touch screens. The links now show on every iPad held sideways, where
+   the arrow is the only way to open the package list.
+   1. It was 28px wide, under the 44px tap size. Where a finger can be the pointer it is 44px, centred on the arrow,
+      and gives the 16px back as margin, so nothing in the bar moves. It sits over the last 6px of the "Parties at
+      Home" link (position: relative; the link would win those 6px otherwise). The focus ring is drawn 6px inside the
+      button, as wide as it was. With a mouse alone the button stays 28px. (The phone menu's arrow is 56px:
+      .bmn-nav__menu .bmn-nav__caret.)
+   2. Where nothing can hover (a tablet), the last thing tapped stays "hovered". So a second tap on the arrow told
+      screen readers the list was closed and left it on the screen, until a tap somewhere else. There the arrow
+      alone opens and closes the list; hover still opens it wherever there is a mouse. */
+@media (any-pointer: coarse) {
+  .bmn-nav__links .bmn-nav__caret { position: relative; width: var(--tap); margin-inline: calc((28px - var(--tap)) / 2); }
+  .bmn-nav__links .bmn-nav__caret:focus-visible { outline-offset: -6px; }
 }
-@media (min-width: 77.5em) and (max-width: 83.6875em) {
-  .bmn-nav__links { gap: var(--sp-4) !important; }
+@media (hover: none) {
+  .bmn-nav__links .bmn-nav__item:hover:not([data-open="true"]) .bmn-nav__sub { opacity: 0; visibility: hidden; transform: translate(-50%, -4px); }
 }
 
 /* ==========================================================================
@@ -1960,12 +1992,9 @@ html { scroll-padding-top: max(88px, 3.5rem); }   /* pass 67: grows with the tex
 /* 3. Large text. With the browser's font size set to "very large" (32px), the desktop header at 1,280px ran its links
       and Book button 120 to 260px off the right edge, and the footer's columns overflowed. The header now uses the
       menu button below 77.5em (1,240px at the standard 16px, wider when the text is bigger), and the footer's
-      breakpoints are in em, so both follow the text size. */
-@media (max-width: 77.4375em) {
-  .bmn-nav__links { display: none !important; }
-  .bmn-nav__toggle { display: inline-flex !important; }
-  .bmn-nav__menu[data-open="true"] { display: block !important; }
-}
+      breakpoints are in em, so both follow the text size.
+      pass 68 (DESK-3): the 77.5em is 62.5em now, and this block's own (max-width: 77.4375em) rule is gone: the menu
+      button is the default and the links come in at "THE HEADER BREAKPOINT" above, still in em. */
 
 /* v3.14: large text on phones. With the browser's text size raised (24px) on a 390px phone, every page asked for
    409 to 455px, so the phone zoomed the whole page out. The cause each time was a word that cannot break: the
@@ -2187,13 +2216,13 @@ h1, h2, h3, .bmn-display { overflow-wrap: break-word; }
 .bmn-nav__links .bmn-nav__sub .bmn-nav__sub-all b { margin-top: auto; font-size: .875rem; color: var(--cta-ink); }
 .bmn-nav__links .bmn-nav__sub .bmn-nav__sub-all b::after { content: " \2192"; content: " \2192" / ""; }   /* pass 67: empty alternative text, as .mfold's +/−, so the link's name does not end "right arrow"; the plain content first is the fallback */
 
-/* menu button panel (below 1,240px) */
+/* menu button panel (below the header breakpoint: 1,000px since pass 68, was 1,240px) */
 .bmn-nav__menu .bmn-nav__sub { padding: var(--sp-1) var(--gutter) var(--sp-3); background: transparent; }
 .bmn-nav__menu .bmn-nav__sub li a { padding: var(--sp-2) var(--sp-3); min-height: 3.5rem; border-radius: var(--r-md); }
 .bmn-nav__menu .bmn-nav__sub li a:hover, .bmn-nav__menu .bmn-nav__sub li a:focus-visible { background: var(--surface-sunken); }
 .bmn-nav__menu .bmn-nav__sub .bmn-nav__sub-all { border-top: 1px solid var(--border); margin-top: var(--sp-2); padding-top: var(--sp-2); }
 .bmn-nav__menu .bmn-nav__item[data-open="true"] .bmn-nav__group { background: var(--surface-sunken); }
-@media (min-width: 37.5em) and (max-width: 77.4375em) {
+@media (min-width: 37.5em) {   /* pass 68 (DESK-3): no upper limit to keep in step; from the header breakpoint the panel is not shown at all */
   .bmn-nav__menu {
     position: absolute; top: calc(100% + 8px); right: var(--gutter); width: min(26.25rem, calc(100vw - 2 * var(--gutter)));
     max-height: calc(100vh - 6rem); overflow-y: auto; overscroll-behavior: contain;
