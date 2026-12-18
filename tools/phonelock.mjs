@@ -1,7 +1,7 @@
 // The phone lock (pass 68, DESK-1 part c): proof that a desktop or tablet
 // change left the phone layouts exactly as they were.
 //
-//   npm run phonelock                                  # every page at 360, 390 and 430 against the baseline (about 40 s)
+//   npm run phonelock                                  # every page at 360, 390 and 430 against the baseline (40 to 60 s)
 //   npm run phonelock -- --pages faq,terms             # some pages only (about 5 s for one page)
 //   npm run phonelock -- --update --pages faq,terms    # accept an intended change on the pages the item lists
 //   npm run phonelock -- --pages faq --all             # print every difference, not the first few
@@ -10,8 +10,25 @@
 //
 // The fingerprint of a page at one width is one row per visible element, in
 // document order: how deep it sits, its tag, its box (x, y, width, height, to a
-// hundredth of a pixel, measured from the top of the page), its font size and
-// its own text. Four states are taken from one load:
+// hundredth of a pixel, measured from the top of the page), its font size, the
+// lines of its own text and that text. A row reads
+//   6 p#lead 16,159,328,81 18 3:0,3.5,291.4,77.5:1k2j3 The words of the paragraph
+// The lines (`3:0,3.5,291.4,77.5:1k2j3`) are the line boxes the browser made for
+// the element's own text: how many lines, where the first starts and the last
+// ends (measured from the element's own corner, so a paragraph that only moved
+// keeps its lines), and a hash of every line box. That is what catches a change
+// inside a box that keeps its size: padding on a full-width link, text-align, a
+// font weight that does not happen to rewrap, justified text. `-` means no text
+// of its own. A form field has `f:` and its inner box instead (the box less its
+// border and padding: where the typed text sits).
+// Two more kinds of element get a row although they have no box of their own
+// in the page:
+//   ::before, ::after   what a rule draws before or after an element (a bullet,
+//                       a step number, the + on a fold): its offset (when it is
+//                       placed by position: absolute) and size as the browser
+//                       resolved them, its font size and its content
+//   display: contents   has no box, but its children do: they are rows
+// Four states are taken from one load:
 //   page            the whole page as it opens, after everything lazy has loaded
 //   menu            the header with the phone menu open
 //   menu+packages   the same with the "Parties at Home" list open too
@@ -32,11 +49,16 @@
 // what it accepts, so read it before you commit the baseline. Then run
 // `npm run phonelock` once more for the pages you did not name.
 //
+// What it does not see: anything that moves no box and no line of text. Colour,
+// background, border colour and radius, shadow, opacity, a picture's crop
+// (object-fit, background-position), a rotated ::before, which of two
+// overlapping boxes is on top, text-align inside a form field. This is a layout
+// lock, not a pixel lock: those are `npm run vdiff`'s job at 390, second.
+//
 // The rows depend on the browser build and the fonts on the machine. On another
 // machine, or after a browser update, make a baseline of the untouched site in
 // .loop/ first (--baseline .loop/before.json --update --pages all, on the
-// commit before the change) and compare against that. This is a layout lock,
-// not a pixel lock: colours and pictures are `npm run vdiff`'s job, second.
+// commit before the change) and compare against that.
 // Output: the report, and .loop/phonelock/report.txt (every difference).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -47,10 +69,14 @@ export const WIDTHS = [360, 390, 430];
 export const BASELINE = path.join(ROOT, 'tools', 'phonelock-baseline.json');
 const STATES = ['page', 'menu', 'menu+packages', 'folds'];
 
+// What a row holds, as a number: a baseline written with other rows is not compared, it is made again.
+export const ROWS = 2;
+
 // In the page: the rows of one state. Returns { rows, cls } (cls: class names
 // for the report only, never saved).
 function capture(state) {
   const SKIP = /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|HEAD|BR|WBR|SOURCE|TRACK)$/i;
+  const FIELD = /^(INPUT|TEXTAREA|SELECT)$/;
   const num = v => { const r = Math.round(v * 100) / 100; return r === 0 ? 0 : r; };
   // cyrb53: a 53-bit hash, so a long text is locked whole while the row stays short
   const hash = s => {
@@ -60,6 +86,7 @@ function capture(state) {
     b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
     return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
   };
+  const short = t => { t = t.replace(/\s+/g, ' ').trim(); return t.length > 60 ? `${t.slice(0, 48)}…${hash(t)}` : t; };
   const ownText = el => {
     const tag = el.tagName;
     let t = '';
@@ -67,24 +94,80 @@ function capture(state) {
     else if (tag === 'TEXTAREA') t = el.value || el.placeholder || '';
     else if (tag === 'SELECT') t = el.selectedOptions[0] ? el.selectedOptions[0].text : '';
     else for (const c of el.childNodes) if (c.nodeType === 3) t += c.nodeValue + ' ';
-    t = t.replace(/\s+/g, ' ').trim();
-    return t.length > 60 ? `${t.slice(0, 48)}…${hash(t)}` : t;
+    return short(t);
+  };
+  // The line boxes of an element's own text, as the browser laid them out: one per line of each text node.
+  const range = document.createRange();
+  const lineBoxes = el => {
+    const out = [];
+    for (const c of el.childNodes) {
+      if (c.nodeType !== 3 || !/\S/.test(c.nodeValue)) continue;
+      range.selectNodeContents(c);
+      for (const q of range.getClientRects()) if (q.width > 0 || q.height > 0) out.push(q);
+    }
+    return out;
+  };
+  // "3:0,3.5,291.4,77.5:1k2j3": lines, where the first starts and the last ends (from the corner x,y), a hash of every line box
+  const linesOf = (boxes, x, y) => {
+    if (!boxes.length) return '-';
+    const q = boxes.map(t => [num(t.left - x), num(t.top - y), num(t.right - x), num(t.bottom - y)]);
+    const first = q[0], last = q[q.length - 1];
+    return `${new Set(q.map(t => t[1])).size}:${first[0]},${first[1]},${last[2]},${last[3]}${q.length > 1 ? `:${hash(q.join(';'))}` : ''}`;
+  };
+  // "f:13,11,345,37": a form field's inner box, from its own corner (the typed text has no line boxes to read)
+  const fieldOf = (cs, r) => {
+    const px = k => parseFloat(cs[k]) || 0;
+    return `f:${num(px('borderLeftWidth') + px('paddingLeft'))},${num(px('borderTopWidth') + px('paddingTop'))},${num(r.width - px('borderRightWidth') - px('paddingRight'))},${num(r.height - px('borderBottomWidth') - px('paddingBottom'))}`;
   };
   const rows = [], cls = [];
+  // What a rule draws before or after an element. The page has no node to measure, so the row is what the
+  // browser resolved: left and top when it is placed (position absolute or fixed, from the box it is placed
+  // in), width and height when it is a box of its own (0 when it runs in the line), font size and content.
+  const drawn = (el, which, depth) => {
+    const cs = getComputedStyle(el, which);
+    if (cs.content === 'none' || cs.content === 'normal' || cs.display === 'none') return;
+    const px = v => num(parseFloat(v) || 0);
+    const placed = cs.position === 'absolute' || cs.position === 'fixed';
+    const said = /^"[^"]*"$/.test(cs.content) ? cs.content.slice(1, -1) : cs.content;
+    rows.push(`${depth} ${which} ${placed ? px(cs.left) : 0},${placed ? px(cs.top) : 0},${px(cs.width)},${px(cs.height)} ${px(cs.fontSize)} -${short(said) ? ` ${short(said)}` : ''}`);
+    cls.push('');
+  };
   const walk = (el, depth, ox, oy) => {
-    if (SKIP.test(el.tagName) || !el.checkVisibility()) return;   // display:none, or inside a closed fold: nothing under it shows
+    if (SKIP.test(el.tagName)) return;
+    if (!el.checkVisibility()) {
+      // display: contents has no box of its own, but what is in it is on the page: its children are rows one
+      // level up, and text of its own is a row whose box is the box around its lines
+      const cs = getComputedStyle(el);
+      if (cs.display !== 'contents') return;   // display:none, or inside a closed fold: nothing under it shows
+      const boxes = cs.visibility === 'visible' ? lineBoxes(el) : [];
+      if (boxes.length) {
+        const x = Math.min(...boxes.map(t => t.left)), y = Math.min(...boxes.map(t => t.top));
+        rows.push(`${depth} ${el.tagName.toLowerCase()} ${num(x + scrollX - ox)},${num(y + scrollY - oy)},${num(Math.max(...boxes.map(t => t.right)) - x)},${num(Math.max(...boxes.map(t => t.bottom)) - y)} ${num(parseFloat(cs.fontSize))} ${linesOf(boxes, x, y)} ${ownText(el)}`);
+        cls.push([...el.classList].slice(0, 2).join('.'));
+      }
+      if (cs.visibility === 'visible') drawn(el, '::before', depth);
+      for (const c of el.children) walk(c, depth, ox, oy);
+      if (cs.visibility === 'visible') drawn(el, '::after', depth);
+      return;
+    }
     const r = el.getBoundingClientRect();
+    const seen = el.checkVisibility({ visibilityProperty: true });
+    const isSvg = el.tagName.toLowerCase() === 'svg';
     let d = depth;
-    if (el.checkVisibility({ visibilityProperty: true }) && (r.width > 0 || r.height > 0)) {
+    if (seen && (r.width > 0 || r.height > 0)) {
       const tag = el.tagName.toLowerCase();
       const id = el.id && !/[\s#]/.test(el.id) ? `#${el.id}` : '';
       const text = ownText(el);
-      rows.push(`${depth} ${tag}${id} ${num(r.left + scrollX - ox)},${num(r.top + scrollY - oy)},${num(r.width)},${num(r.height)} ${num(parseFloat(getComputedStyle(el).fontSize))}${text ? ` ${text}` : ''}`);
+      const cs = getComputedStyle(el);
+      const lines = FIELD.test(el.tagName) ? fieldOf(cs, r) : isSvg ? '-' : linesOf(lineBoxes(el), r.left, r.top);
+      rows.push(`${depth} ${tag}${id} ${num(r.left + scrollX - ox)},${num(r.top + scrollY - oy)},${num(r.width)},${num(r.height)} ${num(parseFloat(cs.fontSize))} ${lines}${text ? ` ${text}` : ''}`);
       cls.push([...el.classList].slice(0, 2).join('.'));
       d = depth + 1;
     }
-    if (el.tagName.toLowerCase() === 'svg') return;   // an icon is one box
+    if (isSvg) return;   // an icon is one box
+    if (seen) drawn(el, '::before', d);
     for (const c of el.children) walk(c, d, ox, oy);
+    if (seen) drawn(el, '::after', d);
   };
   if (state === 'page') walk(document.documentElement, 0, 0, 0);
   else if (state === 'menu') {
@@ -208,9 +291,9 @@ export async function runFingerprints({ pages, widths = WIDTHS, root = SITE, con
 
 // ---- comparing two sets of rows ---------------------------------------------
 function parseRow(s) {
-  const m = s.match(/^(\d+) (\S+) (\S+) (\S+)(?: ([\s\S]*))?$/);
+  const m = s.match(/^(\d+) (\S+) (\S+) (\S+) (\S+)(?: ([\s\S]*))?$/);
   const [tag, id] = m[2].split('#');
-  return { depth: Number(m[1]), tag, id: id || '', box: m[3], fs: m[4], text: m[5] || '' };
+  return { depth: Number(m[1]), tag, id: id || '', box: m[3], fs: m[4], lines: m[5], text: m[6] || '' };
 }
 function tree(rows, cls) {
   const root = { depth: -1, children: [], parent: null };
@@ -279,6 +362,19 @@ const boxOf = s => { const [x, y, w, h] = s.split(',').map(Number); return { x, 
 const showBox = s => { const b = boxOf(s); return `${b.x},${b.y} ${b.w}x${b.h}`; };
 const quote = t => (t ? ` "${t.length > 40 ? `${t.slice(0, 40)}…` : t}"` : '');
 const signed = v => `${v > 0 ? '+' : ''}${Math.round(v * 100) / 100}`;
+// "3:0,3.5,291.4,77.5:1k2j3" -> "3 lines 0,3.5 to 291.4,77.5"; "f:13,11,345,37" -> "13,11 to 345,37"
+function showLines(s) {
+  if (s === '-') return 'none';
+  const [n, at] = s.split(':');
+  const [l, t, r, b] = at.split(',');
+  return `${n === 'f' ? '' : `${n} line${n === '1' ? '' : 's'} `}${l},${t} to ${r},${b}`;
+}
+// what to say when the lines of an element's own text (or a field's inner box) differ
+function linesChange(was, now) {
+  if (was[0] === 'f' || now[0] === 'f') return `inner box ${showLines(was)} → ${showLines(now)}`;
+  const a = showLines(was), b = showLines(now);
+  return a === b ? `text inside it: a line between the first and the last moved (${a})` : `text inside it ${a} → ${b}`;
+}
 
 // Differences between the baseline rows and the rows now, in document order.
 // A box that only changed size because something inside it did is marked
@@ -286,17 +382,17 @@ const signed = v => `${v > 0 ? '+' : ''}${Math.round(v * 100) / 100}`;
 export function diffRows(oldRows, nowRows, nowCls, state) {
   const A = tree(oldRows), B = tree(nowRows, nowCls);
   const diffs = [];
-  // both return true when something in the subtree changed in itself (size, text, font size, added, removed), not just moved
+  // both return true when something in the subtree changed in itself (size, text, its lines, font size, added, removed), not just moved
   const walk = (o, n) => {
     let d = null;
-    if (o.box !== n.box || o.fs !== n.fs || o.text !== n.text) {
+    if (o.box !== n.box || o.fs !== n.fs || o.lines !== n.lines || o.text !== n.text) {
       const a = boxOf(o.box), b = boxOf(n.box);
       d = { kind: 'changed', sel: selector(n, state), text: n.text, was: o, now: n, dx: b.x - a.x, dy: b.y - a.y, dw: b.w - a.w, dh: b.h - a.h };
-      d.movedOnly = d.dw === 0 && d.dh === 0 && o.fs === n.fs && o.text === n.text;
+      d.movedOnly = d.dw === 0 && d.dh === 0 && o.fs === n.fs && o.lines === n.lines && o.text === n.text;
       diffs.push(d);
     }
     const inside = kids(o.children, n.children);
-    if (d && !d.movedOnly && inside && o.fs === n.fs && o.text === n.text) d.container = true;
+    if (d && !d.movedOnly && inside && o.fs === n.fs && o.lines === n.lines && o.text === n.text) d.container = true;
     return inside || (!!d && !d.movedOnly);
   };
   const kids = (as, bs) => {
@@ -343,8 +439,9 @@ function describe(diffs, full = false) {
       continue;
     }
     const what = [];
-    if (d.was.box !== d.now.box) what.push(`box ${showBox(d.was.box)} → ${showBox(d.now.box)}  (${delta(d)})`);
+    what.push(d.was.box !== d.now.box ? `box ${showBox(d.was.box)} → ${showBox(d.now.box)}  (${delta(d)})` : `box ${showBox(d.now.box)} as it was`);
     if (d.was.fs !== d.now.fs) what.push(`font size ${d.was.fs} → ${d.now.fs}px`);
+    if (d.was.lines !== d.now.lines) what.push(linesChange(d.was.lines, d.now.lines));
     if (d.was.text !== d.now.text) what.push(`text${quote(d.was.text) || ' (none)'} →${quote(d.now.text) || ' (none)'}`);
     lines.push(`changed  ${d.sel}${d.was.text === d.now.text ? quote(d.text) : ''}  ${what.join('; ')}`);
   }
@@ -396,9 +493,17 @@ if (isMain) {
   const pages = named.filter(p => !gone.includes(p));
   if (gone.length && !args.update) { console.log(`no such page in ${rel(root) || '.'}: ${gone.join(', ')}`); process.exit(2); }
 
+  // A baseline whose rows hold something else (an older phone lock wrote it) cannot be compared row by row.
+  const there = readBaseline(baseFile);
+  const older = !!there && (there.made?.rows || 1) !== ROWS;
+  if (older && !(args.update && args.pages === 'all')) {
+    console.log(`✗ ${rel(baseFile)} was written by ${(there.made?.rows || 1) < ROWS ? 'an older' : 'a newer'} phone lock (its rows hold other things than this one measures), so nothing can be compared.\nMake it again from the untouched site, on the commit before the change: npm run phonelock -- --update --pages all`);
+    process.exit(1);
+  }
+  const base = older ? null : there;
+
   const t0 = Date.now();
   const { chromium, results, errors } = await runFingerprints({ pages, widths, root, concurrency: Number(args.concurrency || 6) });
-  const base = readBaseline(baseFile);
   const differ = compare(base, results, widths);
   // a whole-site run also notices a page that is in the baseline and no longer in the folder
   const strays = base && (!args.pages || args.pages === 'all') ? Object.keys(base.pages).filter(s => !(s in results)) : [];
@@ -433,7 +538,7 @@ if (isMain) {
   if (!args.all && perPage.size > maxPages) brief.push(`(details for the first ${maxPages} pages; the rest are in the report file)`);
   ensureDir(path.join(OUT, 'phonelock'));
   const reportFile = path.join(OUT, 'phonelock', 'report.txt');
-  fs.writeFileSync(reportFile, [`phone lock, ${new Date().toISOString()}, ${rel(root) || '.'} against ${rel(baseFile)}`, '[3] after a tag means the third visible element of that tag in its parent; boxes are x,y widthxheight from the top left of the page (of the fold, in the folds state)', '', ...(full.length ? full : ['no differences']), ...errors.map(e => `✗ could not be measured: ${e}`)].join('\n') + '\n');
+  fs.writeFileSync(reportFile, [`phone lock, ${new Date().toISOString()}, ${rel(root) || '.'} against ${rel(baseFile)}`, '[3] after a tag means the third visible element of that tag in its parent; boxes are x,y widthxheight from the top left of the page (of the fold, in the folds state)', 'text inside an element is the lines of its own words, from the element\'s own corner: how many, where the first starts, where the last ends', 'a ::before or ::after box is what the browser resolved from the rule: its offset from the box it is placed in (0,0 when it is not placed) and its size', '', ...(full.length ? full : ['no differences']), ...errors.map(e => `✗ could not be measured: ${e}`)].join('\n') + '\n');
 
   if (args.update) {
     if (errors.length) {
@@ -441,11 +546,11 @@ if (isMain) {
       console.log('\nnothing written: run it again');
       process.exit(1);
     }
-    const data = base || {
-      about: 'The phone lock: the layout fingerprint of every page at 360, 390 and 430 px (npm run phonelock). One row per visible element: depth, tag (and id), box x,y,width,height, font size, own text. Written by `npm run phonelock -- --update --pages <the pages the change lists>`. Never edit by hand.',
-      made: {}, pages: {},
+    const data = {
+      about: 'The phone lock: the layout fingerprint of every page at 360, 390 and 430 px (npm run phonelock). One row per visible element: depth, tag (and id), box x,y,width,height, font size, the lines of its own text (how many, where the first starts and the last ends from the element\'s corner, a hash of every line box; f: is a form field\'s inner box; - is none), own text. A ::before or ::after row is what a rule draws: offset and size as the browser resolved them, font size, content. Written by `npm run phonelock -- --update --pages <the pages the change lists>`. Never edit by hand.',
+      made: { rows: ROWS, chromium, platform: process.platform, clock: FIXED_NOW, viewports: Object.fromEntries(WIDTHS.map(w => [w, `${w}x${VIEWPORTS[w].height}`])) },
+      pages: base ? base.pages : {},
     };
-    data.made = { chromium, platform: process.platform, clock: FIXED_NOW, viewports: Object.fromEntries(WIDTHS.map(w => [w, `${w}x${VIEWPORTS[w].height}`])) };
     if (base && base.made?.chromium && base.made.chromium !== chromium && pages.length < Object.keys(base.pages).length) {
       console.log(`✗ the baseline was made with Chromium ${base.made.chromium} and this is ${chromium}: a part update would mix two browsers' rows. Use --update --pages all on the commit before the change, then update the pages the change lists.`);
       process.exit(1);
@@ -457,7 +562,7 @@ if (isMain) {
     const out = [...gone.flatMap(p => withLanes([p])), ...(args.pages === 'all' ? Object.keys(data.pages).filter(s => !(s in results)) : [])];
     for (const state of out) if (data.pages[state]) { delete data.pages[state]; console.log(`${short(state)}: no longer a page, taken out of the baseline`); }
     fs.writeFileSync(baseFile, JSON.stringify(data, null, 1) + '\n');
-    if (!base) console.log('a new baseline: there was nothing to compare with');
+    if (!base) console.log(older ? 'a new baseline: the one there was written by another phone lock and could not be compared, so nothing in it was checked' : 'a new baseline: there was nothing to compare with');
     else if (brief.length) { console.log('accepted:'); brief.forEach(l => console.log(l.replace(/^✗/, '·'))); } else console.log('nothing differed from the baseline');
     console.log(`\nphone lock: baseline updated for ${nStates} page${nStates === 1 ? '' : 's'} at ${widths.join(', ')} px in ${secs} s (${rel(baseFile)})`);
     if (pages.length < fs.readdirSync(root).filter(f => f.endsWith('.html') && f !== 'index.html').length) console.log('now run `npm run phonelock` for the pages you did not name');
@@ -472,6 +577,7 @@ if (isMain) {
     if (bad && base?.made?.chromium && base.made.chromium !== chromium) console.log(`note: the baseline was made with Chromium ${base.made.chromium}; this is ${chromium}. A different browser build lays text out differently: see the top of tools/phonelock.mjs.`);
     console.log(`\nphone lock: ${nStates} page${nStates === 1 ? '' : 's'} at ${widths.join(', ')} px in ${secs} s: ${bad || errors.length ? `${bad} differ${bad === 1 ? 's' : ''} from the baseline${errors.length ? `, ${errors.length} could not be measured` : ''}` : '0 differences'}`);
     if (bad) console.log(`every difference: ${rel(reportFile)}\nif the change is meant to reach these phone pages: npm run phonelock -- --update --pages ${[...new Set([...perPage.keys()].map(p => p.split('?')[0].replace('.html', '')))].join(',')}`);
+    else if (!errors.length && !strays.length) console.log('(layout only: boxes, lines of text and font sizes. A change of colour or picture moves none of them: npm run vdiff -- --width 390)');
     if (bad || errors.length || strays.length) process.exitCode = 1;
   }
 }
